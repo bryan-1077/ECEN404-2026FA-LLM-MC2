@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Frontend controller handoff v2",
+  "description": "Input inventory only. Hierarchy and functional verification are separate stages.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "design_name", "top_module", "path_base", "run_root", "filelist",
+    "rtl_files", "modules", "generated_modules", "module_definitions", "hierarchy_analysis",
+    "controller_config", "configuration_sources", "module_specs", "modules_without_specs",
+    "spec_groups", "ir_files", "system_testbench", "clock", "reset", "configuration", "timing"
+  ],
+  "properties": {
+    "schema_version": {"const": 2},
+    "design_name": {"const": "ddr4_controller_top"},
+    "top_module": {"const": "ddr4_controller_top"},
+    "path_base": {"const": "manifest_directory"},
+    "run_root": {"$ref": "#/$defs/relativePath"},
+    "filelist": {"$ref": "#/$defs/relativePath"},
+    "rtl_files": {"allOf": [{"$ref": "#/$defs/paths"}], "minItems": 1},
+    "modules": {"$ref": "#/$defs/names"},
+    "generated_modules": {"$ref": "#/$defs/names"},
+    "external_modules": {"$ref": "#/$defs/names", "description": "Optional library cell names resolved by the HDL compiler, excluded from generated dependency checks."},
+    "module_definitions": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["name", "file"],
+        "properties": {"name": {"$ref": "#/$defs/name"}, "file": {"$ref": "#/$defs/relativePath"}}
+      }
+    },
+    "hierarchy_analysis": {"const": "deferred_to_agent1"},
+    "controller_config": {"$ref": "#/$defs/relativePath", "description": "Legacy path to the primary component input; not the complete system configuration."},
+    "primary_component_config": {"$ref": "#/$defs/relativePath", "description": "Optional alias for controller_config. System contract is configuration plus configuration_sources."},
+    "configuration_sources": {"$ref": "#/$defs/paths"},
+    "module_specs": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["module_name", "path"],
+        "properties": {"module_name": {"$ref": "#/$defs/name"}, "path": {"$ref": "#/$defs/relativePath"}}
+      }
+    },
+    "modules_without_specs": {"$ref": "#/$defs/names"},
+    "spec_groups": {"$ref": "#/$defs/paths"},
+    "ir_files": {"$ref": "#/$defs/paths"},
+    "system_testbench": {"$ref": "#/$defs/relativePath"},
+    "clock": {
+      "type": "object", "additionalProperties": false,
+      "required": ["name", "edge", "profile_frequency_mhz"],
+      "properties": {
+        "name": {"$ref": "#/$defs/name"}, "edge": {"enum": ["posedge", "negedge"]},
+        "profile_frequency_mhz": {"type": "number", "exclusiveMinimum": 0}
+      }
+    },
+    "reset": {
+      "type": "object", "additionalProperties": false, "required": ["name", "active_low", "synchronous"],
+      "properties": {
+        "name": {"$ref": "#/$defs/name"}, "active_low": {"type": "boolean"}, "synchronous": {"type": "boolean"}
+      }
+    },
+    "configuration": {
+      "type": "object", "additionalProperties": false,
+      "required": ["protocol", "memory_speed", "bank_count", "scheduler", "page_policy", "refresh_enabled", "trrd_enabled", "tfaw_enabled"],
+      "properties": {
+        "protocol": {"type": "string", "minLength": 1}, "memory_speed": {"type": "string", "minLength": 1},
+        "bank_count": {"type": "integer", "minimum": 1}, "scheduler": {"type": "string", "minLength": 1},
+        "page_policy": {"type": "string", "minLength": 1}, "refresh_enabled": {"type": "boolean"},
+        "trrd_enabled": {"type": "boolean"}, "tfaw_enabled": {"type": "boolean"}
+      }
+    },
+    "timing": {
+      "type": "object", "additionalProperties": false,
+      "required": ["jedec_profile", "dictionary", "profile", "module_parameters"],
+      "properties": {
+        "jedec_profile": {"type": "string", "minLength": 1}, "dictionary": {"$ref": "#/$defs/relativePath"},
+        "profile": {
+          "type": "object",
+          "required": ["clock_frequency_mhz", "tck_ns", "timing_ns", "timing_cycles", "cas_latency_options"],
+          "properties": {
+            "clock_frequency_mhz": {"type": "number", "exclusiveMinimum": 0},
+            "tck_ns": {"type": "number", "exclusiveMinimum": 0},
+            "timing_ns": {"type": "object", "additionalProperties": {"type": "number"}},
+            "timing_cycles": {"type": "object", "additionalProperties": {"type": "integer"}},
+            "cas_latency_options": {"type": "array", "items": {"type": "integer"}}
+          }
+        },
+        "module_parameters": {"type": "object", "additionalProperties": {"type": "object"}}
+      }
+    }
+  },
+  "$defs": {
+    "name": {"type": "string", "pattern": "^[A-Za-z_][A-Za-z0-9_$]*$"},
+    "names": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/name"}},
+    "relativePath": {"type": "string", "minLength": 1, "pattern": "^(?!/)(?![A-Za-z]:)[^\\\\]+$"},
+    "paths": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/relativePath"}}
+  }
+}
