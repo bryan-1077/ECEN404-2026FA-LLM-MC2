@@ -1,0 +1,15 @@
+# Generated frontend outputs; source examples, JEDEC data, and packages stay tracked.
+/rtl_output/
+/tb/
+/microarch/gen_basic/
+/microarch/gen_exp/
+/microarch/ir/
+/microarch/proposals/
+/microarch/builds/
+/microarch/reviews/
+/microarch/usage/
+/microarch/campaigns/
+
+# Debug workspaces are generated; retain the directory placeholder.
+/debug/failures/*
+!/debug/failures/.gitkeep

@@ -1,0 +1,9 @@
+# Server-local credentials, generated reports, and uploaded run inputs.
+/validation/env
+/backend/.rs_*.tstamp
+/backend/MemoryController*.zip
+/backend/mailbox_inputs/
+/backend/alib-*/
+/backend/scripts_*/
+/backend/404_builds/
+/backend/old_capstone*/

@@ -1,0 +1,8 @@
+{
+  "sby_engine": "aiger rIC3 -e ic3",
+  "eqy_amendments": "validated_49_230mhz.rules.eqy",
+  "depth": 20,
+  "proof_timeout": 1200,
+  "timeout": 21600,
+  "jobs": 4
+}

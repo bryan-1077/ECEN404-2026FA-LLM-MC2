@@ -1,0 +1,6 @@
+[match ddr4_controller_top]
+gold-match u_refresh_controller.counter u_refresh_controller_counter
+
+[partition ddr4_controller_top]
+amend cmd_ready
+merge cmd_ready service_pending_q

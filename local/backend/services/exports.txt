@@ -1,0 +1,18 @@
+# OPENAI_API_KEY is inherited from your shell; configure it in ~/.bashrc.
+
+export OPENAI_BASE_URL="https://chat-api.tamu.ai/openai"
+
+export OPENAI_MODEL="protected.gpt-5.2"
+
+
+
+
+
+
+
+
+
+
+
+
+

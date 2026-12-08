@@ -1,0 +1,2 @@
+# Backend execution creates build_* directories and logs (ignored at repository root).
+# Keep source launchers and their usage instructions available to Git.

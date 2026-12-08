@@ -1,0 +1,63 @@
+# Python runtime, virtual environments, and tooling caches
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Local credentials, settings, and agent configuration
+.env
+.env.*
+!.env.example
+*.local.json
+remote.local.json
+settings.local.json
+.codex
+.agents/
+.aws/
+*:Zone.Identifier
+
+# Runtime logs and simulator/build products
+*.log
+*.log.*
+*.vcd
+*.fst
+*.vvp
+*.gds
+*.gdsii
+obj_dir/
+csrc/
+simv
+simv.daidir/
+build/
+build_*/
+.timing_closure_runner_*.py
+.timing_closure_remote/
+.llm_cache/
+.runtime/
+runs/
+verification_reports/
+
+# Local run evidence and handoff snapshots
+/report/
+/reports/
+/shared/mailbox/
+/shared/reports/
+/shared/allocations/
+/shared/validation_runs/
+/shared/gdsii_validation_runs/
+/shared/lec_runs/
+/shared/agent4_runtime.json
+
+# Archived experiments and UI design studies
+/experiments/
+/shared/gui/design_drafts/
+
+# Server-side shared helpers excluded from this submission.
+/shared_server/
+/server_shared/

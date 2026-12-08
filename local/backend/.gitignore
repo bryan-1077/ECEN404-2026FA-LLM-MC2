@@ -1,0 +1,13 @@
+# Backend logs and reports; retain instructions for reading them.
+/logs/*
+!/logs/README.md
+!/logs/timing_closure/
+/logs/timing_closure/*
+!/logs/timing_closure/README.md
+/prep_logs/
+/valid_GDSIIs/
+
+# Archived implementation, and generated triage evidence.
+/old_agent_flow/
+/triage_testing/triage_result.json
+/triage_testing/prep_failure_check.json

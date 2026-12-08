@@ -1,0 +1,14 @@
+# Local credentials and generated simulator/verification products.
+/env
+/verification_reports/
+/.agent1_compile/
+/build_auto*/
+/tb_auto/
+/tv_auto/
+/validation_result.json
+/ucli.key
+/vc_hdrs.h
+
+# Historical run recovery inventories are not flow configuration.
+/*_RECOVERY_MANIFEST.json
+/AGENT4_EXPERIMENTAL_MANIFEST.json

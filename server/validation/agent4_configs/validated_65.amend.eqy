@@ -1,0 +1,5 @@
+[partition ddr4_controller_top]
+amend service_addr_q open_row[]
+amend u_refresh_controller.ref_ack /^(cmd_ready|issue_ref|req_array_packed|req_valid_packed|service_.*|tFAW_act_count|txn_enqueued_q)$/
+amend issue_ref /^(cmd_ready|issue_ref|req_array_packed|req_valid_packed|service_.*|tFAW_act_count|txn_enqueued_q)$/
+
