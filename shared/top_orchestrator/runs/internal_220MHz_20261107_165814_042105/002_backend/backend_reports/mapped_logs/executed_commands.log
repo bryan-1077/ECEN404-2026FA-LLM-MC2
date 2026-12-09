@@ -1,0 +1,454 @@
+=== mapped_generate_1_command ===
+bash -lc 'cd /mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/server/backend && srun --jobid=739656 --nodes=1 --ntasks=1 --cpus-per-task=6 --exact --job-name=capstone-backend-step /bin/bash -lc '"'"'set -e; source ~/.bashrc; export MAKEFLAGS=-j6; export OMP_NUM_THREADS=6; export PYTHONDONTWRITEBYTECODE=1; set -e; cd /mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/server/backend; OUTDIR=build_mapped_sa739656_220MHz_01; BUILDDIR=build_netlist_sa739656_220MHz_01; MAPPED_SCRIPT=scripts_sa739656_220MHz_01/run_genus_mapped_sa739656_220MHz_01.py; MAPPED_HEARTBEAT_SEC=60; MAPPED_TOP=ddr4_controller_top; echo '"'"'"'"'"'"'"'"'HOST:'"'"'"'"'"'"'"'"'; hostname; echo '"'"'"'"'"'"'"'"'PATH:'"'"'"'"'"'"'"'"'; echo $PATH; rm -rf "$OUTDIR"; mkdir -p "$OUTDIR"; EDA_MAPPED_PROGRESS_LOG="$OUTDIR/agent_mapped_progress.log"; EDA_MAPPED_STDOUT_LOG="$OUTDIR/agent_mapped_stdout.log"; EDA_MAPPED_STDERR_LOG="$OUTDIR/agent_mapped_stderr.log"; touch "$EDA_MAPPED_PROGRESS_LOG" "$EDA_MAPPED_STDOUT_LOG" "$EDA_MAPPED_STDERR_LOG"; echo "EDA_MAPPED_LOG_DIR:$OUTDIR"; echo "EDA_MAPPED_BUILDDIR:$BUILDDIR"; echo "EDA_MAPPED_BUILDDIR_SOURCE:state.remote_netlist_dir"; echo "EDA_MAPPED_OUTDIR:$OUTDIR"; echo "EDA_MAPPED_OUTDIR_SOURCE:state.remote_mapped_dir"; echo "EDA_MAPPED_TOP:$MAPPED_TOP"; printf '"'"'"'"'"'"'"'"'[%s] mapped launcher started\n'"'"'"'"'"'"'"'"' "$(date -Is)" | tee -a "$EDA_MAPPED_PROGRESS_LOG"; printf '"'"'"'"'"'"'"'"'[%s] builddir=%s\n'"'"'"'"'"'"'"'"' "$(date -Is)" "$BUILDDIR" | tee -a "$EDA_MAPPED_PROGRESS_LOG"; printf '"'"'"'"'"'"'"'"'[%s] builddir_source=%s\n'"'"'"'"'"'"'"'"' "$(date -Is)" state.remote_netlist_dir | tee -a "$EDA_MAPPED_PROGRESS_LOG"; printf '"'"'"'"'"'"'"'"'[%s] outdir=%s\n'"'"'"'"'"'"'"'"' "$(date -Is)" "$OUTDIR" | tee -a "$EDA_MAPPED_PROGRESS_LOG"; printf '"'"'"'"'"'"'"'"'[%s] outdir_source=%s\n'"'"'"'"'"'"'"'"' "$(date -Is)" state.remote_mapped_dir | tee -a "$EDA_MAPPED_PROGRESS_LOG"; printf '"'"'"'"'"'"'"'"'[%s] mapped_script=%s\n'"'"'"'"'"'"'"'"' "$(date -Is)" "$MAPPED_SCRIPT" | tee -a "$EDA_MAPPED_PROGRESS_LOG"; printf '"'"'"'"'"'"'"'"'[%s] mapped_top=%s\n'"'"'"'"'"'"'"'"' "$(date -Is)" "$MAPPED_TOP" | tee -a "$EDA_MAPPED_PROGRESS_LOG"; echo '"'"'"'"'"'"'"'"'GENUS_CHECK:'"'"'"'"'"'"'"'"'; EDA_RESOLVED_GENUS_BIN='"'"'"'"'"'"'"'"''"'"'"'"'"'"'"'"'; for candidate in /opt/coe/cadence/DDI231/bin/genus; do if [ -n "$candidate" ] && [ -x "$candidate" ]; then EDA_RESOLVED_GENUS_BIN="$candidate"; break; fi; done; if [ -z "$EDA_RESOLVED_GENUS_BIN" ] && [ -n "${EDA_GENUS_BIN:-}" ] && [ -x "${EDA_GENUS_BIN}" ]; then EDA_RESOLVED_GENUS_BIN="${EDA_GENUS_BIN}"; fi; if [ -z "$EDA_RESOLVED_GENUS_BIN" ] && [ -n "${GENUS_BIN:-}" ] && [ -x "${GENUS_BIN}" ]; then EDA_RESOLVED_GENUS_BIN="${GENUS_BIN}"; fi; if [ -z "$EDA_RESOLVED_GENUS_BIN" ]; then EDA_RESOLVED_GENUS_BIN=$(command -v genus 2>/dev/null || true); fi; echo "$EDA_RESOLVED_GENUS_BIN"; if [ -z "$EDA_RESOLVED_GENUS_BIN" ] || [ ! -x "$EDA_RESOLVED_GENUS_BIN" ]; then echo '"'"'"'"'"'"'"'"'EDA_MAPPED_ENV_ERROR:genus_executable_not_found'"'"'"'"'"'"'"'"' | tee -a "$EDA_MAPPED_PROGRESS_LOG"; exit 97; fi; echo "EDA_MAPPED_GENUS_BIN:${EDA_RESOLVED_GENUS_BIN}" | tee -a "$EDA_MAPPED_PROGRESS_LOG"; echo '"'"'"'"'"'"'"'"'GENUS_OK'"'"'"'"'"'"'"'"'; set +e; ( while true; do printf '"'"'"'"'"'"'"'"'[%s] mapped still running\n'"'"'"'"'"'"'"'"' "$(date -Is)" | tee -a "$EDA_MAPPED_PROGRESS_LOG"; sleep "$MAPPED_HEARTBEAT_SEC"; done ) & EDA_MAPPED_HEARTBEAT_PID=$!; python3.11 "$MAPPED_SCRIPT" --netlistdir "$BUILDDIR" --genus "$EDA_RESOLVED_GENUS_BIN" --top "$MAPPED_TOP" --outdir "$OUTDIR" > >(tee -a "$EDA_MAPPED_STDOUT_LOG") 2> >(tee -a "$EDA_MAPPED_STDERR_LOG" >&2); MAPPED_RC=$?; kill "$EDA_MAPPED_HEARTBEAT_PID" >/dev/null 2>&1 || true; wait "$EDA_MAPPED_HEARTBEAT_PID" 2>/dev/null || true; set -e; printf '"'"'"'"'"'"'"'"'[%s] mapped exited rc=%s\n'"'"'"'"'"'"'"'"' "$(date -Is)" "$MAPPED_RC" | tee -a "$EDA_MAPPED_PROGRESS_LOG"; echo "EDA_MAPPED_RUN_COMPLETE:${MAPPED_RC}" | tee -a "$EDA_MAPPED_PROGRESS_LOG"; exit "$MAPPED_RC"'"'"''
+
+=== mapped_review_1_command ===
+bash -lc 'srun --jobid=739656 --nodes=1 --ntasks=1 --cpus-per-task=6 --exact --job-name=capstone-backend-step /bin/bash -lc '"'"'set -e; source ~/.bashrc; export MAKEFLAGS=-j6; export OMP_NUM_THREADS=6; export PYTHONDONTWRITEBYTECODE=1; set -e; cd /mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/server/backend; printf '"'"'"'"'"'"'"'"'%s running on %s\n'"'"'"'"'"'"'"'"' '"'"'"'"'"'"'"'"'[BACKEND] mapped review'"'"'"'"'"'"'"'"' "${HOSTNAME:-unknown}" >&2; exec python3.11 -c '"'"'"'"'"'"'"'"'
+import fnmatch
+import json
+import pathlib
+import re
+
+builddir = pathlib.Path('"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'build_netlist_sa739656_220MHz_01'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"')
+candidate = pathlib.Path('"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'build_mapped_sa739656_220MHz_01'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"')
+rules_path = '"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'/home/antgamez1203/CAPSTONE/local/backend/templates/universal_genus_mapped_instructions.md'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'
+rules_text = "# Universal Genus Mapped Instructions\n\nThis file explains the repository'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'s universal Genus mapped-stage flow in a way that an agent or LLM can follow directly.\n\nIt is designed to be the mapped-stage companion to the universal netlist instructions.\n\nThe corresponding script is typically:\n\n- `run_genus_mapped_universal.py`\n\nIf a project has a different wrapper name, agents should still follow the same operating rules described here.\n\n## Goal\n\nRun Cadence Genus mapped synthesis starting from a successful generic netlist bundle and produce a clean mapped output bundle.\n\nThis flow is intentionally focused on:\n\n- validating the generic netlist handoff from the netlist stage\n- launching mapped synthesis in a repeatable way\n- collecting mapped logs and exported artifacts\n- classifying failures into netlist-owned versus mapped-owned issues\n- enabling bounded deterministic and optional AI-assisted fixes in the mapped loop\n- preserving separation between manual flows and agent-generated flows\n\nThis flow is not supposed to redesign the circuit, fabricate outputs, or hide mapped-stage problems.\n\n## Required Inputs\n\nThe mapped flow expects a netlist output directory containing, at minimum, a usable generic netlist bundle such as:\n\n- `*_generic.v`\n- `*_generic.sdc`\n- any supporting synthesis database files the mapped script depends on\n\nAgents must treat this bundle as the contract between netlist and mapped.\n\nIf these artifacts are missing or inconsistent, the correct action is to fail clearly and route the issue back to netlist.\n\n## What This Mapped Flow Does\n\nThe universal mapped flow should:\n\n1. Accept a generic netlist build directory.\n2. Validate that the expected generic handoff artifacts exist.\n3. Determine the intended mapped top module.\n4. Create a dedicated mapped output directory.\n5. Launch Cadence Genus mapped synthesis in batch mode.\n6. Capture stdout, stderr, completion markers, and the exact command used.\n7. Save mapped logs, reports, and generated mapped artifacts.\n8. Return a machine-readable result that the orchestrator can use.\n9. Review the run with deterministic checks first and merge optional AI review feedback if available.\n10. If the review keeps ownership in mapped, allow only bounded mapped-stage fixes and rerun.\n\n## Ownership Rules\n\nThis stage is responsible for:\n\n- mapped synthesis failures after launch\n- mapped optimization failures\n- mapped report/export issues\n- bounded mapped-stage Tcl or metadata fixes\n\nThis stage is not responsible for:\n\n- missing generic netlist handoff files\n- wrong or incomplete netlist-stage outputs\n- prep-stage bundle completeness problems\n\nIf the mapped reviewer determines the input contract is broken, it should route the issue back to `netlist`.\n\n## Directory Ownership Rules\n\nAgent-driven mapped runs must not overwrite manual flow directories.\n\nAgents should:\n\n- write to a dedicated agent-owned output directory such as `build_mapped_*_lang`\n- keep manual reference directories untouched\n- avoid destructive cleanup outside the selected agent-owned output directory\n- log exactly which input and output directories were used\n\nAgents must not:\n\n- delete unrelated build directories\n- overwrite manual mapped results\n- repurpose an existing manual flow directory without an explicit instruction\n\n## What This Flow Produces\n\nA successful mapped run should produce some combination of:\n\n- mapped netlist artifacts such as `*_mapped.v` or `*.vg`\n- mapped constraints such as `*_mapped.sdc`\n- synthesis database artifacts such as `*.db` when supported by the environment\n- mapped logs and reports\n- command logs that show exactly how Genus was launched\n\nThe current runtime wrapper also records:\n\n- a completion marker `EDA_MAPPED_RUN_COMPLETE:<rc>`\n- heartbeat and tee logs during long mapped runs\n- the primary log chosen for deterministic local classification\n\n## Deterministic Review Rules\n\nThe local mapped reviewer should:\n\n- verify the generic netlist input contract\n- verify the mapped output directory exists\n- look for expected mapped artifacts\n- inspect the primary mapped log for structured Genus diagnostics\n- classify missing input handoff artifacts as `netlist` owned\n- classify mapped synthesis or export failures as `mapped_netlist` owned\n\nIt should prefer structured Genus diagnostics over arbitrary wrapped text. Continuation lines, report headers, and unrelated table rows should not be promoted to blocking errors by themselves.\n\n## Deterministic Edit Rules\n\nThe mapped editor may apply only safe, bounded changes inside the mapped-stage input bundle.\n\nAllowed deterministic edits include:\n\n- small Tcl fixes for known mapped-stage export incompatibilities\n- bounded metadata adjustments tied directly to reviewer findings\n\nThe mapped editor must not:\n\n- invent new logic\n- fabricate missing mapped outputs\n- patch unrelated source RTL\n- hide environment or licensing failures\n\nIf a problem cannot be safely repaired automatically, the edit plan should return no action for that issue.\n\n## Expected Failure Classes\n\nAgents should expect failures such as:\n\n- missing generic netlist inputs\n- wrong mapped top module\n- mapped Tcl script issues\n- library or database export issues\n- tool environment or executable path problems\n- mapped-stage Genus errors after launch\n- AI backend quota, availability, or JSON-format failures during optional review/edit calls\n\nThe mapped flow should report these clearly and preserve the original error text when possible.\n\n## Success Criteria\n\nA mapped stage should only be marked successful when the following are true:\n\n- the mapped command completed successfully\n- the expected mapped output artifact exists and is non-empty\n- the run produced usable logs\n- the orchestrator can identify the output directory and key result files\n\nA stage must not be marked successful solely because:\n\n- the command launched\n- the tool banner appeared\n- a partial log file exists\n\n## Failure Handling Rules\n\nIf mapped synthesis fails, the flow should:\n\n1. preserve stdout and stderr\n2. preserve the exact command used\n3. mark the stage as failed\n4. store a concise but actionable `last_error`\n5. return enough detail for a reviewer or fixer agent to diagnose the issue\n\nIf the failure is due to a broken generic handoff from netlist, the flow should route feedback back toward `netlist`.\n\nIf the optional AI reviewer/editor fails, the flow should preserve that error in logs and continue with deterministic review/edit behavior when possible.\n"
+preflight_errors = []
+MAX_CONTEXT_FILES = 400
+MAX_KEY_FILE_CHARS = 3000
+MAX_LOG_BYTES = 250000
+MAX_ERROR_EXAMPLES = 12
+
+result = {
+    "pass": False,
+    "errors": list(preflight_errors),
+    "blocking_errors": list(preflight_errors),
+    "warnings": [],
+    "suggested_fixes": [],
+    "failure_stage_owner": "mapped_netlist",
+    "failure_class": "mapped_output_validation_failure",
+    "route_back_to_stage": "mapped_netlist",
+    "summary": "",
+    "rules_path": rules_path,
+    "candidate_path": str(candidate),
+    "context": {
+        "input_builddir": str(builddir),
+        "resolved_top": "",
+        "input_inventory": {},
+        "output_inventory": {},
+        "key_files": {},
+        "detected_outputs": [],
+        "log_classification": {},
+    },
+}
+
+errors = result["blocking_errors"]
+warnings = result["warnings"]
+suggested_fixes = result["suggested_fixes"]
+context = result["context"]
+input_contract_errors = []
+generic_input_patterns = [
+    "*_generic.v",
+    "*_generic.sdc",
+    "*.db",
+]
+mapped_output_patterns = [
+    "*_mapped.v",
+    "*_mapped.sdc",
+    "*.db",
+    "*.vg",
+]
+log_patterns = ["*.log", "*.rpt", "*.txt"]
+
+def unique_list(values):
+    seen = set()
+    ordered = []
+    for value in values:
+        item = str(value).strip()
+        if not item or item in seen:
+            continue
+        seen.add(item)
+        ordered.append(item)
+    return ordered
+
+def read_text_snippet(path: pathlib.Path, *, limit: int) -> str:
+    text = path.read_text(encoding="utf-8", errors="replace")
+    if len(text) <= limit:
+        return text
+    return text[:limit] + "\n...<truncated>..."
+
+def read_log_text(path: pathlib.Path) -> str:
+    try:
+        text = path.read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return ""
+    if len(text) <= MAX_LOG_BYTES:
+        return text
+    return text[-MAX_LOG_BYTES:]
+
+def extract_matching_lines(text, pattern, *, flags=0, limit=MAX_ERROR_EXAMPLES):
+    regex = re.compile(pattern, flags)
+    matches = []
+    for line in text.splitlines():
+        if regex.search(line):
+            matches.append(line.strip())
+        if len(matches) >= limit:
+            break
+    return unique_list(matches)
+
+def extract_genus_diagnostics(text, *, limit=MAX_ERROR_EXAMPLES):
+    diagnostics = []
+    lines = text.splitlines()
+    index = 0
+    while index < len(lines) and len(diagnostics) < limit:
+        line = lines[index].rstrip()
+        match = re.match(
+            r"^\s*(Info|Warning|Error|Fatal)\s*:\s*(.+?)\s+\[([A-Z]+-\d+)\]\s*$",
+            line,
+        )
+        if not match:
+            index += 1
+            continue
+
+        severity, message, code = match.groups()
+        detail_parts = []
+        detail_index = index + 1
+        while detail_index < len(lines):
+            detail_line = lines[detail_index].rstrip()
+            if re.match(r"^\s*(Info|Warning|Error|Fatal)\s*:", detail_line):
+                break
+            if re.match(r"^\s+:", detail_line):
+                detail_parts.append(detail_line.strip())
+                detail_index += 1
+                continue
+            if not detail_line.strip():
+                break
+            break
+
+        detail_text = " ".join(
+            part.lstrip(":").strip()
+            for part in detail_parts
+            if part.lstrip(":").strip()
+        )
+        formatted = f"{severity} [{code}] {message.strip()}"
+        if detail_text:
+            formatted += f" {detail_text}"
+        diagnostics.append({
+            "severity": severity,
+            "code": code,
+            "message": message.strip(),
+            "details": detail_text,
+            "formatted": formatted,
+        })
+        index = detail_index
+    return diagnostics
+
+def select_primary_mapped_log(all_files):
+    mapped_log = None
+    for rel_path in all_files:
+        normalized = str(rel_path).replace("\\", "/")
+        if normalized.lower().endswith("genus.log"):
+            mapped_log = rel_path
+            break
+    if mapped_log:
+        return {
+            "primary_log": mapped_log,
+            "inspected_logs": [mapped_log],
+            "fallback_used": False,
+            "reason": "candidate/genus.log present; using it as the primary truth source.",
+        }
+
+    fallback_logs = [
+        rel_path for rel_path in all_files
+        if str(rel_path).lower().endswith((".log", ".rpt", ".txt"))
+    ]
+    preferred_logs = sorted(
+        fallback_logs,
+        key=lambda item: (
+            0 if item.endswith("genus.log") else 1 if "agent_mapped_stdout" in item else 2,
+            item,
+        ),
+    )[:1]
+    return {
+        "primary_log": preferred_logs[0] if preferred_logs else None,
+        "inspected_logs": preferred_logs,
+        "fallback_used": bool(preferred_logs),
+        "reason": (
+            "candidate/genus.log was missing; using the best available fallback log."
+            if preferred_logs
+            else "No mapped log/report file was available for classifier input."
+        ),
+    }
+
+def classify_mapped_logs(log_text: str, *, resolved_top: str = "") -> dict:
+    reached_mapping = bool(re.search(r"(?i)\bsyn_map\b|\bmap_opt\b|\bmapping\b", log_text))
+    reached_reporting = bool(
+        re.search(r"(?i)\breport_(?:qor|area|timing|power)\b|\bwrite_hdl\b|\bwrite_design\b", log_text)
+    )
+    made_meaningful_progress = reached_mapping or reached_reporting
+    genus_diagnostics = extract_genus_diagnostics(log_text)
+    def is_ignorable_library_info(diagnostic):
+        severity = str(diagnostic.get("severity", "")).strip()
+        code = str(diagnostic.get("code", "")).strip().upper()
+        message = str(diagnostic.get("message", "")).strip()
+        details = str(diagnostic.get("details", "")).strip()
+        combined = " ".join(part for part in [message, details] if part).lower()
+        if severity != "Info":
+            return False
+        if "ignoring" not in combined:
+            return False
+        if code == "LBR-40":
+            return True
+        return (
+            "unknown liberty attribute" in combined
+            or "unsupported liberty" in combined
+            or "liberty" in combined and "attribute" in combined
+        )
+
+    ignorable_library_info_lines = unique_list(
+        [
+            diagnostic["formatted"]
+            for diagnostic in genus_diagnostics
+            if is_ignorable_library_info(diagnostic)
+        ]
+    )
+    config_error_lines = unique_list(
+        [
+            *extract_matching_lines(log_text, r"(?i)cannot open.*(netlist|sdc|lib|db|top)"),
+            *extract_matching_lines(log_text, r"(?i)(top module|design).*not found"),
+            *extract_matching_lines(
+                log_text,
+                r"(?i)(can'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'t read|no such variable|undefined variable).*(?:env\(|genus_|lib|db|sdc|top|path|script|file|variable)",
+            ),
+            *extract_matching_lines(log_text, r"(?i)GENUS_LIBS"),
+        ]
+    )
+    blocking_diagnostics = [
+        diagnostic["formatted"]
+        for diagnostic in genus_diagnostics
+        if diagnostic.get("severity") in ("Error", "Fatal")
+    ]
+    database141_lines = [
+        diagnostic["formatted"]
+        for diagnostic in genus_diagnostics
+        if diagnostic.get("code") == "DATABASE-141"
+    ]
+
+    mapped_owned_errors = []
+    warning_lines = []
+    suggested = []
+    summary_parts = []
+
+    if ignorable_library_info_lines:
+        warning_lines.extend(
+            [
+                "Non-blocking Liberty compatibility info: " + line
+                for line in ignorable_library_info_lines[:MAX_ERROR_EXAMPLES]
+            ]
+        )
+        summary_parts.append(
+            "Benign Liberty parser info diagnostics that Genus explicitly ignored were downgraded to warnings."
+        )
+
+    if config_error_lines:
+        mapped_owned_errors.extend(
+            [
+                "Mapped-stage configuration issue: " + line
+                for line in config_error_lines[:MAX_ERROR_EXAMPLES]
+            ]
+        )
+        suggested.append(
+            "Keep the failure in the mapped stage and repair the mapped launch configuration or input metadata."
+        )
+        summary_parts.append("Mapped-stage configuration diagnostics were detected after launch.")
+
+    if blocking_diagnostics:
+        mapped_owned_errors.extend(
+            [
+                "Mapped-stage synthesis issue: " + line
+                for line in blocking_diagnostics[:MAX_ERROR_EXAMPLES]
+            ]
+        )
+        suggested.append(
+            "Keep the failure in the mapped stage and limit edits to bounded mapped-flow compatibility changes."
+        )
+        summary_parts.append("Mapped-stage logs contain blocking Genus diagnostics.")
+
+    if database141_lines:
+        suggested.append(
+            "If the only blocker is DATABASE-141 during write_db -common, prefer a bounded Tcl edit that saves a synthesis-only database instead."
+        )
+
+    if not mapped_owned_errors:
+        failure_class = "non_fatal_warning_only_issue"
+        owner = "mapped_netlist"
+        route = None
+        summary_parts.append("No blocking mapped-stage log classifier findings were detected.")
+    else:
+        failure_class = "mapped_stage_execution_problem"
+        owner = "mapped_netlist"
+        route = "mapped_netlist"
+
+    return {
+        "failure_stage_owner": owner,
+        "failure_class": failure_class,
+        "route_back_to_stage": route,
+        "blocking_errors": unique_list(mapped_owned_errors),
+        "warning_lines": unique_list(warning_lines),
+        "summary": " ".join(summary_parts).strip(),
+        "signals": {
+            "reached_mapping": reached_mapping,
+            "reached_reporting": reached_reporting,
+            "made_meaningful_progress": made_meaningful_progress,
+            "config_error_lines": config_error_lines[:MAX_ERROR_EXAMPLES],
+            "blocking_diagnostics": blocking_diagnostics[:MAX_ERROR_EXAMPLES],
+            "database141_lines": database141_lines[:MAX_ERROR_EXAMPLES],
+            "ignored_library_info_lines": ignorable_library_info_lines[:MAX_ERROR_EXAMPLES],
+            "resolved_top": resolved_top,
+        },
+        "suggested_fixes": unique_list(suggested),
+    }
+
+resolved_top = ""
+if not builddir.exists():
+    message = f"Mapped-stage input netlist directory does not exist: {builddir}"
+    errors.append(message)
+    input_contract_errors.append(message)
+elif not builddir.is_dir():
+    message = f"Mapped-stage input netlist path is not a directory: {builddir}"
+    errors.append(message)
+    input_contract_errors.append(message)
+else:
+    input_files = sorted(
+        str(path.relative_to(builddir))
+        for path in builddir.rglob("*")
+        if path.is_file()
+    )
+    context["input_inventory"] = {
+        "total_files": len(input_files),
+        "files": input_files[:MAX_CONTEXT_FILES],
+        "truncated": len(input_files) > MAX_CONTEXT_FILES,
+    }
+
+    generic_inputs = [
+        rel_path
+        for rel_path in input_files
+        if any(fnmatch.fnmatch(rel_path, pattern) for pattern in generic_input_patterns)
+    ]
+    if not generic_inputs:
+        message = (
+            "Mapped-stage input netlist directory does not contain an expected generic netlist artifact "
+            "(*_generic.v, *_generic.sdc, or *.db)."
+        )
+        errors.append(message)
+        input_contract_errors.append(message)
+        suggested_fixes.append(
+            "Route back to netlist and regenerate the generic netlist bundle before retrying mapped synthesis."
+        )
+    else:
+        context["key_files"]["input_artifacts"] = "\n".join(generic_inputs[:12])
+        for rel_path in generic_inputs:
+            name = pathlib.Path(rel_path).name
+            if name.endswith("_generic.v"):
+                resolved_top = name[: -len("_generic.v")]
+                break
+        context["resolved_top"] = resolved_top
+
+if not candidate.exists():
+    errors.append(f"Mapped output directory does not exist: {candidate}")
+elif not candidate.is_dir():
+    errors.append(f"Mapped output path is not a directory: {candidate}")
+else:
+    all_files = sorted(
+        str(path.relative_to(candidate))
+        for path in candidate.rglob("*")
+        if path.is_file()
+    )
+    context["output_inventory"] = {
+        "total_files": len(all_files),
+        "files": all_files[:MAX_CONTEXT_FILES],
+        "truncated": len(all_files) > MAX_CONTEXT_FILES,
+    }
+
+    detected_outputs = []
+    detected_logs = []
+    for rel_path in all_files:
+        if any(fnmatch.fnmatch(rel_path, pattern) for pattern in mapped_output_patterns):
+            detected_outputs.append(rel_path)
+        if any(fnmatch.fnmatch(rel_path, pattern) for pattern in log_patterns):
+            detected_logs.append(rel_path)
+    context["detected_outputs"] = detected_outputs[:MAX_CONTEXT_FILES]
+
+    if not detected_outputs:
+        errors.append(
+            "Mapped output directory does not contain an expected mapped artifact (*.v, *.vg, *.db, or *_mapped.sdc)."
+        )
+        suggested_fixes.append(
+            "Inspect the mapped-stage logs and input generic netlist bundle, then rerun mapped synthesis after fixing the missing output artifact cause."
+        )
+
+    if not detected_logs:
+        warnings.append(
+            "Mapped output directory does not contain a saved log/report file; relying on captured command logs only."
+        )
+
+    for rel_path in detected_logs[:3]:
+        full_path = candidate / rel_path
+        if full_path.is_file():
+            context["key_files"][f"output:{rel_path}"] = read_text_snippet(
+                full_path,
+                limit=MAX_KEY_FILE_CHARS,
+            )
+
+    log_selection = select_primary_mapped_log(all_files)
+    primary_log = log_selection.get("primary_log")
+    inspected_logs = [
+        str(item) for item in log_selection.get("inspected_logs", []) if str(item).strip()
+    ]
+    classifier_input = ""
+    if primary_log:
+        full_path = candidate / primary_log
+        if full_path.is_file():
+            classifier_input = read_log_text(full_path)
+
+    classifier = classify_mapped_logs(
+        classifier_input,
+        resolved_top=resolved_top,
+    )
+    errors.extend(classifier["blocking_errors"])
+    warnings.extend(classifier["warning_lines"])
+    suggested_fixes.extend(classifier["suggested_fixes"])
+    result["failure_stage_owner"] = classifier["failure_stage_owner"]
+    result["failure_class"] = classifier["failure_class"]
+    result["route_back_to_stage"] = classifier["route_back_to_stage"]
+    context["log_classification"] = {
+        **classifier["signals"],
+        "primary_log": primary_log,
+        "inspected_logs": inspected_logs,
+        "fallback_used": bool(log_selection.get("fallback_used")),
+        "selection_reason": str(log_selection.get("reason", "")).strip(),
+    }
+
+errors = unique_list(errors)
+warnings = unique_list(warnings)
+suggested_fixes = unique_list(suggested_fixes)
+if input_contract_errors:
+    result["failure_stage_owner"] = "netlist"
+    result["failure_class"] = "mapped_input_contract_problem"
+    result["route_back_to_stage"] = "netlist"
+result["errors"] = errors
+result["blocking_errors"] = errors
+result["warnings"] = warnings
+result["suggested_fixes"] = suggested_fixes
+result["pass"] = not errors
+result["summary"] = (
+    " ".join(
+        part
+        for part in [
+            classifier.get("summary", "") if "classifier" in locals() else "",
+            f"Local mapped-stage review {'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'passed'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"' if result['"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'pass'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'] else '"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'failed'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'} with {len(errors)} errors and {len(warnings)} warnings.",
+        ]
+        if part
+    ).strip()
+)
+print(json.dumps(result))
+'"'"'"'"'"'"'"'"''"'"''

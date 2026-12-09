@@ -1,0 +1,1940 @@
+=== netlist_edit_1_command ===
+bash -lc 'cd /mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/server/backend && python3.11 -c '"'"'
+import json
+import pathlib
+
+candidate = pathlib.Path('"'"'"'"'"'"'"'"'build_prep_sa733567_210MHz_01'"'"'"'"'"'"'"'"').resolve()
+actions = json.loads('"'"'"'"'"'"'"'"'[{"type": "append_text", "path": "build_prep_sa733567_210MHz_01/run_genus_mc.tcl", "reason": "The current netlist Tcl only generates reports inside the given OUTDIR but does not explicitly check that elaboration/syn_* completed successfully, nor does it re-run `check_design` after syn_opt in a way that is guaranteed to be captured in `genus.log` end-of-run section. Adding explicit post-syn_opt checks and an existence/size guard for the key output artifacts is a safe, bounded scripting enhancement that improves log/artefact validity without changing synthesis intent.", "search_text": "syn_generic\\nsyn_map\\nsyn_opt\\n\\nreport_qor > $OUTDIR/reports/qor.rpt", "replacement_text": "syn_generic\\nsyn_map\\nsyn_opt\\n\\n# Extra post-synthesis design sanity checks (netlist-stage validity)\\ncheck_design > $OUTDIR/reports/check_design_post_synopt.rpt\\nreport_messages > $OUTDIR/reports/messages_post_synopt.rpt\\n\\n# Capture a deterministic banner in genus.log near the end\\nputs \\"INFO: syn_generic/syn_map/syn_opt completed; starting report/write phase\\"\\n\\nreport_qor > $OUTDIR/reports/qor.rpt", "line_text": "syn_generic\\nsyn_map\\nsyn_opt\\n\\nreport_qor > $OUTDIR/reports/qor.rpt"}, {"type": "append_text", "path": "build_prep_sa733567_210MHz_01/run_genus_mc.tcl", "reason": "The wrapper writes mapped HDL and a design DB but the script does not validate that the files were produced and non-empty. Add a bounded guard (no behavior change if successful) to prevent the run from silently producing invalid artifacts when Genus exits early or output generation is incomplete.", "search_text": "write_hdl > $OUTDIR/results/${TOP}_mapped.v\\nwrite_sdc > $OUTDIR/results/${TOP}_mapped.sdc\\nwrite_design -innovus -base_name $OUTDIR/results/${TOP}\\n\\nputs \\"Genus run complete.\\"", "replacement_text": "write_hdl > $OUTDIR/results/${TOP}_mapped.v\\nwrite_sdc > $OUTDIR/results/${TOP}_mapped.sdc\\nwrite_design -innovus -base_name $OUTDIR/results/${TOP}\\n\\n# Validate critical outputs exist and are non-empty\\nset vfile \\"$OUTDIR/results/${TOP}_mapped.v\\"\\nset dbfile \\"$OUTDIR/results/${TOP}/syn/${TOP}.db\\"\\nif {![file exists $vfile] || [file size $vfile] == 0} {\\n    puts \\"ERROR: Missing/empty mapped HDL: $vfile\\"\\n    exit 3\\n}\\n# DB naming can vary by flow; guard only if the expected path exists.\\nif {[file exists $dbfile]} {\\n    if {[file size $dbfile] == 0} {\\n        puts \\"ERROR: Empty syn DB: $dbfile\\"\\n        exit 3\\n    }\\n}\\n\\nputs \\"Genus run complete.\\"", "line_text": "write_hdl > $OUTDIR/results/${TOP}_mapped.v\\nwrite_sdc > $OUTDIR/results/${TOP}_mapped.sdc\\nwrite_design -innovus -base_name $OUTDIR/results/${TOP}\\n\\nputs \\"Genus run complete.\\""}]'"'"'"'"'"'"'"'"')
+
+result = {
+    "applied_actions": [],
+    "skipped_actions": [],
+    "summary": "",
+}
+
+candidate_name = candidate.name
+
+def normalize_rel_path(raw_path: str) -> str:
+    normalized = raw_path.strip().replace("\\", "/").lstrip("./")
+    if normalized == candidate_name:
+        return "."
+    prefix = candidate_name + "/"
+    if normalized.startswith(prefix):
+        return normalized[len(prefix):]
+    return normalized
+
+def resolve_target(rel_path: str) -> pathlib.Path:
+    normalized_rel_path = normalize_rel_path(rel_path)
+    target = (candidate / normalized_rel_path).resolve()
+    target.relative_to(candidate)
+    return target
+
+def is_filelist_target(target: pathlib.Path) -> bool:
+    return target.name == "filelist_genus.f"
+
+def is_allowed_filelist_line(line: str) -> bool:
+    stripped = line.strip()
+    if not stripped or stripped.startswith("#"):
+        return True
+    if stripped.startswith("+incdir+"):
+        return True
+    if stripped.startswith("+"):
+        return False
+    return True
+
+def sanitize_filelist_text(text: str) -> str:
+    if not text:
+        return text
+    output_lines = []
+    seen_entries = set()
+    changed = False
+    for line in text.splitlines():
+        stripped = line.strip()
+        if not is_allowed_filelist_line(line):
+            changed = True
+            continue
+        if not stripped or stripped.startswith("#"):
+            output_lines.append(line)
+            continue
+        normalized = stripped.replace("\\", "/")
+        if normalized in seen_entries:
+            changed = True
+            continue
+        seen_entries.add(normalized)
+        output_lines.append(line)
+    if not changed:
+        return text
+    sanitized = "\n".join(output_lines)
+    if text.endswith("\n"):
+        sanitized += "\n"
+    return sanitized
+
+for action in actions:
+    action_type = str(action.get("type", "")).strip()
+    rel_path = str(action.get("path", "")).strip()
+    reason = str(action.get("reason", "")).strip()
+    search_text = str(action.get("search_text", ""))
+    replacement_text = str(action.get("replacement_text", ""))
+    line_text = str(action.get("line_text", ""))
+    if action_type == "remove_line" and not line_text and search_text:
+        line_text = search_text.rstrip("\n")
+
+    if not action_type or not rel_path:
+        result["skipped_actions"].append({
+            "action": action,
+            "reason": "missing type or path",
+        })
+        continue
+
+    try:
+        target = resolve_target(rel_path)
+    except Exception as exc:
+        result["skipped_actions"].append({
+            "action": action,
+            "reason": f"invalid target path: {exc}",
+        })
+        continue
+
+    if action_type == "remove_file":
+        if not target.exists():
+            result["skipped_actions"].append({
+                "action": action,
+                "reason": "target file does not exist",
+            })
+            continue
+        if target.is_dir():
+            result["skipped_actions"].append({
+                "action": action,
+                "reason": "remove_file only supports files",
+            })
+            continue
+        target.unlink()
+        result["applied_actions"].append({
+            "type": action_type,
+            "path": rel_path,
+            "reason": reason,
+        })
+        continue
+
+    if not target.exists() or target.is_dir():
+        result["skipped_actions"].append({
+            "action": action,
+            "reason": "target text file does not exist",
+        })
+        continue
+
+    text = target.read_text(encoding="utf-8", errors="replace")
+
+    if action_type == "remove_line":
+        original_lines = text.splitlines()
+        filtered_lines = [line for line in original_lines if line != line_text]
+        if len(filtered_lines) == len(original_lines):
+            result["skipped_actions"].append({
+                "action": action,
+                "reason": "line_text not found",
+            })
+            continue
+        trailing_newline = text.endswith("\n")
+        new_text = "\n".join(filtered_lines)
+        if trailing_newline:
+            new_text += "\n"
+        if is_filelist_target(target):
+            new_text = sanitize_filelist_text(new_text)
+        target.write_text(new_text, encoding="utf-8")
+        result["applied_actions"].append({
+            "type": action_type,
+            "path": rel_path,
+            "reason": reason,
+        })
+        continue
+
+    if action_type == "replace_text":
+        if search_text not in text:
+            result["skipped_actions"].append({
+                "action": action,
+                "reason": "search_text not found",
+            })
+            continue
+        new_text = text.replace(search_text, replacement_text)
+        if is_filelist_target(target):
+            new_text = sanitize_filelist_text(new_text)
+        target.write_text(new_text, encoding="utf-8")
+        result["applied_actions"].append({
+            "type": action_type,
+            "path": rel_path,
+            "reason": reason,
+        })
+        continue
+
+    if action_type == "append_text":
+        append_payload = replacement_text or line_text
+        new_text = text + append_payload
+        if is_filelist_target(target):
+            new_text = sanitize_filelist_text(new_text)
+            if new_text == text:
+                result["skipped_actions"].append({
+                    "action": action,
+                    "reason": "append_text introduced no allowed filelist changes",
+                })
+                continue
+        target.write_text(new_text, encoding="utf-8")
+        result["applied_actions"].append({
+            "type": action_type,
+            "path": rel_path,
+            "reason": reason,
+        })
+        continue
+
+    result["skipped_actions"].append({
+        "action": action,
+        "reason": f"unsupported action type: {action_type}",
+    })
+
+result["summary"] = (
+    f"Applied {len(result['"'"'"'"'"'"'"'"'applied_actions'"'"'"'"'"'"'"'"'])} actions; "
+    f"skipped {len(result['"'"'"'"'"'"'"'"'skipped_actions'"'"'"'"'"'"'"'"'])} actions."
+)
+print(json.dumps(result))
+'"'"''
+
+=== netlist_generate_1_command ===
+bash -lc 'cd /mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/server/backend && srun --jobid=733567 --nodes=1 --ntasks=1 --cpus-per-task=6 --exact --job-name=capstone-backend-step /bin/bash -lc '"'"'set -e; source ~/.bashrc; export MAKEFLAGS=-j6; export OMP_NUM_THREADS=6; export PYTHONDONTWRITEBYTECODE=1; set -e; cd /mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/server/backend; OUTDIR=build_netlist_sa733567_210MHz_01; BUILDDIR=build_prep_sa733567_210MHz_01; NETLIST_SCRIPT=scripts_sa733567_210MHz_01/run_genus_netlist_sa733567_210MHz_01.py; NETLIST_HEARTBEAT_SEC=60; echo '"'"'"'"'"'"'"'"'HOST:'"'"'"'"'"'"'"'"'; hostname; echo '"'"'"'"'"'"'"'"'PATH:'"'"'"'"'"'"'"'"'; echo $PATH; rm -rf "$OUTDIR"; mkdir -p "$OUTDIR"; EDA_NETLIST_PROGRESS_LOG="$OUTDIR/agent_netlist_progress.log"; EDA_NETLIST_STDOUT_LOG="$OUTDIR/agent_netlist_stdout.log"; EDA_NETLIST_STDERR_LOG="$OUTDIR/agent_netlist_stderr.log"; touch "$EDA_NETLIST_PROGRESS_LOG" "$EDA_NETLIST_STDOUT_LOG" "$EDA_NETLIST_STDERR_LOG"; echo "EDA_NETLIST_LOG_DIR:$OUTDIR"; echo "EDA_NETLIST_BUILDDIR:$BUILDDIR"; echo "EDA_NETLIST_BUILDDIR_SOURCE:state.prep_candidate_path"; echo "EDA_NETLIST_OUTDIR:$OUTDIR"; echo "EDA_NETLIST_OUTDIR_SOURCE:state.remote_netlist_dir"; echo "EDA_NETLIST_PROGRESS_LOG:$EDA_NETLIST_PROGRESS_LOG"; echo "EDA_NETLIST_STDOUT_LOG:$EDA_NETLIST_STDOUT_LOG"; echo "EDA_NETLIST_STDERR_LOG:$EDA_NETLIST_STDERR_LOG"; printf '"'"'"'"'"'"'"'"'[%s] netlist launcher started\n'"'"'"'"'"'"'"'"' "$(date -Is)" | tee -a "$EDA_NETLIST_PROGRESS_LOG"; printf '"'"'"'"'"'"'"'"'[%s] builddir=%s\n'"'"'"'"'"'"'"'"' "$(date -Is)" "$BUILDDIR" | tee -a "$EDA_NETLIST_PROGRESS_LOG"; printf '"'"'"'"'"'"'"'"'[%s] builddir_source=%s\n'"'"'"'"'"'"'"'"' "$(date -Is)" state.prep_candidate_path | tee -a "$EDA_NETLIST_PROGRESS_LOG"; printf '"'"'"'"'"'"'"'"'[%s] outdir=%s\n'"'"'"'"'"'"'"'"' "$(date -Is)" "$OUTDIR" | tee -a "$EDA_NETLIST_PROGRESS_LOG"; printf '"'"'"'"'"'"'"'"'[%s] outdir_source=%s\n'"'"'"'"'"'"'"'"' "$(date -Is)" state.remote_netlist_dir | tee -a "$EDA_NETLIST_PROGRESS_LOG"; printf '"'"'"'"'"'"'"'"'[%s] netlist_script=%s\n'"'"'"'"'"'"'"'"' "$(date -Is)" "$NETLIST_SCRIPT" | tee -a "$EDA_NETLIST_PROGRESS_LOG"; echo '"'"'"'"'"'"'"'"'GENUS_CHECK:'"'"'"'"'"'"'"'"'; EDA_RESOLVED_GENUS_BIN='"'"'"'"'"'"'"'"''"'"'"'"'"'"'"'"'; for candidate in /opt/coe/cadence/DDI231/bin/genus; do if [ -n "$candidate" ] && [ -x "$candidate" ]; then EDA_RESOLVED_GENUS_BIN="$candidate"; break; fi; done; if [ -z "$EDA_RESOLVED_GENUS_BIN" ] && [ -n "${EDA_GENUS_BIN:-}" ] && [ -x "${EDA_GENUS_BIN}" ]; then EDA_RESOLVED_GENUS_BIN="${EDA_GENUS_BIN}"; fi; if [ -z "$EDA_RESOLVED_GENUS_BIN" ] && [ -n "${GENUS_BIN:-}" ] && [ -x "${GENUS_BIN}" ]; then EDA_RESOLVED_GENUS_BIN="${GENUS_BIN}"; fi; if [ -z "$EDA_RESOLVED_GENUS_BIN" ]; then EDA_RESOLVED_GENUS_BIN=$(command -v genus 2>/dev/null || true); fi; echo "$EDA_RESOLVED_GENUS_BIN"; if [ -z "$EDA_RESOLVED_GENUS_BIN" ] || [ ! -x "$EDA_RESOLVED_GENUS_BIN" ]; then echo '"'"'"'"'"'"'"'"'EDA_NETLIST_ENV_ERROR:genus_executable_not_found'"'"'"'"'"'"'"'"' | tee -a "$EDA_NETLIST_PROGRESS_LOG"; exit 97; fi; echo "EDA_NETLIST_GENUS_BIN:${EDA_RESOLVED_GENUS_BIN}" | tee -a "$EDA_NETLIST_PROGRESS_LOG"; echo '"'"'"'"'"'"'"'"'GENUS_OK'"'"'"'"'"'"'"'"'; set +e; ( while true; do printf '"'"'"'"'"'"'"'"'[%s] netlist still running\n'"'"'"'"'"'"'"'"' "$(date -Is)" | tee -a "$EDA_NETLIST_PROGRESS_LOG"; sleep "$NETLIST_HEARTBEAT_SEC"; done ) & EDA_NETLIST_HEARTBEAT_PID=$!; python3.11 "$NETLIST_SCRIPT" --builddir "$BUILDDIR" --genus "$EDA_RESOLVED_GENUS_BIN" --outdir "$OUTDIR" > >(tee -a "$EDA_NETLIST_STDOUT_LOG") 2> >(tee -a "$EDA_NETLIST_STDERR_LOG" >&2); NETLIST_RC=$?; kill "$EDA_NETLIST_HEARTBEAT_PID" >/dev/null 2>&1 || true; wait "$EDA_NETLIST_HEARTBEAT_PID" 2>/dev/null || true; set -e; printf '"'"'"'"'"'"'"'"'[%s] netlist exited rc=%s\n'"'"'"'"'"'"'"'"' "$(date -Is)" "$NETLIST_RC" | tee -a "$EDA_NETLIST_PROGRESS_LOG"; echo "EDA_NETLIST_RUN_COMPLETE:${NETLIST_RC}" | tee -a "$EDA_NETLIST_PROGRESS_LOG"; exit "$NETLIST_RC"'"'"''
+
+=== netlist_generate_1_post_edit_command ===
+bash -lc 'cd /mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/server/backend && srun --jobid=733567 --nodes=1 --ntasks=1 --cpus-per-task=6 --exact --job-name=capstone-backend-step /bin/bash -lc '"'"'set -e; source ~/.bashrc; export MAKEFLAGS=-j6; export OMP_NUM_THREADS=6; export PYTHONDONTWRITEBYTECODE=1; set -e; cd /mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/server/backend; OUTDIR=build_netlist_sa733567_210MHz_01; BUILDDIR=build_prep_sa733567_210MHz_01; NETLIST_SCRIPT=scripts_sa733567_210MHz_01/run_genus_netlist_sa733567_210MHz_01.py; NETLIST_HEARTBEAT_SEC=60; echo '"'"'"'"'"'"'"'"'HOST:'"'"'"'"'"'"'"'"'; hostname; echo '"'"'"'"'"'"'"'"'PATH:'"'"'"'"'"'"'"'"'; echo $PATH; rm -rf "$OUTDIR"; mkdir -p "$OUTDIR"; EDA_NETLIST_PROGRESS_LOG="$OUTDIR/agent_netlist_progress.log"; EDA_NETLIST_STDOUT_LOG="$OUTDIR/agent_netlist_stdout.log"; EDA_NETLIST_STDERR_LOG="$OUTDIR/agent_netlist_stderr.log"; touch "$EDA_NETLIST_PROGRESS_LOG" "$EDA_NETLIST_STDOUT_LOG" "$EDA_NETLIST_STDERR_LOG"; echo "EDA_NETLIST_LOG_DIR:$OUTDIR"; echo "EDA_NETLIST_BUILDDIR:$BUILDDIR"; echo "EDA_NETLIST_BUILDDIR_SOURCE:state.prep_candidate_path"; echo "EDA_NETLIST_OUTDIR:$OUTDIR"; echo "EDA_NETLIST_OUTDIR_SOURCE:state.remote_netlist_dir"; echo "EDA_NETLIST_PROGRESS_LOG:$EDA_NETLIST_PROGRESS_LOG"; echo "EDA_NETLIST_STDOUT_LOG:$EDA_NETLIST_STDOUT_LOG"; echo "EDA_NETLIST_STDERR_LOG:$EDA_NETLIST_STDERR_LOG"; printf '"'"'"'"'"'"'"'"'[%s] netlist launcher started\n'"'"'"'"'"'"'"'"' "$(date -Is)" | tee -a "$EDA_NETLIST_PROGRESS_LOG"; printf '"'"'"'"'"'"'"'"'[%s] builddir=%s\n'"'"'"'"'"'"'"'"' "$(date -Is)" "$BUILDDIR" | tee -a "$EDA_NETLIST_PROGRESS_LOG"; printf '"'"'"'"'"'"'"'"'[%s] builddir_source=%s\n'"'"'"'"'"'"'"'"' "$(date -Is)" state.prep_candidate_path | tee -a "$EDA_NETLIST_PROGRESS_LOG"; printf '"'"'"'"'"'"'"'"'[%s] outdir=%s\n'"'"'"'"'"'"'"'"' "$(date -Is)" "$OUTDIR" | tee -a "$EDA_NETLIST_PROGRESS_LOG"; printf '"'"'"'"'"'"'"'"'[%s] outdir_source=%s\n'"'"'"'"'"'"'"'"' "$(date -Is)" state.remote_netlist_dir | tee -a "$EDA_NETLIST_PROGRESS_LOG"; printf '"'"'"'"'"'"'"'"'[%s] netlist_script=%s\n'"'"'"'"'"'"'"'"' "$(date -Is)" "$NETLIST_SCRIPT" | tee -a "$EDA_NETLIST_PROGRESS_LOG"; echo '"'"'"'"'"'"'"'"'GENUS_CHECK:'"'"'"'"'"'"'"'"'; EDA_RESOLVED_GENUS_BIN='"'"'"'"'"'"'"'"''"'"'"'"'"'"'"'"'; for candidate in /opt/coe/cadence/DDI231/bin/genus; do if [ -n "$candidate" ] && [ -x "$candidate" ]; then EDA_RESOLVED_GENUS_BIN="$candidate"; break; fi; done; if [ -z "$EDA_RESOLVED_GENUS_BIN" ] && [ -n "${EDA_GENUS_BIN:-}" ] && [ -x "${EDA_GENUS_BIN}" ]; then EDA_RESOLVED_GENUS_BIN="${EDA_GENUS_BIN}"; fi; if [ -z "$EDA_RESOLVED_GENUS_BIN" ] && [ -n "${GENUS_BIN:-}" ] && [ -x "${GENUS_BIN}" ]; then EDA_RESOLVED_GENUS_BIN="${GENUS_BIN}"; fi; if [ -z "$EDA_RESOLVED_GENUS_BIN" ]; then EDA_RESOLVED_GENUS_BIN=$(command -v genus 2>/dev/null || true); fi; echo "$EDA_RESOLVED_GENUS_BIN"; if [ -z "$EDA_RESOLVED_GENUS_BIN" ] || [ ! -x "$EDA_RESOLVED_GENUS_BIN" ]; then echo '"'"'"'"'"'"'"'"'EDA_NETLIST_ENV_ERROR:genus_executable_not_found'"'"'"'"'"'"'"'"' | tee -a "$EDA_NETLIST_PROGRESS_LOG"; exit 97; fi; echo "EDA_NETLIST_GENUS_BIN:${EDA_RESOLVED_GENUS_BIN}" | tee -a "$EDA_NETLIST_PROGRESS_LOG"; echo '"'"'"'"'"'"'"'"'GENUS_OK'"'"'"'"'"'"'"'"'; set +e; ( while true; do printf '"'"'"'"'"'"'"'"'[%s] netlist still running\n'"'"'"'"'"'"'"'"' "$(date -Is)" | tee -a "$EDA_NETLIST_PROGRESS_LOG"; sleep "$NETLIST_HEARTBEAT_SEC"; done ) & EDA_NETLIST_HEARTBEAT_PID=$!; python3.11 "$NETLIST_SCRIPT" --builddir "$BUILDDIR" --genus "$EDA_RESOLVED_GENUS_BIN" --outdir "$OUTDIR" > >(tee -a "$EDA_NETLIST_STDOUT_LOG") 2> >(tee -a "$EDA_NETLIST_STDERR_LOG" >&2); NETLIST_RC=$?; kill "$EDA_NETLIST_HEARTBEAT_PID" >/dev/null 2>&1 || true; wait "$EDA_NETLIST_HEARTBEAT_PID" 2>/dev/null || true; set -e; printf '"'"'"'"'"'"'"'"'[%s] netlist exited rc=%s\n'"'"'"'"'"'"'"'"' "$(date -Is)" "$NETLIST_RC" | tee -a "$EDA_NETLIST_PROGRESS_LOG"; echo "EDA_NETLIST_RUN_COMPLETE:${NETLIST_RC}" | tee -a "$EDA_NETLIST_PROGRESS_LOG"; exit "$NETLIST_RC"'"'"''
+
+=== netlist_review_1_command ===
+bash -lc 'cd /mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/server/backend && python3.11 -c '"'"'
+import fnmatch
+import json
+import pathlib
+import re
+
+builddir = pathlib.Path('"'"'"'"'"'"'"'"'build_prep_sa733567_210MHz_01'"'"'"'"'"'"'"'"')
+candidate = pathlib.Path('"'"'"'"'"'"'"'"'build_netlist_sa733567_210MHz_01'"'"'"'"'"'"'"'"')
+rules_path = '"'"'"'"'"'"'"'"'/home/antgamez1203/CAPSTONE/local/backend/templates/universal_genus_netlist_instructions.md'"'"'"'"'"'"'"'"'
+rules_text = "# Universal Genus Netlist Instructions\n\nThis file explains the repository'"'"'"'"'"'"'"'"'s universal Genus netlist flow in a way that an agent or LLM can follow directly.\n\nIt is designed to be the netlist-stage companion to the universal RTL prep instructions.\n\nThe corresponding script is typically:\n\n- `run_genus_netlist_universal.py`\n\nIf a project has a different wrapper name, agents should still follow the same operating rules described here.\n\n## Goal\n\nRun Cadence Genus on a prepared RTL bundle and produce a clean first-pass synthesis netlist bring-up result.\n\nThis flow is intentionally focused on:\n\n- validating the prepared RTL bundle\n- selecting the intended top module\n- launching Genus in a repeatable way\n- collecting logs and synthesis outputs\n- classifying failures into prep-owned versus netlist-owned issues\n- enabling bounded deterministic and optional AI-assisted fixes in the netlist loop\n- preserving separation between manual flows and agent-generated flows\n\nThis flow is not supposed to silently redesign the RTL or hide synthesis problems.\n\n## What This Netlist Flow Is Good For\n\nUse the universal netlist flow when:\n\n- a prep directory has already been created successfully\n- the design is ready for first Genus elaboration / synthesis bring-up\n- you want a reproducible agent-driven netlist run\n- you want outputs placed in a dedicated agent-owned build directory\n\nExamples:\n\n- `build_prep_universal_mc1` -> `build_netlist_mc_lang`\n- `build_prep_universal_mc2` -> `build_netlist_mc2_lang`\n- other prepared RTL bundles that contain the standard prep artifacts\n\n## Required Inputs\n\nThe netlist flow expects a prepared build directory containing, at minimum:\n\n- `filelist_genus.f`\n- `constraints/mc_genus.sdc`\n- `run_genus_mc.tcl`\n- `README_prepared.txt`\n- `top_module.txt`\n- the prepared RTL source files listed by `filelist_genus.f`\n\nAgents must treat these files as the contract between prep and netlist.\n\nIf these artifacts are missing or inconsistent, the correct action is to fail clearly and route the issue back to prep or the fixer agent.\n\n## What This Netlist Flow Does\n\nThe universal netlist flow should:\n\n1. Accept a prepared RTL build directory.\n2. Validate that the required prep artifacts exist and are non-empty.\n3. Determine the intended top module.\n4. Create a dedicated netlist output directory.\n5. Launch Cadence Genus in batch mode using the prepared Tcl and filelist.\n6. Capture stdout, stderr, and the exact command used.\n7. Save synthesis logs, reports, and generated netlist artifacts.\n8. Return a machine-readable result that the orchestrator can use.\n9. Review the run with deterministic checks first and merge optional AI review feedback if available.\n10. If the review keeps ownership in netlist, allow only bounded netlist-stage fixes and rerun.\n\n## What It Must Validate Before Running Genus\n\nBefore invoking Genus, the flow should verify:\n\n- the input prep directory exists\n- `filelist_genus.f` exists and contains at least one RTL source entry\n- each filelist entry resolves to a real file\n- `top_module.txt` exists and is non-empty, unless an explicit top is passed\n- `run_genus_mc.tcl` exists and references the intended flow inputs\n- `constraints/mc_genus.sdc` exists\n- the requested Genus executable exists, if a path is supplied explicitly\n\nThese preflight checks should fail fast and produce actionable error messages.\n\n## Top Module Rules\n\nThe preferred top-selection order is:\n\n1. explicit `--top <module_name>` argument\n2. `top_module.txt` from the prep directory\n3. a clearly documented fallback only if the script is explicitly designed to support one\n\nAgents must not silently invent a different top module when `top_module.txt` already exists.\n\nIf the top looks wrong, the correct fix is to update prep inputs or rerun with an explicit top.\n\n## Directory Ownership Rules\n\nThis is very important.\n\nAgent-driven netlist runs must not overwrite manual flow directories.\n\nAgents should:\n\n- write to a dedicated agent-owned output directory such as `build_netlist_*_lang`\n- keep manual reference directories untouched\n- avoid destructive cleanup outside the selected agent-owned output directory\n- log exactly which directory is being used for output\n\nAgents must not:\n\n- delete unrelated build directories\n- overwrite manual netlist results\n- repurpose an existing manual flow directory without an explicit instruction\n\n## What This Flow Produces\n\nA successful netlist run should produce some combination of:\n\n- synthesis log(s)\n- QoR / timing / area / power reports if the Tcl emits them\n- an elaborated or synthesized RTL netlist\n- a generic gate-level or Genus-produced netlist suitable for the next stage\n- command logs that show exactly how Genus was launched\n\nThe exact filenames may vary by project, but the flow should record the important output paths in the orchestrator state.\n\nThe current flow also writes or captures:\n\n- a completion marker `EDA_NETLIST_RUN_COMPLETE:<rc>` after the script exits\n- heartbeat and tee logs during long netlist runs, when emitted by the runtime wrapper\n- the primary log chosen for local deterministic classification\n\n## What It Does Not Do\n\nThe universal netlist flow does not:\n\n- repair broken architecture automatically\n- guarantee timing closure\n- guarantee mapped or physically aware synthesis quality\n- replace proper constraints engineering\n- make a design backend-ready by itself\n- hide Genus errors by pretending the run succeeded\n\nAgents should treat this stage as a synthesis bring-up stage, not a signoff stage.\n\n## Expected Failure Classes\n\nAgents should expect failures such as:\n\n- missing prep artifacts\n- wrong top module\n- missing package / interface files in the filelist\n- unsupported SystemVerilog constructs for the target tool setup\n- constraint issues\n- missing macro definitions\n- Genus executable path problems\n- license or environment setup problems\n- Tcl script issues\n- AI backend quota, availability, or JSON-format failures during optional review/edit calls\n\nThe netlist flow should report these clearly and preserve the original error text when possible.\n\n## Success Criteria\n\nA netlist stage should only be marked successful when the following are true:\n\n- the Genus command completed successfully\n- the expected output netlist artifact exists and is non-empty\n- the run produced usable logs\n- the orchestrator can identify the output directory and key result files\n\nA stage must not be marked successful solely because:\n\n- the command launched\n- the tool banner appeared\n- a partial log file exists\n\n## Failure Handling Rules\n\nIf Genus fails, the flow should:\n\n1. preserve stdout and stderr\n2. preserve the exact command used\n3. mark the stage as failed\n4. store a concise but actionable `last_error`\n5. return enough detail for a reviewer or fixer agent to diagnose the issue\n\nIf the failure is due to bad prep content, the flow should route feedback back toward prep/fix rather than silently forcing a workaround.\n\nIf the optional AI reviewer/editor fails, the flow should not treat that as the root synthesis failure. It should preserve the AI error in logs and continue with deterministic review/edit behavior when possible.\n\n## Logging Rules\n\nThe netlist flow should log at least:\n\n- input build directory\n- output build directory\n- resolved top module\n- resolved Genus executable path, if applicable\n- launched command\n- stdout\n- stderr\n- detected output files\n- final pass/fail result\n\nAgents should make debugging easy from logs alone.\n\nFor deterministic local review, agents should prefer structured Genus diagnostics over arbitrary wrapped text. Continuation lines, report headers, and unrelated table rows should not be promoted to blocking semantic errors by themselves.\n\n## Environment Rules\n\nIf the repository uses a remote or scheduled environment, the flow may need to:\n\n- source the user shell environment\n- load the course or lab tool setup\n- run under `srun` or another scheduler wrapper\n- execute `/bin/bash -lc ...` so the tool environment is initialized correctly\n\nAgents must not assume the local shell environment is already enough.\n\nThey should preserve any known-good environment bootstrap logic already present in the repository.\n\n## Macro and Define Handling\n\nIf a design requires synthesis defines, the netlist flow should only pass them when:\n\n- they were explicitly requested by the user\n- they were recorded during prep\n- the project has a documented requirement\n\nAgents should not guess defines casually because that can change architecture and synthesis behavior.\n\n## Interaction With Prep\n\nPrep owns source sanitization and bundle construction.\n\nNetlist owns synthesis bring-up.\n\nThat means:\n\n- if `filelist_genus.f` is wrong, that is usually a prep or fix issue\n- if the top is wrong, that is usually a prep selection issue unless the user explicitly overrides it\n- if Genus cannot elaborate because needed files are absent, the fix should usually happen upstream\n\nAgents should avoid burying prep mistakes inside netlist-stage hacks.\n\n## Interaction With Mapped Netlist and GDSII Stages\n\nThe universal netlist flow is upstream of:\n\n- mapped netlist generation\n- downstream physical design / GDSII work\n\nAgents must not claim those later stages are safe just because the first netlist stage passed.\n\nA successful netlist run means the prepared RTL made it through the intended Genus bring-up path.\n\nIt does not mean the design is timing-clean, placement-clean, antenna-clean, or signoff-ready.\n\n## Typical Usage\n\nBasic:\n\n```bash\npython3 run_genus_netlist_universal.py --builddir build_prep_universal_mc1 --outdir build_netlist_mc_lang\n```\n\nWith explicit Genus path:\n\n```bash\npython3 run_genus_netlist_universal.py --builddir build_prep_universal_mc1 --genus /opt/coe/cadence/DDI231/bin/genus --outdir build_netlist_mc_lang\n```\n\nWith explicit top override:\n\n```bash\npython3 run_genus_netlist_universal.py --builddir build_prep_universal_mc2 --top mem_ctrl_top --outdir build_netlist_mc2_lang\n```\n\nIf the environment requires a scheduler wrapper, preserve the repository'"'"'"'"'"'"'"'"'s existing launch pattern instead of replacing it with a guessed shortcut.\n\n## LLM Operating Rules\n\nIf you are an agent using the universal netlist flow:\n\n1. Treat the prep directory as the input contract.\n2. Validate required prep artifacts before invoking Genus.\n3. Prefer explicit top selection over hidden inference at this stage.\n4. Keep agent-generated results in agent-owned output directories.\n5. Do not overwrite manual build directories.\n6. Preserve exact command logs and tool output.\n7. Fail clearly when the flow is broken.\n8. Do not fabricate success from partial evidence.\n9. Route prep-related issues back to prep or the fixer agent.\n10. Treat QoR and timing reports as diagnostic outputs, not automatic proof of correctness.\n11. Treat optional AI review/edit as additive only. Deterministic review must still stand on its own.\n12. When deterministic netlist edits are available, keep them bounded to proven synthesis-compatibility fixes in existing prepared RTL rather than architectural rewrites.\n\n## Practical Interpretation\n\nThe universal netlist flow is best thought of as:\n\n- a synthesis bring-up runner\n- a validation checkpoint between prep and mapped netlist\n- a reproducible way to capture first-pass Genus results\n\nIt is not:\n\n- a replacement for RTL design review\n- a replacement for proper constraints engineering\n- a replacement for mapped synthesis review\n- a replacement for backend signoff analysis\n\nUse it to get prepared RTL through a clean, diagnosable Genus netlist stage while preserving strict separation between manual directories and agent-generated directories.\n"
+preflight_errors = []
+MAX_CONTEXT_FILES = 400
+MAX_CONTEXT_CHARS = 6000
+MAX_KEY_FILE_CHARS = 3000
+MAX_KEY_FILE_COUNT = 8
+MAX_LOG_BYTES = 250000
+MAX_ERROR_EXAMPLES = 12
+
+result = {
+    "pass": False,
+    "errors": list(preflight_errors),
+    "blocking_errors": list(preflight_errors),
+    "warnings": [],
+    "suggested_fixes": [],
+    "failure_stage_owner": "netlist",
+    "failure_class": "netlist_output_validation_failure",
+    "route_back_to_stage": "netlist",
+    "summary": "",
+    "rules_path": rules_path,
+    "candidate_path": str(candidate),
+    "context": {
+        "input_builddir": str(builddir),
+        "resolved_top": "",
+        "prep_artifact_status": {},
+        "output_inventory": {},
+        "key_files": {},
+        "detected_outputs": [],
+        "log_classification": {},
+    },
+}
+
+errors = result["blocking_errors"]
+warnings = result["warnings"]
+suggested_fixes = result["suggested_fixes"]
+context = result["context"]
+prep_contract_errors = []
+required_prep_files = [
+    "filelist_genus.f",
+    "run_genus_mc.tcl",
+    "README_prepared.txt",
+    "top_module.txt",
+    "constraints/mc_genus.sdc",
+]
+key_file_candidates = [
+    "top_module.txt",
+    "filelist_genus.f",
+    "run_genus_mc.tcl",
+    "constraints/mc_genus.sdc",
+    "README_prepared.txt",
+]
+netlist_output_patterns = [
+    "*_generic.v",
+    "*_mapped.v",
+    "*.db",
+    "*.vg",
+    "*.v",
+    "*.sv",
+    "*_generic.sdc",
+    "*_mapped.sdc",
+]
+log_patterns = ["*.log", "*.rpt", "*.txt"]
+
+def read_text_snippet(path: pathlib.Path, *, limit: int) -> str:
+    text = path.read_text(encoding="utf-8", errors="replace")
+    if len(text) <= limit:
+        return text
+    return text[:limit] + "\n...<truncated>..."
+
+def strip_comments(text: str) -> str:
+    text = re.sub(r"/\*.*?\*/", "", text, flags=re.DOTALL)
+    return re.sub(r"//.*", "", text)
+
+def resolve_filelist_entry(entry: str) -> pathlib.Path:
+    raw = entry.strip()
+    if raw.startswith("+incdir+"):
+        raw = raw[len("+incdir+"):]
+    resolved = pathlib.Path(raw)
+    if not resolved.is_absolute():
+        resolved = builddir / raw
+    return resolved.resolve()
+
+def unique_list(values):
+    seen = set()
+    ordered = []
+    for value in values:
+        item = str(value).strip()
+        if not item or item in seen:
+            continue
+        seen.add(item)
+        ordered.append(item)
+    return ordered
+
+def read_log_text(path: pathlib.Path) -> str:
+    try:
+        text = path.read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return ""
+    if len(text) <= MAX_LOG_BYTES:
+        return text
+    return text[-MAX_LOG_BYTES:]
+
+def extract_matching_lines(text, pattern, *, flags=0, limit=MAX_ERROR_EXAMPLES):
+    regex = re.compile(pattern, flags)
+    matches = []
+    for line in text.splitlines():
+        if regex.search(line):
+            matches.append(line.strip())
+        if len(matches) >= limit:
+            break
+    return unique_list(matches)
+
+def extract_blackbox_modules(text):
+    modules = []
+    patterns = [
+        re.compile(r"(?i)black\s*box(?:ed)?(?:\s+module)?\s+([A-Za-z_][A-Za-z0-9_$]*)"),
+        re.compile(r"(?i)module\s+([A-Za-z_][A-Za-z0-9_$]*)\s+is treated as a black\s*box"),
+        re.compile(r"(?i)treated as (?:a )?black\s*box.*?\b([A-Za-z_][A-Za-z0-9_$]*)\b"),
+        re.compile(r"(?i)unresolved (?:reference|module).*?\b([A-Za-z_][A-Za-z0-9_$]*)\b"),
+    ]
+    for line in text.splitlines():
+        for pattern in patterns:
+            match = pattern.search(line)
+            if match:
+                modules.append(match.group(1))
+    return unique_list(modules)
+
+def extract_genus_diagnostics(text, *, limit=MAX_ERROR_EXAMPLES):
+    diagnostics = []
+    lines = text.splitlines()
+    index = 0
+    while index < len(lines) and len(diagnostics) < limit:
+        line = lines[index].rstrip()
+        match = re.match(
+            r"^\s*(Info|Warning|Error|Fatal)\s*:\s*(.+?)\s+\[([A-Z]+-\d+)\]\s*$",
+            line,
+        )
+        if not match:
+            index += 1
+            continue
+
+        severity, message, code = match.groups()
+        detail_parts = []
+        detail_index = index + 1
+        while detail_index < len(lines):
+            detail_line = lines[detail_index].rstrip()
+            if re.match(r"^\s*(Info|Warning|Error|Fatal)\s*:", detail_line):
+                break
+            if re.match(r"^\s+:", detail_line):
+                detail_parts.append(detail_line.strip())
+                detail_index += 1
+                continue
+            if not detail_line.strip():
+                break
+            break
+
+        detail_text = " ".join(
+            part.lstrip(":").strip()
+            for part in detail_parts
+            if part.lstrip(":").strip()
+        )
+        formatted = f"{severity} [{code}] {message.strip()}"
+        if detail_text:
+            formatted += f" {detail_text}"
+        diagnostics.append(
+            {
+                "severity": severity,
+                "code": code,
+                "message": message.strip(),
+                "details": detail_text,
+                "formatted": formatted,
+            }
+        )
+        index = detail_index
+    return diagnostics
+
+def select_primary_netlist_log(all_files):
+    genus_log = None
+    for rel_path in all_files:
+        normalized = str(rel_path).replace("\\", "/")
+        if normalized.lower().endswith("genus.log"):
+            genus_log = rel_path
+            break
+    if genus_log:
+        return {
+            "primary_log": genus_log,
+            "inspected_logs": [genus_log],
+            "fallback_used": False,
+            "reason": "candidate/genus.log present; using it as the primary truth source.",
+        }
+
+    fallback_logs = [
+        rel_path for rel_path in all_files
+        if str(rel_path).lower().endswith((".log", ".rpt", ".txt"))
+    ]
+    preferred_logs = sorted(
+        fallback_logs,
+        key=lambda item: (
+            0 if item.endswith("genus.log") else 1 if "agent_netlist_stdout" in item else 2,
+            item,
+        ),
+    )[:1]
+    return {
+        "primary_log": preferred_logs[0] if preferred_logs else None,
+        "inspected_logs": preferred_logs,
+        "fallback_used": bool(preferred_logs),
+        "reason": (
+            "candidate/genus.log was missing; using the best available fallback log."
+            if preferred_logs
+            else "No netlist log/report file was available for classifier input."
+        ),
+    }
+
+def classify_genus_logs(
+    log_text: str,
+    *,
+    resolved_top: str = "",
+    selected_top_has_generic_interface_ports: bool = False,
+    generic_interface_examples: list[str] | None = None,
+) -> dict:
+    saw_elaborate = bool(re.search(r"(?i)\belaborate\b", log_text))
+    reached_syn_generic = bool(re.search(r"(?i)\bsyn_generic\b", log_text))
+    reached_reporting = bool(
+        re.search(r"(?i)\breport_(?:qor|area|timing|power)\b|\bwrite_hdl\b|\bwrite_design\b", log_text)
+    )
+    interactive_prompt = bool(
+        re.search(r"(?m)^\s*(?:genus(?::[^>\s]+)?|Genus(?::[^>\s]+)?)>\s*$", log_text)
+    )
+    constant_expression_lines = extract_matching_lines(
+        log_text,
+        r"(?i)constant expression required",
+    )
+    generic_interface_lines = extract_matching_lines(
+        log_text,
+        r"(?i)unresolved generic interface|CDFG-435",
+    )
+    unsynthesizable_process_lines = unique_list(
+        [
+            *extract_matching_lines(
+                log_text,
+                r"(?i)unsynthesizable process|CDFG-364",
+            ),
+            *extract_matching_lines(
+                log_text,
+                r"(?i)always_ff.*more than one clock|more than one clock|multiple clocks|suspicious event control",
+            ),
+        ]
+    )
+    elaborate_error_lines = extract_matching_lines(
+        log_text,
+        r"(?i)(error|fatal).*elaborate|elaborate.*(error|fatal)",
+    )
+    config_error_lines = unique_list(
+        [
+            *extract_matching_lines(log_text, r"(?i)cannot open.*(filelist|sdc|lib|top_module)"),
+            *extract_matching_lines(log_text, r"(?i)(top module|design).*not found"),
+            *extract_matching_lines(log_text, r"(?i)(undefined|unknown).*(define|macro)"),
+            *extract_matching_lines(log_text, r"(?i)GENUS_LIBS"),
+        ]
+    )
+    blackbox_modules = extract_blackbox_modules(log_text)
+    blackbox_lines = extract_matching_lines(log_text, r"(?i)black\s*box|unresolved (?:reference|module)")
+    genus_diagnostics = extract_genus_diagnostics(log_text)
+    semantic_codes = {
+        "CDFG-286",
+        "CDFG-372",
+        "CDFG-381",
+        "CDFG-476",
+        "CDFG-934",
+    }
+    semantic_error_lines = unique_list(
+        [
+            diagnostic["formatted"]
+            for diagnostic in genus_diagnostics
+            if diagnostic.get("code") in semantic_codes
+        ]
+    )
+
+    prep_owned_errors = []
+    netlist_owned_errors = []
+    suggested = []
+    summary_parts = []
+    detected_patterns = []
+    applicable_recipe_ids = []
+    chosen_recipe_id = ""
+    made_meaningful_progress = reached_syn_generic or reached_reporting
+
+    if generic_interface_lines:
+        top_name = resolved_top or "the selected synthesis top"
+        example_suffix = ""
+        if generic_interface_examples:
+            example_suffix = " Examples: " + ", ".join(generic_interface_examples[:4])
+        generic_interface_messages = [
+            f"Chosen synthesis top '"'"'"'"'"'"'"'"'{top_name}'"'"'"'"'"'"'"'"' exposes generic interface ports that Genus cannot elaborate."
+            + example_suffix,
+            *[
+                "Genus reported unresolved generic interface: " + line
+                for line in generic_interface_lines[:MAX_ERROR_EXAMPLES]
+            ],
+        ]
+        if made_meaningful_progress:
+            warnings.extend(generic_interface_messages)
+            summary_parts.append(
+                "Current genus.log reached synthesis progress, so prep-owned generic-interface reroute was suppressed."
+            )
+        else:
+            prep_owned_errors.extend(generic_interface_messages)
+            suggested.append(
+                "Route back to prep and choose a synthesis-safe wrapper or explicit top override instead of patching RTL architecture in the netlist stage."
+            )
+            summary_parts.append(
+                "The selected top exposes generic interface ports that are not suitable for direct Genus elaboration."
+            )
+        detected_patterns.append(
+            {
+                "pattern_id": "raw_generic_interface_top",
+                "subclass": "generic_interface_top",
+                "owner": "prep" if not made_meaningful_progress else "warning",
+                "evidence": generic_interface_lines[:MAX_ERROR_EXAMPLES],
+            }
+        )
+        applicable_recipe_ids.append("generic_interface_top_to_impl")
+
+    if blackbox_modules:
+        blackbox_message = "Genus reported unresolved blackboxed modules: " + ", ".join(blackbox_modules)
+        if made_meaningful_progress:
+            warnings.append(
+                "Current genus.log reached synthesis progress, so prep-owned blackbox reroute was suppressed: "
+                + blackbox_message
+            )
+            summary_parts.append(
+                "Current genus.log reached synthesis progress, so prep-owned blackbox reroute was suppressed."
+            )
+        else:
+            prep_owned_errors.append(blackbox_message)
+            suggested.append(
+                "Route back to prep and repair the prepared bundle/filelist so every instantiated helper module definition is present."
+            )
+            summary_parts.append("Blackboxed or unresolved modules point to bundle completeness problems.")
+
+    if config_error_lines:
+        config_messages = [
+            "Genus reported prep-owned top/define/config issue: " + line
+            for line in config_error_lines[:MAX_ERROR_EXAMPLES]
+        ]
+        if made_meaningful_progress:
+            warnings.extend(config_messages)
+            summary_parts.append(
+                "Current genus.log reached synthesis progress, so prep-owned config reroute was suppressed."
+            )
+        else:
+            prep_owned_errors.extend(config_messages)
+            suggested.append(
+                "Route back to prep and repair the top selection, define configuration, or generated metadata/Tcl inputs."
+            )
+            summary_parts.append("Top/define/config diagnostics indicate a prep-owned issue.")
+
+    if constant_expression_lines:
+        netlist_owned_errors.extend(
+            [
+                "Genus constant-expression elaboration error: " + line
+                for line in constant_expression_lines[:MAX_ERROR_EXAMPLES]
+            ]
+        )
+        suggested.append(
+            "Keep this in the netlist stage and propose only bounded synthesis-oriented RTL edits for the constant-expression usage."
+        )
+        summary_parts.append("Constant-expression failure is owned by the netlist/elaboration stage.")
+
+    if unsynthesizable_process_lines:
+        netlist_owned_errors.extend(
+            [
+                "Genus unsynthesizable-process error: " + line
+                for line in unsynthesizable_process_lines[:MAX_ERROR_EXAMPLES]
+            ]
+        )
+        suggested.append(
+            "Keep this in the netlist stage and propose only bounded synthesis-oriented RTL edits for the unsynthesizable process, such as replacing unsupported multi-clock always_ff usage with a synthesis-safe equivalent in the prepared build."
+        )
+        summary_parts.append(
+            "Genus reached elaboration and stopped on an unsynthesizable RTL process."
+        )
+        detected_patterns.append(
+            {
+                "pattern_id": "unsynthesizable_process",
+                "subclass": "ddr_behavioral_readwrite_to_clock2x_abstraction"
+                if re.search(r"(?i)readwrite|dqs_t|dqs_c", log_text)
+                else "unsynthesizable_process",
+                "owner": "netlist",
+                "evidence": unsynthesizable_process_lines[:MAX_ERROR_EXAMPLES],
+            }
+        )
+        if re.search(r"(?i)readwrite|dqs_t|dqs_c", log_text):
+            applicable_recipe_ids.extend(
+                [
+                    "ddr_behavioral_readwrite_to_clock2x_abstraction",
+                    "memory_controller_impl_bundle",
+                ]
+            )
+
+    if (
+        saw_elaborate
+        and elaborate_error_lines
+        and not constant_expression_lines
+        and not generic_interface_lines
+        and not unsynthesizable_process_lines
+    ):
+        netlist_owned_errors.extend(
+            [
+                "Genus elaborate failure: " + line
+                for line in elaborate_error_lines[:MAX_ERROR_EXAMPLES]
+            ]
+        )
+        suggested.append(
+            "Inspect the elaboration diagnostics and keep bounded synthesis-compatibility fixes in the netlist stage."
+        )
+        summary_parts.append("Elaboration failed before synthesis progressed.")
+
+    semantic_lines = [
+        line for line in semantic_error_lines
+        if "constant expression required" not in line.lower()
+        and "black" not in line.lower()
+        and "GENUS_LIBS" not in line
+        and "unsynthesizable process" not in line.lower()
+        and "cdfg-364" not in line.lower()
+    ]
+    if (
+        not constant_expression_lines
+        and not unsynthesizable_process_lines
+        and semantic_lines
+        and not prep_owned_errors
+    ):
+        netlist_owned_errors.extend(
+            [
+                "Genus synthesis-time RTL semantic issue: " + line
+                for line in semantic_lines[:MAX_ERROR_EXAMPLES]
+            ]
+        )
+        suggested.append(
+            "Keep the failure in the netlist stage and limit edits to bounded synthesis-compatibility changes in existing RTL."
+        )
+        summary_parts.append("Synthesis found an RTL semantic issue after launch.")
+
+    if interactive_prompt and not reached_syn_generic:
+        warnings.append(
+            "Genus log appears to drop to an interactive prompt before reaching syn_generic."
+        )
+
+    if not reached_syn_generic and (
+        constant_expression_lines or unsynthesizable_process_lines or elaborate_error_lines
+    ):
+        warnings.append("The run never reached syn_generic.")
+
+    prep_like_blocking = (
+        not made_meaningful_progress
+        and bool(generic_interface_lines or blackbox_modules or config_error_lines)
+    )
+
+    if not prep_owned_errors and not netlist_owned_errors:
+        failure_class = "non_fatal_warning_only_issue"
+        owner = "netlist"
+        route = None
+        summary_parts.append("No blocking Genus log classifier findings were detected.")
+    elif prep_like_blocking and generic_interface_lines:
+        failure_class = "generic_interface_top"
+        owner = "prep"
+        route = "rtl_prep"
+        chosen_recipe_id = "generic_interface_top_to_impl"
+        summary_parts.append(
+            "Current genus.log failed before syn_generic with unresolved generic interface, so the run was routed back to prep."
+        )
+    elif prep_like_blocking and prep_owned_errors and netlist_owned_errors:
+        failure_class = "mixed_prep_dependency_and_netlist_semantic"
+        owner = "prep"
+        route = "rtl_prep"
+        summary_parts.append(
+            "Prep completeness defects were detected alongside netlist/elaboration defects; repair prep first, then rerun netlist."
+        )
+    elif prep_like_blocking and prep_owned_errors:
+        owner = "prep"
+        route = "rtl_prep"
+        if generic_interface_lines:
+            failure_class = "generic_interface_top"
+        elif blackbox_modules:
+            failure_class = "missing_dependency_blackbox_problem"
+        else:
+            failure_class = "top_define_or_config_problem"
+    elif unsynthesizable_process_lines:
+        owner = "netlist"
+        route = "netlist"
+        failure_class = "unsynthesizable_process"
+        if "memory_controller_impl_bundle" in applicable_recipe_ids:
+            chosen_recipe_id = "memory_controller_impl_bundle"
+    elif constant_expression_lines:
+        owner = "netlist"
+        route = "netlist"
+        failure_class = "genus_constant_expression_elaboration_problem"
+    else:
+        owner = "netlist"
+        route = "netlist"
+        failure_class = "synthesis_time_rtl_semantic_issue"
+
+    return {
+        "failure_stage_owner": owner,
+        "failure_class": failure_class,
+        "route_back_to_stage": route,
+        "prep_owned_errors": unique_list(prep_owned_errors),
+        "netlist_owned_errors": unique_list(netlist_owned_errors),
+        "blocking_errors": unique_list([*prep_owned_errors, *netlist_owned_errors]),
+        "warning_lines": unique_list([*blackbox_lines[:MAX_ERROR_EXAMPLES]]),
+        "detected_patterns": detected_patterns,
+        "applicable_recipe_ids": unique_list(applicable_recipe_ids),
+        "chosen_recipe_id": chosen_recipe_id or None,
+        "summary": " ".join(summary_parts).strip(),
+        "signals": {
+            "reached_syn_generic": reached_syn_generic,
+            "reached_reporting": reached_reporting,
+            "made_meaningful_progress": made_meaningful_progress,
+            "saw_elaborate": saw_elaborate,
+            "interactive_prompt_fallthrough": interactive_prompt,
+            "blackbox_modules": blackbox_modules,
+            "blackbox_lines": blackbox_lines[:MAX_ERROR_EXAMPLES],
+            "generic_interface_lines": generic_interface_lines[:MAX_ERROR_EXAMPLES],
+            "unsynthesizable_process_lines": unsynthesizable_process_lines[:MAX_ERROR_EXAMPLES],
+            "constant_expression_lines": constant_expression_lines[:MAX_ERROR_EXAMPLES],
+            "elaborate_error_lines": elaborate_error_lines[:MAX_ERROR_EXAMPLES],
+            "config_error_lines": config_error_lines[:MAX_ERROR_EXAMPLES],
+            "semantic_error_lines": semantic_lines[:MAX_ERROR_EXAMPLES],
+            "semantic_diagnostics": semantic_lines[:MAX_ERROR_EXAMPLES],
+        },
+        "suggested_fixes": unique_list(suggested),
+    }
+
+if not builddir.exists():
+    message = f"Prepared build directory does not exist: {builddir}"
+    errors.append(message)
+    prep_contract_errors.append(message)
+elif not builddir.is_dir():
+    message = f"Prepared build directory is not a directory: {builddir}"
+    errors.append(message)
+    prep_contract_errors.append(message)
+else:
+    for rel_path in required_prep_files:
+        full_path = builddir / rel_path
+        context["prep_artifact_status"][rel_path] = full_path.exists()
+        if not full_path.exists():
+            message = f"Missing required prep artifact for netlist stage: {rel_path}"
+            errors.append(message)
+            prep_contract_errors.append(message)
+            suggested_fixes.append(f"Repair or regenerate prep outputs so {rel_path} exists before rerunning netlist.")
+        elif full_path.is_file() and not full_path.read_text(encoding="utf-8", errors="replace").strip():
+            message = f"Prep artifact is empty: {rel_path}"
+            errors.append(message)
+            prep_contract_errors.append(message)
+            suggested_fixes.append(f"Populate {rel_path} with valid content before rerunning netlist.")
+
+    if rules_text:
+        required_phrases = [
+            "filelist_genus.f",
+            "run_genus_mc.tcl",
+            "top_module.txt",
+            "constraints/mc_genus.sdc",
+        ]
+        missing_rule_phrases = [
+            phrase for phrase in required_phrases if phrase not in rules_text
+        ]
+        if missing_rule_phrases:
+            warnings.append(
+                "Universal netlist rules file is missing expected references: "
+                + ", ".join(missing_rule_phrases)
+            )
+
+    for rel_path in key_file_candidates[:MAX_KEY_FILE_COUNT]:
+        full_path = builddir / rel_path
+        if full_path.exists() and full_path.is_file():
+            context["key_files"][rel_path] = read_text_snippet(
+                full_path,
+                limit=MAX_KEY_FILE_CHARS,
+            )
+
+    def find_matching_paren(text: str, start_index: int) -> int:
+        depth = 0
+        for index in range(start_index, len(text)):
+            char = text[index]
+            if char == "(":
+                depth += 1
+            elif char == ")":
+                depth -= 1
+                if depth == 0:
+                    return index
+        return -1
+
+    def extract_module_port_list(text: str, module_name: str) -> str:
+        cleaned = re.sub(r"/\*.*?\*/", "", text, flags=re.DOTALL)
+        cleaned = re.sub(r"//.*", "", cleaned)
+        match = re.search(
+            rf"(?m)^\s*module\s+{re.escape(module_name)}\b",
+            cleaned,
+        )
+        if not match:
+            return ""
+        cursor = match.end()
+        while cursor < len(cleaned) and cleaned[cursor].isspace():
+            cursor += 1
+        if cursor < len(cleaned) and cleaned[cursor] == "#":
+            param_start = cleaned.find("(", cursor)
+            if param_start == -1:
+                return ""
+            param_end = find_matching_paren(cleaned, param_start)
+            if param_end == -1:
+                return ""
+            cursor = param_end + 1
+            while cursor < len(cleaned) and cleaned[cursor].isspace():
+                cursor += 1
+        if cursor >= len(cleaned) or cleaned[cursor] != "(":
+            return ""
+        port_end = find_matching_paren(cleaned, cursor)
+        if port_end == -1:
+            return ""
+        return cleaned[cursor + 1 : port_end]
+
+    def parse_interface_definitions(text: str):
+        cleaned = strip_comments(text)
+        return re.findall(r"(?m)^\s*interface\s+([A-Za-z_][A-Za-z0-9_$]*)\b", cleaned)
+
+    def detect_generic_interface_ports(port_text: str, known_interface_names=None):
+        if not port_text:
+            return []
+        known_interface_names = sorted(
+            {
+                str(item).strip()
+                for item in (known_interface_names or [])
+                if str(item).strip()
+            },
+            key=len,
+            reverse=True,
+        )
+        matches = []
+        seen = set()
+        for match in re.finditer(r"(?im)(?:^|,)\s*(interface\b[^\n;]*)", port_text):
+            snippet = re.sub(r"\s+", " ", match.group(1)).strip()
+            if snippet and snippet not in seen:
+                seen.add(snippet)
+                matches.append(snippet)
+        for interface_name in known_interface_names:
+            pattern = re.compile(
+                rf"(?im)(?:^|,)\s*({re.escape(interface_name)}(?:\s*\.\s*[A-Za-z_][A-Za-z0-9_$]*)?\s+[^,;\n]+)"
+            )
+            for match in pattern.finditer(port_text):
+                snippet = re.sub(r"\s+", " ", match.group(1)).strip()
+                modport_match = re.match(
+                    rf"^{re.escape(interface_name)}(?:\s*\.\s*([A-Za-z_][A-Za-z0-9_$]*))?",
+                    snippet,
+                    flags=re.IGNORECASE,
+                )
+                if modport_match and str(modport_match.group(1) or "").strip():
+                    continue
+                if snippet and snippet not in seen:
+                    seen.add(snippet)
+                    matches.append(snippet)
+        return matches
+
+    top_module_path = builddir / "top_module.txt"
+    top_module = ""
+    generic_interface_examples = []
+    if top_module_path.exists():
+        top_module = top_module_path.read_text(encoding="utf-8", errors="replace").strip()
+        context["resolved_top"] = top_module
+        if not top_module:
+            message = "top_module.txt is empty for the netlist stage."
+            errors.append(message)
+            prep_contract_errors.append(message)
+            suggested_fixes.append("Write the intended synthesis top into top_module.txt or pass an explicit top.")
+
+    filelist_path = builddir / "filelist_genus.f"
+    source_entries = []
+    if filelist_path.exists():
+        filelist_entries = [
+            line.strip()
+            for line in filelist_path.read_text(encoding="utf-8", errors="replace").splitlines()
+            if line.strip() and not line.lstrip().startswith("#")
+        ]
+        source_entries = [
+            entry for entry in filelist_entries
+            if not entry.startswith("+incdir+")
+        ]
+        if not source_entries:
+            message = "filelist_genus.f does not list any RTL source entries."
+            errors.append(message)
+            prep_contract_errors.append(message)
+            suggested_fixes.append("Regenerate filelist_genus.f so it lists the prepared RTL sources.")
+
+        for entry in source_entries[:400]:
+            resolved_entry = resolve_filelist_entry(entry)
+            try:
+                resolved_entry.relative_to(builddir.resolve())
+            except ValueError:
+                pass
+            if not resolved_entry.exists():
+                message = f"filelist_genus.f references a missing source file: {entry}"
+                errors.append(message)
+                prep_contract_errors.append(message)
+                suggested_fixes.append(f"Repair filelist_genus.f so the entry '"'"'"'"'"'"'"'"'{entry}'"'"'"'"'"'"'"'"' resolves inside the prepared bundle.")
+
+    known_interface_names = set()
+    for entry in source_entries[:400]:
+        resolved_entry = resolve_filelist_entry(entry)
+        if not resolved_entry.exists() or resolved_entry.suffix.lower() not in (".sv", ".v", ".svh", ".vh"):
+            continue
+        source_text = resolved_entry.read_text(encoding="utf-8", errors="replace")
+        for interface_name in parse_interface_definitions(source_text):
+            known_interface_names.add(interface_name)
+
+    if top_module and source_entries:
+        for entry in source_entries[:400]:
+            resolved_entry = resolve_filelist_entry(entry)
+            if not resolved_entry.exists() or resolved_entry.suffix.lower() not in (".sv", ".v", ".svh", ".vh"):
+                continue
+            source_text = resolved_entry.read_text(encoding="utf-8", errors="replace")
+            if re.search(rf"(?m)^\s*module\s+{re.escape(top_module)}\b", source_text):
+                generic_interface_examples = detect_generic_interface_ports(
+                    extract_module_port_list(source_text, top_module),
+                    known_interface_names,
+                )
+                context["synthesis_top_checks"] = {
+                    "selected_top_module": top_module,
+                    "selected_top_path": str(resolved_entry.relative_to(builddir.resolve())),
+                    "selected_top_has_generic_interface_ports": bool(generic_interface_examples),
+                    "generic_interface_port_examples": generic_interface_examples[:8],
+                }
+                break
+
+    run_tcl_path = builddir / "run_genus_mc.tcl"
+    if run_tcl_path.exists():
+        run_tcl_text = run_tcl_path.read_text(encoding="utf-8", errors="replace")
+        if "filelist_genus.f" not in run_tcl_text:
+            message = "run_genus_mc.tcl does not reference filelist_genus.f."
+            errors.append(message)
+            prep_contract_errors.append(message)
+            suggested_fixes.append("Update run_genus_mc.tcl so it reads filelist_genus.f.")
+        if top_module and top_module not in run_tcl_text:
+            warnings.append(
+                f"run_genus_mc.tcl does not mention the resolved top module '"'"'"'"'"'"'"'"'{top_module}'"'"'"'"'"'"'"'"'."
+            )
+
+if not candidate.exists():
+    errors.append(f"Netlist output directory does not exist: {candidate}")
+elif not candidate.is_dir():
+    errors.append(f"Netlist output path is not a directory: {candidate}")
+else:
+    all_files = sorted(
+        str(path.relative_to(candidate))
+        for path in candidate.rglob("*")
+        if path.is_file()
+    )
+    context["output_inventory"] = {
+        "total_files": len(all_files),
+        "files": all_files[:MAX_CONTEXT_FILES],
+        "truncated": len(all_files) > MAX_CONTEXT_FILES,
+    }
+
+    detected_outputs = []
+    detected_logs = []
+    for rel_path in all_files:
+        if any(fnmatch.fnmatch(rel_path, pattern) for pattern in netlist_output_patterns):
+            detected_outputs.append(rel_path)
+        if any(fnmatch.fnmatch(rel_path, pattern) for pattern in log_patterns):
+            detected_logs.append(rel_path)
+
+    context["detected_outputs"] = detected_outputs[:MAX_CONTEXT_FILES]
+
+    if not detected_outputs:
+        errors.append(
+            "Netlist output directory does not contain an expected synthesized artifact (*.v, *.sv, *.vg, *.db, or *_generic.sdc)."
+        )
+        suggested_fixes.append(
+            "Inspect the Genus run logs and prep bundle, then rerun netlist after fixing the missing output artifact cause."
+        )
+
+    if not detected_logs:
+        warnings.append("Netlist output directory does not contain a saved log/report file; relying on captured command logs only.")
+
+    for rel_path in detected_logs[:3]:
+        full_path = candidate / rel_path
+        if full_path.is_file():
+            context["key_files"][f"output:{rel_path}"] = read_text_snippet(
+                full_path,
+                limit=MAX_KEY_FILE_CHARS,
+            )
+
+    log_selection = select_primary_netlist_log(all_files)
+    primary_log = log_selection.get("primary_log")
+    inspected_logs = [
+        str(item) for item in log_selection.get("inspected_logs", []) if str(item).strip()
+    ]
+    classifier_input = ""
+    if primary_log:
+        full_path = candidate / primary_log
+        if full_path.is_file():
+            classifier_input = read_log_text(full_path)
+
+    classifier = classify_genus_logs(
+        classifier_input,
+        resolved_top=top_module,
+        selected_top_has_generic_interface_ports=bool(generic_interface_examples),
+        generic_interface_examples=generic_interface_examples,
+    )
+    errors.extend(classifier["blocking_errors"])
+    warnings.extend(classifier["warning_lines"])
+    warnings.extend(
+        [
+            "Netlist run did not reach syn_generic."
+        ]
+        if not classifier["signals"]["reached_syn_generic"]
+        else []
+    )
+    suggested_fixes.extend(classifier["suggested_fixes"])
+    result["failure_stage_owner"] = classifier["failure_stage_owner"]
+    result["failure_class"] = classifier["failure_class"]
+    result["route_back_to_stage"] = classifier["route_back_to_stage"]
+    result["detected_patterns"] = classifier.get("detected_patterns", [])
+    result["applicable_recipe_ids"] = classifier.get("applicable_recipe_ids", [])
+    result["chosen_recipe_id"] = classifier.get("chosen_recipe_id")
+    context["log_classification"] = {
+        **classifier["signals"],
+        "primary_log": primary_log,
+        "inspected_logs": inspected_logs,
+        "fallback_used": bool(log_selection.get("fallback_used")),
+        "selection_reason": str(log_selection.get("reason", "")).strip(),
+    }
+
+errors = unique_list(errors)
+warnings = unique_list(warnings)
+suggested_fixes = unique_list(suggested_fixes)
+if prep_contract_errors:
+    result["failure_stage_owner"] = "prep"
+    result["failure_class"] = "prep_bundle_completeness_problem"
+    result["route_back_to_stage"] = "rtl_prep"
+result["errors"] = errors
+result["blocking_errors"] = errors
+result["warnings"] = warnings
+result["suggested_fixes"] = suggested_fixes
+result["pass"] = not errors
+result["summary"] = (
+    (
+        " ".join(
+            part
+            for part in [
+                classifier.get("summary", "") if "classifier" in locals() else "",
+                f"Local netlist review {'"'"'"'"'"'"'"'"'passed'"'"'"'"'"'"'"'"' if result['"'"'"'"'"'"'"'"'pass'"'"'"'"'"'"'"'"'] else '"'"'"'"'"'"'"'"'failed'"'"'"'"'"'"'"'"'} with {len(errors)} errors and {len(warnings)} warnings.",
+            ]
+            if part
+        ).strip()
+    )
+)
+print(json.dumps(result))
+'"'"''
+
+=== netlist_review_1_post_edit_command ===
+bash -lc 'cd /mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/server/backend && python3.11 -c '"'"'
+import fnmatch
+import json
+import pathlib
+import re
+
+builddir = pathlib.Path('"'"'"'"'"'"'"'"'build_prep_sa733567_210MHz_01'"'"'"'"'"'"'"'"')
+candidate = pathlib.Path('"'"'"'"'"'"'"'"'build_netlist_sa733567_210MHz_01'"'"'"'"'"'"'"'"')
+rules_path = '"'"'"'"'"'"'"'"'/home/antgamez1203/CAPSTONE/local/backend/templates/universal_genus_netlist_instructions.md'"'"'"'"'"'"'"'"'
+rules_text = "# Universal Genus Netlist Instructions\n\nThis file explains the repository'"'"'"'"'"'"'"'"'s universal Genus netlist flow in a way that an agent or LLM can follow directly.\n\nIt is designed to be the netlist-stage companion to the universal RTL prep instructions.\n\nThe corresponding script is typically:\n\n- `run_genus_netlist_universal.py`\n\nIf a project has a different wrapper name, agents should still follow the same operating rules described here.\n\n## Goal\n\nRun Cadence Genus on a prepared RTL bundle and produce a clean first-pass synthesis netlist bring-up result.\n\nThis flow is intentionally focused on:\n\n- validating the prepared RTL bundle\n- selecting the intended top module\n- launching Genus in a repeatable way\n- collecting logs and synthesis outputs\n- classifying failures into prep-owned versus netlist-owned issues\n- enabling bounded deterministic and optional AI-assisted fixes in the netlist loop\n- preserving separation between manual flows and agent-generated flows\n\nThis flow is not supposed to silently redesign the RTL or hide synthesis problems.\n\n## What This Netlist Flow Is Good For\n\nUse the universal netlist flow when:\n\n- a prep directory has already been created successfully\n- the design is ready for first Genus elaboration / synthesis bring-up\n- you want a reproducible agent-driven netlist run\n- you want outputs placed in a dedicated agent-owned build directory\n\nExamples:\n\n- `build_prep_universal_mc1` -> `build_netlist_mc_lang`\n- `build_prep_universal_mc2` -> `build_netlist_mc2_lang`\n- other prepared RTL bundles that contain the standard prep artifacts\n\n## Required Inputs\n\nThe netlist flow expects a prepared build directory containing, at minimum:\n\n- `filelist_genus.f`\n- `constraints/mc_genus.sdc`\n- `run_genus_mc.tcl`\n- `README_prepared.txt`\n- `top_module.txt`\n- the prepared RTL source files listed by `filelist_genus.f`\n\nAgents must treat these files as the contract between prep and netlist.\n\nIf these artifacts are missing or inconsistent, the correct action is to fail clearly and route the issue back to prep or the fixer agent.\n\n## What This Netlist Flow Does\n\nThe universal netlist flow should:\n\n1. Accept a prepared RTL build directory.\n2. Validate that the required prep artifacts exist and are non-empty.\n3. Determine the intended top module.\n4. Create a dedicated netlist output directory.\n5. Launch Cadence Genus in batch mode using the prepared Tcl and filelist.\n6. Capture stdout, stderr, and the exact command used.\n7. Save synthesis logs, reports, and generated netlist artifacts.\n8. Return a machine-readable result that the orchestrator can use.\n9. Review the run with deterministic checks first and merge optional AI review feedback if available.\n10. If the review keeps ownership in netlist, allow only bounded netlist-stage fixes and rerun.\n\n## What It Must Validate Before Running Genus\n\nBefore invoking Genus, the flow should verify:\n\n- the input prep directory exists\n- `filelist_genus.f` exists and contains at least one RTL source entry\n- each filelist entry resolves to a real file\n- `top_module.txt` exists and is non-empty, unless an explicit top is passed\n- `run_genus_mc.tcl` exists and references the intended flow inputs\n- `constraints/mc_genus.sdc` exists\n- the requested Genus executable exists, if a path is supplied explicitly\n\nThese preflight checks should fail fast and produce actionable error messages.\n\n## Top Module Rules\n\nThe preferred top-selection order is:\n\n1. explicit `--top <module_name>` argument\n2. `top_module.txt` from the prep directory\n3. a clearly documented fallback only if the script is explicitly designed to support one\n\nAgents must not silently invent a different top module when `top_module.txt` already exists.\n\nIf the top looks wrong, the correct fix is to update prep inputs or rerun with an explicit top.\n\n## Directory Ownership Rules\n\nThis is very important.\n\nAgent-driven netlist runs must not overwrite manual flow directories.\n\nAgents should:\n\n- write to a dedicated agent-owned output directory such as `build_netlist_*_lang`\n- keep manual reference directories untouched\n- avoid destructive cleanup outside the selected agent-owned output directory\n- log exactly which directory is being used for output\n\nAgents must not:\n\n- delete unrelated build directories\n- overwrite manual netlist results\n- repurpose an existing manual flow directory without an explicit instruction\n\n## What This Flow Produces\n\nA successful netlist run should produce some combination of:\n\n- synthesis log(s)\n- QoR / timing / area / power reports if the Tcl emits them\n- an elaborated or synthesized RTL netlist\n- a generic gate-level or Genus-produced netlist suitable for the next stage\n- command logs that show exactly how Genus was launched\n\nThe exact filenames may vary by project, but the flow should record the important output paths in the orchestrator state.\n\nThe current flow also writes or captures:\n\n- a completion marker `EDA_NETLIST_RUN_COMPLETE:<rc>` after the script exits\n- heartbeat and tee logs during long netlist runs, when emitted by the runtime wrapper\n- the primary log chosen for local deterministic classification\n\n## What It Does Not Do\n\nThe universal netlist flow does not:\n\n- repair broken architecture automatically\n- guarantee timing closure\n- guarantee mapped or physically aware synthesis quality\n- replace proper constraints engineering\n- make a design backend-ready by itself\n- hide Genus errors by pretending the run succeeded\n\nAgents should treat this stage as a synthesis bring-up stage, not a signoff stage.\n\n## Expected Failure Classes\n\nAgents should expect failures such as:\n\n- missing prep artifacts\n- wrong top module\n- missing package / interface files in the filelist\n- unsupported SystemVerilog constructs for the target tool setup\n- constraint issues\n- missing macro definitions\n- Genus executable path problems\n- license or environment setup problems\n- Tcl script issues\n- AI backend quota, availability, or JSON-format failures during optional review/edit calls\n\nThe netlist flow should report these clearly and preserve the original error text when possible.\n\n## Success Criteria\n\nA netlist stage should only be marked successful when the following are true:\n\n- the Genus command completed successfully\n- the expected output netlist artifact exists and is non-empty\n- the run produced usable logs\n- the orchestrator can identify the output directory and key result files\n\nA stage must not be marked successful solely because:\n\n- the command launched\n- the tool banner appeared\n- a partial log file exists\n\n## Failure Handling Rules\n\nIf Genus fails, the flow should:\n\n1. preserve stdout and stderr\n2. preserve the exact command used\n3. mark the stage as failed\n4. store a concise but actionable `last_error`\n5. return enough detail for a reviewer or fixer agent to diagnose the issue\n\nIf the failure is due to bad prep content, the flow should route feedback back toward prep/fix rather than silently forcing a workaround.\n\nIf the optional AI reviewer/editor fails, the flow should not treat that as the root synthesis failure. It should preserve the AI error in logs and continue with deterministic review/edit behavior when possible.\n\n## Logging Rules\n\nThe netlist flow should log at least:\n\n- input build directory\n- output build directory\n- resolved top module\n- resolved Genus executable path, if applicable\n- launched command\n- stdout\n- stderr\n- detected output files\n- final pass/fail result\n\nAgents should make debugging easy from logs alone.\n\nFor deterministic local review, agents should prefer structured Genus diagnostics over arbitrary wrapped text. Continuation lines, report headers, and unrelated table rows should not be promoted to blocking semantic errors by themselves.\n\n## Environment Rules\n\nIf the repository uses a remote or scheduled environment, the flow may need to:\n\n- source the user shell environment\n- load the course or lab tool setup\n- run under `srun` or another scheduler wrapper\n- execute `/bin/bash -lc ...` so the tool environment is initialized correctly\n\nAgents must not assume the local shell environment is already enough.\n\nThey should preserve any known-good environment bootstrap logic already present in the repository.\n\n## Macro and Define Handling\n\nIf a design requires synthesis defines, the netlist flow should only pass them when:\n\n- they were explicitly requested by the user\n- they were recorded during prep\n- the project has a documented requirement\n\nAgents should not guess defines casually because that can change architecture and synthesis behavior.\n\n## Interaction With Prep\n\nPrep owns source sanitization and bundle construction.\n\nNetlist owns synthesis bring-up.\n\nThat means:\n\n- if `filelist_genus.f` is wrong, that is usually a prep or fix issue\n- if the top is wrong, that is usually a prep selection issue unless the user explicitly overrides it\n- if Genus cannot elaborate because needed files are absent, the fix should usually happen upstream\n\nAgents should avoid burying prep mistakes inside netlist-stage hacks.\n\n## Interaction With Mapped Netlist and GDSII Stages\n\nThe universal netlist flow is upstream of:\n\n- mapped netlist generation\n- downstream physical design / GDSII work\n\nAgents must not claim those later stages are safe just because the first netlist stage passed.\n\nA successful netlist run means the prepared RTL made it through the intended Genus bring-up path.\n\nIt does not mean the design is timing-clean, placement-clean, antenna-clean, or signoff-ready.\n\n## Typical Usage\n\nBasic:\n\n```bash\npython3 run_genus_netlist_universal.py --builddir build_prep_universal_mc1 --outdir build_netlist_mc_lang\n```\n\nWith explicit Genus path:\n\n```bash\npython3 run_genus_netlist_universal.py --builddir build_prep_universal_mc1 --genus /opt/coe/cadence/DDI231/bin/genus --outdir build_netlist_mc_lang\n```\n\nWith explicit top override:\n\n```bash\npython3 run_genus_netlist_universal.py --builddir build_prep_universal_mc2 --top mem_ctrl_top --outdir build_netlist_mc2_lang\n```\n\nIf the environment requires a scheduler wrapper, preserve the repository'"'"'"'"'"'"'"'"'s existing launch pattern instead of replacing it with a guessed shortcut.\n\n## LLM Operating Rules\n\nIf you are an agent using the universal netlist flow:\n\n1. Treat the prep directory as the input contract.\n2. Validate required prep artifacts before invoking Genus.\n3. Prefer explicit top selection over hidden inference at this stage.\n4. Keep agent-generated results in agent-owned output directories.\n5. Do not overwrite manual build directories.\n6. Preserve exact command logs and tool output.\n7. Fail clearly when the flow is broken.\n8. Do not fabricate success from partial evidence.\n9. Route prep-related issues back to prep or the fixer agent.\n10. Treat QoR and timing reports as diagnostic outputs, not automatic proof of correctness.\n11. Treat optional AI review/edit as additive only. Deterministic review must still stand on its own.\n12. When deterministic netlist edits are available, keep them bounded to proven synthesis-compatibility fixes in existing prepared RTL rather than architectural rewrites.\n\n## Practical Interpretation\n\nThe universal netlist flow is best thought of as:\n\n- a synthesis bring-up runner\n- a validation checkpoint between prep and mapped netlist\n- a reproducible way to capture first-pass Genus results\n\nIt is not:\n\n- a replacement for RTL design review\n- a replacement for proper constraints engineering\n- a replacement for mapped synthesis review\n- a replacement for backend signoff analysis\n\nUse it to get prepared RTL through a clean, diagnosable Genus netlist stage while preserving strict separation between manual directories and agent-generated directories.\n"
+preflight_errors = []
+MAX_CONTEXT_FILES = 400
+MAX_CONTEXT_CHARS = 6000
+MAX_KEY_FILE_CHARS = 3000
+MAX_KEY_FILE_COUNT = 8
+MAX_LOG_BYTES = 250000
+MAX_ERROR_EXAMPLES = 12
+
+result = {
+    "pass": False,
+    "errors": list(preflight_errors),
+    "blocking_errors": list(preflight_errors),
+    "warnings": [],
+    "suggested_fixes": [],
+    "failure_stage_owner": "netlist",
+    "failure_class": "netlist_output_validation_failure",
+    "route_back_to_stage": "netlist",
+    "summary": "",
+    "rules_path": rules_path,
+    "candidate_path": str(candidate),
+    "context": {
+        "input_builddir": str(builddir),
+        "resolved_top": "",
+        "prep_artifact_status": {},
+        "output_inventory": {},
+        "key_files": {},
+        "detected_outputs": [],
+        "log_classification": {},
+    },
+}
+
+errors = result["blocking_errors"]
+warnings = result["warnings"]
+suggested_fixes = result["suggested_fixes"]
+context = result["context"]
+prep_contract_errors = []
+required_prep_files = [
+    "filelist_genus.f",
+    "run_genus_mc.tcl",
+    "README_prepared.txt",
+    "top_module.txt",
+    "constraints/mc_genus.sdc",
+]
+key_file_candidates = [
+    "top_module.txt",
+    "filelist_genus.f",
+    "run_genus_mc.tcl",
+    "constraints/mc_genus.sdc",
+    "README_prepared.txt",
+]
+netlist_output_patterns = [
+    "*_generic.v",
+    "*_mapped.v",
+    "*.db",
+    "*.vg",
+    "*.v",
+    "*.sv",
+    "*_generic.sdc",
+    "*_mapped.sdc",
+]
+log_patterns = ["*.log", "*.rpt", "*.txt"]
+
+def read_text_snippet(path: pathlib.Path, *, limit: int) -> str:
+    text = path.read_text(encoding="utf-8", errors="replace")
+    if len(text) <= limit:
+        return text
+    return text[:limit] + "\n...<truncated>..."
+
+def strip_comments(text: str) -> str:
+    text = re.sub(r"/\*.*?\*/", "", text, flags=re.DOTALL)
+    return re.sub(r"//.*", "", text)
+
+def resolve_filelist_entry(entry: str) -> pathlib.Path:
+    raw = entry.strip()
+    if raw.startswith("+incdir+"):
+        raw = raw[len("+incdir+"):]
+    resolved = pathlib.Path(raw)
+    if not resolved.is_absolute():
+        resolved = builddir / raw
+    return resolved.resolve()
+
+def unique_list(values):
+    seen = set()
+    ordered = []
+    for value in values:
+        item = str(value).strip()
+        if not item or item in seen:
+            continue
+        seen.add(item)
+        ordered.append(item)
+    return ordered
+
+def read_log_text(path: pathlib.Path) -> str:
+    try:
+        text = path.read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return ""
+    if len(text) <= MAX_LOG_BYTES:
+        return text
+    return text[-MAX_LOG_BYTES:]
+
+def extract_matching_lines(text, pattern, *, flags=0, limit=MAX_ERROR_EXAMPLES):
+    regex = re.compile(pattern, flags)
+    matches = []
+    for line in text.splitlines():
+        if regex.search(line):
+            matches.append(line.strip())
+        if len(matches) >= limit:
+            break
+    return unique_list(matches)
+
+def extract_blackbox_modules(text):
+    modules = []
+    patterns = [
+        re.compile(r"(?i)black\s*box(?:ed)?(?:\s+module)?\s+([A-Za-z_][A-Za-z0-9_$]*)"),
+        re.compile(r"(?i)module\s+([A-Za-z_][A-Za-z0-9_$]*)\s+is treated as a black\s*box"),
+        re.compile(r"(?i)treated as (?:a )?black\s*box.*?\b([A-Za-z_][A-Za-z0-9_$]*)\b"),
+        re.compile(r"(?i)unresolved (?:reference|module).*?\b([A-Za-z_][A-Za-z0-9_$]*)\b"),
+    ]
+    for line in text.splitlines():
+        for pattern in patterns:
+            match = pattern.search(line)
+            if match:
+                modules.append(match.group(1))
+    return unique_list(modules)
+
+def extract_genus_diagnostics(text, *, limit=MAX_ERROR_EXAMPLES):
+    diagnostics = []
+    lines = text.splitlines()
+    index = 0
+    while index < len(lines) and len(diagnostics) < limit:
+        line = lines[index].rstrip()
+        match = re.match(
+            r"^\s*(Info|Warning|Error|Fatal)\s*:\s*(.+?)\s+\[([A-Z]+-\d+)\]\s*$",
+            line,
+        )
+        if not match:
+            index += 1
+            continue
+
+        severity, message, code = match.groups()
+        detail_parts = []
+        detail_index = index + 1
+        while detail_index < len(lines):
+            detail_line = lines[detail_index].rstrip()
+            if re.match(r"^\s*(Info|Warning|Error|Fatal)\s*:", detail_line):
+                break
+            if re.match(r"^\s+:", detail_line):
+                detail_parts.append(detail_line.strip())
+                detail_index += 1
+                continue
+            if not detail_line.strip():
+                break
+            break
+
+        detail_text = " ".join(
+            part.lstrip(":").strip()
+            for part in detail_parts
+            if part.lstrip(":").strip()
+        )
+        formatted = f"{severity} [{code}] {message.strip()}"
+        if detail_text:
+            formatted += f" {detail_text}"
+        diagnostics.append(
+            {
+                "severity": severity,
+                "code": code,
+                "message": message.strip(),
+                "details": detail_text,
+                "formatted": formatted,
+            }
+        )
+        index = detail_index
+    return diagnostics
+
+def select_primary_netlist_log(all_files):
+    genus_log = None
+    for rel_path in all_files:
+        normalized = str(rel_path).replace("\\", "/")
+        if normalized.lower().endswith("genus.log"):
+            genus_log = rel_path
+            break
+    if genus_log:
+        return {
+            "primary_log": genus_log,
+            "inspected_logs": [genus_log],
+            "fallback_used": False,
+            "reason": "candidate/genus.log present; using it as the primary truth source.",
+        }
+
+    fallback_logs = [
+        rel_path for rel_path in all_files
+        if str(rel_path).lower().endswith((".log", ".rpt", ".txt"))
+    ]
+    preferred_logs = sorted(
+        fallback_logs,
+        key=lambda item: (
+            0 if item.endswith("genus.log") else 1 if "agent_netlist_stdout" in item else 2,
+            item,
+        ),
+    )[:1]
+    return {
+        "primary_log": preferred_logs[0] if preferred_logs else None,
+        "inspected_logs": preferred_logs,
+        "fallback_used": bool(preferred_logs),
+        "reason": (
+            "candidate/genus.log was missing; using the best available fallback log."
+            if preferred_logs
+            else "No netlist log/report file was available for classifier input."
+        ),
+    }
+
+def classify_genus_logs(
+    log_text: str,
+    *,
+    resolved_top: str = "",
+    selected_top_has_generic_interface_ports: bool = False,
+    generic_interface_examples: list[str] | None = None,
+) -> dict:
+    saw_elaborate = bool(re.search(r"(?i)\belaborate\b", log_text))
+    reached_syn_generic = bool(re.search(r"(?i)\bsyn_generic\b", log_text))
+    reached_reporting = bool(
+        re.search(r"(?i)\breport_(?:qor|area|timing|power)\b|\bwrite_hdl\b|\bwrite_design\b", log_text)
+    )
+    interactive_prompt = bool(
+        re.search(r"(?m)^\s*(?:genus(?::[^>\s]+)?|Genus(?::[^>\s]+)?)>\s*$", log_text)
+    )
+    constant_expression_lines = extract_matching_lines(
+        log_text,
+        r"(?i)constant expression required",
+    )
+    generic_interface_lines = extract_matching_lines(
+        log_text,
+        r"(?i)unresolved generic interface|CDFG-435",
+    )
+    unsynthesizable_process_lines = unique_list(
+        [
+            *extract_matching_lines(
+                log_text,
+                r"(?i)unsynthesizable process|CDFG-364",
+            ),
+            *extract_matching_lines(
+                log_text,
+                r"(?i)always_ff.*more than one clock|more than one clock|multiple clocks|suspicious event control",
+            ),
+        ]
+    )
+    elaborate_error_lines = extract_matching_lines(
+        log_text,
+        r"(?i)(error|fatal).*elaborate|elaborate.*(error|fatal)",
+    )
+    config_error_lines = unique_list(
+        [
+            *extract_matching_lines(log_text, r"(?i)cannot open.*(filelist|sdc|lib|top_module)"),
+            *extract_matching_lines(log_text, r"(?i)(top module|design).*not found"),
+            *extract_matching_lines(log_text, r"(?i)(undefined|unknown).*(define|macro)"),
+            *extract_matching_lines(log_text, r"(?i)GENUS_LIBS"),
+        ]
+    )
+    blackbox_modules = extract_blackbox_modules(log_text)
+    blackbox_lines = extract_matching_lines(log_text, r"(?i)black\s*box|unresolved (?:reference|module)")
+    genus_diagnostics = extract_genus_diagnostics(log_text)
+    semantic_codes = {
+        "CDFG-286",
+        "CDFG-372",
+        "CDFG-381",
+        "CDFG-476",
+        "CDFG-934",
+    }
+    semantic_error_lines = unique_list(
+        [
+            diagnostic["formatted"]
+            for diagnostic in genus_diagnostics
+            if diagnostic.get("code") in semantic_codes
+        ]
+    )
+
+    prep_owned_errors = []
+    netlist_owned_errors = []
+    suggested = []
+    summary_parts = []
+    detected_patterns = []
+    applicable_recipe_ids = []
+    chosen_recipe_id = ""
+    made_meaningful_progress = reached_syn_generic or reached_reporting
+
+    if generic_interface_lines:
+        top_name = resolved_top or "the selected synthesis top"
+        example_suffix = ""
+        if generic_interface_examples:
+            example_suffix = " Examples: " + ", ".join(generic_interface_examples[:4])
+        generic_interface_messages = [
+            f"Chosen synthesis top '"'"'"'"'"'"'"'"'{top_name}'"'"'"'"'"'"'"'"' exposes generic interface ports that Genus cannot elaborate."
+            + example_suffix,
+            *[
+                "Genus reported unresolved generic interface: " + line
+                for line in generic_interface_lines[:MAX_ERROR_EXAMPLES]
+            ],
+        ]
+        if made_meaningful_progress:
+            warnings.extend(generic_interface_messages)
+            summary_parts.append(
+                "Current genus.log reached synthesis progress, so prep-owned generic-interface reroute was suppressed."
+            )
+        else:
+            prep_owned_errors.extend(generic_interface_messages)
+            suggested.append(
+                "Route back to prep and choose a synthesis-safe wrapper or explicit top override instead of patching RTL architecture in the netlist stage."
+            )
+            summary_parts.append(
+                "The selected top exposes generic interface ports that are not suitable for direct Genus elaboration."
+            )
+        detected_patterns.append(
+            {
+                "pattern_id": "raw_generic_interface_top",
+                "subclass": "generic_interface_top",
+                "owner": "prep" if not made_meaningful_progress else "warning",
+                "evidence": generic_interface_lines[:MAX_ERROR_EXAMPLES],
+            }
+        )
+        applicable_recipe_ids.append("generic_interface_top_to_impl")
+
+    if blackbox_modules:
+        blackbox_message = "Genus reported unresolved blackboxed modules: " + ", ".join(blackbox_modules)
+        if made_meaningful_progress:
+            warnings.append(
+                "Current genus.log reached synthesis progress, so prep-owned blackbox reroute was suppressed: "
+                + blackbox_message
+            )
+            summary_parts.append(
+                "Current genus.log reached synthesis progress, so prep-owned blackbox reroute was suppressed."
+            )
+        else:
+            prep_owned_errors.append(blackbox_message)
+            suggested.append(
+                "Route back to prep and repair the prepared bundle/filelist so every instantiated helper module definition is present."
+            )
+            summary_parts.append("Blackboxed or unresolved modules point to bundle completeness problems.")
+
+    if config_error_lines:
+        config_messages = [
+            "Genus reported prep-owned top/define/config issue: " + line
+            for line in config_error_lines[:MAX_ERROR_EXAMPLES]
+        ]
+        if made_meaningful_progress:
+            warnings.extend(config_messages)
+            summary_parts.append(
+                "Current genus.log reached synthesis progress, so prep-owned config reroute was suppressed."
+            )
+        else:
+            prep_owned_errors.extend(config_messages)
+            suggested.append(
+                "Route back to prep and repair the top selection, define configuration, or generated metadata/Tcl inputs."
+            )
+            summary_parts.append("Top/define/config diagnostics indicate a prep-owned issue.")
+
+    if constant_expression_lines:
+        netlist_owned_errors.extend(
+            [
+                "Genus constant-expression elaboration error: " + line
+                for line in constant_expression_lines[:MAX_ERROR_EXAMPLES]
+            ]
+        )
+        suggested.append(
+            "Keep this in the netlist stage and propose only bounded synthesis-oriented RTL edits for the constant-expression usage."
+        )
+        summary_parts.append("Constant-expression failure is owned by the netlist/elaboration stage.")
+
+    if unsynthesizable_process_lines:
+        netlist_owned_errors.extend(
+            [
+                "Genus unsynthesizable-process error: " + line
+                for line in unsynthesizable_process_lines[:MAX_ERROR_EXAMPLES]
+            ]
+        )
+        suggested.append(
+            "Keep this in the netlist stage and propose only bounded synthesis-oriented RTL edits for the unsynthesizable process, such as replacing unsupported multi-clock always_ff usage with a synthesis-safe equivalent in the prepared build."
+        )
+        summary_parts.append(
+            "Genus reached elaboration and stopped on an unsynthesizable RTL process."
+        )
+        detected_patterns.append(
+            {
+                "pattern_id": "unsynthesizable_process",
+                "subclass": "ddr_behavioral_readwrite_to_clock2x_abstraction"
+                if re.search(r"(?i)readwrite|dqs_t|dqs_c", log_text)
+                else "unsynthesizable_process",
+                "owner": "netlist",
+                "evidence": unsynthesizable_process_lines[:MAX_ERROR_EXAMPLES],
+            }
+        )
+        if re.search(r"(?i)readwrite|dqs_t|dqs_c", log_text):
+            applicable_recipe_ids.extend(
+                [
+                    "ddr_behavioral_readwrite_to_clock2x_abstraction",
+                    "memory_controller_impl_bundle",
+                ]
+            )
+
+    if (
+        saw_elaborate
+        and elaborate_error_lines
+        and not constant_expression_lines
+        and not generic_interface_lines
+        and not unsynthesizable_process_lines
+    ):
+        netlist_owned_errors.extend(
+            [
+                "Genus elaborate failure: " + line
+                for line in elaborate_error_lines[:MAX_ERROR_EXAMPLES]
+            ]
+        )
+        suggested.append(
+            "Inspect the elaboration diagnostics and keep bounded synthesis-compatibility fixes in the netlist stage."
+        )
+        summary_parts.append("Elaboration failed before synthesis progressed.")
+
+    semantic_lines = [
+        line for line in semantic_error_lines
+        if "constant expression required" not in line.lower()
+        and "black" not in line.lower()
+        and "GENUS_LIBS" not in line
+        and "unsynthesizable process" not in line.lower()
+        and "cdfg-364" not in line.lower()
+    ]
+    if (
+        not constant_expression_lines
+        and not unsynthesizable_process_lines
+        and semantic_lines
+        and not prep_owned_errors
+    ):
+        netlist_owned_errors.extend(
+            [
+                "Genus synthesis-time RTL semantic issue: " + line
+                for line in semantic_lines[:MAX_ERROR_EXAMPLES]
+            ]
+        )
+        suggested.append(
+            "Keep the failure in the netlist stage and limit edits to bounded synthesis-compatibility changes in existing RTL."
+        )
+        summary_parts.append("Synthesis found an RTL semantic issue after launch.")
+
+    if interactive_prompt and not reached_syn_generic:
+        warnings.append(
+            "Genus log appears to drop to an interactive prompt before reaching syn_generic."
+        )
+
+    if not reached_syn_generic and (
+        constant_expression_lines or unsynthesizable_process_lines or elaborate_error_lines
+    ):
+        warnings.append("The run never reached syn_generic.")
+
+    prep_like_blocking = (
+        not made_meaningful_progress
+        and bool(generic_interface_lines or blackbox_modules or config_error_lines)
+    )
+
+    if not prep_owned_errors and not netlist_owned_errors:
+        failure_class = "non_fatal_warning_only_issue"
+        owner = "netlist"
+        route = None
+        summary_parts.append("No blocking Genus log classifier findings were detected.")
+    elif prep_like_blocking and generic_interface_lines:
+        failure_class = "generic_interface_top"
+        owner = "prep"
+        route = "rtl_prep"
+        chosen_recipe_id = "generic_interface_top_to_impl"
+        summary_parts.append(
+            "Current genus.log failed before syn_generic with unresolved generic interface, so the run was routed back to prep."
+        )
+    elif prep_like_blocking and prep_owned_errors and netlist_owned_errors:
+        failure_class = "mixed_prep_dependency_and_netlist_semantic"
+        owner = "prep"
+        route = "rtl_prep"
+        summary_parts.append(
+            "Prep completeness defects were detected alongside netlist/elaboration defects; repair prep first, then rerun netlist."
+        )
+    elif prep_like_blocking and prep_owned_errors:
+        owner = "prep"
+        route = "rtl_prep"
+        if generic_interface_lines:
+            failure_class = "generic_interface_top"
+        elif blackbox_modules:
+            failure_class = "missing_dependency_blackbox_problem"
+        else:
+            failure_class = "top_define_or_config_problem"
+    elif unsynthesizable_process_lines:
+        owner = "netlist"
+        route = "netlist"
+        failure_class = "unsynthesizable_process"
+        if "memory_controller_impl_bundle" in applicable_recipe_ids:
+            chosen_recipe_id = "memory_controller_impl_bundle"
+    elif constant_expression_lines:
+        owner = "netlist"
+        route = "netlist"
+        failure_class = "genus_constant_expression_elaboration_problem"
+    else:
+        owner = "netlist"
+        route = "netlist"
+        failure_class = "synthesis_time_rtl_semantic_issue"
+
+    return {
+        "failure_stage_owner": owner,
+        "failure_class": failure_class,
+        "route_back_to_stage": route,
+        "prep_owned_errors": unique_list(prep_owned_errors),
+        "netlist_owned_errors": unique_list(netlist_owned_errors),
+        "blocking_errors": unique_list([*prep_owned_errors, *netlist_owned_errors]),
+        "warning_lines": unique_list([*blackbox_lines[:MAX_ERROR_EXAMPLES]]),
+        "detected_patterns": detected_patterns,
+        "applicable_recipe_ids": unique_list(applicable_recipe_ids),
+        "chosen_recipe_id": chosen_recipe_id or None,
+        "summary": " ".join(summary_parts).strip(),
+        "signals": {
+            "reached_syn_generic": reached_syn_generic,
+            "reached_reporting": reached_reporting,
+            "made_meaningful_progress": made_meaningful_progress,
+            "saw_elaborate": saw_elaborate,
+            "interactive_prompt_fallthrough": interactive_prompt,
+            "blackbox_modules": blackbox_modules,
+            "blackbox_lines": blackbox_lines[:MAX_ERROR_EXAMPLES],
+            "generic_interface_lines": generic_interface_lines[:MAX_ERROR_EXAMPLES],
+            "unsynthesizable_process_lines": unsynthesizable_process_lines[:MAX_ERROR_EXAMPLES],
+            "constant_expression_lines": constant_expression_lines[:MAX_ERROR_EXAMPLES],
+            "elaborate_error_lines": elaborate_error_lines[:MAX_ERROR_EXAMPLES],
+            "config_error_lines": config_error_lines[:MAX_ERROR_EXAMPLES],
+            "semantic_error_lines": semantic_lines[:MAX_ERROR_EXAMPLES],
+            "semantic_diagnostics": semantic_lines[:MAX_ERROR_EXAMPLES],
+        },
+        "suggested_fixes": unique_list(suggested),
+    }
+
+if not builddir.exists():
+    message = f"Prepared build directory does not exist: {builddir}"
+    errors.append(message)
+    prep_contract_errors.append(message)
+elif not builddir.is_dir():
+    message = f"Prepared build directory is not a directory: {builddir}"
+    errors.append(message)
+    prep_contract_errors.append(message)
+else:
+    for rel_path in required_prep_files:
+        full_path = builddir / rel_path
+        context["prep_artifact_status"][rel_path] = full_path.exists()
+        if not full_path.exists():
+            message = f"Missing required prep artifact for netlist stage: {rel_path}"
+            errors.append(message)
+            prep_contract_errors.append(message)
+            suggested_fixes.append(f"Repair or regenerate prep outputs so {rel_path} exists before rerunning netlist.")
+        elif full_path.is_file() and not full_path.read_text(encoding="utf-8", errors="replace").strip():
+            message = f"Prep artifact is empty: {rel_path}"
+            errors.append(message)
+            prep_contract_errors.append(message)
+            suggested_fixes.append(f"Populate {rel_path} with valid content before rerunning netlist.")
+
+    if rules_text:
+        required_phrases = [
+            "filelist_genus.f",
+            "run_genus_mc.tcl",
+            "top_module.txt",
+            "constraints/mc_genus.sdc",
+        ]
+        missing_rule_phrases = [
+            phrase for phrase in required_phrases if phrase not in rules_text
+        ]
+        if missing_rule_phrases:
+            warnings.append(
+                "Universal netlist rules file is missing expected references: "
+                + ", ".join(missing_rule_phrases)
+            )
+
+    for rel_path in key_file_candidates[:MAX_KEY_FILE_COUNT]:
+        full_path = builddir / rel_path
+        if full_path.exists() and full_path.is_file():
+            context["key_files"][rel_path] = read_text_snippet(
+                full_path,
+                limit=MAX_KEY_FILE_CHARS,
+            )
+
+    def find_matching_paren(text: str, start_index: int) -> int:
+        depth = 0
+        for index in range(start_index, len(text)):
+            char = text[index]
+            if char == "(":
+                depth += 1
+            elif char == ")":
+                depth -= 1
+                if depth == 0:
+                    return index
+        return -1
+
+    def extract_module_port_list(text: str, module_name: str) -> str:
+        cleaned = re.sub(r"/\*.*?\*/", "", text, flags=re.DOTALL)
+        cleaned = re.sub(r"//.*", "", cleaned)
+        match = re.search(
+            rf"(?m)^\s*module\s+{re.escape(module_name)}\b",
+            cleaned,
+        )
+        if not match:
+            return ""
+        cursor = match.end()
+        while cursor < len(cleaned) and cleaned[cursor].isspace():
+            cursor += 1
+        if cursor < len(cleaned) and cleaned[cursor] == "#":
+            param_start = cleaned.find("(", cursor)
+            if param_start == -1:
+                return ""
+            param_end = find_matching_paren(cleaned, param_start)
+            if param_end == -1:
+                return ""
+            cursor = param_end + 1
+            while cursor < len(cleaned) and cleaned[cursor].isspace():
+                cursor += 1
+        if cursor >= len(cleaned) or cleaned[cursor] != "(":
+            return ""
+        port_end = find_matching_paren(cleaned, cursor)
+        if port_end == -1:
+            return ""
+        return cleaned[cursor + 1 : port_end]
+
+    def parse_interface_definitions(text: str):
+        cleaned = strip_comments(text)
+        return re.findall(r"(?m)^\s*interface\s+([A-Za-z_][A-Za-z0-9_$]*)\b", cleaned)
+
+    def detect_generic_interface_ports(port_text: str, known_interface_names=None):
+        if not port_text:
+            return []
+        known_interface_names = sorted(
+            {
+                str(item).strip()
+                for item in (known_interface_names or [])
+                if str(item).strip()
+            },
+            key=len,
+            reverse=True,
+        )
+        matches = []
+        seen = set()
+        for match in re.finditer(r"(?im)(?:^|,)\s*(interface\b[^\n;]*)", port_text):
+            snippet = re.sub(r"\s+", " ", match.group(1)).strip()
+            if snippet and snippet not in seen:
+                seen.add(snippet)
+                matches.append(snippet)
+        for interface_name in known_interface_names:
+            pattern = re.compile(
+                rf"(?im)(?:^|,)\s*({re.escape(interface_name)}(?:\s*\.\s*[A-Za-z_][A-Za-z0-9_$]*)?\s+[^,;\n]+)"
+            )
+            for match in pattern.finditer(port_text):
+                snippet = re.sub(r"\s+", " ", match.group(1)).strip()
+                modport_match = re.match(
+                    rf"^{re.escape(interface_name)}(?:\s*\.\s*([A-Za-z_][A-Za-z0-9_$]*))?",
+                    snippet,
+                    flags=re.IGNORECASE,
+                )
+                if modport_match and str(modport_match.group(1) or "").strip():
+                    continue
+                if snippet and snippet not in seen:
+                    seen.add(snippet)
+                    matches.append(snippet)
+        return matches
+
+    top_module_path = builddir / "top_module.txt"
+    top_module = ""
+    generic_interface_examples = []
+    if top_module_path.exists():
+        top_module = top_module_path.read_text(encoding="utf-8", errors="replace").strip()
+        context["resolved_top"] = top_module
+        if not top_module:
+            message = "top_module.txt is empty for the netlist stage."
+            errors.append(message)
+            prep_contract_errors.append(message)
+            suggested_fixes.append("Write the intended synthesis top into top_module.txt or pass an explicit top.")
+
+    filelist_path = builddir / "filelist_genus.f"
+    source_entries = []
+    if filelist_path.exists():
+        filelist_entries = [
+            line.strip()
+            for line in filelist_path.read_text(encoding="utf-8", errors="replace").splitlines()
+            if line.strip() and not line.lstrip().startswith("#")
+        ]
+        source_entries = [
+            entry for entry in filelist_entries
+            if not entry.startswith("+incdir+")
+        ]
+        if not source_entries:
+            message = "filelist_genus.f does not list any RTL source entries."
+            errors.append(message)
+            prep_contract_errors.append(message)
+            suggested_fixes.append("Regenerate filelist_genus.f so it lists the prepared RTL sources.")
+
+        for entry in source_entries[:400]:
+            resolved_entry = resolve_filelist_entry(entry)
+            try:
+                resolved_entry.relative_to(builddir.resolve())
+            except ValueError:
+                pass
+            if not resolved_entry.exists():
+                message = f"filelist_genus.f references a missing source file: {entry}"
+                errors.append(message)
+                prep_contract_errors.append(message)
+                suggested_fixes.append(f"Repair filelist_genus.f so the entry '"'"'"'"'"'"'"'"'{entry}'"'"'"'"'"'"'"'"' resolves inside the prepared bundle.")
+
+    known_interface_names = set()
+    for entry in source_entries[:400]:
+        resolved_entry = resolve_filelist_entry(entry)
+        if not resolved_entry.exists() or resolved_entry.suffix.lower() not in (".sv", ".v", ".svh", ".vh"):
+            continue
+        source_text = resolved_entry.read_text(encoding="utf-8", errors="replace")
+        for interface_name in parse_interface_definitions(source_text):
+            known_interface_names.add(interface_name)
+
+    if top_module and source_entries:
+        for entry in source_entries[:400]:
+            resolved_entry = resolve_filelist_entry(entry)
+            if not resolved_entry.exists() or resolved_entry.suffix.lower() not in (".sv", ".v", ".svh", ".vh"):
+                continue
+            source_text = resolved_entry.read_text(encoding="utf-8", errors="replace")
+            if re.search(rf"(?m)^\s*module\s+{re.escape(top_module)}\b", source_text):
+                generic_interface_examples = detect_generic_interface_ports(
+                    extract_module_port_list(source_text, top_module),
+                    known_interface_names,
+                )
+                context["synthesis_top_checks"] = {
+                    "selected_top_module": top_module,
+                    "selected_top_path": str(resolved_entry.relative_to(builddir.resolve())),
+                    "selected_top_has_generic_interface_ports": bool(generic_interface_examples),
+                    "generic_interface_port_examples": generic_interface_examples[:8],
+                }
+                break
+
+    run_tcl_path = builddir / "run_genus_mc.tcl"
+    if run_tcl_path.exists():
+        run_tcl_text = run_tcl_path.read_text(encoding="utf-8", errors="replace")
+        if "filelist_genus.f" not in run_tcl_text:
+            message = "run_genus_mc.tcl does not reference filelist_genus.f."
+            errors.append(message)
+            prep_contract_errors.append(message)
+            suggested_fixes.append("Update run_genus_mc.tcl so it reads filelist_genus.f.")
+        if top_module and top_module not in run_tcl_text:
+            warnings.append(
+                f"run_genus_mc.tcl does not mention the resolved top module '"'"'"'"'"'"'"'"'{top_module}'"'"'"'"'"'"'"'"'."
+            )
+
+if not candidate.exists():
+    errors.append(f"Netlist output directory does not exist: {candidate}")
+elif not candidate.is_dir():
+    errors.append(f"Netlist output path is not a directory: {candidate}")
+else:
+    all_files = sorted(
+        str(path.relative_to(candidate))
+        for path in candidate.rglob("*")
+        if path.is_file()
+    )
+    context["output_inventory"] = {
+        "total_files": len(all_files),
+        "files": all_files[:MAX_CONTEXT_FILES],
+        "truncated": len(all_files) > MAX_CONTEXT_FILES,
+    }
+
+    detected_outputs = []
+    detected_logs = []
+    for rel_path in all_files:
+        if any(fnmatch.fnmatch(rel_path, pattern) for pattern in netlist_output_patterns):
+            detected_outputs.append(rel_path)
+        if any(fnmatch.fnmatch(rel_path, pattern) for pattern in log_patterns):
+            detected_logs.append(rel_path)
+
+    context["detected_outputs"] = detected_outputs[:MAX_CONTEXT_FILES]
+
+    if not detected_outputs:
+        errors.append(
+            "Netlist output directory does not contain an expected synthesized artifact (*.v, *.sv, *.vg, *.db, or *_generic.sdc)."
+        )
+        suggested_fixes.append(
+            "Inspect the Genus run logs and prep bundle, then rerun netlist after fixing the missing output artifact cause."
+        )
+
+    if not detected_logs:
+        warnings.append("Netlist output directory does not contain a saved log/report file; relying on captured command logs only.")
+
+    for rel_path in detected_logs[:3]:
+        full_path = candidate / rel_path
+        if full_path.is_file():
+            context["key_files"][f"output:{rel_path}"] = read_text_snippet(
+                full_path,
+                limit=MAX_KEY_FILE_CHARS,
+            )
+
+    log_selection = select_primary_netlist_log(all_files)
+    primary_log = log_selection.get("primary_log")
+    inspected_logs = [
+        str(item) for item in log_selection.get("inspected_logs", []) if str(item).strip()
+    ]
+    classifier_input = ""
+    if primary_log:
+        full_path = candidate / primary_log
+        if full_path.is_file():
+            classifier_input = read_log_text(full_path)
+
+    classifier = classify_genus_logs(
+        classifier_input,
+        resolved_top=top_module,
+        selected_top_has_generic_interface_ports=bool(generic_interface_examples),
+        generic_interface_examples=generic_interface_examples,
+    )
+    errors.extend(classifier["blocking_errors"])
+    warnings.extend(classifier["warning_lines"])
+    warnings.extend(
+        [
+            "Netlist run did not reach syn_generic."
+        ]
+        if not classifier["signals"]["reached_syn_generic"]
+        else []
+    )
+    suggested_fixes.extend(classifier["suggested_fixes"])
+    result["failure_stage_owner"] = classifier["failure_stage_owner"]
+    result["failure_class"] = classifier["failure_class"]
+    result["route_back_to_stage"] = classifier["route_back_to_stage"]
+    result["detected_patterns"] = classifier.get("detected_patterns", [])
+    result["applicable_recipe_ids"] = classifier.get("applicable_recipe_ids", [])
+    result["chosen_recipe_id"] = classifier.get("chosen_recipe_id")
+    context["log_classification"] = {
+        **classifier["signals"],
+        "primary_log": primary_log,
+        "inspected_logs": inspected_logs,
+        "fallback_used": bool(log_selection.get("fallback_used")),
+        "selection_reason": str(log_selection.get("reason", "")).strip(),
+    }
+
+errors = unique_list(errors)
+warnings = unique_list(warnings)
+suggested_fixes = unique_list(suggested_fixes)
+if prep_contract_errors:
+    result["failure_stage_owner"] = "prep"
+    result["failure_class"] = "prep_bundle_completeness_problem"
+    result["route_back_to_stage"] = "rtl_prep"
+result["errors"] = errors
+result["blocking_errors"] = errors
+result["warnings"] = warnings
+result["suggested_fixes"] = suggested_fixes
+result["pass"] = not errors
+result["summary"] = (
+    (
+        " ".join(
+            part
+            for part in [
+                classifier.get("summary", "") if "classifier" in locals() else "",
+                f"Local netlist review {'"'"'"'"'"'"'"'"'passed'"'"'"'"'"'"'"'"' if result['"'"'"'"'"'"'"'"'pass'"'"'"'"'"'"'"'"'] else '"'"'"'"'"'"'"'"'failed'"'"'"'"'"'"'"'"'} with {len(errors)} errors and {len(warnings)} warnings.",
+            ]
+            if part
+        ).strip()
+    )
+)
+print(json.dumps(result))
+'"'"''

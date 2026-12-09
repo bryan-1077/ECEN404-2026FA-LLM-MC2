@@ -1,0 +1,13 @@
+{
+  "backend_digest": "eef3f14c89503cad6102fe9def4418e6a7e1b985ade749b0fb1b2297d62e7fca",
+  "pipeline": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/server/validation/GDSII_Validation_Agent.py",
+  "gds_dir": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/server/backend/build_GDSII_sa745351_240MHz_ai_018ee06b_01",
+  "mapped_dir": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/server/backend/build_mapped_sa745351_240MHz_01",
+  "top_module": "ddr4_controller_top",
+  "gds_top": null,
+  "gds_file": null,
+  "netlist": null,
+  "libraries": [],
+  "report_dirs": [],
+  "invocation_id": "b3d1aacb779b4b1d8226b19124fc377c"
+}

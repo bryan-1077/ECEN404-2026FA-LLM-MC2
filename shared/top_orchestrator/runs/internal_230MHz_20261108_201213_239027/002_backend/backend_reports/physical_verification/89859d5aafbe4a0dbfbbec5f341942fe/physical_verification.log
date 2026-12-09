@@ -1,0 +1,4 @@
+Physical verification: build_GDSII_sa741296_230MHz_01: DRC=0, antenna=1.
+[2026-11-08 20:40:36 CST] build_GDSII_sa741296_230MHz_01: DRC=0, antenna=1.
+Physical verification: DRC=0; physical repair agent skipped. Process antenna violations remain.
+[2026-11-08 20:40:36 CST] DRC=0; physical repair agent skipped. Process antenna violations remain.

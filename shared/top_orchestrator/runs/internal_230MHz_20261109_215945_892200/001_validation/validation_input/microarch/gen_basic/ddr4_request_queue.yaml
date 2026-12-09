@@ -1,0 +1,10 @@
+design_name: ddr4_request_queue
+design_type: memory_controller
+controller_config:
+  protocol: DDR4
+  jedec_profile: DDR4-2400
+  page_policy: close_page
+  topology:
+    banks: 1
+  features:
+  - request_queue

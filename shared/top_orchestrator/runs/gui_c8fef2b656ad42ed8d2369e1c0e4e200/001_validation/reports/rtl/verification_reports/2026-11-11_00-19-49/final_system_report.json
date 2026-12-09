@@ -1,0 +1,595 @@
+{
+  "mode": "system",
+  "top_module": "ddr4_controller_top",
+  "status": "PASS_WITH_GAPS",
+  "agents": {
+    "agent1": "PASS",
+    "agent2": "PASS",
+    "agent3": "PASS_WITH_GAPS"
+  },
+  "functional_rtl": "PASS",
+  "protocol_timing_compliance": "PASS_WITH_GAPS",
+  "traffic": {
+    "presented": 7216,
+    "accepted": 7216,
+    "dispatched": 7212,
+    "completed": 7210,
+    "cancelled_by_reset": 6,
+    "outstanding": 0,
+    "lost": 0,
+    "duplicated": 0,
+    "data_mismatches": 0,
+    "responses_checked": 2767,
+    "accounting_proven": true
+  },
+  "simulation": {
+    "uvm_error": 0,
+    "uvm_fatal": 0,
+    "scoreboard_pass": 288151,
+    "scoreboard_fail": 0,
+    "compile_passed": true,
+    "compile_invoked": true,
+    "simulation_invoked": true,
+    "simulation_passed": true
+  },
+  "requirements": {
+    "passed": 14,
+    "failed": 0,
+    "not_tested": 0
+  },
+  "vectors": {
+    "generated": 30,
+    "executed": 29,
+    "passed": 29,
+    "passed_with_gaps": 0,
+    "failed": 0,
+    "not_tested": 0,
+    "not_applicable": 1
+  },
+  "agent2_system_report": "agent2/system_report.json",
+  "agent3_system_report": "agent3/system_report.json",
+  "coverage_limitations": [
+    {
+      "timing_rule": "tFAW",
+      "reason": "Exact legal boundary was not observed; no boundary coverage claimed."
+    }
+  ],
+  "scope_notes": [
+    {
+      "timing_rule": "tRAS",
+      "reason": "No physical ACT/column/PRE command pair is exposed; this checks the implemented bank timer only."
+    },
+    {
+      "timing_rule": "tRCD",
+      "reason": "No physical ACT/column/PRE command pair is exposed; this checks the implemented bank timer only."
+    },
+    {
+      "timing_rule": "tRP",
+      "reason": "No physical ACT/column/PRE command pair is exposed; this checks the implemented bank timer only."
+    }
+  ],
+  "not_applicable_requirements": [
+    {
+      "timing_rule": "tCCD_L",
+      "reason": "Physical command/fixed-latency mechanism is outside the verified behavioral host interface and selected specifications.",
+      "evidence": [
+        {
+          "version": 2,
+          "interface_scope": "behavioral_host_controller",
+          "evidence": "Agent 1 port inventory and reviewed memory/dispatch/response semantics",
+          "auxiliary_flow_control_ports": [
+            "cmd_ready"
+          ],
+          "controller_sha256": "b59526b85dbeb1962966b26dd5b02c40d761f94673edd7697bce98511e8775f0"
+        },
+        {
+          "reviewed_metadata": [
+            {
+              "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745845/validation_runs/run_2639740182564dc68ad1165ca6578581/input/microarch/gen_exp/ddr4_bank_activate_fsm.yaml",
+              "sha256": "c84322f2a5f2414556fa492e4baaca1d9de9b4cde32c591789267f96562edea3"
+            },
+            {
+              "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745845/validation_runs/run_2639740182564dc68ad1165ca6578581/input/microarch/gen_exp/ddr4_bank_bank_sequencer.yaml",
+              "sha256": "f2693a0286883f37d2344de5ffa49ba3b3b6d94aeaa5e07bcc8e937a1b19e53a"
+            },
+            {
+              "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745845/validation_runs/run_2639740182564dc68ad1165ca6578581/input/microarch/gen_exp/ddr4_bank_precharge_fsm.yaml",
+              "sha256": "28609f7c2c206504d47117f59f995467640d936577e9fc46f7817163837b3e44"
+            },
+            {
+              "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745845/validation_runs/run_2639740182564dc68ad1165ca6578581/input/microarch/gen_exp/ddr4_bank_tRAS_fsm.yaml",
+              "sha256": "b11d54185533eeaf85752ac0ee0727843b0859f27ebe726140ef9763966034bf"
+            },
+            {
+              "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745845/validation_runs/run_2639740182564dc68ad1165ca6578581/input/microarch/gen_exp/ddr4_refresh_refresh_controller.yaml",
+              "sha256": "8fed3ffdccf1ef20ee6ab3c462eb7dfb68dad9f2385373f014847a1ae9549842"
+            },
+            {
+              "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745845/validation_runs/run_2639740182564dc68ad1165ca6578581/input/microarch/gen_exp/ddr4_request_queue_request_queue.yaml",
+              "sha256": "19173849881b6f771cf4ac4358a50a12394903c58d40e959255bd24e9644fb27"
+            },
+            {
+              "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745845/validation_runs/run_2639740182564dc68ad1165ca6578581/input/microarch/gen_exp/ddr4_scheduler_scheduler.yaml",
+              "sha256": "08d6797b1118f5b6547c5715c823c0818e7aae107a8ac41764774f46bd81cc44"
+            },
+            {
+              "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745845/validation_runs/run_2639740182564dc68ad1165ca6578581/input/microarch/gen_exp/ddr4_tFAW_tFAW_tracker.yaml",
+              "sha256": "8061a58f9e8c8397a4dfba7ccd3f5c0a19606140ea71e51759c5d84dbb002ff7"
+            },
+            {
+              "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745845/validation_runs/run_2639740182564dc68ad1165ca6578581/input/microarch/ir/ddr4_bank_activate_fsm_ir.json",
+              "sha256": "64c9d09c01d856981aeb9470d76fb937d88090bf53292df812fc86aef0af95dd"
+            },
+            {
+              "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745845/validation_runs/run_2639740182564dc68ad1165ca6578581/input/microarch/ir/ddr4_bank_bank_sequencer_ir.json",
+              "sha256": "a8cd510cdc94ff025c0503a7c0051a1ed24e204cdbe28db2282976ec8924275e"
+            },
+            {
+              "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745845/validation_runs/run_2639740182564dc68ad1165ca6578581/input/microarch/ir/ddr4_bank_precharge_fsm_ir.json",
+              "sha256": "9f0df16f4d7752f1fc3809e258ce99483533301a63966f04039196fb5b32ebf7"
+            },
+            {
+              "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745845/validation_runs/run_2639740182564dc68ad1165ca6578581/input/microarch/ir/ddr4_bank_tRAS_fsm_ir.json",
+              "sha256": "0b87eeb74f5f9c50d1fec257ac1a6504f6c67ffb71a55be7671d44cc676b1b86"
+            },
+            {
+              "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745845/validation_runs/run_2639740182564dc68ad1165ca6578581/input/microarch/ir/ddr4_refresh_refresh_controller_ir.json",
+              "sha256": "6feed5b2f4410f7487469d74f9dbace28226d9860e1af8fe9bf6418b6a4938c0"
+            },
+            {
+              "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745845/validation_runs/run_2639740182564dc68ad1165ca6578581/input/microarch/ir/ddr4_request_queue_ir.json",
+              "sha256": "6bd74537679848a8282877055cb89d9c02ae6e6a5e475487110a42e920fa59ad"
+            },
+            {
+              "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745845/validation_runs/run_2639740182564dc68ad1165ca6578581/input/microarch/ir/ddr4_scheduler_scheduler_ir.json",
+              "sha256": "7f6ca1881456288dc2b24918826cda8802eeb0cec1847ee8aced4ff53c2d0467"
+            },
+            {
+              "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745845/validation_runs/run_2639740182564dc68ad1165ca6578581/input/microarch/ir/ddr4_tFAW_tFAW_tracker_ir.json",
+              "sha256": "e53b6e0cb346180df1a43ff4c8adabbb675f31001e531d17a8a1d278ef0211c9"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "timing_rule": "tCCD_S",
+      "reason": "Physical command/fixed-latency mechanism is outside the verified behavioral host interface and selected specifications.",
+      "evidence": [
+        {
+          "version": 2,
+          "interface_scope": "behavioral_host_controller",
+          "evidence": "Agent 1 port inventory and reviewed memory/dispatch/response semantics",
+          "auxiliary_flow_control_ports": [
+            "cmd_ready"
+          ],
+          "controller_sha256": "b59526b85dbeb1962966b26dd5b02c40d761f94673edd7697bce98511e8775f0"
+        },
+        {
+          "reviewed_metadata": [
+            {
+              "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745845/validation_runs/run_2639740182564dc68ad1165ca6578581/input/microarch/gen_exp/ddr4_bank_activate_fsm.yaml",
+              "sha256": "c84322f2a5f2414556fa492e4baaca1d9de9b4cde32c591789267f96562edea3"
+            },
+            {
+              "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745845/validation_runs/run_2639740182564dc68ad1165ca6578581/input/microarch/gen_exp/ddr4_bank_bank_sequencer.yaml",
+              "sha256": "f2693a0286883f37d2344de5ffa49ba3b3b6d94aeaa5e07bcc8e937a1b19e53a"
+            },
+            {
+              "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745845/validation_runs/run_2639740182564dc68ad1165ca6578581/input/microarch/gen_exp/ddr4_bank_precharge_fsm.yaml",
+              "sha256": "28609f7c2c206504d47117f59f995467640d936577e9fc46f7817163837b3e44"
+            },
+            {
+              "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745845/validation_runs/run_2639740182564dc68ad1165ca6578581/input/microarch/gen_exp/ddr4_bank_tRAS_fsm.yaml",
+              "sha256": "b11d54185533eeaf85752ac0ee0727843b0859f27ebe726140ef9763966034bf"
+            },
+            {
+              "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745845/validation_runs/run_2639740182564dc68ad1165ca6578581/input/microarch/gen_exp/ddr4_refresh_refresh_controller.yaml",
+              "sha256": "8fed3ffdccf1ef20ee6ab3c462eb7dfb68dad9f2385373f014847a1ae9549842"
+            },
+            {
+              "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745845/validation_runs/run_2639740182564dc68ad1165ca6578581/input/microarch/gen_exp/ddr4_request_queue_request_queue.yaml",
+              "sha256": "19173849881b6f771cf4ac4358a50a12394903c58d40e959255bd24e9644fb27"
+            },
+            {
+              "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745845/validation_runs/run_2639740182564dc68ad1165ca6578581/input/microarch/gen_exp/ddr4_scheduler_scheduler.yaml",
+              "sha256": "08d6797b1118f5b6547c5715c823c0818e7aae107a8ac41764774f46bd81cc44"
+            },
+            {
+              "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745845/validation_runs/run_2639740182564dc68ad1165ca6578581/input/microarch/gen_exp/ddr4_tFAW_tFAW_tracker.yaml",
+              "sha256": "8061a58f9e8c8397a4dfba7ccd3f5c0a19606140ea71e51759c5d84dbb002ff7"
+            },
+            {
+              "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745845/validation_runs/run_2639740182564dc68ad1165ca6578581/input/microarch/ir/ddr4_bank_activate_fsm_ir.json",
+              "sha256": "64c9d09c01d856981aeb9470d76fb937d88090bf53292df812fc86aef0af95dd"
+            },
+            {
+              "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745845/validation_runs/run_2639740182564dc68ad1165ca6578581/input/microarch/ir/ddr4_bank_bank_sequencer_ir.json",
+              "sha256": "a8cd510cdc94ff025c0503a7c0051a1ed24e204cdbe28db2282976ec8924275e"
+            },
+            {
+              "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745845/validation_runs/run_2639740182564dc68ad1165ca6578581/input/microarch/ir/ddr4_bank_precharge_fsm_ir.json",
+              "sha256": "9f0df16f4d7752f1fc3809e258ce99483533301a63966f04039196fb5b32ebf7"
+            },
+            {
+              "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745845/validation_runs/run_2639740182564dc68ad1165ca6578581/input/microarch/ir/ddr4_bank_tRAS_fsm_ir.json",
+              "sha256": "0b87eeb74f5f9c50d1fec257ac1a6504f6c67ffb71a55be7671d44cc676b1b86"
+            },
+            {
+              "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745845/validation_runs/run_2639740182564dc68ad1165ca6578581/input/microarch/ir/ddr4_refresh_refresh_controller_ir.json",
+              "sha256": "6feed5b2f4410f7487469d74f9dbace28226d9860e1af8fe9bf6418b6a4938c0"
+            },
+            {
+              "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745845/validation_runs/run_2639740182564dc68ad1165ca6578581/input/microarch/ir/ddr4_request_queue_ir.json",
+              "sha256": "6bd74537679848a8282877055cb89d9c02ae6e6a5e475487110a42e920fa59ad"
+            },
+            {
+              "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745845/validation_runs/run_2639740182564dc68ad1165ca6578581/input/microarch/ir/ddr4_scheduler_scheduler_ir.json",
+              "sha256": "7f6ca1881456288dc2b24918826cda8802eeb0cec1847ee8aced4ff53c2d0467"
+            },
+            {
+              "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745845/validation_runs/run_2639740182564dc68ad1165ca6578581/input/microarch/ir/ddr4_tFAW_tFAW_tracker_ir.json",
+              "sha256": "e53b6e0cb346180df1a43ff4c8adabbb675f31001e531d17a8a1d278ef0211c9"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "timing_rule": "tCL",
+      "reason": "Physical command/fixed-latency mechanism is outside the verified behavioral host interface and selected specifications.",
+      "evidence": [
+        {
+          "version": 2,
+          "interface_scope": "behavioral_host_controller",
+          "evidence": "Agent 1 port inventory and reviewed memory/dispatch/response semantics",
+          "auxiliary_flow_control_ports": [
+            "cmd_ready"
+          ],
+          "controller_sha256": "b59526b85dbeb1962966b26dd5b02c40d761f94673edd7697bce98511e8775f0"
+        },
+        {
+          "reviewed_metadata": [
+            {
+              "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745845/validation_runs/run_2639740182564dc68ad1165ca6578581/input/microarch/gen_exp/ddr4_bank_activate_fsm.yaml",
+              "sha256": "c84322f2a5f2414556fa492e4baaca1d9de9b4cde32c591789267f96562edea3"
+            },
+            {
+              "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745845/validation_runs/run_2639740182564dc68ad1165ca6578581/input/microarch/gen_exp/ddr4_bank_bank_sequencer.yaml",
+              "sha256": "f2693a0286883f37d2344de5ffa49ba3b3b6d94aeaa5e07bcc8e937a1b19e53a"
+            },
+            {
+              "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745845/validation_runs/run_2639740182564dc68ad1165ca6578581/input/microarch/gen_exp/ddr4_bank_precharge_fsm.yaml",
+              "sha256": "28609f7c2c206504d47117f59f995467640d936577e9fc46f7817163837b3e44"
+            },
+            {
+              "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745845/validation_runs/run_2639740182564dc68ad1165ca6578581/input/microarch/gen_exp/ddr4_bank_tRAS_fsm.yaml",
+              "sha256": "b11d54185533eeaf85752ac0ee0727843b0859f27ebe726140ef9763966034bf"
+            },
+            {
+              "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745845/validation_runs/run_2639740182564dc68ad1165ca6578581/input/microarch/gen_exp/ddr4_refresh_refresh_controller.yaml",
+              "sha256": "8fed3ffdccf1ef20ee6ab3c462eb7dfb68dad9f2385373f014847a1ae9549842"
+            },
+            {
+              "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745845/validation_runs/run_2639740182564dc68ad1165ca6578581/input/microarch/gen_exp/ddr4_request_queue_request_queue.yaml",
+              "sha256": "19173849881b6f771cf4ac4358a50a12394903c58d40e959255bd24e9644fb27"
+            },
+            {
+              "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745845/validation_runs/run_2639740182564dc68ad1165ca6578581/input/microarch/gen_exp/ddr4_scheduler_scheduler.yaml",
+              "sha256": "08d6797b1118f5b6547c5715c823c0818e7aae107a8ac41764774f46bd81cc44"
+            },
+            {
+              "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745845/validation_runs/run_2639740182564dc68ad1165ca6578581/input/microarch/gen_exp/ddr4_tFAW_tFAW_tracker.yaml",
+              "sha256": "8061a58f9e8c8397a4dfba7ccd3f5c0a19606140ea71e51759c5d84dbb002ff7"
+            },
+            {
+              "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745845/validation_runs/run_2639740182564dc68ad1165ca6578581/input/microarch/ir/ddr4_bank_activate_fsm_ir.json",
+              "sha256": "64c9d09c01d856981aeb9470d76fb937d88090bf53292df812fc86aef0af95dd"
+            },
+            {
+              "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745845/validation_runs/run_2639740182564dc68ad1165ca6578581/input/microarch/ir/ddr4_bank_bank_sequencer_ir.json",
+              "sha256": "a8cd510cdc94ff025c0503a7c0051a1ed24e204cdbe28db2282976ec8924275e"
+            },
+            {
+              "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745845/validation_runs/run_2639740182564dc68ad1165ca6578581/input/microarch/ir/ddr4_bank_precharge_fsm_ir.json",
+              "sha256": "9f0df16f4d7752f1fc3809e258ce99483533301a63966f04039196fb5b32ebf7"
+            },
+            {
+              "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745845/validation_runs/run_2639740182564dc68ad1165ca6578581/input/microarch/ir/ddr4_bank_tRAS_fsm_ir.json",
+              "sha256": "0b87eeb74f5f9c50d1fec257ac1a6504f6c67ffb71a55be7671d44cc676b1b86"
+            },
+            {
+              "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745845/validation_runs/run_2639740182564dc68ad1165ca6578581/input/microarch/ir/ddr4_refresh_refresh_controller_ir.json",
+              "sha256": "6feed5b2f4410f7487469d74f9dbace28226d9860e1af8fe9bf6418b6a4938c0"
+            },
+            {
+              "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745845/validation_runs/run_2639740182564dc68ad1165ca6578581/input/microarch/ir/ddr4_request_queue_ir.json",
+              "sha256": "6bd74537679848a8282877055cb89d9c02ae6e6a5e475487110a42e920fa59ad"
+            },
+            {
+              "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745845/validation_runs/run_2639740182564dc68ad1165ca6578581/input/microarch/ir/ddr4_scheduler_scheduler_ir.json",
+              "sha256": "7f6ca1881456288dc2b24918826cda8802eeb0cec1847ee8aced4ff53c2d0467"
+            },
+            {
+              "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745845/validation_runs/run_2639740182564dc68ad1165ca6578581/input/microarch/ir/ddr4_tFAW_tFAW_tracker_ir.json",
+              "sha256": "e53b6e0cb346180df1a43ff4c8adabbb675f31001e531d17a8a1d278ef0211c9"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "timing_rule": "tRC",
+      "reason": "Physical command/fixed-latency mechanism is outside the verified behavioral host interface and selected specifications.",
+      "evidence": [
+        {
+          "version": 2,
+          "interface_scope": "behavioral_host_controller",
+          "evidence": "Agent 1 port inventory and reviewed memory/dispatch/response semantics",
+          "auxiliary_flow_control_ports": [
+            "cmd_ready"
+          ],
+          "controller_sha256": "b59526b85dbeb1962966b26dd5b02c40d761f94673edd7697bce98511e8775f0"
+        },
+        {
+          "reviewed_metadata": [
+            {
+              "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745845/validation_runs/run_2639740182564dc68ad1165ca6578581/input/microarch/gen_exp/ddr4_bank_activate_fsm.yaml",
+              "sha256": "c84322f2a5f2414556fa492e4baaca1d9de9b4cde32c591789267f96562edea3"
+            },
+            {
+              "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745845/validation_runs/run_2639740182564dc68ad1165ca6578581/input/microarch/gen_exp/ddr4_bank_bank_sequencer.yaml",
+              "sha256": "f2693a0286883f37d2344de5ffa49ba3b3b6d94aeaa5e07bcc8e937a1b19e53a"
+            },
+            {
+              "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745845/validation_runs/run_2639740182564dc68ad1165ca6578581/input/microarch/gen_exp/ddr4_bank_precharge_fsm.yaml",
+              "sha256": "28609f7c2c206504d47117f59f995467640d936577e9fc46f7817163837b3e44"
+            },
+            {
+              "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745845/validation_runs/run_2639740182564dc68ad1165ca6578581/input/microarch/gen_exp/ddr4_bank_tRAS_fsm.yaml",
+              "sha256": "b11d54185533eeaf85752ac0ee0727843b0859f27ebe726140ef9763966034bf"
+            },
+            {
+              "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745845/validation_runs/run_2639740182564dc68ad1165ca6578581/input/microarch/gen_exp/ddr4_refresh_refresh_controller.yaml",
+              "sha256": "8fed3ffdccf1ef20ee6ab3c462eb7dfb68dad9f2385373f014847a1ae9549842"
+            },
+            {
+              "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745845/validation_runs/run_2639740182564dc68ad1165ca6578581/input/microarch/gen_exp/ddr4_request_queue_request_queue.yaml",
+              "sha256": "19173849881b6f771cf4ac4358a50a12394903c58d40e959255bd24e9644fb27"
+            },
+            {
+              "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745845/validation_runs/run_2639740182564dc68ad1165ca6578581/input/microarch/gen_exp/ddr4_scheduler_scheduler.yaml",
+              "sha256": "08d6797b1118f5b6547c5715c823c0818e7aae107a8ac41764774f46bd81cc44"
+            },
+            {
+              "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745845/validation_runs/run_2639740182564dc68ad1165ca6578581/input/microarch/gen_exp/ddr4_tFAW_tFAW_tracker.yaml",
+              "sha256": "8061a58f9e8c8397a4dfba7ccd3f5c0a19606140ea71e51759c5d84dbb002ff7"
+            },
+            {
+              "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745845/validation_runs/run_2639740182564dc68ad1165ca6578581/input/microarch/ir/ddr4_bank_activate_fsm_ir.json",
+              "sha256": "64c9d09c01d856981aeb9470d76fb937d88090bf53292df812fc86aef0af95dd"
+            },
+            {
+              "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745845/validation_runs/run_2639740182564dc68ad1165ca6578581/input/microarch/ir/ddr4_bank_bank_sequencer_ir.json",
+              "sha256": "a8cd510cdc94ff025c0503a7c0051a1ed24e204cdbe28db2282976ec8924275e"
+            },
+            {
+              "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745845/validation_runs/run_2639740182564dc68ad1165ca6578581/input/microarch/ir/ddr4_bank_precharge_fsm_ir.json",
+              "sha256": "9f0df16f4d7752f1fc3809e258ce99483533301a63966f04039196fb5b32ebf7"
+            },
+            {
+              "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745845/validation_runs/run_2639740182564dc68ad1165ca6578581/input/microarch/ir/ddr4_bank_tRAS_fsm_ir.json",
+              "sha256": "0b87eeb74f5f9c50d1fec257ac1a6504f6c67ffb71a55be7671d44cc676b1b86"
+            },
+            {
+              "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745845/validation_runs/run_2639740182564dc68ad1165ca6578581/input/microarch/ir/ddr4_refresh_refresh_controller_ir.json",
+              "sha256": "6feed5b2f4410f7487469d74f9dbace28226d9860e1af8fe9bf6418b6a4938c0"
+            },
+            {
+              "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745845/validation_runs/run_2639740182564dc68ad1165ca6578581/input/microarch/ir/ddr4_request_queue_ir.json",
+              "sha256": "6bd74537679848a8282877055cb89d9c02ae6e6a5e475487110a42e920fa59ad"
+            },
+            {
+              "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745845/validation_runs/run_2639740182564dc68ad1165ca6578581/input/microarch/ir/ddr4_scheduler_scheduler_ir.json",
+              "sha256": "7f6ca1881456288dc2b24918826cda8802eeb0cec1847ee8aced4ff53c2d0467"
+            },
+            {
+              "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745845/validation_runs/run_2639740182564dc68ad1165ca6578581/input/microarch/ir/ddr4_tFAW_tFAW_tracker_ir.json",
+              "sha256": "e53b6e0cb346180df1a43ff4c8adabbb675f31001e531d17a8a1d278ef0211c9"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "timing_rule": "tRFC1",
+      "reason": "Physical command/fixed-latency mechanism is outside the verified behavioral host interface and selected specifications.",
+      "evidence": [
+        {
+          "version": 2,
+          "interface_scope": "behavioral_host_controller",
+          "evidence": "Agent 1 port inventory and reviewed memory/dispatch/response semantics",
+          "auxiliary_flow_control_ports": [
+            "cmd_ready"
+          ],
+          "controller_sha256": "b59526b85dbeb1962966b26dd5b02c40d761f94673edd7697bce98511e8775f0"
+        },
+        {
+          "reviewed_metadata": [
+            {
+              "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745845/validation_runs/run_2639740182564dc68ad1165ca6578581/input/microarch/gen_exp/ddr4_bank_activate_fsm.yaml",
+              "sha256": "c84322f2a5f2414556fa492e4baaca1d9de9b4cde32c591789267f96562edea3"
+            },
+            {
+              "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745845/validation_runs/run_2639740182564dc68ad1165ca6578581/input/microarch/gen_exp/ddr4_bank_bank_sequencer.yaml",
+              "sha256": "f2693a0286883f37d2344de5ffa49ba3b3b6d94aeaa5e07bcc8e937a1b19e53a"
+            },
+            {
+              "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745845/validation_runs/run_2639740182564dc68ad1165ca6578581/input/microarch/gen_exp/ddr4_bank_precharge_fsm.yaml",
+              "sha256": "28609f7c2c206504d47117f59f995467640d936577e9fc46f7817163837b3e44"
+            },
+            {
+              "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745845/validation_runs/run_2639740182564dc68ad1165ca6578581/input/microarch/gen_exp/ddr4_bank_tRAS_fsm.yaml",
+              "sha256": "b11d54185533eeaf85752ac0ee0727843b0859f27ebe726140ef9763966034bf"
+            },
+            {
+              "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745845/validation_runs/run_2639740182564dc68ad1165ca6578581/input/microarch/gen_exp/ddr4_refresh_refresh_controller.yaml",
+              "sha256": "8fed3ffdccf1ef20ee6ab3c462eb7dfb68dad9f2385373f014847a1ae9549842"
+            },
+            {
+              "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745845/validation_runs/run_2639740182564dc68ad1165ca6578581/input/microarch/gen_exp/ddr4_request_queue_request_queue.yaml",
+              "sha256": "19173849881b6f771cf4ac4358a50a12394903c58d40e959255bd24e9644fb27"
+            },
+            {
+              "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745845/validation_runs/run_2639740182564dc68ad1165ca6578581/input/microarch/gen_exp/ddr4_scheduler_scheduler.yaml",
+              "sha256": "08d6797b1118f5b6547c5715c823c0818e7aae107a8ac41764774f46bd81cc44"
+            },
+            {
+              "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745845/validation_runs/run_2639740182564dc68ad1165ca6578581/input/microarch/gen_exp/ddr4_tFAW_tFAW_tracker.yaml",
+              "sha256": "8061a58f9e8c8397a4dfba7ccd3f5c0a19606140ea71e51759c5d84dbb002ff7"
+            },
+            {
+              "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745845/validation_runs/run_2639740182564dc68ad1165ca6578581/input/microarch/ir/ddr4_bank_activate_fsm_ir.json",
+              "sha256": "64c9d09c01d856981aeb9470d76fb937d88090bf53292df812fc86aef0af95dd"
+            },
+            {
+              "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745845/validation_runs/run_2639740182564dc68ad1165ca6578581/input/microarch/ir/ddr4_bank_bank_sequencer_ir.json",
+              "sha256": "a8cd510cdc94ff025c0503a7c0051a1ed24e204cdbe28db2282976ec8924275e"
+            },
+            {
+              "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745845/validation_runs/run_2639740182564dc68ad1165ca6578581/input/microarch/ir/ddr4_bank_precharge_fsm_ir.json",
+              "sha256": "9f0df16f4d7752f1fc3809e258ce99483533301a63966f04039196fb5b32ebf7"
+            },
+            {
+              "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745845/validation_runs/run_2639740182564dc68ad1165ca6578581/input/microarch/ir/ddr4_bank_tRAS_fsm_ir.json",
+              "sha256": "0b87eeb74f5f9c50d1fec257ac1a6504f6c67ffb71a55be7671d44cc676b1b86"
+            },
+            {
+              "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745845/validation_runs/run_2639740182564dc68ad1165ca6578581/input/microarch/ir/ddr4_refresh_refresh_controller_ir.json",
+              "sha256": "6feed5b2f4410f7487469d74f9dbace28226d9860e1af8fe9bf6418b6a4938c0"
+            },
+            {
+              "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745845/validation_runs/run_2639740182564dc68ad1165ca6578581/input/microarch/ir/ddr4_request_queue_ir.json",
+              "sha256": "6bd74537679848a8282877055cb89d9c02ae6e6a5e475487110a42e920fa59ad"
+            },
+            {
+              "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745845/validation_runs/run_2639740182564dc68ad1165ca6578581/input/microarch/ir/ddr4_scheduler_scheduler_ir.json",
+              "sha256": "7f6ca1881456288dc2b24918826cda8802eeb0cec1847ee8aced4ff53c2d0467"
+            },
+            {
+              "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745845/validation_runs/run_2639740182564dc68ad1165ca6578581/input/microarch/ir/ddr4_tFAW_tFAW_tracker_ir.json",
+              "sha256": "e53b6e0cb346180df1a43ff4c8adabbb675f31001e531d17a8a1d278ef0211c9"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "timing_rule": "tRRD",
+      "reason": "Disabled by authenticated normalized controller configuration.",
+      "evidence": [
+        {
+          "configuration_field": "trrd_enabled",
+          "value": false
+        }
+      ]
+    },
+    {
+      "timing_rule": "tWR",
+      "reason": "Physical command/fixed-latency mechanism is outside the verified behavioral host interface and selected specifications.",
+      "evidence": [
+        {
+          "version": 2,
+          "interface_scope": "behavioral_host_controller",
+          "evidence": "Agent 1 port inventory and reviewed memory/dispatch/response semantics",
+          "auxiliary_flow_control_ports": [
+            "cmd_ready"
+          ],
+          "controller_sha256": "b59526b85dbeb1962966b26dd5b02c40d761f94673edd7697bce98511e8775f0"
+        },
+        {
+          "reviewed_metadata": [
+            {
+              "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745845/validation_runs/run_2639740182564dc68ad1165ca6578581/input/microarch/gen_exp/ddr4_bank_activate_fsm.yaml",
+              "sha256": "c84322f2a5f2414556fa492e4baaca1d9de9b4cde32c591789267f96562edea3"
+            },
+            {
+              "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745845/validation_runs/run_2639740182564dc68ad1165ca6578581/input/microarch/gen_exp/ddr4_bank_bank_sequencer.yaml",
+              "sha256": "f2693a0286883f37d2344de5ffa49ba3b3b6d94aeaa5e07bcc8e937a1b19e53a"
+            },
+            {
+              "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745845/validation_runs/run_2639740182564dc68ad1165ca6578581/input/microarch/gen_exp/ddr4_bank_precharge_fsm.yaml",
+              "sha256": "28609f7c2c206504d47117f59f995467640d936577e9fc46f7817163837b3e44"
+            },
+            {
+              "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745845/validation_runs/run_2639740182564dc68ad1165ca6578581/input/microarch/gen_exp/ddr4_bank_tRAS_fsm.yaml",
+              "sha256": "b11d54185533eeaf85752ac0ee0727843b0859f27ebe726140ef9763966034bf"
+            },
+            {
+              "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745845/validation_runs/run_2639740182564dc68ad1165ca6578581/input/microarch/gen_exp/ddr4_refresh_refresh_controller.yaml",
+              "sha256": "8fed3ffdccf1ef20ee6ab3c462eb7dfb68dad9f2385373f014847a1ae9549842"
+            },
+            {
+              "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745845/validation_runs/run_2639740182564dc68ad1165ca6578581/input/microarch/gen_exp/ddr4_request_queue_request_queue.yaml",
+              "sha256": "19173849881b6f771cf4ac4358a50a12394903c58d40e959255bd24e9644fb27"
+            },
+            {
+              "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745845/validation_runs/run_2639740182564dc68ad1165ca6578581/input/microarch/gen_exp/ddr4_scheduler_scheduler.yaml",
+              "sha256": "08d6797b1118f5b6547c5715c823c0818e7aae107a8ac41764774f46bd81cc44"
+            },
+            {
+              "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745845/validation_runs/run_2639740182564dc68ad1165ca6578581/input/microarch/gen_exp/ddr4_tFAW_tFAW_tracker.yaml",
+              "sha256": "8061a58f9e8c8397a4dfba7ccd3f5c0a19606140ea71e51759c5d84dbb002ff7"
+            },
+            {
+              "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745845/validation_runs/run_2639740182564dc68ad1165ca6578581/input/microarch/ir/ddr4_bank_activate_fsm_ir.json",
+              "sha256": "64c9d09c01d856981aeb9470d76fb937d88090bf53292df812fc86aef0af95dd"
+            },
+            {
+              "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745845/validation_runs/run_2639740182564dc68ad1165ca6578581/input/microarch/ir/ddr4_bank_bank_sequencer_ir.json",
+              "sha256": "a8cd510cdc94ff025c0503a7c0051a1ed24e204cdbe28db2282976ec8924275e"
+            },
+            {
+              "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745845/validation_runs/run_2639740182564dc68ad1165ca6578581/input/microarch/ir/ddr4_bank_precharge_fsm_ir.json",
+              "sha256": "9f0df16f4d7752f1fc3809e258ce99483533301a63966f04039196fb5b32ebf7"
+            },
+            {
+              "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745845/validation_runs/run_2639740182564dc68ad1165ca6578581/input/microarch/ir/ddr4_bank_tRAS_fsm_ir.json",
+              "sha256": "0b87eeb74f5f9c50d1fec257ac1a6504f6c67ffb71a55be7671d44cc676b1b86"
+            },
+            {
+              "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745845/validation_runs/run_2639740182564dc68ad1165ca6578581/input/microarch/ir/ddr4_refresh_refresh_controller_ir.json",
+              "sha256": "6feed5b2f4410f7487469d74f9dbace28226d9860e1af8fe9bf6418b6a4938c0"
+            },
+            {
+              "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745845/validation_runs/run_2639740182564dc68ad1165ca6578581/input/microarch/ir/ddr4_request_queue_ir.json",
+              "sha256": "6bd74537679848a8282877055cb89d9c02ae6e6a5e475487110a42e920fa59ad"
+            },
+            {
+              "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745845/validation_runs/run_2639740182564dc68ad1165ca6578581/input/microarch/ir/ddr4_scheduler_scheduler_ir.json",
+              "sha256": "7f6ca1881456288dc2b24918826cda8802eeb0cec1847ee8aced4ff53c2d0467"
+            },
+            {
+              "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745845/validation_runs/run_2639740182564dc68ad1165ca6578581/input/microarch/ir/ddr4_tFAW_tFAW_tracker_ir.json",
+              "sha256": "e53b6e0cb346180df1a43ff4c8adabbb675f31001e531d17a8a1d278ef0211c9"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "physical_STA_verified": false,
+  "backend_executed": false,
+  "ready_for_backend": true,
+  "verification_readiness": "READY_FOR_BACKEND",
+  "failure": {
+    "classification": null,
+    "disposition": null,
+    "frontend_feedback": null
+  },
+  "agent_reports": {
+    "agent1": "agent1/report.json",
+    "agent2": "agent2/report.json",
+    "agent3": "agent3/report.json"
+  }
+}

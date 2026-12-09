@@ -1,0 +1,268 @@
+Chronologic VCS simulator copyright 1991-2024
+Contains Synopsys proprietary information.
+Compiler version W-2024.09-SP2-4_Full64; Runtime version W-2024.09-SP2-4_Full64;  Nov  9 23:41 2026
+----------------------------------------------------------------
+UVM-1.1d.Synopsys
+(C) 2007-2013 Mentor Graphics Corporation
+(C) 2007-2013 Cadence Design Systems, Inc.
+(C) 2006-2013 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+  See http://www.eda.org/svdb/view.php?id=3313 for more details.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_MUST_HAVE_CONSTRUCTOR undefined.
+  See http://www.eda.org/svdb/view.php?id=3770 for more details.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+UVM_INFO @ 0: reporter [RNTST] Running test agent3_system_test...
+AGENT3_RUNTIME_START|file=/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/743250/validation_runs/run_8cd1637910ff4bab8f905556fb1254c2/input/rtl/verification_reports/2026-11-09_23-39-10/agent3/work/QUEUE-001/vectors.txt
+AGENT3_BEGIN|vector=QUEUE-001
+
+Warning-[TFX-DUMPVARCA] DumpVar called previously
+  As $dumpvars was called in previous time step, ignoring this call.$dumpfile 
+  at time #1
+  Please refer to section 18.1.2 in the IEEE Verilog Standard 1364-2001 for 
+  details on $dumpvars.
+
+AGENT2_SYSTEM_EVENT|event=reset|cycle=1|scenario=startup_reset
+AGENT3_TIMING_EVENT|event=reset|cycle=1|vector=startup_reset
+AGENT2_REQ_EVIDENCE|SYS-REQ-001|QUEUE-001|cycle=2|expected=reset idle, no response/acceptance, empty queue|observed=rsp=0 ready=0 pending=0 empty=1
+AGENT2_REQ_EVIDENCE|SYS-REQ-001|QUEUE-001|cycle=3|expected=reset idle, no response/acceptance, empty queue|observed=rsp=0 ready=0 pending=0 empty=1
+AGENT2_REQ_EVIDENCE|SYS-REQ-001|QUEUE-001|cycle=4|expected=reset idle, no response/acceptance, empty queue|observed=rsp=0 ready=0 pending=0 empty=1
+AGENT2_REQ_EVIDENCE|SYS-REQ-001|QUEUE-001|cycle=5|expected=reset idle, no response/acceptance, empty queue|observed=rsp=0 ready=0 pending=0 empty=1
+AGENT3_ISSUE|vector=QUEUE-001|step=2|cycle=8|bank=0|address=0|write=1|data=00403404
+AGENT2_REQ_EVIDENCE|SYS-REQ-004|QUEUE-001|cycle=9|expected=service pending=0 queue empty=1 full=0|observed=pending=0 empty=1 full=0
+AGENT2_SYSTEM_EVENT|event=presented|cycle=9|scenario=QUEUE-001|id=1|bank=0|address=0|write=1|data=00403404|ready=1|valid=1
+AGENT2_REQ_EVIDENCE|SYS-REQ-002|QUEUE-001|cycle=9|expected=ready/valid handshake with valid bank|observed=valid=1 ready=1 bank=0
+AGENT2_SYSTEM_EVENT|event=accepted|cycle=9|scenario=QUEUE-001|id=1|bank=0|address=0|write=1|data=00403404|ready=1|valid=1
+AGENT2_REQ_EVIDENCE|SYS-REQ-004|QUEUE-001|cycle=9|expected=free or simultaneously dequeued queue slot|observed=slot=0
+AGENT2_REQ_EVIDENCE|SYS-REQ-004|QUEUE-001|cycle=9|expected=accepted=1|observed=completed=0 cancelled=0 outstanding=1
+AGENT3_SAMPLE|vector=QUEUE-001|cycle=9|valid=1|ready=1|dispatch=0|completion=0|response=0|write=1|row_hit=0|row_miss=0|row_closed=1|full=0|refresh=0|outstanding=1|service_pending=0
+AGENT3_ISSUE|vector=QUEUE-001|step=3|cycle=9|bank=0|address=5|write=1|data=00403505
+AGENT2_REQ_EVIDENCE|SYS-REQ-004|QUEUE-001|cycle=10|expected=service pending=0 queue empty=0 full=0|observed=pending=0 empty=0 full=0
+AGENT2_REQ_EVIDENCE|SYS-REQ-004|QUEUE-001|cycle=10|expected=dispatch from an accepted queue slot with idle service|observed=slot=0 present=1 active=0
+AGENT2_REQ_EVIDENCE|SYS-REQ-005|QUEUE-001|cycle=10|expected=unique accepted dispatch|observed=slot=0
+AGENT2_REQ_EVIDENCE|SYS-REQ-007|QUEUE-001|cycle=10|expected=id=1 bank=0 address=0 write=1 data=00403404|observed=bank=0 address=0 write=1 data=00403404
+AGENT2_SYSTEM_EVENT|event=dispatched|cycle=10|scenario=QUEUE-001|id=1|bank=0|address=0|write=1|data=00403404|ready=1|valid=1
+AGENT2_REQ_EVIDENCE|SYS-REQ-007|QUEUE-001|cycle=10|expected=bank command routing=1|observed=actual=1
+AGENT2_REQ_EVIDENCE|SYS-REQ-011|QUEUE-001|cycle=10|expected=closed-row access|observed=closed=1
+AGENT2_SYSTEM_EVENT|event=presented|cycle=10|scenario=QUEUE-001|id=2|bank=0|address=5|write=1|data=00403505|ready=1|valid=1
+AGENT2_REQ_EVIDENCE|SYS-REQ-002|QUEUE-001|cycle=10|expected=ready/valid handshake with valid bank|observed=valid=1 ready=1 bank=0
+AGENT2_SYSTEM_EVENT|event=accepted|cycle=10|scenario=QUEUE-001|id=2|bank=0|address=5|write=1|data=00403505|ready=1|valid=1
+AGENT2_REQ_EVIDENCE|SYS-REQ-004|QUEUE-001|cycle=10|expected=free or simultaneously dequeued queue slot|observed=slot=1
+AGENT2_REQ_EVIDENCE|SYS-REQ-004|QUEUE-001|cycle=10|expected=accepted=2|observed=completed=0 cancelled=0 outstanding=2
+AGENT3_TIMING_EVENT|event=act|bank=0|cycle=10|vector=QUEUE-001
+AGENT3_SAMPLE|vector=QUEUE-001|cycle=10|valid=1|ready=1|dispatch=1|completion=0|response=0|write=1|row_hit=0|row_miss=0|row_closed=1|full=0|refresh=0|outstanding=2|service_pending=0
+AGENT3_ISSUE|vector=QUEUE-001|step=4|cycle=10|bank=0|address=a|write=1|data=00403606
+AGENT2_REQ_EVIDENCE|SYS-REQ-004|QUEUE-001|cycle=11|expected=service pending=1 queue empty=0 full=0|observed=pending=1 empty=0 full=0
+AGENT2_SYSTEM_EVENT|event=presented|cycle=11|scenario=QUEUE-001|id=3|bank=0|address=10|write=1|data=00403606|ready=1|valid=1
+AGENT2_REQ_EVIDENCE|SYS-REQ-002|QUEUE-001|cycle=11|expected=ready/valid handshake with valid bank|observed=valid=1 ready=1 bank=0
+AGENT2_SYSTEM_EVENT|event=accepted|cycle=11|scenario=QUEUE-001|id=3|bank=0|address=10|write=1|data=00403606|ready=1|valid=1
+AGENT2_REQ_EVIDENCE|SYS-REQ-004|QUEUE-001|cycle=11|expected=free or simultaneously dequeued queue slot|observed=slot=0
+AGENT2_REQ_EVIDENCE|SYS-REQ-004|QUEUE-001|cycle=11|expected=accepted=3|observed=completed=0 cancelled=0 outstanding=3
+AGENT3_SAMPLE|vector=QUEUE-001|cycle=11|valid=1|ready=1|dispatch=0|completion=0|response=0|write=1|row_hit=0|row_miss=0|row_closed=1|full=0|refresh=0|outstanding=3|service_pending=1
+AGENT3_TIMING_EVENT|event=start|rule=tRCD|channel=1|bank=0|cycle=11|vector=QUEUE-001
+AGENT2_REQ_EVIDENCE|SYS-REQ-004|QUEUE-001|cycle=12|expected=service pending=1 queue empty=0 full=0|observed=pending=1 empty=0 full=0
+AGENT2_REQ_EVIDENCE|SYS-REQ-004|QUEUE-001|cycle=12|expected=accepted=3|observed=completed=0 cancelled=0 outstanding=3
+AGENT2_REQ_EVIDENCE|SYS-REQ-004|QUEUE-001|cycle=13|expected=service pending=1 queue empty=0 full=0|observed=pending=1 empty=0 full=0
+AGENT2_REQ_EVIDENCE|SYS-REQ-005|QUEUE-001|cycle=13|expected=one independently dispatched active service|observed=active=1
+AGENT2_REQ_EVIDENCE|SYS-REQ-007|QUEUE-001|cycle=13|expected=id=1 bank=0 address=0 write=1 data=00403404|observed=bank=0 address=0 write=1 data=00403404
+AGENT2_SYSTEM_EVENT|event=completed|cycle=13|scenario=QUEUE-001|id=1|bank=0|address=0|write=1|data=00403404|ready=1|valid=1
+AGENT2_REQ_EVIDENCE|SYS-REQ-004|QUEUE-001|cycle=13|expected=accepted=3|observed=completed=1 cancelled=0 outstanding=2
+AGENT3_SAMPLE|vector=QUEUE-001|cycle=13|valid=0|ready=1|dispatch=0|completion=1|response=0|write=1|row_hit=0|row_miss=0|row_closed=1|full=0|refresh=0|outstanding=2|service_pending=1
+AGENT2_REQ_EVIDENCE|SYS-REQ-004|QUEUE-001|cycle=14|expected=service pending=0 queue empty=0 full=0|observed=pending=0 empty=0 full=0
+AGENT2_REQ_EVIDENCE|SYS-REQ-011|QUEUE-001|cycle=14|expected=bank=0 open=0 row=0|observed=open=0 row=0
+AGENT2_REQ_EVIDENCE|SYS-REQ-004|QUEUE-001|cycle=14|expected=dispatch from an accepted queue slot with idle service|observed=slot=1 present=1 active=0
+AGENT2_REQ_EVIDENCE|SYS-REQ-005|QUEUE-001|cycle=14|expected=unique accepted dispatch|observed=slot=1
+AGENT2_REQ_EVIDENCE|SYS-REQ-007|QUEUE-001|cycle=14|expected=id=2 bank=0 address=5 write=1 data=00403505|observed=bank=0 address=5 write=1 data=00403505
+AGENT2_SYSTEM_EVENT|event=dispatched|cycle=14|scenario=QUEUE-001|id=2|bank=0|address=5|write=1|data=00403505|ready=1|valid=1
+AGENT2_REQ_EVIDENCE|SYS-REQ-007|QUEUE-001|cycle=14|expected=bank command routing=1|observed=actual=1
+AGENT2_REQ_EVIDENCE|SYS-REQ-011|QUEUE-001|cycle=14|expected=closed-row access|observed=closed=1
+AGENT2_REQ_EVIDENCE|SYS-REQ-004|QUEUE-001|cycle=14|expected=accepted=3|observed=completed=1 cancelled=0 outstanding=2
+AGENT3_TIMING_EVENT|event=act|bank=0|cycle=14|vector=QUEUE-001
+AGENT3_SAMPLE|vector=QUEUE-001|cycle=14|valid=0|ready=1|dispatch=1|completion=0|response=0|write=1|row_hit=0|row_miss=0|row_closed=1|full=0|refresh=0|outstanding=2|service_pending=0
+AGENT2_REQ_EVIDENCE|SYS-REQ-004|QUEUE-001|cycle=15|expected=service pending=1 queue empty=0 full=0|observed=pending=1 empty=0 full=0
+AGENT2_REQ_EVIDENCE|SYS-REQ-004|QUEUE-001|cycle=15|expected=accepted=3|observed=completed=1 cancelled=0 outstanding=2
+AGENT2_REQ_EVIDENCE|SYS-REQ-004|QUEUE-001|cycle=16|expected=service pending=1 queue empty=0 full=0|observed=pending=1 empty=0 full=0
+AGENT2_REQ_EVIDENCE|SYS-REQ-004|QUEUE-001|cycle=16|expected=accepted=3|observed=completed=1 cancelled=0 outstanding=2
+AGENT2_REQ_EVIDENCE|SYS-REQ-004|QUEUE-001|cycle=17|expected=service pending=1 queue empty=0 full=0|observed=pending=1 empty=0 full=0
+AGENT2_REQ_EVIDENCE|SYS-REQ-005|QUEUE-001|cycle=17|expected=one independently dispatched active service|observed=active=1
+AGENT2_REQ_EVIDENCE|SYS-REQ-007|QUEUE-001|cycle=17|expected=id=2 bank=0 address=5 write=1 data=00403505|observed=bank=0 address=5 write=1 data=00403505
+AGENT2_SYSTEM_EVENT|event=completed|cycle=17|scenario=QUEUE-001|id=2|bank=0|address=5|write=1|data=00403505|ready=1|valid=1
+AGENT2_REQ_EVIDENCE|SYS-REQ-004|QUEUE-001|cycle=17|expected=accepted=3|observed=completed=2 cancelled=0 outstanding=1
+AGENT3_SAMPLE|vector=QUEUE-001|cycle=17|valid=0|ready=1|dispatch=0|completion=1|response=0|write=1|row_hit=0|row_miss=0|row_closed=1|full=0|refresh=0|outstanding=1|service_pending=1
+AGENT2_REQ_EVIDENCE|SYS-REQ-004|QUEUE-001|cycle=18|expected=service pending=0 queue empty=0 full=0|observed=pending=0 empty=0 full=0
+AGENT2_REQ_EVIDENCE|SYS-REQ-011|QUEUE-001|cycle=18|expected=bank=0 open=0 row=0|observed=open=0 row=0
+AGENT2_REQ_EVIDENCE|SYS-REQ-004|QUEUE-001|cycle=18|expected=dispatch from an accepted queue slot with idle service|observed=slot=0 present=1 active=0
+AGENT2_REQ_EVIDENCE|SYS-REQ-005|QUEUE-001|cycle=18|expected=unique accepted dispatch|observed=slot=0
+AGENT2_REQ_EVIDENCE|SYS-REQ-007|QUEUE-001|cycle=18|expected=id=3 bank=0 address=10 write=1 data=00403606|observed=bank=0 address=10 write=1 data=00403606
+AGENT2_SYSTEM_EVENT|event=dispatched|cycle=18|scenario=QUEUE-001|id=3|bank=0|address=10|write=1|data=00403606|ready=1|valid=1
+AGENT2_REQ_EVIDENCE|SYS-REQ-007|QUEUE-001|cycle=18|expected=bank command routing=1|observed=actual=1
+AGENT2_REQ_EVIDENCE|SYS-REQ-011|QUEUE-001|cycle=18|expected=closed-row access|observed=closed=1
+AGENT2_REQ_EVIDENCE|SYS-REQ-004|QUEUE-001|cycle=18|expected=accepted=3|observed=completed=2 cancelled=0 outstanding=1
+AGENT3_TIMING_EVENT|event=act|bank=0|cycle=18|vector=QUEUE-001
+AGENT3_SAMPLE|vector=QUEUE-001|cycle=18|valid=0|ready=1|dispatch=1|completion=0|response=0|write=1|row_hit=0|row_miss=0|row_closed=1|full=0|refresh=0|outstanding=1|service_pending=0
+AGENT2_REQ_EVIDENCE|SYS-REQ-004|QUEUE-001|cycle=19|expected=service pending=1 queue empty=1 full=0|observed=pending=1 empty=1 full=0
+AGENT2_REQ_EVIDENCE|SYS-REQ-004|QUEUE-001|cycle=19|expected=accepted=3|observed=completed=2 cancelled=0 outstanding=1
+AGENT2_REQ_EVIDENCE|SYS-REQ-004|QUEUE-001|cycle=20|expected=service pending=1 queue empty=1 full=0|observed=pending=1 empty=1 full=0
+AGENT2_REQ_EVIDENCE|SYS-REQ-004|QUEUE-001|cycle=20|expected=accepted=3|observed=completed=2 cancelled=0 outstanding=1
+AGENT2_REQ_EVIDENCE|SYS-REQ-004|QUEUE-001|cycle=21|expected=service pending=1 queue empty=1 full=0|observed=pending=1 empty=1 full=0
+AGENT2_REQ_EVIDENCE|SYS-REQ-005|QUEUE-001|cycle=21|expected=one independently dispatched active service|observed=active=1
+AGENT2_REQ_EVIDENCE|SYS-REQ-007|QUEUE-001|cycle=21|expected=id=3 bank=0 address=10 write=1 data=00403606|observed=bank=0 address=10 write=1 data=00403606
+AGENT2_SYSTEM_EVENT|event=completed|cycle=21|scenario=QUEUE-001|id=3|bank=0|address=10|write=1|data=00403606|ready=1|valid=1
+AGENT2_REQ_EVIDENCE|SYS-REQ-004|QUEUE-001|cycle=21|expected=accepted=3|observed=completed=3 cancelled=0 outstanding=0
+AGENT3_SAMPLE|vector=QUEUE-001|cycle=21|valid=0|ready=1|dispatch=0|completion=1|response=0|write=1|row_hit=0|row_miss=0|row_closed=1|full=0|refresh=0|outstanding=0|service_pending=1
+AGENT2_REQ_EVIDENCE|SYS-REQ-011|QUEUE-001|cycle=22|expected=bank=0 open=0 row=0|observed=open=0 row=0
+AGENT3_ISSUE|vector=QUEUE-001|step=6|cycle=22|bank=0|address=0|write=0|data=00000000
+AGENT2_REQ_EVIDENCE|SYS-REQ-004|QUEUE-001|cycle=23|expected=service pending=0 queue empty=1 full=0|observed=pending=0 empty=1 full=0
+AGENT2_SYSTEM_EVENT|event=presented|cycle=23|scenario=QUEUE-001|id=4|bank=0|address=0|write=0|data=00000000|ready=1|valid=1
+AGENT2_REQ_EVIDENCE|SYS-REQ-002|QUEUE-001|cycle=23|expected=ready/valid handshake with valid bank|observed=valid=1 ready=1 bank=0
+AGENT2_SYSTEM_EVENT|event=accepted|cycle=23|scenario=QUEUE-001|id=4|bank=0|address=0|write=0|data=00000000|ready=1|valid=1
+AGENT2_REQ_EVIDENCE|SYS-REQ-004|QUEUE-001|cycle=23|expected=free or simultaneously dequeued queue slot|observed=slot=0
+AGENT2_REQ_EVIDENCE|SYS-REQ-004|QUEUE-001|cycle=23|expected=accepted=4|observed=completed=3 cancelled=0 outstanding=1
+AGENT3_SAMPLE|vector=QUEUE-001|cycle=23|valid=1|ready=1|dispatch=0|completion=0|response=0|write=0|row_hit=0|row_miss=0|row_closed=1|full=0|refresh=0|outstanding=1|service_pending=0
+AGENT3_ISSUE|vector=QUEUE-001|step=7|cycle=23|bank=0|address=5|write=0|data=00000000
+AGENT2_REQ_EVIDENCE|SYS-REQ-004|QUEUE-001|cycle=24|expected=service pending=0 queue empty=0 full=0|observed=pending=0 empty=0 full=0
+AGENT2_REQ_EVIDENCE|SYS-REQ-004|QUEUE-001|cycle=24|expected=dispatch from an accepted queue slot with idle service|observed=slot=0 present=1 active=0
+AGENT2_REQ_EVIDENCE|SYS-REQ-005|QUEUE-001|cycle=24|expected=unique accepted dispatch|observed=slot=0
+AGENT2_REQ_EVIDENCE|SYS-REQ-007|QUEUE-001|cycle=24|expected=id=4 bank=0 address=0 write=0 data=00000000|observed=bank=0 address=0 write=0 data=00000000
+AGENT2_SYSTEM_EVENT|event=dispatched|cycle=24|scenario=QUEUE-001|id=4|bank=0|address=0|write=0|data=00000000|ready=1|valid=1
+AGENT2_REQ_EVIDENCE|SYS-REQ-007|QUEUE-001|cycle=24|expected=bank command routing=1|observed=actual=1
+AGENT2_REQ_EVIDENCE|SYS-REQ-011|QUEUE-001|cycle=24|expected=closed-row access|observed=closed=1
+AGENT2_SYSTEM_EVENT|event=presented|cycle=24|scenario=QUEUE-001|id=5|bank=0|address=5|write=0|data=00000000|ready=1|valid=1
+AGENT2_REQ_EVIDENCE|SYS-REQ-002|QUEUE-001|cycle=24|expected=ready/valid handshake with valid bank|observed=valid=1 ready=1 bank=0
+AGENT2_SYSTEM_EVENT|event=accepted|cycle=24|scenario=QUEUE-001|id=5|bank=0|address=5|write=0|data=00000000|ready=1|valid=1
+AGENT2_REQ_EVIDENCE|SYS-REQ-004|QUEUE-001|cycle=24|expected=free or simultaneously dequeued queue slot|observed=slot=1
+AGENT2_REQ_EVIDENCE|SYS-REQ-004|QUEUE-001|cycle=24|expected=accepted=5|observed=completed=3 cancelled=0 outstanding=2
+AGENT3_TIMING_EVENT|event=act|bank=0|cycle=24|vector=QUEUE-001
+AGENT3_SAMPLE|vector=QUEUE-001|cycle=24|valid=1|ready=1|dispatch=1|completion=0|response=0|write=0|row_hit=0|row_miss=0|row_closed=1|full=0|refresh=0|outstanding=2|service_pending=0
+AGENT3_ISSUE|vector=QUEUE-001|step=8|cycle=24|bank=0|address=a|write=0|data=00000000
+AGENT2_REQ_EVIDENCE|SYS-REQ-004|QUEUE-001|cycle=25|expected=service pending=1 queue empty=0 full=0|observed=pending=1 empty=0 full=0
+AGENT2_SYSTEM_EVENT|event=presented|cycle=25|scenario=QUEUE-001|id=6|bank=0|address=10|write=0|data=00000000|ready=1|valid=1
+AGENT2_REQ_EVIDENCE|SYS-REQ-002|QUEUE-001|cycle=25|expected=ready/valid handshake with valid bank|observed=valid=1 ready=1 bank=0
+AGENT2_SYSTEM_EVENT|event=accepted|cycle=25|scenario=QUEUE-001|id=6|bank=0|address=10|write=0|data=00000000|ready=1|valid=1
+AGENT2_REQ_EVIDENCE|SYS-REQ-004|QUEUE-001|cycle=25|expected=free or simultaneously dequeued queue slot|observed=slot=0
+AGENT2_REQ_EVIDENCE|SYS-REQ-004|QUEUE-001|cycle=25|expected=accepted=6|observed=completed=3 cancelled=0 outstanding=3
+AGENT3_SAMPLE|vector=QUEUE-001|cycle=25|valid=1|ready=1|dispatch=0|completion=0|response=0|write=0|row_hit=0|row_miss=0|row_closed=1|full=0|refresh=0|outstanding=3|service_pending=1
+AGENT2_REQ_EVIDENCE|SYS-REQ-004|QUEUE-001|cycle=26|expected=service pending=1 queue empty=0 full=0|observed=pending=1 empty=0 full=0
+AGENT2_REQ_EVIDENCE|SYS-REQ-004|QUEUE-001|cycle=26|expected=accepted=6|observed=completed=3 cancelled=0 outstanding=3
+AGENT2_REQ_EVIDENCE|SYS-REQ-004|QUEUE-001|cycle=27|expected=service pending=1 queue empty=0 full=0|observed=pending=1 empty=0 full=0
+AGENT2_REQ_EVIDENCE|SYS-REQ-005|QUEUE-001|cycle=27|expected=one independently dispatched active service|observed=active=1
+AGENT2_REQ_EVIDENCE|SYS-REQ-007|QUEUE-001|cycle=27|expected=id=4 bank=0 address=0 write=0 data=00000000|observed=bank=0 address=0 write=0 data=00000000
+AGENT2_SYSTEM_EVENT|event=completed|cycle=27|scenario=QUEUE-001|id=4|bank=0|address=0|write=0|data=00000000|ready=1|valid=1
+AGENT2_REQ_EVIDENCE|SYS-REQ-005|QUEUE-001|cycle=27|expected=empty response association slot|observed=pending=0
+AGENT2_REQ_EVIDENCE|SYS-REQ-004|QUEUE-001|cycle=27|expected=accepted=6|observed=completed=3 cancelled=0 outstanding=3
+AGENT3_SAMPLE|vector=QUEUE-001|cycle=27|valid=0|ready=1|dispatch=0|completion=1|response=0|write=0|row_hit=0|row_miss=0|row_closed=1|full=0|refresh=0|outstanding=3|service_pending=1
+AGENT2_REQ_EVIDENCE|SYS-REQ-004|QUEUE-001|cycle=28|expected=service pending=0 queue empty=0 full=0|observed=pending=0 empty=0 full=0
+AGENT2_REQ_EVIDENCE|SYS-REQ-011|QUEUE-001|cycle=28|expected=bank=0 open=0 row=0|observed=open=0 row=0
+AGENT2_REQ_EVIDENCE|SYS-REQ-005|QUEUE-001|cycle=28|expected=one pending dispatched read response|observed=pending=1
+AGENT2_REQ_EVIDENCE|SYS-REQ-006|QUEUE-001|cycle=28|expected=id=4 bank=0 address=0 data=00403404|observed=data=00403404
+AGENT2_SYSTEM_EVENT|event=response|cycle=28|scenario=QUEUE-001|id=4|bank=0|address=0|write=0|data=00403404|ready=1|valid=1
+AGENT2_REQ_EVIDENCE|SYS-REQ-004|QUEUE-001|cycle=28|expected=dispatch from an accepted queue slot with idle service|observed=slot=1 present=1 active=0
+AGENT2_REQ_EVIDENCE|SYS-REQ-005|QUEUE-001|cycle=28|expected=unique accepted dispatch|observed=slot=1
+AGENT2_REQ_EVIDENCE|SYS-REQ-007|QUEUE-001|cycle=28|expected=id=5 bank=0 address=5 write=0 data=00000000|observed=bank=0 address=5 write=0 data=00000000
+AGENT2_SYSTEM_EVENT|event=dispatched|cycle=28|scenario=QUEUE-001|id=5|bank=0|address=5|write=0|data=00000000|ready=1|valid=1
+AGENT2_REQ_EVIDENCE|SYS-REQ-007|QUEUE-001|cycle=28|expected=bank command routing=1|observed=actual=1
+AGENT2_REQ_EVIDENCE|SYS-REQ-011|QUEUE-001|cycle=28|expected=closed-row access|observed=closed=1
+AGENT2_REQ_EVIDENCE|SYS-REQ-004|QUEUE-001|cycle=28|expected=accepted=6|observed=completed=4 cancelled=0 outstanding=2
+AGENT3_TIMING_EVENT|event=act|bank=0|cycle=28|vector=QUEUE-001
+AGENT3_SAMPLE|vector=QUEUE-001|cycle=28|valid=0|ready=1|dispatch=1|completion=0|response=1|write=0|row_hit=0|row_miss=0|row_closed=1|full=0|refresh=0|outstanding=2|service_pending=0
+AGENT2_REQ_EVIDENCE|SYS-REQ-004|QUEUE-001|cycle=29|expected=service pending=1 queue empty=0 full=0|observed=pending=1 empty=0 full=0
+AGENT2_REQ_EVIDENCE|SYS-REQ-004|QUEUE-001|cycle=29|expected=accepted=6|observed=completed=4 cancelled=0 outstanding=2
+AGENT2_REQ_EVIDENCE|SYS-REQ-004|QUEUE-001|cycle=30|expected=service pending=1 queue empty=0 full=0|observed=pending=1 empty=0 full=0
+AGENT2_REQ_EVIDENCE|SYS-REQ-004|QUEUE-001|cycle=30|expected=accepted=6|observed=completed=4 cancelled=0 outstanding=2
+AGENT3_TIMING_EVENT|event=end|rule=tRCD|channel=1|bank=0|cycle=30|vector=QUEUE-001
+AGENT2_REQ_EVIDENCE|SYS-REQ-004|QUEUE-001|cycle=31|expected=service pending=1 queue empty=0 full=0|observed=pending=1 empty=0 full=0
+AGENT2_REQ_EVIDENCE|SYS-REQ-005|QUEUE-001|cycle=31|expected=one independently dispatched active service|observed=active=1
+AGENT2_REQ_EVIDENCE|SYS-REQ-007|QUEUE-001|cycle=31|expected=id=5 bank=0 address=5 write=0 data=00000000|observed=bank=0 address=5 write=0 data=00000000
+AGENT2_SYSTEM_EVENT|event=completed|cycle=31|scenario=QUEUE-001|id=5|bank=0|address=5|write=0|data=00000000|ready=1|valid=1
+AGENT2_REQ_EVIDENCE|SYS-REQ-005|QUEUE-001|cycle=31|expected=empty response association slot|observed=pending=0
+AGENT2_REQ_EVIDENCE|SYS-REQ-004|QUEUE-001|cycle=31|expected=accepted=6|observed=completed=4 cancelled=0 outstanding=2
+AGENT3_SAMPLE|vector=QUEUE-001|cycle=31|valid=0|ready=1|dispatch=0|completion=1|response=0|write=0|row_hit=0|row_miss=0|row_closed=1|full=0|refresh=0|outstanding=2|service_pending=1
+AGENT3_TIMING_EVENT|event=start|rule=tRAS|channel=0|bank=0|cycle=31|vector=QUEUE-001
+AGENT2_REQ_EVIDENCE|SYS-REQ-004|QUEUE-001|cycle=32|expected=service pending=0 queue empty=0 full=0|observed=pending=0 empty=0 full=0
+AGENT2_REQ_EVIDENCE|SYS-REQ-011|QUEUE-001|cycle=32|expected=bank=0 open=0 row=0|observed=open=0 row=0
+AGENT2_REQ_EVIDENCE|SYS-REQ-005|QUEUE-001|cycle=32|expected=one pending dispatched read response|observed=pending=1
+AGENT2_REQ_EVIDENCE|SYS-REQ-006|QUEUE-001|cycle=32|expected=id=5 bank=0 address=5 data=00403505|observed=data=00403505
+AGENT2_SYSTEM_EVENT|event=response|cycle=32|scenario=QUEUE-001|id=5|bank=0|address=5|write=0|data=00403505|ready=1|valid=1
+AGENT2_REQ_EVIDENCE|SYS-REQ-004|QUEUE-001|cycle=32|expected=dispatch from an accepted queue slot with idle service|observed=slot=0 present=1 active=0
+AGENT2_REQ_EVIDENCE|SYS-REQ-005|QUEUE-001|cycle=32|expected=unique accepted dispatch|observed=slot=0
+AGENT2_REQ_EVIDENCE|SYS-REQ-007|QUEUE-001|cycle=32|expected=id=6 bank=0 address=10 write=0 data=00000000|observed=bank=0 address=10 write=0 data=00000000
+AGENT2_SYSTEM_EVENT|event=dispatched|cycle=32|scenario=QUEUE-001|id=6|bank=0|address=10|write=0|data=00000000|ready=1|valid=1
+AGENT2_REQ_EVIDENCE|SYS-REQ-007|QUEUE-001|cycle=32|expected=bank command routing=1|observed=actual=1
+AGENT2_REQ_EVIDENCE|SYS-REQ-011|QUEUE-001|cycle=32|expected=closed-row access|observed=closed=1
+AGENT2_REQ_EVIDENCE|SYS-REQ-004|QUEUE-001|cycle=32|expected=accepted=6|observed=completed=5 cancelled=0 outstanding=1
+AGENT3_TIMING_EVENT|event=act|bank=0|cycle=32|vector=QUEUE-001
+AGENT3_SAMPLE|vector=QUEUE-001|cycle=32|valid=0|ready=1|dispatch=1|completion=0|response=1|write=0|row_hit=0|row_miss=0|row_closed=1|full=0|refresh=0|outstanding=1|service_pending=0
+AGENT2_REQ_EVIDENCE|SYS-REQ-004|QUEUE-001|cycle=33|expected=service pending=1 queue empty=1 full=0|observed=pending=1 empty=1 full=0
+AGENT2_REQ_EVIDENCE|SYS-REQ-004|QUEUE-001|cycle=33|expected=accepted=6|observed=completed=5 cancelled=0 outstanding=1
+AGENT2_REQ_EVIDENCE|SYS-REQ-004|QUEUE-001|cycle=34|expected=service pending=1 queue empty=1 full=0|observed=pending=1 empty=1 full=0
+AGENT2_REQ_EVIDENCE|SYS-REQ-004|QUEUE-001|cycle=34|expected=accepted=6|observed=completed=5 cancelled=0 outstanding=1
+AGENT2_REQ_EVIDENCE|SYS-REQ-004|QUEUE-001|cycle=35|expected=service pending=1 queue empty=1 full=0|observed=pending=1 empty=1 full=0
+AGENT2_REQ_EVIDENCE|SYS-REQ-005|QUEUE-001|cycle=35|expected=one independently dispatched active service|observed=active=1
+AGENT2_REQ_EVIDENCE|SYS-REQ-007|QUEUE-001|cycle=35|expected=id=6 bank=0 address=10 write=0 data=00000000|observed=bank=0 address=10 write=0 data=00000000
+AGENT2_SYSTEM_EVENT|event=completed|cycle=35|scenario=QUEUE-001|id=6|bank=0|address=10|write=0|data=00000000|ready=1|valid=1
+AGENT2_REQ_EVIDENCE|SYS-REQ-005|QUEUE-001|cycle=35|expected=empty response association slot|observed=pending=0
+AGENT2_REQ_EVIDENCE|SYS-REQ-004|QUEUE-001|cycle=35|expected=accepted=6|observed=completed=5 cancelled=0 outstanding=1
+AGENT3_SAMPLE|vector=QUEUE-001|cycle=35|valid=0|ready=1|dispatch=0|completion=1|response=0|write=0|row_hit=0|row_miss=0|row_closed=1|full=0|refresh=0|outstanding=1|service_pending=1
+AGENT2_REQ_EVIDENCE|SYS-REQ-004|QUEUE-001|cycle=36|expected=service pending=0 queue empty=1 full=0|observed=pending=0 empty=1 full=0
+AGENT2_REQ_EVIDENCE|SYS-REQ-011|QUEUE-001|cycle=36|expected=bank=0 open=0 row=0|observed=open=0 row=0
+AGENT2_REQ_EVIDENCE|SYS-REQ-005|QUEUE-001|cycle=36|expected=one pending dispatched read response|observed=pending=1
+AGENT2_REQ_EVIDENCE|SYS-REQ-006|QUEUE-001|cycle=36|expected=id=6 bank=0 address=10 data=00403606|observed=data=00403606
+AGENT2_SYSTEM_EVENT|event=response|cycle=36|scenario=QUEUE-001|id=6|bank=0|address=10|write=0|data=00403606|ready=1|valid=1
+AGENT2_REQ_EVIDENCE|SYS-REQ-004|QUEUE-001|cycle=36|expected=accepted=6|observed=completed=6 cancelled=0 outstanding=0
+AGENT3_SAMPLE|vector=QUEUE-001|cycle=36|valid=0|ready=1|dispatch=0|completion=0|response=1|write=0|row_hit=0|row_miss=0|row_closed=1|full=0|refresh=0|outstanding=0|service_pending=0
+AGENT3_TIMING_EVENT|event=end|rule=tRAS|channel=0|bank=0|cycle=72|vector=QUEUE-001
+AGENT3_TIMING_EVENT|event=start|rule=tRP|channel=2|bank=0|cycle=73|vector=QUEUE-001
+AGENT3_TIMING_EVENT|event=end|rule=tRP|channel=2|bank=0|cycle=92|vector=QUEUE-001
+AGENT3_END|vector=QUEUE-001|steps=12
+AGENT2_REQ_EVIDENCE|SYS-REQ-015|final_drain|cycle=156|expected=accepted=6 completed+cancelled=6 outstanding=0|observed=accepted=6 completed=6 cancelled=0 outstanding=0 held=0 pending=0 empty=1 rsp=0
+AGENT2_REQ_COUNTS|SYS-REQ-001|4|0
+AGENT2_REQ|SYS-REQ-001|PASS|executable controller comparisons; zero checks means unexercised
+AGENT2_REQ_COUNTS|SYS-REQ-002|6|0
+AGENT2_REQ|SYS-REQ-002|PASS|executable controller comparisons; zero checks means unexercised
+AGENT2_REQ_COUNTS|SYS-REQ-003|0|0
+AGENT2_REQ|SYS-REQ-003|NOT_TESTED|executable controller comparisons; zero checks means unexercised
+AGENT2_REQ_COUNTS|SYS-REQ-004|66|0
+AGENT2_REQ|SYS-REQ-004|PASS|executable controller comparisons; zero checks means unexercised
+AGENT2_REQ_COUNTS|SYS-REQ-005|18|0
+AGENT2_REQ|SYS-REQ-005|PASS|executable controller comparisons; zero checks means unexercised
+AGENT2_REQ_COUNTS|SYS-REQ-006|3|0
+AGENT2_REQ|SYS-REQ-006|PASS|executable controller comparisons; zero checks means unexercised
+AGENT2_REQ_COUNTS|SYS-REQ-007|18|0
+AGENT2_REQ|SYS-REQ-007|PASS|executable controller comparisons; zero checks means unexercised
+AGENT2_REQ_COUNTS|SYS-REQ-011|12|0
+AGENT2_REQ|SYS-REQ-011|PASS|executable controller comparisons; zero checks means unexercised
+AGENT2_REQ_COUNTS|SYS-REQ-012|0|0
+AGENT2_REQ|SYS-REQ-012|NOT_TESTED|executable controller comparisons; zero checks means unexercised
+AGENT2_REQ_COUNTS|SYS-REQ-015|1|0
+AGENT2_REQ|SYS-REQ-015|PASS|executable controller comparisons; zero checks means unexercised
+SCOREBOARD PASS=128 FAIL=0
+AGENT2_SYSTEM_TRAFFIC|presented=6|accepted=6|dispatched=6|completed=6|cancelled_by_reset=0|outstanding=0|duplicated=0|responses_checked=3|data_mismatches=0
+AGENT2_SYSTEM_COVERAGE|consecutive_accepts=4|backpressure_cycles=0|saturation_cycles=0|max_outstanding=3|max_queued=2|completion_and_accept=0|row_hits=0|row_misses=0|row_closed=6|refresh_traffic=0|trrd_boundary_hits=0|tfaw_window_stress=0
+AGENT2_SYSTEM_END|cycle=156
+UVM_INFO /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/base/uvm_objection.svh(1274) @ 1556000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :    2
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+** Report counts by id
+[RNTST]     1
+[TEST_DONE]     1
+$finish called from file "/opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/base/uvm_root.svh", line 442.
+$finish at simulation time              1556000
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 1556000 ps
+CPU Time:      0.250 seconds;       Data structure size:   0.5Mb
+Mon Nov  9 23:41:05 2026

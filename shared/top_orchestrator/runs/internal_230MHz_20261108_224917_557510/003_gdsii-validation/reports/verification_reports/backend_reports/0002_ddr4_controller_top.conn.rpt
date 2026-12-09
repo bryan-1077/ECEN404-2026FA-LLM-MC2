@@ -1,0 +1,9 @@
+ddr4_controller_top.conn.rpt is a flow note for the current Innovus run.
+
+This flow intentionally skips raw verifyConnectivity because it over-reports
+abutted PG terminals such as VPB/VNB in this sky130 flow.
+
+Use these current reports instead:
+- build_GDSII_*/checkDesign/checknetlist.rpt
+- build_GDSII_*/checkDesign/pgTermConnectivity.main.htm
+- build_GDSII_*/checkDesign/checkPlacement.rpt

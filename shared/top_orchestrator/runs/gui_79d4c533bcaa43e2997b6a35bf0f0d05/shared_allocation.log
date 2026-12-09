@@ -1,0 +1,8 @@
+[2026-11-09 23:38:55 CST] [SHARED] Requesting 6 CPUs once for 4 hours; queue allowance 4 hours.
+[2026-11-09 23:38:56 CST] salloc: Pending job allocation 743250
+[2026-11-09 23:38:56 CST] salloc: job 743250 queued and waiting for resources
+[2026-11-09 23:38:57 CST] salloc: job 743250 has been allocated resources
+[2026-11-09 23:38:57 CST] salloc: Granted job allocation 743250
+[2026-11-09 23:38:57 CST] salloc: Nodes n01-zeus are ready for job
+[2026-11-09 23:38:57 CST] [SHARED] Allocation 743250 granted; remote stages will reuse it.
+[2026-11-10 00:04:11 CST] [SHARED] Allocation released or already ended.

@@ -1,0 +1,98 @@
+Reserved build: build_prep_sa733567_210MHz_01
+[2026-11-04 00:36:10 CST] Entering rtl_prep stage (attempt 1/1)
+[2026-11-04 00:36:10 CST] rtl_prep generate attempt 1
+[2026-11-04 00:36:10 CST] rtl_prep generate attempt 1 completed
+[2026-11-04 00:36:14 CST] rtl_prep review passed
+[2026-11-04 00:36:14 CST] Entering netlist stage (attempt 1/1)
+[2026-11-04 00:36:14 CST] netlist generate attempt 1
+[2026-11-04 00:38:33 CST] netlist generate attempt 1 completed
+[2026-11-04 00:38:45 CST] netlist review failed: 2 errors
+[2026-11-04 00:38:45 CST] netlist edit attempt 1
+[2026-11-04 00:38:52 CST] netlist edit applied 2 actions
+[2026-11-04 00:38:52 CST] netlist rerun after edit attempt 1
+[2026-11-04 00:38:52 CST] netlist generate attempt 1
+[2026-11-04 00:41:09 CST] netlist generate attempt 1 completed
+[2026-11-04 00:41:13 CST] netlist review passed
+[2026-11-04 00:41:13 CST] Entering mapped_netlist stage (attempt 1/1)
+[2026-11-04 00:41:13 CST] mapped generate attempt 1
+[2026-11-04 00:42:55 CST] mapped generate attempt 1 completed
+[2026-11-04 00:42:59 CST] mapped review passed
+[2026-11-04 00:42:59 CST] Entering gdsii stage (attempt 1/1)
+[2026-11-04 00:42:59 CST] Timing closure enabled: fresh routed setup report required for success
+[2026-11-04 00:42:59 CST] Preparing backend setup closure: target_210MHz.
+[2026-11-04 00:42:59 CST] Timing closure mapped inputs isolated: build_mapped_sa733567_210MHz_01 -> build_mapped_snapshot_sa733567_210MHz_01
+[2026-11-04 00:43:00 CST] Timing closure preset attempt 1: target 4.762 ns, output build_GDSII_sa733567_210MHz_01
+[2026-11-04 00:43:00 CST] gdsii generate attempt 1
+[2026-11-04 00:50:46 CST] gdsii generate attempt 1 completed
+[2026-11-04 00:50:50 CST] gdsii review passed
+Physical verification: build_GDSII_sa733567_210MHz_01: DRC=4, antenna=0.
+[2026-11-04 00:50:52 CST] build_GDSII_sa733567_210MHz_01: DRC=4, antenna=0.
+Physical verification AI: requesting responses
+Physical verification AI: requesting chat_completions
+[2026-11-04 00:50:55 CST] gdsii generate attempt 1
+[2026-11-04 00:53:01 CST] gdsii generate attempt 1 completed
+[2026-11-04 00:53:05 CST] gdsii review passed
+Physical verification: Repair regressed timing or exceeded area/power limits; source checkpoint retained.
+[2026-11-04 00:53:07 CST] Repair regressed timing or exceeded area/power limits; source checkpoint retained.
+Physical verification: build_GDSII_sa733567_210MHz_01: DRC=4, antenna=0.
+[2026-11-04 00:53:07 CST] build_GDSII_sa733567_210MHz_01: DRC=4, antenna=0.
+Physical verification AI: requesting responses
+Physical verification AI: requesting chat_completions
+[2026-11-04 00:53:09 CST] gdsii generate attempt 1
+[2026-11-04 00:55:20 CST] gdsii generate attempt 1 completed
+[2026-11-04 00:55:24 CST] gdsii review passed
+Physical verification: Repair regressed timing or exceeded area/power limits; source checkpoint retained.
+[2026-11-04 00:55:25 CST] Repair regressed timing or exceeded area/power limits; source checkpoint retained.
+Physical verification: build_GDSII_sa733567_210MHz_01: DRC=4, antenna=0.
+[2026-11-04 00:55:25 CST] build_GDSII_sa733567_210MHz_01: DRC=4, antenna=0.
+Physical verification AI: requesting responses
+Physical verification AI: requesting chat_completions
+Physical verification: Physical repair agent repeated a previously measured repair; stopping.
+[2026-11-04 00:55:27 CST] Physical repair agent repeated a previously measured repair; stopping.
+[2026-11-04 00:55:27 CST] Timing attempt 1 rejected by physical verification: Physical repair agent repeated a previously measured repair; stopping.
+[2026-11-04 00:55:28 CST] Timing closure preset attempt 2: target 4.762 ns, output build_GDSII_sa733567_210MHz_02
+[2026-11-04 00:55:28 CST] gdsii generate attempt 1
+[2026-11-04 01:03:04 CST] gdsii generate attempt 1 completed
+[2026-11-04 01:03:08 CST] gdsii review passed
+Physical verification: build_GDSII_sa733567_210MHz_02: DRC=0, antenna=0.
+[2026-11-04 01:03:10 CST] build_GDSII_sa733567_210MHz_02: DRC=0, antenna=0.
+Physical verification: Physical reports are clean but final timing or area/power checks failed.
+[2026-11-04 01:03:10 CST] Physical reports are clean but final timing or area/power checks failed.
+[2026-11-04 01:03:10 CST] Timing attempt 2 has a measured hold violation; evaluating for AI recovery.
+[2026-11-04 01:03:11 CST] Recovery candidate rejected: hold slack -0.051 ns.
+[2026-11-04 01:03:11 CST] Timing closure preset attempt 3: target 4.762 ns, output build_GDSII_sa733567_210MHz_03
+[2026-11-04 01:03:11 CST] gdsii generate attempt 1
+[2026-11-04 01:11:38 CST] gdsii generate attempt 1 completed
+[2026-11-04 01:11:42 CST] gdsii review passed
+Physical verification: build_GDSII_sa733567_210MHz_03: DRC=0, antenna=0.
+[2026-11-04 01:11:45 CST] build_GDSII_sa733567_210MHz_03: DRC=0, antenna=0.
+Physical verification: Physical reports are clean but final timing or area/power checks failed.
+[2026-11-04 01:11:45 CST] Physical reports are clean but final timing or area/power checks failed.
+[2026-11-04 01:11:45 CST] Timing attempt 3 has a measured hold violation; evaluating for AI recovery.
+[2026-11-04 01:11:46 CST] Recovery candidate rejected: hold slack -0.032 ns.
+[2026-11-04 01:11:49 CST] Physical verification AI: comparing preset geometry, hold, and post-route setup reports before resizing.
+Physical verification AI: requesting responses
+Physical verification AI: requesting chat_completions
+[2026-11-04 01:11:52 CST] Physical agent selected preset 2 for resizing: Selected preset 2. Both eligible attempts have 0 DRC and 0 antenna issues, but neither has passed hold at the target period (negative hold WNS in both cases: attempt 2 hold WNS -0.051 ns; attempt 3 hold WNS -0.032 ns). Attempt 2 has passing setup slack (setup WNS +0.011 ns) while attempt 3 fails setup (setup WNS -0.075 ns). Given the priority to prefer passing setup over failing setup, attempt 2 is more recoverable: its setup is already close to meeting timing, while hold needs repair in both. Attempt 3 is worse because it has both setup violations and hold violations, so there’s less timing headroom to trade during hold recovery. Area/power are within limits for both, with attempt 2 slightly lower than attempt 3, but the dominant differentiator is setup pass vs setup fail.
+[2026-11-04 01:11:54 CST] AI recovery 1/3: inspect best attempt 2 with WNS 0.011 ns.
+AI timing recovery: requesting responses
+AI timing recovery: Responses unavailable or empty; trying Chat Completions
+AI timing recovery: requesting chat_completions
+AI timing recovery diagnostics: /home/antgamez1203/CAPSTONE/shared/top_orchestrator/runs/internal_210MHz_20261104_001704_370300/002_backend/backend_reports/timing_closure/target_210MHz/ai_response_1f7cc0a6728047beb8164620fbffd88f_4.json
+[2026-11-04 01:12:01 CST] Timing agent selected buffer insertion for attempt 2 (build_GDSII_sa733567_210MHz_02): Selected repair source attempt/build: attempt 2 (build_GDSII_sa733567_210MHz_02). Geometry check shows no DRC violations (“No DRC violations were found”). Setup timing passes narrowly at the target period: the worst shown setup slack is +0.011 ns (Path 1 MET setup: required 5.056 ns, arrival 5.045 ns). Post-route hold timing fails for multiple short source-to-dest paths: worst hold slack is about -0.051 ns with very small “other end arrival” (~0.041 ns) and required time 0.149 ns (Path 1 hold: arrival 0.098 ns, slack -0.051 ns; similar -0.050 ns, -0.049 ns across other wdata bit endpoints). The critical failing arcs are extremely close to the registering cell: txn_wdata[*] -> g1846xx__* (sky130_fd_sc_hd__a22o_1) -> u_request_queue_entries_q_reg[1/2/3][wdata][*]/D (sky130_fd_sc_hd__dfxtp_1). This indicates negative hold caused by insufficient launch-to-capture delay at the sequential data sink rather than long combinational path delay.
+
+Power and area are well within HARD limits on the selected source build: die_area_mm2 = 0.1672 mm^2 and total_power_w = 0.03539 W, versus max 8.0 mm^2 and 2.0 W.
+
+Repair strategy chosen: insert non-inverting buffers (data-sink-side) at the failing sequential D pins to add hold (early) delay while keeping setup impact minimal. Because setup currently has only ~0.011 ns margin on the worst path, we prefer the smallest localized change that directly targets hold at the endpoints showing violations: u_request_queue_entries_q_reg[1][wdata][1]/D and u_request_queue_entries_q_reg[1][wdata][14]/D (representative worst hold endpoints from the report excerpt). The provided buffer insertion eligibility lists these D pins for replacement of the immediate dfxtp_1 drive with an allowed sky130_fd_sc_hd__buf_* cell, using operation=insert_buffer.
+
+Expected outcome: added delay at these D sinks should increase hold slack from approximately -0.051/-0.050 ns toward non-negative values, while any setup slack reduction should be limited because we are only affecting the short hold-critical fan-in to the same destination register pins and using the smallest viable buffer(s).
+[2026-11-04 01:12:01 CST] AI timing action selected: insert_buffer at u_request_queue_entries_q_reg[1][wdata][1]/D using sky130_fd_sc_hd__buf_1; reason: Hold is violated at this endpoint (hold slack -0.051 ns on Path 1 hold_postroute: txn_wdata[1] -> g184600__2398 (sky130_fd_sc_hd__a22o_1) -> u_request_queue_entries_q_reg[1][wdata][1]/D (sky130_fd_sc_hd__dfxtp_1)). Inserting a non-inverting buffer at the sequential D sink adds delay to fix negative hold while avoiding clock/reset buffering per rules.
+[2026-11-04 01:12:01 CST] AI timing action selected: insert_buffer at u_request_queue_entries_q_reg[1][wdata][14]/D using sky130_fd_sc_hd__buf_1; reason: Hold is violated at this endpoint (hold slack -0.050 ns on Path 2 hold_postroute: txn_wdata[14] -> g184613__7098 (sky130_fd_sc_hd__a22o_1) -> u_request_queue_entries_q_reg[1][wdata][14]/D (sky130_fd_sc_hd__dfxtp_1)). Buffer insertion at the eligible D pin should add the needed early-capture delay; selecting buf_1 minimizes setup degradation risk since current setup WNS is only +0.011 ns on the selected build.
+[2026-11-04 01:12:01 CST] Timing closure ai_resize attempt 4: target 4.762 ns, output build_GDSII_sa733567_210MHz_ai_1f7cc0a6_01
+[2026-11-04 01:12:01 CST] gdsii generate attempt 1
+[2026-11-04 01:15:20 CST] gdsii generate attempt 1 completed
+[2026-11-04 01:15:24 CST] gdsii review passed
+Physical verification: DRC=0, antenna=0; setup WNS 0.021 ns, hold WNS 0.022 ns.
+[2026-11-04 01:15:26 CST] DRC=0, antenna=0; setup WNS 0.021 ns, hold WNS 0.022 ns.
+[2026-11-04 01:15:26 CST] Setup timing passed: WNS 0.021 ns at 4.762 ns.
+[2026-11-04 01:15:27 CST] Flow completed

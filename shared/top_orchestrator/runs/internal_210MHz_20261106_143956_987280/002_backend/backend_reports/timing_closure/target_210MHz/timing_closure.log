@@ -1,0 +1,30 @@
+[2026-11-06 14:57:51 CST] Timing closure enabled: fresh routed setup report required for success
+[2026-11-06 14:57:51 CST] Preparing backend setup closure: target_210MHz.
+[2026-11-06 14:57:52 CST] Timing closure mapped inputs isolated: build_mapped_sa738442_210MHz_01 -> build_mapped_snapshot_sa738442_210MHz_01
+[2026-11-06 14:57:52 CST] Timing closure preset attempt 1: target 4.762 ns, output build_GDSII_sa738442_210MHz_01
+[2026-11-06 14:57:52 CST] gdsii generate attempt 1
+[2026-11-06 15:03:11 CST] gdsii generate attempt 1 completed
+[2026-11-06 15:03:15 CST] gdsii review passed
+Physical verification: build_GDSII_sa738442_210MHz_01: DRC=0, antenna=0.
+[2026-11-06 15:03:16 CST] build_GDSII_sa738442_210MHz_01: DRC=0, antenna=0.
+Physical verification: Physical reports are clean but final timing or area/power checks failed.
+[2026-11-06 15:03:16 CST] Physical reports are clean but final timing or area/power checks failed.
+[2026-11-06 15:03:16 CST] Timing attempt 1 has a measured hold violation; evaluating for AI recovery.
+[2026-11-06 15:03:17 CST] Recovery candidate rejected: hold slack -0.038 ns.
+[2026-11-06 15:03:17 CST] Timing closure preset attempt 2: target 4.762 ns, output build_GDSII_sa738442_210MHz_02
+[2026-11-06 15:03:17 CST] gdsii generate attempt 1
+[2026-11-06 15:09:47 CST] gdsii generate attempt 1 completed
+[2026-11-06 15:09:51 CST] gdsii review passed
+Physical verification: build_GDSII_sa738442_210MHz_02: DRC=0, antenna=0.
+[2026-11-06 15:09:59 CST] build_GDSII_sa738442_210MHz_02: DRC=0, antenna=0.
+Physical verification: Physical reports are clean but final timing or area/power checks failed.
+[2026-11-06 15:09:59 CST] Physical reports are clean but final timing or area/power checks failed.
+[2026-11-06 15:09:59 CST] Timing attempt 2 has a measured hold violation; evaluating for AI recovery.
+[2026-11-06 15:10:02 CST] Recovery candidate rejected: hold slack -0.033 ns.
+[2026-11-06 15:10:04 CST] Timing closure preset attempt 3: target 4.762 ns, output build_GDSII_sa738442_210MHz_03
+[2026-11-06 15:10:04 CST] gdsii generate attempt 1
+[2026-11-06 15:15:46 CST] gdsii generate attempt 1 completed
+[2026-11-06 15:15:51 CST] gdsii review passed
+Physical verification: DRC=0, antenna=0; setup WNS 0.035 ns, hold WNS 0.003 ns.
+[2026-11-06 15:16:02 CST] DRC=0, antenna=0; setup WNS 0.035 ns, hold WNS 0.003 ns.
+[2026-11-06 15:16:07 CST] Setup timing passed: WNS 0.035 ns at 4.762 ns.

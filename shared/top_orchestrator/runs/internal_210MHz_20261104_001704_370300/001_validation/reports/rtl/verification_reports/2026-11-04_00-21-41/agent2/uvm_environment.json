@@ -1,0 +1,721 @@
+{
+  "schema_version": 2,
+  "dut_top_module": "ddr4_controller_top",
+  "testbench_top": "dut_tb_top",
+  "default_test": "dut_test",
+  "testbench_files": [
+    {
+      "original_path": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/733567/validation_runs/run_689baed79f8e4d4095301f10b93869ca/input/rtl/verification_reports/2026-11-04_00-21-41/agent2/work/tb_auto/dut_if.sv",
+      "path": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/733567/validation_runs/run_689baed79f8e4d4095301f10b93869ca/input/rtl/verification_reports/2026-11-04_00-21-41/agent2/work/build_auto/uvm_runs/run_bwlqwvkw/tb_auto/dut_if.sv",
+      "sha256": "ee9dde33839440cf774c0aef8e3445e3e3d68d82e9e2e3e7c84b23e3dc66f2b1"
+    },
+    {
+      "original_path": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/733567/validation_runs/run_689baed79f8e4d4095301f10b93869ca/input/rtl/verification_reports/2026-11-04_00-21-41/agent2/work/tb_auto/dut_pkg.sv",
+      "path": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/733567/validation_runs/run_689baed79f8e4d4095301f10b93869ca/input/rtl/verification_reports/2026-11-04_00-21-41/agent2/work/build_auto/uvm_runs/run_bwlqwvkw/tb_auto/dut_pkg.sv",
+      "sha256": "3124d125af9513d2ddf1a855cc73be85a3f9bb865e707be1922964e8154a762b"
+    },
+    {
+      "original_path": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/733567/validation_runs/run_689baed79f8e4d4095301f10b93869ca/input/rtl/verification_reports/2026-11-04_00-21-41/agent2/work/tb_auto/dut_tb_top.sv",
+      "path": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/733567/validation_runs/run_689baed79f8e4d4095301f10b93869ca/input/rtl/verification_reports/2026-11-04_00-21-41/agent2/work/build_auto/uvm_runs/run_bwlqwvkw/tb_auto/dut_tb_top.sv",
+      "sha256": "c0deebb5d8ea3319af6d6c6c5e50d5ddfff7e4fe9680f00998ed9240277863f9"
+    }
+  ],
+  "rtl_files": [
+    {
+      "path": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/733567/validation_runs/run_689baed79f8e4d4095301f10b93869ca/input/rtl/ddr4_bank_activate_fsm.sv",
+      "sha256": "2bbbab11b86983800ab2ce0354c5844d1f48adfee1399dbb25aa483af153542c"
+    },
+    {
+      "path": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/733567/validation_runs/run_689baed79f8e4d4095301f10b93869ca/input/rtl/ddr4_bank_bank_sequencer.sv",
+      "sha256": "b7493d9c90808a8ffc06466993406924336953e80137fde258f7d758cc062214"
+    },
+    {
+      "path": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/733567/validation_runs/run_689baed79f8e4d4095301f10b93869ca/input/rtl/ddr4_bank_precharge_fsm.sv",
+      "sha256": "fb5fa5528536a5958d4e28faed7a28e682602174a95e4ebfbd6756bfe65a4c6b"
+    },
+    {
+      "path": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/733567/validation_runs/run_689baed79f8e4d4095301f10b93869ca/input/rtl/ddr4_bank_tRAS_fsm.sv",
+      "sha256": "fcd177779b63505fb58de87bdc58a37ec2d11dab0076341bed98136ac23e34d4"
+    },
+    {
+      "path": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/733567/validation_runs/run_689baed79f8e4d4095301f10b93869ca/input/rtl/ddr4_bank_top.sv",
+      "sha256": "768d697e777fbef0e2cd996fa7f941d655f80d8c6b8ec371ff68a4e65ddf4617"
+    },
+    {
+      "path": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/733567/validation_runs/run_689baed79f8e4d4095301f10b93869ca/input/rtl/ddr4_controller_top.sv",
+      "sha256": "c3935c06db28ad3bdbbb5c5be3b62e3c8d980ac9cfa9fa650f876002e35232a3"
+    },
+    {
+      "path": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/733567/validation_runs/run_689baed79f8e4d4095301f10b93869ca/input/rtl/ddr4_refresh_refresh_controller.sv",
+      "sha256": "83883a382f160cab72c8887377f4e212fb20f5661ec1101915d0835c82851592"
+    },
+    {
+      "path": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/733567/validation_runs/run_689baed79f8e4d4095301f10b93869ca/input/rtl/ddr4_request_queue.sv",
+      "sha256": "726071c1945044d5c0e6b50ae41b7ddd641f4e4c7b26669a614bcbf0b2691dd6"
+    },
+    {
+      "path": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/733567/validation_runs/run_689baed79f8e4d4095301f10b93869ca/input/rtl/ddr4_scheduler_scheduler.sv",
+      "sha256": "ea725e3c91e00736fadf286a7bc21a6c4c1815f79888212ce02beb51434d989d"
+    },
+    {
+      "path": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/733567/validation_runs/run_689baed79f8e4d4095301f10b93869ca/input/rtl/ddr4_tFAW_tFAW_tracker.sv",
+      "sha256": "a3e72e344655817bfd3009c0d1aca697f8d0a4ad08f77ce44d1f82d834f0d3df"
+    },
+    {
+      "path": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/733567/validation_runs/run_689baed79f8e4d4095301f10b93869ca/input/rtl/ddr4_tRRD_simple_tRRD.sv",
+      "sha256": "5ad30e7ad09b6ab72c94e78448a3be7d2b8ce2232c0255c7a1b0b3da55359d5a"
+    }
+  ],
+  "uvm_flags": [
+    "-ntb_opts",
+    "uvm"
+  ],
+  "timescale": "1ns/1ps",
+  "dut_spec": {
+    "top_module": "ddr4_controller_top",
+    "clock": {
+      "name": "clk",
+      "edge": "posedge",
+      "profile_frequency_mhz": 1600
+    },
+    "reset": {
+      "name": "rst_n",
+      "active_low": true,
+      "synchronous": true
+    },
+    "ports": [
+      {
+        "name": "clk",
+        "direction": "input",
+        "width_text": null,
+        "declaration_text": "input  logic clk",
+        "custom_type": null,
+        "width": 1
+      },
+      {
+        "name": "rst_n",
+        "direction": "input",
+        "width_text": null,
+        "declaration_text": "input  logic rst_n",
+        "custom_type": null,
+        "width": 1
+      },
+      {
+        "name": "txn_valid",
+        "direction": "input",
+        "width_text": null,
+        "declaration_text": "input  logic txn_valid",
+        "custom_type": null,
+        "width": 1
+      },
+      {
+        "name": "txn_is_write",
+        "direction": "input",
+        "width_text": null,
+        "declaration_text": "input  logic txn_is_write",
+        "custom_type": null,
+        "width": 1
+      },
+      {
+        "name": "txn_addr",
+        "direction": "input",
+        "width_text": "[3:0]",
+        "declaration_text": "input  logic [3:0] txn_addr",
+        "custom_type": null,
+        "width": 4
+      },
+      {
+        "name": "txn_wdata",
+        "direction": "input",
+        "width_text": "[31:0]",
+        "declaration_text": "input  logic [31:0] txn_wdata",
+        "custom_type": null,
+        "width": 32
+      },
+      {
+        "name": "txn_bank",
+        "direction": "input",
+        "width_text": "[1:0]",
+        "declaration_text": "input  logic [1:0] txn_bank",
+        "custom_type": null,
+        "width": 2
+      },
+      {
+        "name": "txn_ready",
+        "direction": "output",
+        "width_text": null,
+        "declaration_text": "output logic txn_ready",
+        "custom_type": null,
+        "width": 1
+      },
+      {
+        "name": "cmd_ready",
+        "direction": "output",
+        "width_text": null,
+        "declaration_text": "output logic cmd_ready",
+        "custom_type": null,
+        "width": 1
+      },
+      {
+        "name": "rsp_valid",
+        "direction": "output",
+        "width_text": null,
+        "declaration_text": "output logic rsp_valid",
+        "custom_type": null,
+        "width": 1
+      },
+      {
+        "name": "rsp_rdata",
+        "direction": "output",
+        "width_text": "[31:0]",
+        "declaration_text": "output logic [31:0] rsp_rdata",
+        "custom_type": null,
+        "width": 32
+      }
+    ],
+    "configuration": {
+      "bank_count": 4,
+      "scheduler": "simple",
+      "page_policy": "open_page",
+      "refresh_enabled": true,
+      "tfaw_enabled": true,
+      "trrd_enabled": true,
+      "protocol": "DDR4",
+      "memory_speed": "3200"
+    },
+    "rtl_files": [
+      "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/733567/validation_runs/run_689baed79f8e4d4095301f10b93869ca/input/rtl/ddr4_bank_activate_fsm.sv",
+      "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/733567/validation_runs/run_689baed79f8e4d4095301f10b93869ca/input/rtl/ddr4_bank_bank_sequencer.sv",
+      "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/733567/validation_runs/run_689baed79f8e4d4095301f10b93869ca/input/rtl/ddr4_bank_precharge_fsm.sv",
+      "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/733567/validation_runs/run_689baed79f8e4d4095301f10b93869ca/input/rtl/ddr4_bank_tRAS_fsm.sv",
+      "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/733567/validation_runs/run_689baed79f8e4d4095301f10b93869ca/input/rtl/ddr4_bank_top.sv",
+      "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/733567/validation_runs/run_689baed79f8e4d4095301f10b93869ca/input/rtl/ddr4_controller_top.sv",
+      "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/733567/validation_runs/run_689baed79f8e4d4095301f10b93869ca/input/rtl/ddr4_refresh_refresh_controller.sv",
+      "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/733567/validation_runs/run_689baed79f8e4d4095301f10b93869ca/input/rtl/ddr4_request_queue.sv",
+      "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/733567/validation_runs/run_689baed79f8e4d4095301f10b93869ca/input/rtl/ddr4_scheduler_scheduler.sv",
+      "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/733567/validation_runs/run_689baed79f8e4d4095301f10b93869ca/input/rtl/ddr4_tFAW_tFAW_tracker.sv",
+      "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/733567/validation_runs/run_689baed79f8e4d4095301f10b93869ca/input/rtl/ddr4_tRRD_simple_tRRD.sv"
+    ],
+    "verification_scope": "structural_integration_only",
+    "module_name": "ddr4_controller_top"
+  },
+  "requirements": [
+    {
+      "id": "SYS-REQ-001",
+      "category": "reset",
+      "source": "manifest.configuration + controller RTL + component YAML/IR + frontend TB semantics",
+      "text": "Reset clears memory/queue/service and cancels outstanding requests.",
+      "verification_method": "simulation",
+      "static_result": {
+        "status": "NOT_TESTED",
+        "method": "static",
+        "evidence": "Requires executable full-controller verification."
+      },
+      "contract_version": 1
+    },
+    {
+      "id": "SYS-REQ-002",
+      "category": "acceptance",
+      "source": "manifest.configuration + controller RTL + component YAML/IR + frontend TB semantics",
+      "text": "Host requests are accepted only by the ready/valid handshake.",
+      "verification_method": "simulation",
+      "static_result": {
+        "status": "NOT_TESTED",
+        "method": "static",
+        "evidence": "Requires executable full-controller verification."
+      },
+      "contract_version": 1
+    },
+    {
+      "id": "SYS-REQ-003",
+      "category": "backpressure",
+      "source": "manifest.configuration + controller RTL + component YAML/IR + frontend TB semantics",
+      "text": "Held requests remain stable under backpressure and are not lost.",
+      "verification_method": "simulation",
+      "static_result": {
+        "status": "NOT_TESTED",
+        "method": "static",
+        "evidence": "Requires executable full-controller verification."
+      },
+      "contract_version": 1
+    },
+    {
+      "id": "SYS-REQ-004",
+      "category": "preservation",
+      "source": "manifest.configuration + controller RTL + component YAML/IR + frontend TB semantics",
+      "text": "Every dispatch/completion maps to an independently accepted request.",
+      "verification_method": "simulation",
+      "static_result": {
+        "status": "NOT_TESTED",
+        "method": "static",
+        "evidence": "Requires executable full-controller verification."
+      },
+      "contract_version": 1
+    },
+    {
+      "id": "SYS-REQ-005",
+      "category": "no_duplication",
+      "source": "manifest.configuration + controller RTL + component YAML/IR + frontend TB semantics",
+      "text": "No accepted request dispatches, completes or responds more than once.",
+      "verification_method": "simulation",
+      "static_result": {
+        "status": "NOT_TESTED",
+        "method": "static",
+        "evidence": "Requires executable full-controller verification."
+      },
+      "contract_version": 1
+    },
+    {
+      "id": "SYS-REQ-006",
+      "category": "readback",
+      "source": "manifest.configuration + controller RTL + component YAML/IR + frontend TB semantics",
+      "text": "Read response data equals stimulus-derived memory after completed writes.",
+      "verification_method": "simulation",
+      "static_result": {
+        "status": "NOT_TESTED",
+        "method": "static",
+        "evidence": "Requires executable full-controller verification."
+      },
+      "contract_version": 1
+    },
+    {
+      "id": "SYS-REQ-007",
+      "category": "bank_routing",
+      "source": "manifest.configuration + controller RTL + component YAML/IR + frontend TB semantics",
+      "text": "Dispatch/service preserve the accepted bank, address, operation and data.",
+      "verification_method": "simulation",
+      "static_result": {
+        "status": "NOT_TESTED",
+        "method": "static",
+        "evidence": "Requires executable full-controller verification."
+      },
+      "contract_version": 1
+    },
+    {
+      "id": "SYS-REQ-008",
+      "category": "bank_isolation",
+      "source": "manifest.configuration + controller RTL + component YAML/IR + frontend TB semantics",
+      "text": "Distinct banks retain independent reference contents at the same addresses.",
+      "verification_method": "simulation",
+      "static_result": {
+        "status": "NOT_TESTED",
+        "method": "static",
+        "evidence": "Requires executable full-controller verification."
+      },
+      "contract_version": 1
+    },
+    {
+      "id": "SYS-REQ-009",
+      "category": "row_hit",
+      "source": "manifest.configuration + controller RTL + component YAML/IR + frontend TB semantics",
+      "text": "Open-page same-row dispatches follow the independently predicted hit path.",
+      "verification_method": "simulation",
+      "static_result": {
+        "status": "NOT_TESTED",
+        "method": "static",
+        "evidence": "Requires executable full-controller verification."
+      },
+      "contract_version": 1
+    },
+    {
+      "id": "SYS-REQ-010",
+      "category": "row_miss",
+      "source": "manifest.configuration + controller RTL + component YAML/IR + frontend TB semantics",
+      "text": "Open-page different-row dispatches follow the predicted replacement path.",
+      "verification_method": "simulation",
+      "static_result": {
+        "status": "NOT_TESTED",
+        "method": "static",
+        "evidence": "Requires executable full-controller verification."
+      },
+      "contract_version": 1
+    },
+    {
+      "id": "SYS-REQ-011",
+      "category": "page_policy",
+      "source": "manifest.configuration + controller RTL + component YAML/IR + frontend TB semantics",
+      "text": "Completed service updates row state according to the selected page policy.",
+      "verification_method": "simulation",
+      "static_result": {
+        "status": "NOT_TESTED",
+        "method": "static",
+        "evidence": "Requires executable full-controller verification."
+      },
+      "contract_version": 1
+    },
+    {
+      "id": "SYS-REQ-012",
+      "category": "refresh",
+      "source": "manifest.configuration + controller RTL + component YAML/IR + frontend TB semantics",
+      "text": "Traffic outstanding during refresh resumes and remains accounted for.",
+      "verification_method": "simulation",
+      "static_result": {
+        "status": "NOT_TESTED",
+        "method": "static",
+        "evidence": "Requires executable full-controller verification."
+      },
+      "contract_version": 1
+    },
+    {
+      "id": "SYS-REQ-013",
+      "category": "trrd",
+      "source": "manifest.configuration + controller RTL + component YAML/IR + frontend TB semantics",
+      "text": "ACT spacing satisfies the configured tRRD cycle restriction.",
+      "verification_method": "simulation",
+      "static_result": {
+        "status": "NOT_TESTED",
+        "method": "static",
+        "evidence": "Requires executable full-controller verification."
+      },
+      "contract_version": 1
+    },
+    {
+      "id": "SYS-REQ-014",
+      "category": "tfaw",
+      "source": "manifest.configuration + controller RTL + component YAML/IR + frontend TB semantics",
+      "text": "ACT count in each configured rolling tFAW window does not exceed its limit.",
+      "verification_method": "simulation",
+      "static_result": {
+        "status": "NOT_TESTED",
+        "method": "static",
+        "evidence": "Requires executable full-controller verification."
+      },
+      "contract_version": 1
+    },
+    {
+      "id": "SYS-REQ-015",
+      "category": "completion",
+      "source": "manifest.configuration + controller RTL + component YAML/IR + frontend TB semantics",
+      "text": "At final drain all non-cancelled accepted requests and read responses are accounted for.",
+      "verification_method": "simulation",
+      "static_result": {
+        "status": "NOT_TESTED",
+        "method": "static",
+        "evidence": "Requires executable full-controller verification."
+      },
+      "contract_version": 1
+    }
+  ],
+  "approved_yaml": null,
+  "compile_log": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/733567/validation_runs/run_689baed79f8e4d4095301f10b93869ca/input/rtl/verification_reports/2026-11-04_00-21-41/agent2/work/build_auto/uvm_runs/run_bwlqwvkw/compile.log",
+  "simulation_log": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/733567/validation_runs/run_689baed79f8e4d4095301f10b93869ca/input/rtl/verification_reports/2026-11-04_00-21-41/agent2/work/build_auto/uvm_runs/run_bwlqwvkw/simulation.log",
+  "requirement_report": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/733567/validation_runs/run_689baed79f8e4d4095301f10b93869ca/input/rtl/verification_reports/2026-11-04_00-21-41/agent2/work/build_auto/uvm_runs/run_bwlqwvkw/requirement_traceability.json",
+  "overall_status": "PASS",
+  "agent3_executed": false,
+  "mode": "system",
+  "ready_for_agent3": true,
+  "verification_readiness": "READY_FOR_SYSTEM_AGENT_3",
+  "system_verification_status": "PASS",
+  "configuration": {
+    "bank_count": 4,
+    "scheduler": "simple",
+    "page_policy": "open_page",
+    "refresh_enabled": true,
+    "tfaw_enabled": true,
+    "trrd_enabled": true,
+    "protocol": "DDR4",
+    "memory_speed": "3200"
+  },
+  "source_manifest": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/733567/validation_runs/run_689baed79f8e4d4095301f10b93869ca/input/rtl/manifest.json",
+  "source_manifest_sha256": "c3c8cff4310a27878ed9c7efcc50b64663f2b01647a34f352f804bc32736e4d2",
+  "checker_identity": "82bbafd6c6c1f1db2976c70b60aa7a14fe448893dc9aaea53750bdf5aba87575",
+  "compile_flags": [
+    "-sverilog",
+    "-full64",
+    "-timescale=1ns/1ps",
+    "-ntb_opts",
+    "uvm",
+    "-top",
+    "dut_tb_top",
+    "-debug_access+r+w-memcbk",
+    "-debug_region+cell",
+    "+incdir+/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/733567/validation_runs/run_689baed79f8e4d4095301f10b93869ca/input/rtl/verification_reports/2026-11-04_00-21-41/agent2/work/tb_auto",
+    "+incdir+/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/733567/validation_runs/run_689baed79f8e4d4095301f10b93869ca/input/rtl"
+  ],
+  "compile_order": [
+    "dut_if.sv",
+    "dut_pkg.sv",
+    "dut_tb_top.sv"
+  ],
+  "controller_verification_contract": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/733567/validation_runs/run_689baed79f8e4d4095301f10b93869ca/input/rtl/verification_reports/2026-11-04_00-21-41/agent2/work/build_auto/uvm_runs/run_bwlqwvkw/controller_verification_contract.json",
+  "requirement_catalog": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/733567/validation_runs/run_689baed79f8e4d4095301f10b93869ca/input/rtl/verification_reports/2026-11-04_00-21-41/agent2/work/build_auto/uvm_runs/run_bwlqwvkw/requirement_catalog.json",
+  "approved_module_specs": [
+    {
+      "path": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/733567/validation_runs/run_689baed79f8e4d4095301f10b93869ca/input/rtl/verification_reports/2026-11-04_00-21-41/agent2/work/build_auto/uvm_runs/run_bwlqwvkw/module_specs/0_ddr4_bank_activate_fsm.yaml",
+      "sha256": "c84322f2a5f2414556fa492e4baaca1d9de9b4cde32c591789267f96562edea3",
+      "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/733567/validation_runs/run_689baed79f8e4d4095301f10b93869ca/input/microarch/gen_exp/ddr4_bank_activate_fsm.yaml"
+    },
+    {
+      "path": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/733567/validation_runs/run_689baed79f8e4d4095301f10b93869ca/input/rtl/verification_reports/2026-11-04_00-21-41/agent2/work/build_auto/uvm_runs/run_bwlqwvkw/module_specs/1_ddr4_bank_bank_sequencer.yaml",
+      "sha256": "f2693a0286883f37d2344de5ffa49ba3b3b6d94aeaa5e07bcc8e937a1b19e53a",
+      "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/733567/validation_runs/run_689baed79f8e4d4095301f10b93869ca/input/microarch/gen_exp/ddr4_bank_bank_sequencer.yaml"
+    },
+    {
+      "path": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/733567/validation_runs/run_689baed79f8e4d4095301f10b93869ca/input/rtl/verification_reports/2026-11-04_00-21-41/agent2/work/build_auto/uvm_runs/run_bwlqwvkw/module_specs/2_ddr4_bank_precharge_fsm.yaml",
+      "sha256": "28609f7c2c206504d47117f59f995467640d936577e9fc46f7817163837b3e44",
+      "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/733567/validation_runs/run_689baed79f8e4d4095301f10b93869ca/input/microarch/gen_exp/ddr4_bank_precharge_fsm.yaml"
+    },
+    {
+      "path": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/733567/validation_runs/run_689baed79f8e4d4095301f10b93869ca/input/rtl/verification_reports/2026-11-04_00-21-41/agent2/work/build_auto/uvm_runs/run_bwlqwvkw/module_specs/3_ddr4_bank_tRAS_fsm.yaml",
+      "sha256": "b11d54185533eeaf85752ac0ee0727843b0859f27ebe726140ef9763966034bf",
+      "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/733567/validation_runs/run_689baed79f8e4d4095301f10b93869ca/input/microarch/gen_exp/ddr4_bank_tRAS_fsm.yaml"
+    },
+    {
+      "path": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/733567/validation_runs/run_689baed79f8e4d4095301f10b93869ca/input/rtl/verification_reports/2026-11-04_00-21-41/agent2/work/build_auto/uvm_runs/run_bwlqwvkw/module_specs/4_ddr4_refresh_refresh_controller.yaml",
+      "sha256": "8fed3ffdccf1ef20ee6ab3c462eb7dfb68dad9f2385373f014847a1ae9549842",
+      "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/733567/validation_runs/run_689baed79f8e4d4095301f10b93869ca/input/microarch/gen_exp/ddr4_refresh_refresh_controller.yaml"
+    },
+    {
+      "path": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/733567/validation_runs/run_689baed79f8e4d4095301f10b93869ca/input/rtl/verification_reports/2026-11-04_00-21-41/agent2/work/build_auto/uvm_runs/run_bwlqwvkw/module_specs/5_ddr4_request_queue_request_queue.yaml",
+      "sha256": "19173849881b6f771cf4ac4358a50a12394903c58d40e959255bd24e9644fb27",
+      "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/733567/validation_runs/run_689baed79f8e4d4095301f10b93869ca/input/microarch/gen_exp/ddr4_request_queue_request_queue.yaml"
+    },
+    {
+      "path": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/733567/validation_runs/run_689baed79f8e4d4095301f10b93869ca/input/rtl/verification_reports/2026-11-04_00-21-41/agent2/work/build_auto/uvm_runs/run_bwlqwvkw/module_specs/6_ddr4_scheduler_scheduler.yaml",
+      "sha256": "08d6797b1118f5b6547c5715c823c0818e7aae107a8ac41764774f46bd81cc44",
+      "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/733567/validation_runs/run_689baed79f8e4d4095301f10b93869ca/input/microarch/gen_exp/ddr4_scheduler_scheduler.yaml"
+    },
+    {
+      "path": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/733567/validation_runs/run_689baed79f8e4d4095301f10b93869ca/input/rtl/verification_reports/2026-11-04_00-21-41/agent2/work/build_auto/uvm_runs/run_bwlqwvkw/module_specs/7_ddr4_tFAW_tFAW_tracker.yaml",
+      "sha256": "8061a58f9e8c8397a4dfba7ccd3f5c0a19606140ea71e51759c5d84dbb002ff7",
+      "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/733567/validation_runs/run_689baed79f8e4d4095301f10b93869ca/input/microarch/gen_exp/ddr4_tFAW_tFAW_tracker.yaml"
+    },
+    {
+      "path": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/733567/validation_runs/run_689baed79f8e4d4095301f10b93869ca/input/rtl/verification_reports/2026-11-04_00-21-41/agent2/work/build_auto/uvm_runs/run_bwlqwvkw/module_specs/8_ddr4_tRRD_simple_tRRD.yaml",
+      "sha256": "f0f78b51d4abc8eed255c70aaeeb1fed23b8829ce67ba14717c5f0cfc74ad037",
+      "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/733567/validation_runs/run_689baed79f8e4d4095301f10b93869ca/input/microarch/gen_exp/ddr4_tRRD_simple_tRRD.yaml"
+    }
+  ],
+  "environment_saved": true,
+  "checker_compile_valid": true,
+  "checker_reuse_eligible": true,
+  "simulation_completed": true,
+  "agent2_result": "PASS",
+  "generation": {
+    "mode": "LLM_GENERATED",
+    "reuse_eligible": true,
+    "model": "protected.Claude Sonnet 4.5",
+    "attempts": [
+      {
+        "prompt_hash": "1bf8727f3b4856cd10286bf60f7f56d0d173fc72637e5cd0f2b27c3c65833d28",
+        "input_hash": "876b65b0e51fec2e887b76efc23d1fda76bbe62deeb539bf968b80a5b50f1ee4",
+        "raw_response": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/733567/validation_runs/run_689baed79f8e4d4095301f10b93869ca/input/rtl/verification_reports/2026-11-04_00-21-41/agent2/work/build_auto/llm_raw_iter_0_system.txt",
+        "timestamp": "2026-11-04T06:22:25.818154+00:00",
+        "model": "protected.Claude Sonnet 4.5"
+      }
+    ],
+    "source_environment": null,
+    "vcs_invoked": true,
+    "repair_exhausted": false,
+    "timestamp": "2026-11-04T06:21:54.425479+00:00",
+    "rtl_hashes": {
+      "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/733567/validation_runs/run_689baed79f8e4d4095301f10b93869ca/input/rtl/ddr4_bank_activate_fsm.sv": "2bbbab11b86983800ab2ce0354c5844d1f48adfee1399dbb25aa483af153542c",
+      "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/733567/validation_runs/run_689baed79f8e4d4095301f10b93869ca/input/rtl/ddr4_bank_bank_sequencer.sv": "b7493d9c90808a8ffc06466993406924336953e80137fde258f7d758cc062214",
+      "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/733567/validation_runs/run_689baed79f8e4d4095301f10b93869ca/input/rtl/ddr4_bank_precharge_fsm.sv": "fb5fa5528536a5958d4e28faed7a28e682602174a95e4ebfbd6756bfe65a4c6b",
+      "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/733567/validation_runs/run_689baed79f8e4d4095301f10b93869ca/input/rtl/ddr4_bank_tRAS_fsm.sv": "fcd177779b63505fb58de87bdc58a37ec2d11dab0076341bed98136ac23e34d4",
+      "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/733567/validation_runs/run_689baed79f8e4d4095301f10b93869ca/input/rtl/ddr4_bank_top.sv": "768d697e777fbef0e2cd996fa7f941d655f80d8c6b8ec371ff68a4e65ddf4617",
+      "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/733567/validation_runs/run_689baed79f8e4d4095301f10b93869ca/input/rtl/ddr4_controller_top.sv": "c3935c06db28ad3bdbbb5c5be3b62e3c8d980ac9cfa9fa650f876002e35232a3",
+      "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/733567/validation_runs/run_689baed79f8e4d4095301f10b93869ca/input/rtl/ddr4_refresh_refresh_controller.sv": "83883a382f160cab72c8887377f4e212fb20f5661ec1101915d0835c82851592",
+      "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/733567/validation_runs/run_689baed79f8e4d4095301f10b93869ca/input/rtl/ddr4_request_queue.sv": "726071c1945044d5c0e6b50ae41b7ddd641f4e4c7b26669a614bcbf0b2691dd6",
+      "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/733567/validation_runs/run_689baed79f8e4d4095301f10b93869ca/input/rtl/ddr4_scheduler_scheduler.sv": "ea725e3c91e00736fadf286a7bc21a6c4c1815f79888212ce02beb51434d989d",
+      "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/733567/validation_runs/run_689baed79f8e4d4095301f10b93869ca/input/rtl/ddr4_tFAW_tFAW_tracker.sv": "a3e72e344655817bfd3009c0d1aca697f8d0a4ad08f77ce44d1f82d834f0d3df",
+      "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/733567/validation_runs/run_689baed79f8e4d4095301f10b93869ca/input/rtl/ddr4_tRRD_simple_tRRD.sv": "5ad30e7ad09b6ab72c94e78448a3be7d2b8ce2232c0255c7a1b0b3da55359d5a"
+    },
+    "manifest_hash": "c3c8cff4310a27878ed9c7efcc50b64663f2b01647a34f352f804bc32736e4d2",
+    "configuration_hash": "1d4e1cf1d16cda68b29b896ad2dbd160fdae15d7786cf871c99ea69c57a54d91",
+    "contract_hash": "010881dfb13c300b6f6e6e5cc3f6a45a76912eeb8de8c837a601fbc8ceddc1dc",
+    "requirement_hash": "5d0ec7334597b2edf35f353975a707bf1f8e0c4a73251d4bdf1508549f9891b0",
+    "audit": {
+      "passed": true,
+      "policy": "trusted_semantics_and_uvm_structure_v2",
+      "checks": {
+        "required_classes": "PASS",
+        "trusted_checker": "PASS",
+        "topology": "PASS",
+        "lifecycle": "PASS",
+        "interface_contract": "PASS"
+      },
+      "failures": {
+        "required_classes": [],
+        "trusted_checker": [],
+        "topology": [],
+        "lifecycle": [],
+        "interface_contract": []
+      },
+      "classes_detected": [
+        "dut_item",
+        "dut_sample",
+        "dut_driver",
+        "dut_monitor",
+        "dut_scoreboard",
+        "dut_sequence",
+        "dut_sequencer",
+        "dut_agent",
+        "dut_env",
+        "dut_test"
+      ],
+      "trusted_scaffolding_hash": "a20c1900f4d4c5ab8d54accb17de1871d3a7162701506edae53765060264c448",
+      "components": [
+        "dut_item",
+        "dut_sequence",
+        "dut_sequencer",
+        "dut_driver",
+        "dut_monitor",
+        "dut_agent",
+        "dut_scoreboard",
+        "dut_env",
+        "dut_test"
+      ]
+    },
+    "compile_valid": true,
+    "integrity_audit_passed": true,
+    "input_hash": "876b65b0e51fec2e887b76efc23d1fda76bbe62deeb539bf968b80a5b50f1ee4",
+    "iteration_history": [
+      {
+        "prompt_hash": "1bf8727f3b4856cd10286bf60f7f56d0d173fc72637e5cd0f2b27c3c65833d28",
+        "input_hash": "876b65b0e51fec2e887b76efc23d1fda76bbe62deeb539bf968b80a5b50f1ee4",
+        "raw_response": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/733567/validation_runs/run_689baed79f8e4d4095301f10b93869ca/input/rtl/verification_reports/2026-11-04_00-21-41/agent2/work/build_auto/llm_raw_iter_0_system.txt",
+        "timestamp": "2026-11-04T06:22:25.818154+00:00",
+        "model": "protected.Claude Sonnet 4.5",
+        "attempt": 1,
+        "action": "INITIAL_GENERATION",
+        "generated_files": [
+          "dut_if.sv",
+          "dut_pkg.sv",
+          "dut_tb_top.sv"
+        ],
+        "integrity_checks": {
+          "required_classes": "PASS",
+          "trusted_checker": "PASS",
+          "topology": "PASS",
+          "lifecycle": "PASS",
+          "interface_contract": "PASS"
+        },
+        "integrity_audit": {
+          "passed": true,
+          "policy": "trusted_semantics_and_uvm_structure_v2",
+          "checks": {
+            "required_classes": "PASS",
+            "trusted_checker": "PASS",
+            "topology": "PASS",
+            "lifecycle": "PASS",
+            "interface_contract": "PASS"
+          },
+          "failures": {
+            "required_classes": [],
+            "trusted_checker": [],
+            "topology": [],
+            "lifecycle": [],
+            "interface_contract": []
+          },
+          "classes_detected": [
+            "dut_item",
+            "dut_sample",
+            "dut_driver",
+            "dut_monitor",
+            "dut_scoreboard",
+            "dut_sequence",
+            "dut_sequencer",
+            "dut_agent",
+            "dut_env",
+            "dut_test"
+          ],
+          "trusted_scaffolding_hash": "a20c1900f4d4c5ab8d54accb17de1871d3a7162701506edae53765060264c448",
+          "components": [
+            "dut_item",
+            "dut_sequence",
+            "dut_sequencer",
+            "dut_driver",
+            "dut_monitor",
+            "dut_agent",
+            "dut_scoreboard",
+            "dut_env",
+            "dut_test"
+          ]
+        },
+        "exact_failures": [],
+        "diagnostic": "",
+        "vcs_invoked": true,
+        "vcs_result": "PASS",
+        "repair_decision": "ACCEPTED"
+      }
+    ],
+    "final_vcs_invoked": true,
+    "simulation_status": "PASS",
+    "agent2_result": "PASS",
+    "checker_source_hashes": {
+      "dut_if.sv": "ee9dde33839440cf774c0aef8e3445e3e3d68d82e9e2e3e7c84b23e3dc66f2b1",
+      "dut_pkg.sv": "3124d125af9513d2ddf1a855cc73be85a3f9bb865e707be1922964e8154a762b",
+      "dut_tb_top.sv": "c0deebb5d8ea3319af6d6c6c5e50d5ddfff7e4fe9680f00998ed9240277863f9"
+    }
+  },
+  "configuration_hash": "1d4e1cf1d16cda68b29b896ad2dbd160fdae15d7786cf871c99ea69c57a54d91",
+  "contract_hash": "010881dfb13c300b6f6e6e5cc3f6a45a76912eeb8de8c837a601fbc8ceddc1dc",
+  "requirement_hash": "5d0ec7334597b2edf35f353975a707bf1f8e0c4a73251d4bdf1508549f9891b0",
+  "source_metadata": [
+    {
+      "path": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/733567/validation_runs/run_689baed79f8e4d4095301f10b93869ca/input/microarch/ir/ddr4_bank_activate_fsm_ir.json",
+      "sha256": "64c9d09c01d856981aeb9470d76fb937d88090bf53292df812fc86aef0af95dd"
+    },
+    {
+      "path": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/733567/validation_runs/run_689baed79f8e4d4095301f10b93869ca/input/microarch/ir/ddr4_bank_bank_sequencer_ir.json",
+      "sha256": "a8cd510cdc94ff025c0503a7c0051a1ed24e204cdbe28db2282976ec8924275e"
+    },
+    {
+      "path": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/733567/validation_runs/run_689baed79f8e4d4095301f10b93869ca/input/microarch/ir/ddr4_bank_precharge_fsm_ir.json",
+      "sha256": "9f0df16f4d7752f1fc3809e258ce99483533301a63966f04039196fb5b32ebf7"
+    },
+    {
+      "path": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/733567/validation_runs/run_689baed79f8e4d4095301f10b93869ca/input/microarch/ir/ddr4_bank_tRAS_fsm_ir.json",
+      "sha256": "0b87eeb74f5f9c50d1fec257ac1a6504f6c67ffb71a55be7671d44cc676b1b86"
+    },
+    {
+      "path": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/733567/validation_runs/run_689baed79f8e4d4095301f10b93869ca/input/microarch/ir/ddr4_refresh_refresh_controller_ir.json",
+      "sha256": "6feed5b2f4410f7487469d74f9dbace28226d9860e1af8fe9bf6418b6a4938c0"
+    },
+    {
+      "path": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/733567/validation_runs/run_689baed79f8e4d4095301f10b93869ca/input/microarch/ir/ddr4_request_queue_ir.json",
+      "sha256": "6bd74537679848a8282877055cb89d9c02ae6e6a5e475487110a42e920fa59ad"
+    },
+    {
+      "path": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/733567/validation_runs/run_689baed79f8e4d4095301f10b93869ca/input/microarch/ir/ddr4_scheduler_scheduler_ir.json",
+      "sha256": "7f6ca1881456288dc2b24918826cda8802eeb0cec1847ee8aced4ff53c2d0467"
+    },
+    {
+      "path": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/733567/validation_runs/run_689baed79f8e4d4095301f10b93869ca/input/microarch/ir/ddr4_tFAW_tFAW_tracker_ir.json",
+      "sha256": "e53b6e0cb346180df1a43ff4c8adabbb675f31001e531d17a8a1d278ef0211c9"
+    },
+    {
+      "path": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/733567/validation_runs/run_689baed79f8e4d4095301f10b93869ca/input/microarch/ir/ddr4_tRRD_simple_tRRD_ir.json",
+      "sha256": "3483af1707bd3c2d8465e0611d084192ab14eeb031e9808cb4f33da59d72f01c"
+    },
+    {
+      "path": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/733567/validation_runs/run_689baed79f8e4d4095301f10b93869ca/input/microarch/gen_basic/ddr4_bank.yaml",
+      "sha256": "1025e9eb9e028c40b9cbf886f3a80d7e1ccc9c03773ce78ae69af65bdc9337e9"
+    },
+    {
+      "path": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/733567/validation_runs/run_689baed79f8e4d4095301f10b93869ca/input/microarch/gen_basic/ddr4_refresh.yaml",
+      "sha256": "8dc0ada593e2d4eb573614ed631e377d5e0761eccaea9c36a9ea377d9e096da8"
+    },
+    {
+      "path": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/733567/validation_runs/run_689baed79f8e4d4095301f10b93869ca/input/microarch/gen_basic/ddr4_request_queue.yaml",
+      "sha256": "2f013ca168d17e32770cda29e765ad232c30a15d052b177a7331a39dee3f785c"
+    },
+    {
+      "path": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/733567/validation_runs/run_689baed79f8e4d4095301f10b93869ca/input/microarch/gen_basic/ddr4_scheduler.yaml",
+      "sha256": "b1acc6616b4dc7c71a68c27c8c56d16595e2e6f10d43b305cfca946c34c306af"
+    },
+    {
+      "path": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/733567/validation_runs/run_689baed79f8e4d4095301f10b93869ca/input/microarch/gen_basic/ddr4_tFAW.yaml",
+      "sha256": "7bfeadcb4e036cb78d8083e7b6d1bcb3dc3bf7d41dbea58887001ed1060c9210"
+    },
+    {
+      "path": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/733567/validation_runs/run_689baed79f8e4d4095301f10b93869ca/input/microarch/gen_basic/ddr4_tRRD.yaml",
+      "sha256": "1ea218c54c1f5720c166de72c4603df647deb94aaf6d34499a44bc6e62460ab7"
+    },
+    {
+      "path": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/733567/validation_runs/run_689baed79f8e4d4095301f10b93869ca/input/tb/tb_ddr4_controller_top.sv",
+      "sha256": "ee6a060fad4977c8e3d8f244ddc67628f6264dcf04703bad1978238eb0340ff2"
+    }
+  ]
+}

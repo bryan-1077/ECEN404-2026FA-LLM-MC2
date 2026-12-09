@@ -1,0 +1,7 @@
+=== Live Transcript ===
+[2026-11-06 13:06:08 CST] Entering mapped_netlist stage (attempt 1/1)
+[2026-11-06 13:06:08 CST] mapped generate attempt 1
+[2026-11-06 13:07:13 CST] mapped generate attempt 1 completed
+[2026-11-06 13:07:17 CST] mapped review passed
+[2026-11-06 13:07:18 CST] Timing closure mapped inputs isolated: build_mapped_sa738371_210MHz_01 -> build_mapped_snapshot_sa738371_210MHz_01
+[2026-11-06 13:35:47 CST] Flow completed

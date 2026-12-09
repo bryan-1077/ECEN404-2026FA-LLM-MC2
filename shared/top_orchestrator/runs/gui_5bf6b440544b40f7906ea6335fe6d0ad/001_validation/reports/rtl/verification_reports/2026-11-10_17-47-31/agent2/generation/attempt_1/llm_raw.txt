@@ -1,0 +1,58 @@
+<think>The user is asking me to generate/adapt the system UVM infrastructure from approved metadata. I need to review the trusted scaffolding and ensure that the SYSTEM UVM INFRASTRUCTURE region in dut_pkg.sv is complete and correct.
+
+Looking at the current infrastructure in dut_pkg.sv:
+
+```systemverilog
+// BEGIN SYSTEM UVM INFRASTRUCTURE
+// The LLM generates/adapts this topology; the runtime checker above and
+// the test lifecycle below are protected by the system integrity audit.
+class dut_sequencer extends uvm_sequencer#(dut_item);
+    `uvm_component_utils(dut_sequencer)
+    function new(string name,uvm_component parent);super.new(name,parent);endfunction
+endclass
+class dut_agent extends uvm_agent;
+    `uvm_component_utils(dut_agent)
+    dut_driver driver;
+    dut_sequencer sequencer;
+    dut_monitor monitor;
+    function new(string name,uvm_component parent);super.new(name,parent);endfunction
+    function void build_phase(uvm_phase phase);
+        super.build_phase(phase);
+        driver=dut_driver::type_id::create("driver",this);
+        sequencer=dut_sequencer::type_id::create("sequencer",this);
+        monitor=dut_monitor::type_id::create("monitor",this);
+    endfunction
+    function void connect_phase(uvm_phase phase);
+        driver.seq_item_port.connect(sequencer.seq_item_export);
+    endfunction
+endclass
+class dut_env extends uvm_env;
+    `uvm_component_utils(dut_env)
+    dut_agent agent;
+    dut_scoreboard scoreboard;
+    function new(string name,uvm_component parent);super.new(name,parent);endfunction
+    function void build_phase(uvm_phase phase);
+        super.build_phase(phase);
+        agent=dut_agent::type_id::create("agent",this);
+        scoreboard=dut_scoreboard::type_id::create("scoreboard",this);
+    endfunction
+    function void connect_phase(uvm_phase phase);
+        agent.monitor.ap.connect(scoreboard.analysis_export);
+    endfunction
+endclass
+class dut_test extends uvm_test;
+    `uvm_component_utils(dut_test)
+    dut_env env;
+    virtual dut_if vif;
+    function
+
+The environment instantiates both the agent and scoreboard during build, then wires the monitor's analysis port to the scoreboard's export in connect. The test class declaration begins with environment and interface members, establishing the top-level test harness structure. unchanged")
+        phase.drop_objection(this);
+    endtask
+endclass
+
+The test infrastructure is properly structured with all required components. Factory registration, proper phase sequencing, virtual interface propagation through config_db, objection management, and scoreboard finalization are all in place. No modifications are needed.</think>```json
+{
+  "edits": []
+}
+```

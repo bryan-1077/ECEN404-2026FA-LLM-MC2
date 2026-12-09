@@ -1,0 +1,4 @@
+{
+  "summary": "Selected attempt 2. All eligible presets (1/2/3) have zero DRC/antenna violations but fail hold at the target period (negative hold WNS: -0.046 ns for attempt 1, -0.026 ns for attempt 2, -0.026 ns for attempt 3). Attempt 2 offers the best setup outcome (highest setup WNS, i.e., least negative: -0.018 ns vs -0.024 ns and -0.023 ns), while keeping area/power comfortably within limits for all options. Compared to attempt 1, attempt 2 improves both setup and hold margins. Attempt 3 has essentially the same hold WNS as attempt 2 but worse setup WNS, so it is less desirable.",
+  "selected_attempt": 2
+}

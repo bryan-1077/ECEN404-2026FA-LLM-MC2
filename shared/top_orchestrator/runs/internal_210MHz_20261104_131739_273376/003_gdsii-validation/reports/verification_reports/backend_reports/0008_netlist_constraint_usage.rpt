@@ -1,0 +1,9 @@
+Netlist constant usage summary
+
+Inferred tie-high net: NONE
+Inferred tie-low net : NONE
+
+Top-level constant assigns: 0
+
+Direct literal instance pin ties: 0
+

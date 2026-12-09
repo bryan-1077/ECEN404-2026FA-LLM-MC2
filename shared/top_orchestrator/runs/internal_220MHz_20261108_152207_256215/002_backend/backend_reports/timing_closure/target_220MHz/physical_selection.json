@@ -1,0 +1,4 @@
+{
+  "summary": "Selected attempt 2. Both eligible presets (2 and 3) have 0 DRC and 0 antenna violations but both fail hold at the requested period and therefore need recovery before final success (negative hold slack). Attempt 2 has slightly better setup situation than attempt 3 (setup WNS -0.001 ns vs -0.016 ns) and much better hold magnitude (worst/near worst negative slack about -0.056 ns vs -0.029 ns?\u2014however attempt 3\u2019s hold WNS is -0.029 ns, i.e., less negative, but its setup is worse). Since the guidelines prioritize passing setup over failing setup when choosing among eligible options, and attempt 2 is closer to setup closure while also meeting area/power limits in-context, attempt 2 is the better checkpoint to hand off for timing-agent legal cell-resize recovery. Attempt 1 is ineligible due to remaining geometry spacing DRC violations and violated setup (setup slack -0.011 ns) plus violated hold (-0.075 ns).",
+  "selected_attempt": 2
+}

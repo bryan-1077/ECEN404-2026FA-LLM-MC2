@@ -1,0 +1,70 @@
+[
+  {
+    "prompt_hash": "d72869baee3ba39f90c914508ff86235b2f92742596177029aa858ef5b3db0fa",
+    "input_hash": "a724c8e8d3c5ab608360c09490daeb6fd5fb3468dc4b8a61f1a7882cd854f028",
+    "raw_response": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/742806/validation_runs/run_1003d06ea1964628bdb0107d2b389dd8/input/rtl/verification_reports/2026-11-09_19-09-32/agent2/work/build_auto/llm_raw_iter_0_system.txt",
+    "timestamp": "2026-11-10T01:10:15.088886+00:00",
+    "model": "protected.Claude Sonnet 4.5",
+    "attempt": 1,
+    "action": "INITIAL_GENERATION",
+    "generated_files": [
+      "dut_if.sv",
+      "dut_pkg.sv",
+      "dut_tb_top.sv"
+    ],
+    "integrity_checks": {
+      "required_classes": "PASS",
+      "trusted_checker": "PASS",
+      "topology": "PASS",
+      "lifecycle": "PASS",
+      "interface_contract": "PASS"
+    },
+    "integrity_audit": {
+      "passed": true,
+      "policy": "trusted_semantics_and_uvm_structure_v2",
+      "checks": {
+        "required_classes": "PASS",
+        "trusted_checker": "PASS",
+        "topology": "PASS",
+        "lifecycle": "PASS",
+        "interface_contract": "PASS"
+      },
+      "failures": {
+        "required_classes": [],
+        "trusted_checker": [],
+        "topology": [],
+        "lifecycle": [],
+        "interface_contract": []
+      },
+      "classes_detected": [
+        "dut_item",
+        "dut_sample",
+        "dut_driver",
+        "dut_monitor",
+        "dut_scoreboard",
+        "dut_sequence",
+        "dut_sequencer",
+        "dut_agent",
+        "dut_env",
+        "dut_test"
+      ],
+      "trusted_scaffolding_hash": "de422555850f4143ebdd21a9d4ef8caced6357942e08307c7737816b8e308b0d",
+      "components": [
+        "dut_item",
+        "dut_sequence",
+        "dut_sequencer",
+        "dut_driver",
+        "dut_monitor",
+        "dut_agent",
+        "dut_scoreboard",
+        "dut_env",
+        "dut_test"
+      ]
+    },
+    "exact_failures": [],
+    "diagnostic": "",
+    "vcs_invoked": true,
+    "vcs_result": "PASS",
+    "repair_decision": "ACCEPTED"
+  }
+]

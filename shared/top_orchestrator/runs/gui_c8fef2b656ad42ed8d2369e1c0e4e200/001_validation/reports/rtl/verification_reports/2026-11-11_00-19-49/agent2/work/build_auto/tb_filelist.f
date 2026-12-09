@@ -1,0 +1,3 @@
+/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745845/validation_runs/run_2639740182564dc68ad1165ca6578581/input/rtl/verification_reports/2026-11-11_00-19-49/agent2/work/tb_auto/dut_if.sv
+/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745845/validation_runs/run_2639740182564dc68ad1165ca6578581/input/rtl/verification_reports/2026-11-11_00-19-49/agent2/work/tb_auto/dut_pkg.sv
+/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745845/validation_runs/run_2639740182564dc68ad1165ca6578581/input/rtl/verification_reports/2026-11-11_00-19-49/agent2/work/tb_auto/dut_tb_top.sv

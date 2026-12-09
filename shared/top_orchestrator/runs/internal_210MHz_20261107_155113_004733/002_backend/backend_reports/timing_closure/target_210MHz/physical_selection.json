@@ -1,0 +1,4 @@
+{
+  "summary": "Selected attempt 2. All three attempts have zero DRC and antenna violations and are within the provided die area/power limits, but all fail hold (negative hold WNS). Attempt 2 has the best setup headroom (setup WNS +0.624 ns vs +0.200 ns for attempt 1 and +0.458 ns for attempt 3) while having only slightly worse hold than attempt 3: hold WNS is -0.031 ns for attempt 2, compared to -0.038 ns (attempt 1) and -0.011 ns (attempt 3). Between attempts with similar hold failure, attempt 2 is preferred because it has the strongest and most reliable setup slack for the timing resizer to work from; attempt 1 is much weaker on setup, and attempt 3 improves hold but offers less setup margin than attempt 2. None are declared passed; the choice is purely the best checkpoint given the tradeoff among setup strength and hold failure severity/recovery likelihood.",
+  "selected_attempt": 2
+}

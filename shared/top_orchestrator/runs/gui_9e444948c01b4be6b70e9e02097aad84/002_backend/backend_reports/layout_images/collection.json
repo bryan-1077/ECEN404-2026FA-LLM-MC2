@@ -1,0 +1,32 @@
+{
+  "remote_build": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/server/backend/build_GDSII_sa745530_240MHz_ai_f71ab970_01",
+  "images": [
+    {
+      "stage": "floorplan",
+      "status": "available",
+      "source_build": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/server/backend/build_GDSII_sa745530_240MHz_02",
+      "origin": "ancestor_build",
+      "file": "floorplan.png"
+    },
+    {
+      "stage": "placement",
+      "status": "available",
+      "source_build": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/server/backend/build_GDSII_sa745530_240MHz_02",
+      "origin": "ancestor_build",
+      "file": "placement.png"
+    },
+    {
+      "stage": "routing",
+      "status": "available",
+      "source_build": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/server/backend/build_GDSII_sa745530_240MHz_ai_f71ab970_01",
+      "origin": "current_build",
+      "file": "routing.png"
+    }
+  ],
+  "status": "available",
+  "downloaded_stages": [
+    "floorplan",
+    "placement",
+    "routing"
+  ]
+}

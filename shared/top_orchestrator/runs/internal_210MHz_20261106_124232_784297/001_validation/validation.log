@@ -1,0 +1,284 @@
+[2026-11-06 12:46:05 CST] CAPSTONE_WORKSPACE_d3e69e46b73043108b72f202e35587b3:/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/738371/validation_runs/run_d3e69e46b73043108b72f202e35587b3
+[2026-11-06 12:46:13 CST] [TRANSFER] Streaming 52 files (61689 archive bytes) to compute allocation 738371; deadline=300s.
+[2026-11-06 12:46:13 CST] [TRANSFER] Receiving archive on n03-poseidon.olympus.ece.tamu.edu (job 738371)
+[2026-11-06 12:46:24 CST] [TRANSFER] Verified 52 files on n03-poseidon.olympus.ece.tamu.edu
+[2026-11-06 12:46:24 CST] CAPSTONE_TRANSFER_RESULT:{"host": "n03-poseidon.olympus.ece.tamu.edu", "job_id": "738371", "verified_files": 52, "bytes": 211458}
+[2026-11-06 12:46:24 CST] [VALIDATION] Launching server verification pipeline.
+[2026-11-06 12:46:29 CST] [PYTHON] {"username": "antgamez1203", "hostname": "n03-poseidon.olympus.ece.tamu.edu", "executable": "/usr/bin/python3", "version": "3.6.8 (default, Oct 15 2026, 01:28:52) \n[GCC 8.5.0 20210514 (Red Hat 8.5.0-29)]", "cwd": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/738371/validation_runs/run_d3e69e46b73043108b72f202e35587b3/work", "sys_path": ["/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/server/validation", "/usr/lib64/python36.zip", "/usr/lib64/python3.6", "/usr/lib64/python3.6/lib-dynload", "/home/ugrads/a/antgamez1203/.local/lib/python3.6/site-packages", "/usr/local/lib64/python3.6/site-packages", "/usr/local/lib/python3.6/site-packages", "/usr/lib64/python3.6/site-packages", "/usr/lib/python3.6/site-packages"], "user_site": "/home/ugrads/a/antgamez1203/.local/lib/python3.6/site-packages", "user_site_enabled": true, "environment": {"PYTHONHOME": null, "PYTHONPATH": null, "PYTHONNOUSERSITE": null, "PYTHONUSERBASE": null}, "dependencies": {"yaml": {"available": true, "file": "/usr/lib64/python3.6/site-packages/yaml/__init__.py"}, "requests": {"available": true, "file": "/usr/lib/python3.6/site-packages/requests/__init__.py"}, "dotenv": {"available": true, "file": "/home/ugrads/a/antgamez1203/.local/lib/python3.6/site-packages/dotenv/__init__.py"}}}
+[2026-11-06 12:46:30 CST] ============================================================
+[2026-11-06 12:46:30 CST] SYSTEM DISCOVERY
+[2026-11-06 12:46:30 CST] ============================================================
+[2026-11-06 12:46:30 CST] Mode               : SYSTEM
+[2026-11-06 12:46:30 CST] Top module         : ddr4_controller_top
+[2026-11-06 12:46:30 CST] RTL files          : 10
+[2026-11-06 12:46:30 CST] Module definitions : 10
+[2026-11-06 12:46:30 CST] Primary component config: ../microarch/gen_basic/ddr4_bank.yaml
+[2026-11-06 12:46:30 CST] System configuration: manifest.configuration + configuration_sources
+[2026-11-06 12:46:30 CST] Module specs       : 8
+[2026-11-06 12:46:30 CST] System testbench   : ../tb/tb_ddr4_controller_top.sv
+
+[2026-11-06 12:46:30 CST] Configuration:
+[2026-11-06 12:46:30 CST]   DDR rate         : 3200
+[2026-11-06 12:46:30 CST]   Banks            : 2
+[2026-11-06 12:46:30 CST]   Scheduler        : simple
+[2026-11-06 12:46:30 CST]   Page policy      : open_page
+[2026-11-06 12:46:30 CST]   Refresh          : enabled
+[2026-11-06 12:46:30 CST]   tRRD             : disabled
+[2026-11-06 12:46:30 CST]   tFAW             : enabled
+
+[2026-11-06 12:46:30 CST] Discovery result   : PASS
+[2026-11-06 12:46:30 CST] Scope              : input discovery only; no structural or functional RTL result
+[2026-11-06 12:46:30 CST] Hierarchy analysis : deferred to Agent 1
+[2026-11-06 12:46:30 CST] ============================================================
+[2026-11-06 12:46:32 CST] [REPORTS] /mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/738371/validation_runs/run_d3e69e46b73043108b72f202e35587b3/input/rtl/verification_reports/2026-11-06_12-46-31/summary.json
+[2026-11-06 12:46:34 CST] [REPORTS] /mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/738371/validation_runs/run_d3e69e46b73043108b72f202e35587b3/input/rtl/verification_reports/2026-11-06_12-46-31/agent1/report.json
+
+[2026-11-06 12:47:06 CST] ============================================================
+[2026-11-06 12:47:06 CST] AGENT 1 — FULL SYSTEM RTL VALIDATION
+[2026-11-06 12:47:06 CST] ============================================================
+[2026-11-06 12:47:06 CST] Mode                   : SYSTEM
+[2026-11-06 12:47:06 CST] Top module             : ddr4_controller_top
+[2026-11-06 12:47:06 CST] RTL files discovered   : 10
+[2026-11-06 12:47:06 CST] Module definitions     : 10
+
+[2026-11-06 12:47:06 CST] Hierarchy:
+[2026-11-06 12:47:06 CST]   Reachable modules    : 10
+[2026-11-06 12:47:06 CST]   Unused modules       : 0
+[2026-11-06 12:47:06 CST]   Missing modules      : 0
+[2026-11-06 12:47:06 CST]   Duplicate modules    : 0
+
+[2026-11-06 12:47:06 CST] Configuration (normalized manifest.configuration):
+[2026-11-06 12:47:06 CST]   DDR rate             : 3200
+[2026-11-06 12:47:06 CST]   Banks                : 2
+[2026-11-06 12:47:06 CST]   Scheduler            : simple
+[2026-11-06 12:47:06 CST]   Page policy          : open_page
+[2026-11-06 12:47:06 CST]   Refresh              : enabled
+[2026-11-06 12:47:06 CST]   tRRD                 : disabled
+[2026-11-06 12:47:06 CST]   tFAW                 : enabled
+
+[2026-11-06 12:47:06 CST] Specifications:
+[2026-11-06 12:47:06 CST]   Specs found          : 8
+[2026-11-06 12:47:06 CST]   Specs valid          : 8
+[2026-11-06 12:47:06 CST]   ddr4_bank_activate_fsm: PASS
+[2026-11-06 12:47:06 CST]   ddr4_bank_bank_sequencer: PASS
+[2026-11-06 12:47:06 CST]   ddr4_bank_precharge_fsm: PASS
+[2026-11-06 12:47:06 CST]   ddr4_bank_tRAS_fsm: PASS
+[2026-11-06 12:47:06 CST]   ddr4_bank_top: NO_MODULE_SPEC
+[2026-11-06 12:47:06 CST]   ddr4_controller_top: NO_MODULE_SPEC
+[2026-11-06 12:47:06 CST]   ddr4_refresh_refresh_controller: PASS
+[2026-11-06 12:47:06 CST]   ddr4_request_queue: PASS
+[2026-11-06 12:47:06 CST]   ddr4_scheduler_scheduler: PASS
+[2026-11-06 12:47:06 CST]   ddr4_tFAW_tFAW_tracker: PASS
+[2026-11-06 12:47:06 CST]   Wrapper specs        : not required in system mode
+
+[2026-11-06 12:47:06 CST] Integration:
+[2026-11-06 12:47:06 CST]   Top Module           : PASS
+[2026-11-06 12:47:06 CST]   Hierarchy            : PASS
+[2026-11-06 12:47:06 CST]   Dependencies         : PASS
+[2026-11-06 12:47:06 CST]   Interfaces           : PASS
+[2026-11-06 12:47:06 CST]   Clock Reset          : PASS
+[2026-11-06 12:47:06 CST]   Configuration        : PASS
+
+[2026-11-06 12:47:06 CST] Compilation:
+[2026-11-06 12:47:06 CST]   Tool                 : VCS
+[2026-11-06 12:47:06 CST]   Full hierarchy       : PASS
+[2026-11-06 12:47:06 CST]   Elaboration          : PASS
+[2026-11-06 12:47:06 CST]   Compile log          : /mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/738371/validation_runs/run_d3e69e46b73043108b72f202e35587b3/input/rtl/verification_reports/2026-11-06_12-46-31/agent1/work/compile/compile.log
+[2026-11-06 12:47:06 CST]   Deferred static checks: 2
+
+[2026-11-06 12:47:06 CST] AGENT 1 SYSTEM RESULT : PASS
+[2026-11-06 12:47:06 CST] Verification readiness: READY_FOR_SYSTEM_AGENT_2_AND_AGENT_3
+[2026-11-06 12:47:06 CST] Structural/integration validation only. No functional controller behavior has been proven.
+[2026-11-06 12:47:06 CST] ============================================================
+[2026-11-06 12:47:13 CST] [REPORTS] /mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/738371/validation_runs/run_d3e69e46b73043108b72f202e35587b3/input/rtl/verification_reports/2026-11-06_12-46-31/agent2/report.json
+
+[2026-11-06 12:49:32 CST] ============================================================
+[2026-11-06 12:49:32 CST] AGENT 2 UVM ATTEMPT 1/5
+[2026-11-06 12:49:32 CST] ============================================================
+[2026-11-06 12:49:32 CST] Action: INITIAL_GENERATION
+[2026-11-06 12:49:32 CST] [96m[UVM_TB_AGENT][0m System UVM generation attempt 1
+[2026-11-06 12:49:32 CST] [96m[UVM_TB_AGENT][0m LLM model='protected.Claude Sonnet 4.5', endpoint=https://chat-api.tamu.ai/openai/chat/completions, max_tokens=16384
+[2026-11-06 12:49:32 CST] [96m[VCS][0m Compiling 10 RTL file(s) + generated UVM TB...
+[2026-11-06 12:49:32 CST] LLM model: protected.Claude Sonnet 4.5
+[2026-11-06 12:49:32 CST] Generated:
+[2026-11-06 12:49:32 CST]   dut_item : FOUND
+[2026-11-06 12:49:32 CST]   dut_sequence : FOUND
+[2026-11-06 12:49:32 CST]   dut_sequencer : FOUND
+[2026-11-06 12:49:32 CST]   dut_driver : FOUND
+[2026-11-06 12:49:32 CST]   dut_monitor : FOUND
+[2026-11-06 12:49:32 CST]   dut_agent : FOUND
+[2026-11-06 12:49:32 CST]   dut_scoreboard : FOUND
+[2026-11-06 12:49:32 CST]   dut_env : FOUND
+[2026-11-06 12:49:32 CST]   dut_test : FOUND
+[2026-11-06 12:49:32 CST] Integrity audit: PASS
+[2026-11-06 12:49:32 CST]   Required Classes : PASS
+[2026-11-06 12:49:32 CST]   Trusted Checker : PASS
+[2026-11-06 12:49:32 CST]   Topology : PASS
+[2026-11-06 12:49:32 CST]   Lifecycle : PASS
+[2026-11-06 12:49:32 CST]   Interface Contract : PASS
+[2026-11-06 12:49:32 CST] VCS compile: PASS
+[2026-11-06 12:49:32 CST] Repair decision: ACCEPTED
+
+[2026-11-06 12:49:32 CST] ============================================================
+[2026-11-06 12:49:32 CST] AGENT 2 — FULL SYSTEM UVM VERIFICATION
+[2026-11-06 12:49:32 CST] ============================================================
+[2026-11-06 12:49:32 CST] DUT: ddr4_controller_top
+[2026-11-06 12:49:32 CST] RTL files: 10
+[2026-11-06 12:49:32 CST] UVM Environment:
+[2026-11-06 12:49:32 CST]   Generation mode: LLM_GENERATED
+[2026-11-06 12:49:32 CST]   dut_item
+[2026-11-06 12:49:32 CST]   dut_sequence
+[2026-11-06 12:49:32 CST]   dut_sequencer
+[2026-11-06 12:49:32 CST]   dut_driver
+[2026-11-06 12:49:32 CST]   dut_monitor
+[2026-11-06 12:49:32 CST]   dut_agent
+[2026-11-06 12:49:32 CST]   dut_scoreboard
+[2026-11-06 12:49:32 CST]   dut_env
+[2026-11-06 12:49:32 CST]   dut_test
+[2026-11-06 12:49:32 CST] Configuration: {"bank_count": 2, "memory_speed": "3200", "page_policy": "open_page", "protocol": "DDR4", "refresh_enabled": true, "scheduler": "simple", "tfaw_enabled": true, "trrd_enabled": false}
+[2026-11-06 12:49:32 CST] Acceptance: txn_valid && txn_ready at the consuming clock edge
+[2026-11-06 12:49:32 CST] Dispatch: dispatch_fire at the consuming edge removes selected_index from the request queue
+[2026-11-06 12:49:32 CST] Write completion: completion_fire for the active write commits stimulus data to bank/address memory
+[2026-11-06 12:49:32 CST] Read association: observed dispatch order through a single service slot; no acceptance-order assumption
+[2026-11-06 12:49:32 CST] Ordering: may reorder; no FIFO guarantee
+[2026-11-06 12:49:32 CST] Simulation:
+[2026-11-06 12:49:32 CST]   Integrity audit   : PASS
+[2026-11-06 12:49:32 CST]   VCS compile       : PASS
+[2026-11-06 12:49:32 CST]   VCS simulation    : PASS
+[2026-11-06 12:49:32 CST]   UVM_ERROR         : 0
+[2026-11-06 12:49:32 CST]   UVM_FATAL         : 0
+[2026-11-06 12:49:32 CST]   Scoreboard PASS   : 19038
+[2026-11-06 12:49:32 CST]   Scoreboard FAIL   : 0
+[2026-11-06 12:49:32 CST]   alternating_bank_row_replacement_timing: PASS
+[2026-11-06 12:49:32 CST]   backpressure: PASS
+[2026-11-06 12:49:32 CST]   bank_isolation_readback: PASS
+[2026-11-06 12:49:32 CST]   bank_isolation_same_row: PASS
+[2026-11-06 12:49:32 CST]   bank_readback_drain: PASS
+[2026-11-06 12:49:32 CST]   bank_write_barrier: PASS
+[2026-11-06 12:49:32 CST]   completion_and_new_acceptance: PASS
+[2026-11-06 12:49:32 CST]   consecutive_acceptance: PASS
+[2026-11-06 12:49:32 CST]   final_drain: PASS
+[2026-11-06 12:49:32 CST]   final_reference_readback: PASS
+[2026-11-06 12:49:32 CST]   long_mixed_traffic: PASS
+[2026-11-06 12:49:32 CST]   mixed_write_barrier: PASS
+[2026-11-06 12:49:32 CST]   multiple_outstanding: PASS
+[2026-11-06 12:49:32 CST]   post_reset_read_drain: PASS
+[2026-11-06 12:49:32 CST]   queue_saturation: PASS
+[2026-11-06 12:49:32 CST]   queue_saturation_repeated_writes: PASS
+[2026-11-06 12:49:32 CST]   readback_drain: PASS
+[2026-11-06 12:49:32 CST]   refresh_traffic_drain: PASS
+[2026-11-06 12:49:32 CST]   repeated_reads_drain: PASS
+[2026-11-06 12:49:32 CST]   repeated_reads_row_hit: PASS
+[2026-11-06 12:49:32 CST]   reset_cleared_memory: PASS
+[2026-11-06 12:49:32 CST]   reset_idle: PASS
+[2026-11-06 12:49:32 CST]   reset_outstanding: PASS
+[2026-11-06 12:49:32 CST]   reset_outstanding_setup: PASS
+[2026-11-06 12:49:32 CST]   single_write: PASS
+[2026-11-06 12:49:32 CST]   single_write_drain: PASS
+[2026-11-06 12:49:32 CST]   startup_reset: NOT_TESTED
+[2026-11-06 12:49:32 CST]   timing_drain: PASS
+[2026-11-06 12:49:32 CST]   traffic_around_refresh: PASS
+[2026-11-06 12:49:32 CST]   write_burst_drain: PASS
+[2026-11-06 12:49:32 CST]   write_readback: PASS
+[2026-11-06 12:49:32 CST] Traffic accounting: {"accepted": 517, "accounting_proven": true, "cancelled_by_reset": 5, "completed": 512, "data_mismatches": 0, "dispatched": 513, "duplicated": 0, "lost": 0, "outstanding": 0, "pending_read_responses": 0, "presented": 517, "responses_checked": 179}
+[2026-11-06 12:49:32 CST] Requirements: {"failed": 0, "not_tested": 0, "passed": 14}
+[2026-11-06 12:49:32 CST] AGENT 2 SYSTEM RESULT : PASS
+[2026-11-06 12:49:32 CST] Verification readiness: READY_FOR_SYSTEM_AGENT_3
+[2026-11-06 12:49:32 CST] Phase 3 stops before Agent 3. Backend readiness has not been established.
+[2026-11-06 12:49:32 CST] ============================================================
+[2026-11-06 12:49:40 CST] [REPORTS] /mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/738371/validation_runs/run_d3e69e46b73043108b72f202e35587b3/input/rtl/verification_reports/2026-11-06_12-46-31/agent3/report.json
+[2026-11-06 12:51:18 CST] [AGENT3] Running QUEUE-001 (6 transactions)
+[2026-11-06 12:51:41 CST] [AGENT3] Running QUEUE-002 (8 transactions)
+[2026-11-06 12:52:01 CST] [AGENT3] Running QUEUE-003 (10 transactions)
+[2026-11-06 12:52:22 CST] [AGENT3] Running QUEUE-004 (60 transactions)
+[2026-11-06 12:52:42 CST] [AGENT3] Running QUEUE-005 (200 transactions)
+[2026-11-06 12:53:04 CST] [AGENT3] Running QUEUE-006 (136 transactions)
+[2026-11-06 12:53:30 CST] [AGENT3] Running CONSECUTIVE-001 (72 transactions)
+[2026-11-06 12:53:52 CST] [AGENT3] Running OUTSTANDING-001 (72 transactions)
+[2026-11-06 12:54:16 CST] [AGENT3] Running SIMULTANEOUS-001 (136 transactions)
+[2026-11-06 12:54:39 CST] [AGENT3] Running BANK-001 (136 transactions)
+[2026-11-06 12:55:02 CST] [AGENT3] Running BANK-002 (72 transactions)
+[2026-11-06 12:55:24 CST] [AGENT3] Running BANK-003 (24 transactions)
+[2026-11-06 12:55:44 CST] [AGENT3] Running ROW-001 (68 transactions)
+[2026-11-06 12:56:04 CST] [AGENT3] Running ROW-002 (100 transactions)
+[2026-11-06 12:56:26 CST] [AGENT3] Running WRITE-001 (136 transactions)
+[2026-11-06 12:56:45 CST] [AGENT3] Running READ-001 (136 transactions)
+[2026-11-06 12:57:09 CST] [AGENT3] Running MIXED-001 (328 transactions)
+[2026-11-06 12:57:33 CST] [AGENT3] Running ADDRESS-001 (129 transactions)
+[2026-11-06 12:57:53 CST] [AGENT3] Running RESET-001 (45 transactions)
+[2026-11-06 12:58:15 CST] [AGENT3] Running RESET-002 (3 transactions)
+[2026-11-06 12:58:36 CST] [AGENT3] Running RESET-003 (3 transactions)
+[2026-11-06 12:58:56 CST] [AGENT3] Running REFRESH-001 (392 transactions)
+[2026-11-06 12:59:20 CST] [AGENT3] Running TFAW-001 (168 transactions)
+[2026-11-06 12:59:43 CST] [AGENT3] Running TRAS-001 (168 transactions)
+[2026-11-06 13:00:04 CST] [AGENT3] Running TRCD-001 (168 transactions)
+[2026-11-06 13:00:26 CST] [AGENT3] Running TRP-001 (168 transactions)
+[2026-11-06 13:00:47 CST] [AGENT3] Running LONG-001 (2056 transactions)
+[2026-11-06 13:01:18 CST] [AGENT3] Running RANDOM-001 (2080 transactions)
+
+[2026-11-06 13:02:17 CST] AGENT 3 — FULL SYSTEM DIRECTED / RANDOM / TIMING STRESS
+[2026-11-06 13:02:17 CST] Vectors: 29
+[2026-11-06 13:02:17 CST] VCS compile: PASS
+[2026-11-06 13:02:17 CST] VCS simulation: PASS
+[2026-11-06 13:02:17 CST] QUEUE-001 queue_boundary: PASS
+[2026-11-06 13:02:17 CST] QUEUE-002 queue_boundary: PASS
+[2026-11-06 13:02:17 CST] QUEUE-003 queue_boundary: PASS
+[2026-11-06 13:02:17 CST] QUEUE-004 repeated_fill_drain: PASS
+[2026-11-06 13:02:17 CST] QUEUE-005 long_saturation: PASS
+[2026-11-06 13:02:17 CST] QUEUE-006 full_at_completion: PASS
+[2026-11-06 13:02:17 CST] CONSECUTIVE-001 consecutive: PASS
+[2026-11-06 13:02:17 CST] OUTSTANDING-001 outstanding: PASS
+[2026-11-06 13:02:17 CST] SIMULTANEOUS-001 simultaneous: PASS
+[2026-11-06 13:02:17 CST] BANK-001 same_bank: PASS
+[2026-11-06 13:02:17 CST] BANK-002 cross_bank: PASS
+[2026-11-06 13:02:17 CST] BANK-003 bank_isolation: PASS
+[2026-11-06 13:02:17 CST] ROW-001 row_hit: PASS
+[2026-11-06 13:02:17 CST] ROW-002 row_replacement: PASS
+[2026-11-06 13:02:17 CST] ROW-003 closed_page: NOT_APPLICABLE
+[2026-11-06 13:02:17 CST] WRITE-001 back_to_back_writes: PASS
+[2026-11-06 13:02:17 CST] READ-001 back_to_back_reads: PASS
+[2026-11-06 13:02:17 CST] MIXED-001 mixed: PASS
+[2026-11-06 13:02:17 CST] ADDRESS-001 same_address: PASS
+[2026-11-06 13:02:17 CST] RESET-001 reset_outstanding: PASS
+[2026-11-06 13:02:17 CST] RESET-002 reset_pending_response: PASS
+[2026-11-06 13:02:17 CST] RESET-003 reset_active_service: PASS
+[2026-11-06 13:02:17 CST] REFRESH-001 refresh: PASS
+[2026-11-06 13:02:17 CST] TFAW-001 timing: PASS
+[2026-11-06 13:02:17 CST] TRAS-001 timing: PASS
+[2026-11-06 13:02:17 CST] TRCD-001 timing: PASS
+[2026-11-06 13:02:17 CST] TRP-001 timing: PASS
+[2026-11-06 13:02:17 CST] LONG-001 long: PASS
+[2026-11-06 13:02:17 CST] RANDOM-001 random: PASS
+[2026-11-06 13:02:17 CST] UVM_ERROR: 0
+[2026-11-06 13:02:17 CST] UVM_FATAL: 0
+[2026-11-06 13:02:17 CST] Scoreboard PASS: 282486
+[2026-11-06 13:02:17 CST] Scoreboard FAIL: 0
+[2026-11-06 13:02:17 CST] Traffic: {"accepted": 7080, "accounting_proven": true, "cancelled_by_reset": 6, "completed": 7074, "data_mismatches": 0, "dispatched": 7076, "duplicated": 0, "lost": 0, "outstanding": 0, "presented": 7080, "responses_checked": 2716}
+[2026-11-06 13:02:17 CST] tCCD_L: NOT_APPLICABLE scope=None required=None comparisons=0 min=None max=None boundary_hits=0 early_host_attempts=0 violations=0
+[2026-11-06 13:02:17 CST] tCCD_S: NOT_APPLICABLE scope=None required=None comparisons=0 min=None max=None boundary_hits=0 early_host_attempts=0 violations=0
+[2026-11-06 13:02:17 CST] tCL: NOT_OBSERVABLE scope=None required=None comparisons=0 min=None max=None boundary_hits=0 early_host_attempts=0 violations=0
+[2026-11-06 13:02:17 CST] tFAW: PASS scope=logical_ACT_admission required=40 comparisons=4924 min=45 max=12529 boundary_hits=0 early_host_attempts=0 violations=0
+[2026-11-06 13:02:17 CST] tRAS: PASS scope=bank_FSM_start_to_done_minimum required=52 comparisons=1097 min=54 max=54 boundary_hits=0 early_host_attempts=0 violations=0
+[2026-11-06 13:02:17 CST] tRC: NOT_OBSERVABLE scope=None required=74 comparisons=0 min=None max=None boundary_hits=0 early_host_attempts=0 violations=0
+[2026-11-06 13:02:17 CST] tRCD: PASS scope=bank_FSM_start_to_done_minimum required=22 comparisons=1097 min=24 max=24 boundary_hits=0 early_host_attempts=0 violations=0
+[2026-11-06 13:02:17 CST] tREFI: NOT_OBSERVABLE scope=None required=12480 comparisons=0 min=None max=None boundary_hits=0 early_host_attempts=0 violations=0
+[2026-11-06 13:02:17 CST] tRFC1: NOT_OBSERVABLE scope=None required=560 comparisons=0 min=None max=None boundary_hits=0 early_host_attempts=0 violations=0
+[2026-11-06 13:02:17 CST] tRP: PASS scope=bank_FSM_start_to_done_minimum required=22 comparisons=1097 min=24 max=24 boundary_hits=0 early_host_attempts=0 violations=0
+[2026-11-06 13:02:17 CST] tRRD: NOT_APPLICABLE scope=None required=6 comparisons=0 min=None max=None boundary_hits=0 early_host_attempts=0 violations=0
+[2026-11-06 13:02:17 CST] tWR: NOT_APPLICABLE scope=None required=None comparisons=0 min=None max=None boundary_hits=0 early_host_attempts=0 violations=0
+[2026-11-06 13:02:17 CST] refresh_blocking: PASS scope=controller_dispatch_exclusion required=0 comparisons=51 min=0 max=0 boundary_hits=51 early_host_attempts=0 violations=0
+[2026-11-06 13:02:17 CST] AGENT 3 SYSTEM RESULT : PASS_WITH_GAPS
+[2026-11-06 13:02:17 CST] Readiness: READY_FOR_BACKEND
+
+[2026-11-06 13:02:28 CST] FINAL SYSTEM VALIDATION
+[2026-11-06 13:02:28 CST] agent1: PASS
+[2026-11-06 13:02:28 CST] agent2: PASS
+[2026-11-06 13:02:28 CST] agent3: PASS_WITH_GAPS
+[2026-11-06 13:02:28 CST] Functional RTL: PASS
+[2026-11-06 13:02:28 CST] Protocol timing: PASS_WITH_GAPS
+[2026-11-06 13:02:28 CST] SYSTEM RTL RESULT : PASS_WITH_GAPS
+[2026-11-06 13:02:28 CST] Readiness: READY_FOR_BACKEND
+[2026-11-06 13:02:28 CST] Report: /mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/738371/validation_runs/run_d3e69e46b73043108b72f202e35587b3/input/rtl/verification_reports/2026-11-06_12-46-31/final_system_report.json
+[2026-11-06 13:02:28 CST] Agent 4: AGENT4_INPUT_NOT_AVAILABLE (backend LEC handoff not selected).
+
+Controller system verification reports Readiness: READY_FOR_BACKEND for the published RTL snapshot. Backend was not run.

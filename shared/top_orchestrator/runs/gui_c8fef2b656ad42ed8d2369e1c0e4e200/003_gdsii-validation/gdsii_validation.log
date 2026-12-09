@@ -1,0 +1,4 @@
+[2026-11-11 00:54:40 CST] [GDSII] Inspecting /mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/server/backend/build_GDSII_sa745845_240MHz_ai_03fc5df1_01/results/ddr4_controller_top.gds with netlist /mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/server/backend/build_GDSII_sa745845_240MHz_ai_03fc5df1_01/results/ddr4_controller_top_postroute.v
+[2026-11-11 00:54:40 CST] /mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/server/validation/GDSII_Validation_Agent.py:206: UserWarning: [GDSPY] GDSII elements of type BOX are imported as polygons.
+[2026-11-11 00:54:40 CST]   lib.read_gds(self.gds_file)
+[2026-11-11 00:54:44 CST] [GDSII] Result: PASS_WITH_GAPS

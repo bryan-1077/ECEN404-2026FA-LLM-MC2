@@ -1,0 +1,85 @@
+[REPORTS] /mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/734463/validation_runs/run_62561207807b451fac1e7c02146b5646/input/rtl/verification_reports/2026-11-04_13-25-24/agent3/report.json
+[AGENT3] Running QUEUE-001 (6 transactions)
+[AGENT3] Running QUEUE-002 (8 transactions)
+[AGENT3] Running QUEUE-003 (10 transactions)
+[AGENT3] Running QUEUE-004 (65 transactions)
+[AGENT3] Running QUEUE-005 (208 transactions)
+[AGENT3] Running QUEUE-006 (144 transactions)
+[AGENT3] Running CONSECUTIVE-001 (80 transactions)
+[AGENT3] Running OUTSTANDING-001 (80 transactions)
+[AGENT3] Running SIMULTANEOUS-001 (144 transactions)
+[AGENT3] Running BANK-001 (144 transactions)
+[AGENT3] Running BANK-002 (144 transactions)
+[AGENT3] Running BANK-003 (48 transactions)
+[AGENT3] Running ROW-001 (68 transactions)
+[AGENT3] Running ROW-002 (100 transactions)
+[AGENT3] Running WRITE-001 (144 transactions)
+[AGENT3] Running READ-001 (144 transactions)
+[AGENT3] Running MIXED-001 (336 transactions)
+[AGENT3] Running ADDRESS-001 (129 transactions)
+[AGENT3] Running RESET-001 (53 transactions)
+[AGENT3] Running RESET-002 (3 transactions)
+[AGENT3] Running RESET-003 (3 transactions)
+[AGENT3] Running REFRESH-001 (400 transactions)
+[AGENT3] Running TFAW-001 (176 transactions)
+[AGENT3] Running TRAS-001 (176 transactions)
+[AGENT3] Running TRCD-001 (176 transactions)
+[AGENT3] Running TRP-001 (176 transactions)
+[AGENT3] Running TRRD-001 (176 transactions)
+[AGENT3] Running LONG-001 (2064 transactions)
+[AGENT3] Running RANDOM-001 (2112 transactions)
+
+AGENT 3 — FULL SYSTEM DIRECTED / RANDOM / TIMING STRESS
+Vectors: 30
+VCS compile: PASS
+VCS simulation: PASS
+QUEUE-001 queue_boundary: PASS
+QUEUE-002 queue_boundary: PASS
+QUEUE-003 queue_boundary: PASS
+QUEUE-004 repeated_fill_drain: PASS
+QUEUE-005 long_saturation: PASS
+QUEUE-006 full_at_completion: PASS
+CONSECUTIVE-001 consecutive: PASS
+OUTSTANDING-001 outstanding: PASS
+SIMULTANEOUS-001 simultaneous: PASS
+BANK-001 same_bank: PASS
+BANK-002 cross_bank: PASS
+BANK-003 bank_isolation: PASS
+ROW-001 row_hit: PASS
+ROW-002 row_replacement: PASS
+ROW-003 closed_page: NOT_APPLICABLE
+WRITE-001 back_to_back_writes: PASS
+READ-001 back_to_back_reads: PASS
+MIXED-001 mixed: PASS
+ADDRESS-001 same_address: PASS
+RESET-001 reset_outstanding: PASS
+RESET-002 reset_pending_response: PASS
+RESET-003 reset_active_service: PASS
+REFRESH-001 refresh: PASS
+TFAW-001 timing: PASS
+TRAS-001 timing: PASS
+TRCD-001 timing: PASS
+TRP-001 timing: PASS
+TRRD-001 timing: PASS
+LONG-001 long: PASS
+RANDOM-001 random: PASS
+UVM_ERROR: 0
+UVM_FATAL: 0
+Scoreboard PASS: 327555
+Scoreboard FAIL: 0
+Traffic: {"accepted": 7517, "accounting_proven": true, "cancelled_by_reset": 6, "completed": 7511, "data_mismatches": 0, "dispatched": 7513, "duplicated": 0, "lost": 0, "outstanding": 0, "presented": 7517, "responses_checked": 2964}
+tCCD_L: NOT_APPLICABLE scope=None required=None comparisons=0 min=None max=None boundary_hits=0 early_host_attempts=0 violations=0
+tCCD_S: NOT_APPLICABLE scope=None required=None comparisons=0 min=None max=None boundary_hits=0 early_host_attempts=0 violations=0
+tCL: NOT_OBSERVABLE scope=None required=None comparisons=0 min=None max=None boundary_hits=0 early_host_attempts=0 violations=0
+tFAW: PASS scope=logical_ACT_admission required=40 comparisons=5744 min=47 max=12530 boundary_hits=0 early_host_attempts=0 violations=0
+tRAS: PASS scope=bank_FSM_start_to_done_minimum required=52 comparisons=2262 min=54 max=54 boundary_hits=0 early_host_attempts=0 violations=0
+tRC: NOT_OBSERVABLE scope=None required=74 comparisons=0 min=None max=None boundary_hits=0 early_host_attempts=0 violations=0
+tRCD: PASS scope=bank_FSM_start_to_done_minimum required=22 comparisons=2262 min=24 max=24 boundary_hits=0 early_host_attempts=0 violations=0
+tREFI: NOT_OBSERVABLE scope=None required=12480 comparisons=0 min=None max=None boundary_hits=0 early_host_attempts=0 violations=0
+tRFC1: NOT_OBSERVABLE scope=None required=560 comparisons=0 min=None max=None boundary_hits=0 early_host_attempts=0 violations=0
+tRP: PASS scope=bank_FSM_start_to_done_minimum required=22 comparisons=2262 min=24 max=24 boundary_hits=0 early_host_attempts=0 violations=0
+tRRD: PASS scope=logical_ACT_admission required=6 comparisons=5818 min=6 max=12489 boundary_hits=990 early_host_attempts=6486 violations=0
+tWR: NOT_APPLICABLE scope=None required=None comparisons=0 min=None max=None boundary_hits=0 early_host_attempts=0 violations=0
+refresh_blocking: PASS scope=controller_dispatch_exclusion required=0 comparisons=21 min=0 max=0 boundary_hits=21 early_host_attempts=0 violations=0
+AGENT 3 SYSTEM RESULT : PASS_WITH_GAPS
+Readiness: READY_FOR_BACKEND

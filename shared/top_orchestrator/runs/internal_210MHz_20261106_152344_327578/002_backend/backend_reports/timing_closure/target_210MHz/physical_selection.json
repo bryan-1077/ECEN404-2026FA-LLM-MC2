@@ -1,0 +1,4 @@
+{
+  "summary": "All three eligible presets have 0 DRC/antenna violations, but none pass hold at the requested 4.7619 ns period (hold WNS is negative in all cases), so final timing cannot be considered passed. Pick the most promising checkpoint for hold recovery while preserving setup margin: attempt 2 has the best setup slack (setup WNS = +0.057 ns) but slightly worse hold slack than attempt 3 (hold WNS = -0.032 ns vs -0.027 ns). Attempt 1 is clearly worse on setup (setup WNS = -0.061 ns) and also has more negative hold (-0.035 ns), so it\u2019s the least recoverable. Between attempts 2 and 3, attempt 3 has less negative hold WNS (smaller recovery needed) while both have no setup violations; however attempt 2 provides more setup headroom (+0.057 vs +0.048), which helps because hold fixes often add small setup cost. Therefore choose attempt 2 as the best balance of recoverability and headroom.",
+  "selected_attempt": 2
+}

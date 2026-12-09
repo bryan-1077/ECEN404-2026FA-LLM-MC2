@@ -1,0 +1,38 @@
+{
+  "status": "released",
+  "job_name": "capstone-shared-d68b7658de8a46c5839e4d23aa48292f",
+  "cpus": 6,
+  "hours": 4,
+  "queue_hours": 4,
+  "host": "olympus.ece.tamu.edu",
+  "username": "antgamez1203",
+  "allocation_result": {
+    "ok": true,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "salloc: Pending job allocation 745351\nsalloc: job 745351 queued and waiting for resources\nsalloc: job 745351 has been allocated resources\nsalloc: Granted job allocation 745351\nsalloc: Nodes n01-zeus are ready for job\n",
+    "command": "bash -lc 'salloc --no-shell --nodes=1 --ntasks=1 --cpus-per-task=6 --time=04:00:00 --partition=adademic --qos=olympus-academic --job-name=capstone-shared-d68b7658de8a46c5839e4d23aa48292f'"
+  },
+  "lease": {
+    "job_id": "745351",
+    "cpus": 6,
+    "host": "olympus.ece.tamu.edu",
+    "username": "antgamez1203",
+    "port": 22
+  },
+  "release_result": {
+    "ok": true,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "",
+    "command": "bash -lc 'scancel 745351'"
+  },
+  "queue_confirmation": {
+    "ok": true,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "",
+    "command": "bash -lc 'squeue --noheader --name capstone-shared-d68b7658de8a46c5839e4d23aa48292f --format=%i'"
+  },
+  "cleanup_status": "terminated"
+}

@@ -1,0 +1,12 @@
+{
+  "description": "fastest",
+  "assumptions": [
+    "Preset inference: 'fastest' mapped to the fastest DDR4 controller configuration."
+  ],
+  "preset": "fastest",
+  "digest": "5348514cd080589250c7dbc5879a8a008e68ee23efa6f09f7ad5944440b3334f",
+  "proposed_digest": "5348514cd080589250c7dbc5879a8a008e68ee23efa6f09f7ad5944440b3334f",
+  "edited": false,
+  "revision": 1,
+  "approved": true
+}

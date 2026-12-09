@@ -1,0 +1,119 @@
+{
+  "schema": "capstone.frontend_result",
+  "schema_version": 1,
+  "frontend_flow": "expand-spec",
+  "build": "/home/antgamez1203/CAPSTONE/shared/mailbox/internal_210MHz_20261106_124232_784297/revision_001",
+  "top_module": "ddr4_controller_top",
+  "target_mhz": 210.0,
+  "revision": "ffdb1181e8b73610157b71315d5e97fc11d29d9b36ee79e1bab19363e244a98b",
+  "files": [
+    {
+      "role": "rtl",
+      "path": "/home/antgamez1203/CAPSTONE/shared/mailbox/internal_210MHz_20261106_124232_784297/revision_001/rtl/ddr4_bank_activate_fsm.sv",
+      "sha256": "2bbbab11b86983800ab2ce0354c5844d1f48adfee1399dbb25aa483af153542c"
+    },
+    {
+      "role": "rtl",
+      "path": "/home/antgamez1203/CAPSTONE/shared/mailbox/internal_210MHz_20261106_124232_784297/revision_001/rtl/ddr4_bank_bank_sequencer.sv",
+      "sha256": "b7493d9c90808a8ffc06466993406924336953e80137fde258f7d758cc062214"
+    },
+    {
+      "role": "rtl",
+      "path": "/home/antgamez1203/CAPSTONE/shared/mailbox/internal_210MHz_20261106_124232_784297/revision_001/rtl/ddr4_bank_precharge_fsm.sv",
+      "sha256": "fb5fa5528536a5958d4e28faed7a28e682602174a95e4ebfbd6756bfe65a4c6b"
+    },
+    {
+      "role": "rtl",
+      "path": "/home/antgamez1203/CAPSTONE/shared/mailbox/internal_210MHz_20261106_124232_784297/revision_001/rtl/ddr4_bank_tRAS_fsm.sv",
+      "sha256": "fcd177779b63505fb58de87bdc58a37ec2d11dab0076341bed98136ac23e34d4"
+    },
+    {
+      "role": "rtl",
+      "path": "/home/antgamez1203/CAPSTONE/shared/mailbox/internal_210MHz_20261106_124232_784297/revision_001/rtl/ddr4_bank_top.sv",
+      "sha256": "768d697e777fbef0e2cd996fa7f941d655f80d8c6b8ec371ff68a4e65ddf4617"
+    },
+    {
+      "role": "rtl",
+      "path": "/home/antgamez1203/CAPSTONE/shared/mailbox/internal_210MHz_20261106_124232_784297/revision_001/rtl/ddr4_controller_top.sv",
+      "sha256": "b59526b85dbeb1962966b26dd5b02c40d761f94673edd7697bce98511e8775f0"
+    },
+    {
+      "role": "rtl",
+      "path": "/home/antgamez1203/CAPSTONE/shared/mailbox/internal_210MHz_20261106_124232_784297/revision_001/rtl/ddr4_refresh_refresh_controller.sv",
+      "sha256": "83883a382f160cab72c8887377f4e212fb20f5661ec1101915d0835c82851592"
+    },
+    {
+      "role": "rtl",
+      "path": "/home/antgamez1203/CAPSTONE/shared/mailbox/internal_210MHz_20261106_124232_784297/revision_001/rtl/ddr4_request_queue.sv",
+      "sha256": "db3c9a4b39082dcaf024e3ee97dbf3f09c13a268d0fa868939051ee46b44100e"
+    },
+    {
+      "role": "rtl",
+      "path": "/home/antgamez1203/CAPSTONE/shared/mailbox/internal_210MHz_20261106_124232_784297/revision_001/rtl/ddr4_scheduler_scheduler.sv",
+      "sha256": "5253d88ba3189665fb5d0d931535b60833d95861e20bc7601dfb0993f9e4163a"
+    },
+    {
+      "role": "rtl",
+      "path": "/home/antgamez1203/CAPSTONE/shared/mailbox/internal_210MHz_20261106_124232_784297/revision_001/rtl/ddr4_tFAW_tFAW_tracker.sv",
+      "sha256": "a3e72e344655817bfd3009c0d1aca697f8d0a4ad08f77ce44d1f82d834f0d3df"
+    },
+    {
+      "role": "contract",
+      "path": "/home/antgamez1203/CAPSTONE/shared/mailbox/internal_210MHz_20261106_124232_784297/revision_001/specs/ddr4_bank_activate_fsm.yaml",
+      "sha256": "c84322f2a5f2414556fa492e4baaca1d9de9b4cde32c591789267f96562edea3"
+    },
+    {
+      "role": "contract",
+      "path": "/home/antgamez1203/CAPSTONE/shared/mailbox/internal_210MHz_20261106_124232_784297/revision_001/specs/ddr4_bank_bank_sequencer.yaml",
+      "sha256": "f2693a0286883f37d2344de5ffa49ba3b3b6d94aeaa5e07bcc8e937a1b19e53a"
+    },
+    {
+      "role": "contract",
+      "path": "/home/antgamez1203/CAPSTONE/shared/mailbox/internal_210MHz_20261106_124232_784297/revision_001/specs/ddr4_bank_precharge_fsm.yaml",
+      "sha256": "28609f7c2c206504d47117f59f995467640d936577e9fc46f7817163837b3e44"
+    },
+    {
+      "role": "contract",
+      "path": "/home/antgamez1203/CAPSTONE/shared/mailbox/internal_210MHz_20261106_124232_784297/revision_001/specs/ddr4_bank_tRAS_fsm.yaml",
+      "sha256": "b11d54185533eeaf85752ac0ee0727843b0859f27ebe726140ef9763966034bf"
+    },
+    {
+      "role": "contract",
+      "path": "/home/antgamez1203/CAPSTONE/shared/mailbox/internal_210MHz_20261106_124232_784297/revision_001/specs/ddr4_refresh_refresh_controller.yaml",
+      "sha256": "8fed3ffdccf1ef20ee6ab3c462eb7dfb68dad9f2385373f014847a1ae9549842"
+    },
+    {
+      "role": "contract",
+      "path": "/home/antgamez1203/CAPSTONE/shared/mailbox/internal_210MHz_20261106_124232_784297/revision_001/specs/ddr4_request_queue_request_queue.yaml",
+      "sha256": "19173849881b6f771cf4ac4358a50a12394903c58d40e959255bd24e9644fb27"
+    },
+    {
+      "role": "contract",
+      "path": "/home/antgamez1203/CAPSTONE/shared/mailbox/internal_210MHz_20261106_124232_784297/revision_001/specs/ddr4_scheduler_scheduler.yaml",
+      "sha256": "08d6797b1118f5b6547c5715c823c0818e7aae107a8ac41764774f46bd81cc44"
+    },
+    {
+      "role": "contract",
+      "path": "/home/antgamez1203/CAPSTONE/shared/mailbox/internal_210MHz_20261106_124232_784297/revision_001/specs/ddr4_tFAW_tFAW_tracker.yaml",
+      "sha256": "8061a58f9e8c8397a4dfba7ccd3f5c0a19606140ea71e51759c5d84dbb002ff7"
+    }
+  ],
+  "requirements": {
+    "source": "/home/antgamez1203/CAPSTONE/shared/mailbox/internal_210MHz_20261106_124232_784297/revision_001/specs",
+    "coverage": "not_evaluated"
+  },
+  "checks": {
+    "frontend": "passed",
+    "bist": "see_stage_evidence"
+  },
+  "evidence": {
+    "mailbox": "/home/antgamez1203/CAPSTONE/shared/mailbox/internal_210MHz_20261106_124232_784297/revision_001",
+    "manifest": "/home/antgamez1203/CAPSTONE/shared/mailbox/internal_210MHz_20261106_124232_784297/revision_001/rtl/manifest.json",
+    "compile_order": "see_native_manifest"
+  },
+  "backend_ready": false,
+  "timing_model": {
+    "id": "project-functional-controller-v1",
+    "definition": "Build a single-clock functional controller model. A DDR speed/profile name selects the project's timing dictionary; use its stored timing_cycles values directly as counts of controller clock edges. This applies to minimum delays, windows, refresh intervals and refresh recovery. The dictionary's clock_frequency_mhz and timing_ns explain the origin of those stored counts; they do not request another RTL clock domain. controller_clock.frequency_mhz is the RTL implementation/backend target and does not rescale the stored counts. For example, DDR4-3200 tRCD=22 means 22 controller cycles; at 200 MHz that is 110 ns. This model does not claim physical DDR4-3200 throughput, JEDEC wall-clock timing compliance, a PHY, CDC or an 8:1 clock conversion. Do not infer a controller/PHY frequency conflict solely from the profile and implementation target. Preserve all explicit user requirements: a request for physical DDR signaling, real link throughput, additional clocks or timing in absolute time must be evaluated separately; report an unsupported requirement or scope conflict when necessary rather than silently weakening it."
+  }
+}

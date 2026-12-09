@@ -1,0 +1,864 @@
+{
+  "context": {
+    "target_period_ns": 4.3478260869565215,
+    "source_attempt": {
+      "attempt": 4,
+      "outdir": "build_GDSII_sa743196_230MHz_ai_381e2633_01",
+      "mapped_snapshot": "build_mapped_snapshot_sa743196_230MHz_01",
+      "target_period_ns": 4.3478260869565215,
+      "settings": {
+        "innovus_utilization": 0.5,
+        "innovus_ccopt_target_skew": 0.12,
+        "innovus_ccopt_target_max_transition": 0.25
+      },
+      "status": "hold_violated",
+      "top_module": "ddr4_controller_top",
+      "kind": "ai_resize",
+      "source_outdir": "build_GDSII_sa743196_230MHz_03",
+      "ai_plan": {
+        "summary": "Selected checkpoint: build_GDSII_sa743196_230MHz_03 (best measured eligible preset).\n\nMeasured results at this source attempt (setup passed, hold violated):\n- Setup (post-route, target period 4.347826 ns): WNS = +0.083 ns (example critical paths to rsp_rdata_q_reg[0] and rsp_rdata_q_reg[26]/[29]/[19] show ~+0.083 to +0.148 ns slack; e.g., Path 1 has Required 4.498 ns, Arrival 4.414 ns, Slack +0.083 ns).\n- Hold (post-route, early analysis): hold WNS = -0.023 ns, i.e., there is at least one violated hold path.\n- Geometry/power: DRC clean (no DRC violations reported). Die area = 0.0615990784 mm^2, total post-route power = 0.01233088 W (both far below hard limits: <=4 mm^2, <=2 W).\n\nHold-motivating evidence and where it comes from:\n- The failing early paths are extremely short/\u201clocal\u201d between txn_* inputs and the D pins of u_request_queue_entries_reg[*] flops.\n- Example violated hold paths show: Required Time \u2248 0.122 ns, Arrival Time \u2248 0.099\u20130.101 ns, yielding Hold Slack \u2248 -0.021 to -0.023 ns.\n- In the detailed table, the combinational element immediately before the destination flop D is the cell sky130_fd_sc_hd__a22o_1 (e.g., instance g46112__5122: txn_addr[1] -> B2^ -> X^ via a22o_1 with delay 0.099 ns, then u_request_queue_entries_reg[0][col][1]/D has 0 delay). This indicates the most direct way to fix negative hold is to add delay at the sequential data sink (u_request_queue_entries_reg[*]/D), not touch the clock/reset.\n\nAction choice (goal: repair hold while preserving the already-passing setup):\n- I will insert non-inverting buffers on the violating data paths at the sequential endpoints (the D pins listed in buffer_choices). This increases early arrival time at the destination flop, improving hold slack, and should have limited impact on setup because the design already has positive setup headroom (~0.083 ns WNS at this period).\n- To keep the experiment minimal and evidence-based, I start with the most directly evidenced violating endpoint: u_request_queue_entries_reg[0][col][1]/D (Path 1 in hold_postroute.rpt has the worst slack of -0.023 ns).\n\nWhy these specific cells/pins:\n- buffer_choices explicitly allows inserting sky130_fd_sc_hd__buf_* on u_request_queue_entries_reg[0][col][1]/D when the original driver cell is sky130_fd_sc_hd__dfxtp_1.\n- Adding a buffer on this pin creates added delay in the earliest part of the path (exactly what hold cares about) without changing the logical function (non-inverting buffer).",
+        "actions": [
+          {
+            "operation": "insert_buffer",
+            "pin": "u_request_queue_entries_reg[0][col][1]/D",
+            "cell": "sky130_fd_sc_hd__buf_4",
+            "reason": "Hold repair: hold_postroute.rpt shows Path 1 VIOLATED for u_request_queue_entries_reg[0][col][1]/D with Required 0.122 ns, Arrival 0.099 ns, Hold Slack -0.023 ns. The path is dominated by a nearby combinational stage (sky130_fd_sc_hd__a22o_1 with ~0.099 ns delay) feeding directly into the D pin (flop D arrival shows 0 delay). Insert a non-inverting buffer at this D pin to increase early arrival and eliminate the negative hold, while setup remains passing at this checkpoint (setup WNS +0.083 ns) and area/power are well within limits."
+          }
+        ]
+      },
+      "setup_status": "passed",
+      "wns_ns": 0.113,
+      "report": "/home/antgamez1203/CAPSTONE/shared/top_orchestrator/runs/internal_230MHz_20261109_222723_908963/002_backend/backend_reports/timing_closure/remote/381e2633a8ae4592b32894042ef32496/build_GDSII_sa743196_230MHz_ai_381e2633_01__reports__timing_postroute.rpt",
+      "metrics_fetch": [
+        {
+          "ok": true,
+          "remote_path": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/server/backend/build_GDSII_sa743196_230MHz_ai_381e2633_01/reports/die_area.rpt",
+          "local_path": "/home/antgamez1203/CAPSTONE/shared/top_orchestrator/runs/internal_230MHz_20261109_222723_908963/002_backend/backend_reports/timing_closure/remote/381e2633a8ae4592b32894042ef32496/build_GDSII_sa743196_230MHz_ai_381e2633_01__reports__die_area.rpt",
+          "error": null
+        },
+        {
+          "ok": true,
+          "remote_path": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/server/backend/build_GDSII_sa743196_230MHz_ai_381e2633_01/reports/power_postroute.rpt",
+          "local_path": "/home/antgamez1203/CAPSTONE/shared/top_orchestrator/runs/internal_230MHz_20261109_222723_908963/002_backend/backend_reports/timing_closure/remote/381e2633a8ae4592b32894042ef32496/build_GDSII_sa743196_230MHz_ai_381e2633_01__reports__power_postroute.rpt",
+          "error": null
+        }
+      ],
+      "limits": {
+        "die_area_mm2": 0.0615990784,
+        "total_power_w": 0.01239337,
+        "max_die_area_mm2": 8.0,
+        "max_power_w": 2.0,
+        "within_limits": true,
+        "power_basis": "Innovus report_power; activity and analysis conditions inherited from the design"
+      },
+      "hold_wns_ns": -0.0
+    },
+    "limits": {
+      "max_die_area_mm2": 8.0,
+      "max_power_w": 2.0
+    },
+    "timing_report": "###############################################################\n#  Generated by:      Cadence Innovus 23.13-s082_1\n#  OS:                Linux x86_64(Host ID n01-zeus.olympus.ece.tamu.edu)\n#  Generated on:      Mon Nov  9 22:56:38 2026\n#  Design:            ddr4_controller_top\n#  Command:           report_timing -max_paths 10 > $REPORTS_DIR/timing_postroute.rpt\n###############################################################\nPath 1: MET Setup Check with Pin rsp_rdata_q_reg[27]/CLK \nEndpoint:   rsp_rdata_q_reg[27]/D   (^) checked with  leading edge of 'clk'\nBeginpoint: service_pending_q_reg/Q (^) triggered by  leading edge of 'clk'\nPath Groups: {clk}\nAnalysis View: VIEW_TYP\nOther End Arrival Time          0.301\n- Setup                         0.047\n+ Phase Shift                   4.348\n- Uncertainty                   0.100\n= Required Time                 4.503\n- Arrival Time                  4.390\n= Slack Time                    0.113\n     Clock Rise Edge                 0.000\n     + Clock Network Latency (Prop)  0.031\n     = Beginpoint Arrival Time       0.031\n     +-----------------------------------------------------------------------------------------------+ \n     |       Instance        |     Arc      |           Cell            | Delay | Arrival | Required | \n     |                       |              |                           |       |  Time   |   Time   | \n     |-----------------------+--------------+---------------------------+-------+---------+----------| \n     | service_pending_q_reg | CLK ^        |                           |       |   0.031 |    0.144 | \n     | service_pending_q_reg | CLK ^ -> Q ^ | sky130_fd_sc_hd__dfxtp_1  | 0.441 |   0.471 |    0.584 | \n     | g47457                | A ^ -> Y v   | sky130_fd_sc_hd__inv_2    | 0.080 |   0.551 |    0.664 | \n     | g47445                | A v -> Y ^   | sky130_fd_sc_hd__nor2_1   | 0.136 |   0.687 |    0.800 | \n     | g47435                | A ^ -> Y v   | sky130_fd_sc_hd__inv_1    | 0.073 |   0.760 |    0.873 | \n     | g47404                | B v -> Y ^   | sky130_fd_sc_hd__nor2_1   | 0.363 |   1.123 |    1.236 | \n     | g47396                | A ^ -> Y v   | sky130_fd_sc_hd__nand3_1  | 0.315 |   1.438 |    1.551 | \n     | g47390                | A v -> Y ^   | sky130_fd_sc_hd__clkinv_1 | 0.179 |   1.617 |    1.730 | \n     | g47377                | B ^ -> Y v   | sky130_fd_sc_hd__nand2b_1 | 0.137 |   1.754 |    1.867 | \n     | g47311                | B v -> Y ^   | sky130_fd_sc_hd__nor2_1   | 0.950 |   2.704 |    2.817 | \n     | FE_OFC24_n_439        | A ^ -> X ^   | sky130_fd_sc_hd__clkbuf_1 | 1.011 |   3.715 |    3.828 | \n     | g47244                | B1 ^ -> Y v  | sky130_fd_sc_hd__a22oi_1  | 0.249 |   3.964 |    4.077 | \n     | g46103__1705          | C v -> Y ^   | sky130_fd_sc_hd__nand4_1  | 0.288 |   4.252 |    4.365 | \n     | g45464__2398          | A_N ^ -> Y ^ | sky130_fd_sc_hd__nand4b_1 | 0.138 |   4.390 |    4.502 | \n     | rsp_rdata_q_reg[27]   | D ^          | sky130_fd_sc_hd__dfxtp_1  | 0.000 |   4.390 |    4.503 | \n     +-----------------------------------------------------------------------------------------------+ \nPath 2: MET Setup Check with Pin rsp_rdata_q_reg[0]/CLK \nEndpoint:   rsp_rdata_q_reg[0]/D    (^) checked with  leading edge of 'clk'\nBeginpoint: service_pending_q_reg/Q (^) triggered by  leading edge of 'clk'\nPath Groups: {clk}\nAnalysis View: VIEW_TYP\nOther End Arrival Time          0.302\n- Setup                         0.051\n+ Phase Shift                   4.348\n- Uncertainty                   0.100\n= Required Time                 4.499\n- Arrival Time                  4.383\n= Slack Time                    0.116\n     Clock Rise Edge                 0.000\n     + Clock Network Latency (Prop)  0.031\n     = Beginpoint Arrival Time       0.031\n     +-----------------------------------------------------------------------------------------------+ \n     |       Instance        |     Arc      |           Cell            | Delay | Arrival | Required | \n     |                       |              |                           |       |  Time   |   Time   | \n     |-----------------------+--------------+---------------------------+-------+---------+----------| \n     | service_pending_q_reg | CLK ^        |                           |       |   0.031 |    0.147 | \n     | service_pending_q_reg | CLK ^ -> Q ^ | sky130_fd_sc_hd__dfxtp_1  | 0.441 |   0.471 |    0.587 | \n     | g47457                | A ^ -> Y v   | sky130_fd_sc_hd__inv_2    | 0.080 |   0.551 |    0.667 | \n     | g47445                | A v -> Y ^   | sky130_fd_sc_hd__nor2_1   | 0.136 |   0.687 |    0.803 | \n     | g47435                | A ^ -> Y v   | sky130_fd_sc_hd__inv_1    | 0.073 |   0.760 |    0.876 | \n     | g47404                | B v -> Y ^   | sky130_fd_sc_hd__nor2_1   | 0.363 |   1.123 |    1.239 | \n     | g47396                | A ^ -> Y v   | sky130_fd_sc_hd__nand3_1  | 0.315 |   1.438 |    1.554 | \n     | g47390                | A v -> Y ^   | sky130_fd_sc_hd__clkinv_1 | 0.179 |   1.617 |    1.733 | \n     | g47377                | B ^ -> Y v   | sky130_fd_sc_hd__nand2b_1 | 0.137 |   1.754 |    1.870 | \n     | g47326                | B v -> Y ^   | sky130_fd_sc_hd__nor2_1   | 0.985 |   2.739 |    2.855 | \n     | FE_OFC29_n_431        | A ^ -> X ^   | sky130_fd_sc_hd__clkbuf_1 | 0.966 |   3.705 |    3.821 | \n     | g47086__4733          | B1 ^ -> Y v  | sky130_fd_sc_hd__a22oi_1  | 0.200 |   3.906 |    4.022 | \n     | g46076__5477          | D v -> Y ^   | sky130_fd_sc_hd__nand4_1  | 0.305 |   4.211 |    4.327 | \n     | g45439__4319          | A_N ^ -> Y ^ | sky130_fd_sc_hd__nand4b_1 | 0.172 |   4.383 |    4.498 | \n     | rsp_rdata_q_reg[0]    | D ^          | sky130_fd_sc_hd__dfxtp_1  | 0.000 |   4.383 |    4.499 | \n     +-----------------------------------------------------------------------------------------------+ \nPath 3: MET Setup Check with Pin rsp_rdata_q_reg[29]/CLK \nEndpoint:   rsp_rdata_q_reg[29]/D   (^) checked with  leading edge of 'clk'\nBeginpoint: service_pending_q_reg/Q (^) triggered by  leading edge of 'clk'\nPath Groups: {clk}\nAnalysis View: VIEW_TYP\nOther End Arrival Time          0.304\n- Setup                         0.049\n+ Phase Shift                   4.348\n- Uncertainty                   0.100\n= Required Time                 4.503\n- Arrival Time                  4.385\n= Slack Time                    0.118\n     Clock Rise Edge                 0.000\n     + Clock Network Latency (Prop)  0.031\n     = Beginpoint Arrival Time       0.031\n     +-----------------------------------------------------------------------------------------------+ \n     |       Instance        |     Arc      |           Cell            | Delay | Arrival | Required | \n     |                       |              |                           |       |  Time   |   Time   | \n     |-----------------------+--------------+---------------------------+-------+---------+----------| \n     | service_pending_q_reg | CLK ^        |                           |       |   0.031 |    0.149 | \n     | service_pending_q_reg | CLK ^ -> Q ^ | sky130_fd_sc_hd__dfxtp_1  | 0.441 |   0.471 |    0.589 | \n     | g47457                | A ^ -> Y v   | sky130_fd_sc_hd__inv_2    | 0.080 |   0.551 |    0.669 | \n     | g47445                | A v -> Y ^   | sky130_fd_sc_hd__nor2_1   | 0.136 |   0.687 |    0.805 | \n     | g47435                | A ^ -> Y v   | sky130_fd_sc_hd__inv_1    | 0.073 |   0.760 |    0.878 | \n     | g47404                | B v -> Y ^   | sky130_fd_sc_hd__nor2_1   | 0.363 |   1.123 |    1.241 | \n     | g47396                | A ^ -> Y v   | sky130_fd_sc_hd__nand3_1  | 0.315 |   1.438 |    1.556 | \n     | g47390                | A v -> Y ^   | sky130_fd_sc_hd__clkinv_1 | 0.179 |   1.617 |    1.735 | \n     | g47377                | B ^ -> Y v   | sky130_fd_sc_hd__nand2b_1 | 0.137 |   1.754 |    1.872 | \n     | g47311                | B v -> Y ^   | sky130_fd_sc_hd__nor2_1   | 0.950 |   2.704 |    2.822 | \n\n[... middle omitted ...]\nge of 'clk'\nPath Groups: {clk}\nAnalysis View: VIEW_TYP\nOther End Arrival Time          0.301\n- Setup                         0.046\n+ Phase Shift                   4.348\n- Uncertainty                   0.100\n= Required Time                 4.502\n- Arrival Time                  4.347\n= Slack Time                    0.156\n     Clock Rise Edge                 0.000\n     + Clock Network Latency (Prop)  0.031\n     = Beginpoint Arrival Time       0.031\n     +-----------------------------------------------------------------------------------------------+ \n     |       Instance        |     Arc      |           Cell            | Delay | Arrival | Required | \n     |                       |              |                           |       |  Time   |   Time   | \n     |-----------------------+--------------+---------------------------+-------+---------+----------| \n     | service_pending_q_reg | CLK ^        |                           |       |   0.031 |    0.186 | \n     | service_pending_q_reg | CLK ^ -> Q ^ | sky130_fd_sc_hd__dfxtp_1  | 0.441 |   0.471 |    0.627 | \n     | g47457                | A ^ -> Y v   | sky130_fd_sc_hd__inv_2    | 0.080 |   0.551 |    0.707 | \n     | g47445                | A v -> Y ^   | sky130_fd_sc_hd__nor2_1   | 0.136 |   0.687 |    0.842 | \n     | g47435                | A ^ -> Y v   | sky130_fd_sc_hd__inv_1    | 0.073 |   0.760 |    0.916 | \n     | g47404                | B v -> Y ^   | sky130_fd_sc_hd__nor2_1   | 0.363 |   1.123 |    1.279 | \n     | g47396                | A ^ -> Y v   | sky130_fd_sc_hd__nand3_1  | 0.315 |   1.438 |    1.594 | \n     | g47390                | A v -> Y ^   | sky130_fd_sc_hd__clkinv_1 | 0.179 |   1.617 |    1.773 | \n     | g47365                | A ^ -> Y v   | sky130_fd_sc_hd__nand2_1  | 0.133 |   1.750 |    1.906 | \n     | g47317                | B v -> Y ^   | sky130_fd_sc_hd__nor2_1   | 0.911 |   2.661 |    2.817 | \n     | FE_OFC26_n_443        | A ^ -> X ^   | sky130_fd_sc_hd__clkbuf_1 | 0.995 |   3.657 |    3.812 | \n     | g47109__8246          | A1 ^ -> Y v  | sky130_fd_sc_hd__a22oi_1  | 0.238 |   3.894 |    4.050 | \n     | g46080__1881          | B v -> Y ^   | sky130_fd_sc_hd__nand4_1  | 0.305 |   4.200 |    4.355 | \n     | g45440__8428          | A_N ^ -> Y ^ | sky130_fd_sc_hd__nand4b_1 | 0.147 |   4.347 |    4.502 | \n     | rsp_rdata_q_reg[4]    | D ^          | sky130_fd_sc_hd__dfxtp_1  | 0.000 |   4.347 |    4.502 | \n     +-----------------------------------------------------------------------------------------------+ \nPath 9: MET Setup Check with Pin rsp_rdata_q_reg[19]/CLK \nEndpoint:   rsp_rdata_q_reg[19]/D   (^) checked with  leading edge of 'clk'\nBeginpoint: service_pending_q_reg/Q (^) triggered by  leading edge of 'clk'\nPath Groups: {clk}\nAnalysis View: VIEW_TYP\nOther End Arrival Time          0.301\n- Setup                         0.047\n+ Phase Shift                   4.348\n- Uncertainty                   0.100\n= Required Time                 4.502\n- Arrival Time                  4.331\n= Slack Time                    0.171\n     Clock Rise Edge                 0.000\n     + Clock Network Latency (Prop)  0.031\n     = Beginpoint Arrival Time       0.031\n     +-----------------------------------------------------------------------------------------------+ \n     |       Instance        |     Arc      |           Cell            | Delay | Arrival | Required | \n     |                       |              |                           |       |  Time   |   Time   | \n     |-----------------------+--------------+---------------------------+-------+---------+----------| \n     | service_pending_q_reg | CLK ^        |                           |       |   0.031 |    0.202 | \n     | service_pending_q_reg | CLK ^ -> Q ^ | sky130_fd_sc_hd__dfxtp_1  | 0.441 |   0.471 |    0.643 | \n     | g47457                | A ^ -> Y v   | sky130_fd_sc_hd__inv_2    | 0.080 |   0.551 |    0.722 | \n     | g47445                | A v -> Y ^   | sky130_fd_sc_hd__nor2_1   | 0.136 |   0.687 |    0.858 | \n     | g47435                | A ^ -> Y v   | sky130_fd_sc_hd__inv_1    | 0.073 |   0.760 |    0.931 | \n     | g47404                | B v -> Y ^   | sky130_fd_sc_hd__nor2_1   | 0.363 |   1.123 |    1.294 | \n     | g47396                | A ^ -> Y v   | sky130_fd_sc_hd__nand3_1  | 0.315 |   1.438 |    1.609 | \n     | g47390                | A v -> Y ^   | sky130_fd_sc_hd__clkinv_1 | 0.179 |   1.617 |    1.788 | \n     | g47377                | B ^ -> Y v   | sky130_fd_sc_hd__nand2b_1 | 0.137 |   1.754 |    1.925 | \n     | g47326                | B v -> Y ^   | sky130_fd_sc_hd__nor2_1   | 0.985 |   2.739 |    2.910 | \n     | FE_OFC29_n_431        | A ^ -> X ^   | sky130_fd_sc_hd__clkbuf_1 | 0.966 |   3.705 |    3.877 | \n     | g47199__3680          | B1 ^ -> Y v  | sky130_fd_sc_hd__a22oi_1  | 0.195 |   3.901 |    4.072 | \n     | g46095__6260          | D v -> Y ^   | sky130_fd_sc_hd__nand4_1  | 0.286 |   4.186 |    4.358 | \n     | g45456__9315          | A_N ^ -> Y ^ | sky130_fd_sc_hd__nand4b_1 | 0.145 |   4.331 |    4.502 | \n     | rsp_rdata_q_reg[19]   | D ^          | sky130_fd_sc_hd__dfxtp_1  | 0.000 |   4.331 |    4.502 | \n     +-----------------------------------------------------------------------------------------------+ \nPath 10: MET Setup Check with Pin rsp_rdata_q_reg[8]/CLK \nEndpoint:   rsp_rdata_q_reg[8]/D    (^) checked with  leading edge of 'clk'\nBeginpoint: service_pending_q_reg/Q (^) triggered by  leading edge of 'clk'\nPath Groups: {clk}\nAnalysis View: VIEW_TYP\nOther End Arrival Time          0.304\n- Setup                         0.046\n+ Phase Shift                   4.348\n- Uncertainty                   0.100\n= Required Time                 4.506\n- Arrival Time                  4.332\n= Slack Time                    0.174\n     Clock Rise Edge                 0.000\n     + Clock Network Latency (Prop)  0.031\n     = Beginpoint Arrival Time       0.031\n     +-----------------------------------------------------------------------------------------------+ \n     |       Instance        |     Arc      |           Cell            | Delay | Arrival | Required | \n     |                       |              |                           |       |  Time   |   Time   | \n     |-----------------------+--------------+---------------------------+-------+---------+----------| \n     | service_pending_q_reg | CLK ^        |                           |       |   0.031 |    0.205 | \n     | service_pending_q_reg | CLK ^ -> Q ^ | sky130_fd_sc_hd__dfxtp_1  | 0.441 |   0.471 |    0.645 | \n     | g47457                | A ^ -> Y v   | sky130_fd_sc_hd__inv_2    | 0.080 |   0.551 |    0.725 | \n     | g47445                | A v -> Y ^   | sky130_fd_sc_hd__nor2_1   | 0.136 |   0.687 |    0.861 | \n     | g47435                | A ^ -> Y v   | sky130_fd_sc_hd__inv_1    | 0.073 |   0.760 |    0.934 | \n     | g47404                | B v -> Y ^   | sky130_fd_sc_hd__nor2_1   | 0.363 |   1.123 |    1.297 | \n     | g47396                | A ^ -> Y v   | sky130_fd_sc_hd__nand3_1  | 0.315 |   1.438 |    1.612 | \n     | g47390                | A v -> Y ^   | sky130_fd_sc_hd__clkinv_1 | 0.179 |   1.617 |    1.791 | \n     | g47377                | B ^ -> Y v   | sky130_fd_sc_hd__nand2b_1 | 0.137 |   1.754 |    1.928 | \n     | g47311                | B v -> Y ^   | sky130_fd_sc_hd__nor2_1   | 0.950 |   2.704 |    2.878 | \n     | FE_OFC24_n_439        | A ^ -> X ^   | sky130_fd_sc_hd__clkbuf_1 | 1.011 |   3.715 |    3.889 | \n     | g47131__5526          | B1 ^ -> Y v  | sky130_fd_sc_hd__a22oi_1  | 0.202 |   3.917 |    4.091 | \n     | g46084__6161          | C v -> Y ^   | sky130_fd_sc_hd__nand4_1  | 0.251 |   4.168 |    4.342 | \n     | g45445__2802          | A_N ^ -> Y ^ | sky130_fd_sc_hd__nand4b_1 | 0.163 |   4.332 |    4.506 | \n     | rsp_rdata_q_reg[8]    | D ^          | sky130_fd_sc_hd__dfxtp_1  | 0.000 |   4.332 |    4.506 | \n     +-----------------------------------------------------------------------------------------------+ \n\n",
+    "resize_choices": {
+      "g47457": {
+        "from_cell": "sky130_fd_sc_hd__inv_2",
+        "allowed_cells": [
+          "sky130_fd_sc_hd__inv_1",
+          "sky130_fd_sc_hd__inv_12",
+          "sky130_fd_sc_hd__inv_16",
+          "sky130_fd_sc_hd__inv_4",
+          "sky130_fd_sc_hd__inv_6",
+          "sky130_fd_sc_hd__inv_8"
+        ]
+      },
+      "g47445": {
+        "from_cell": "sky130_fd_sc_hd__nor2_1",
+        "allowed_cells": [
+          "sky130_fd_sc_hd__nor2_2",
+          "sky130_fd_sc_hd__nor2_4",
+          "sky130_fd_sc_hd__nor2_8"
+        ]
+      },
+      "g47435": {
+        "from_cell": "sky130_fd_sc_hd__inv_1",
+        "allowed_cells": [
+          "sky130_fd_sc_hd__inv_12",
+          "sky130_fd_sc_hd__inv_16",
+          "sky130_fd_sc_hd__inv_2",
+          "sky130_fd_sc_hd__inv_4",
+          "sky130_fd_sc_hd__inv_6",
+          "sky130_fd_sc_hd__inv_8"
+        ]
+      },
+      "g47404": {
+        "from_cell": "sky130_fd_sc_hd__nor2_1",
+        "allowed_cells": [
+          "sky130_fd_sc_hd__nor2_2",
+          "sky130_fd_sc_hd__nor2_4",
+          "sky130_fd_sc_hd__nor2_8"
+        ]
+      },
+      "g47396": {
+        "from_cell": "sky130_fd_sc_hd__nand3_1",
+        "allowed_cells": [
+          "sky130_fd_sc_hd__nand3_2",
+          "sky130_fd_sc_hd__nand3_4"
+        ]
+      },
+      "g47377": {
+        "from_cell": "sky130_fd_sc_hd__nand2b_1",
+        "allowed_cells": [
+          "sky130_fd_sc_hd__nand2b_2",
+          "sky130_fd_sc_hd__nand2b_4"
+        ]
+      },
+      "g47311": {
+        "from_cell": "sky130_fd_sc_hd__nor2_1",
+        "allowed_cells": [
+          "sky130_fd_sc_hd__nor2_2",
+          "sky130_fd_sc_hd__nor2_4",
+          "sky130_fd_sc_hd__nor2_8"
+        ]
+      },
+      "g47244": {
+        "from_cell": "sky130_fd_sc_hd__a22oi_1",
+        "allowed_cells": [
+          "sky130_fd_sc_hd__a22oi_2",
+          "sky130_fd_sc_hd__a22oi_4"
+        ]
+      },
+      "g46103__1705": {
+        "from_cell": "sky130_fd_sc_hd__nand4_1",
+        "allowed_cells": [
+          "sky130_fd_sc_hd__nand4_2",
+          "sky130_fd_sc_hd__nand4_4"
+        ]
+      },
+      "g45464__2398": {
+        "from_cell": "sky130_fd_sc_hd__nand4b_1",
+        "allowed_cells": [
+          "sky130_fd_sc_hd__nand4b_2",
+          "sky130_fd_sc_hd__nand4b_4"
+        ]
+      },
+      "g47326": {
+        "from_cell": "sky130_fd_sc_hd__nor2_1",
+        "allowed_cells": [
+          "sky130_fd_sc_hd__nor2_2",
+          "sky130_fd_sc_hd__nor2_4",
+          "sky130_fd_sc_hd__nor2_8"
+        ]
+      },
+      "g47086__4733": {
+        "from_cell": "sky130_fd_sc_hd__a22oi_1",
+        "allowed_cells": [
+          "sky130_fd_sc_hd__a22oi_2",
+          "sky130_fd_sc_hd__a22oi_4"
+        ]
+      },
+      "g46076__5477": {
+        "from_cell": "sky130_fd_sc_hd__nand4_1",
+        "allowed_cells": [
+          "sky130_fd_sc_hd__nand4_2",
+          "sky130_fd_sc_hd__nand4_4"
+        ]
+      },
+      "g45439__4319": {
+        "from_cell": "sky130_fd_sc_hd__nand4b_1",
+        "allowed_cells": [
+          "sky130_fd_sc_hd__nand4b_2",
+          "sky130_fd_sc_hd__nand4b_4"
+        ]
+      },
+      "g47254": {
+        "from_cell": "sky130_fd_sc_hd__a22oi_1",
+        "allowed_cells": [
+          "sky130_fd_sc_hd__a22oi_2",
+          "sky130_fd_sc_hd__a22oi_4"
+        ]
+      },
+      "g46105__8246": {
+        "from_cell": "sky130_fd_sc_hd__nand4_1",
+        "allowed_cells": [
+          "sky130_fd_sc_hd__nand4_2",
+          "sky130_fd_sc_hd__nand4_4"
+        ]
+      },
+      "g45466__6260": {
+        "from_cell": "sky130_fd_sc_hd__nand4b_1",
+        "allowed_cells": [
+          "sky130_fd_sc_hd__nand4b_2",
+          "sky130_fd_sc_hd__nand4b_4"
+        ]
+      },
+      "g47239": {
+        "from_cell": "sky130_fd_sc_hd__a22oi_1",
+        "allowed_cells": [
+          "sky130_fd_sc_hd__a22oi_2",
+          "sky130_fd_sc_hd__a22oi_4"
+        ]
+      },
+      "g46102__2802": {
+        "from_cell": "sky130_fd_sc_hd__nand4_1",
+        "allowed_cells": [
+          "sky130_fd_sc_hd__nand4_2",
+          "sky130_fd_sc_hd__nand4_4"
+        ]
+      },
+      "g45462__6417": {
+        "from_cell": "sky130_fd_sc_hd__nand4b_1",
+        "allowed_cells": [
+          "sky130_fd_sc_hd__nand4b_2",
+          "sky130_fd_sc_hd__nand4b_4"
+        ]
+      },
+      "g47144__4733": {
+        "from_cell": "sky130_fd_sc_hd__a22oi_1",
+        "allowed_cells": [
+          "sky130_fd_sc_hd__a22oi_2",
+          "sky130_fd_sc_hd__a22oi_4"
+        ]
+      },
+      "g46086__9945": {
+        "from_cell": "sky130_fd_sc_hd__nand4_1",
+        "allowed_cells": [
+          "sky130_fd_sc_hd__nand4_2",
+          "sky130_fd_sc_hd__nand4_4"
+        ]
+      },
+      "g45448__8246": {
+        "from_cell": "sky130_fd_sc_hd__nand4b_1",
+        "allowed_cells": [
+          "sky130_fd_sc_hd__nand4b_2",
+          "sky130_fd_sc_hd__nand4b_4"
+        ]
+      },
+      "g47216": {
+        "from_cell": "sky130_fd_sc_hd__a22oi_1",
+        "allowed_cells": [
+          "sky130_fd_sc_hd__a22oi_2",
+          "sky130_fd_sc_hd__a22oi_4"
+        ]
+      },
+      "g46098__5526": {
+        "from_cell": "sky130_fd_sc_hd__nand4_1",
+        "allowed_cells": [
+          "sky130_fd_sc_hd__nand4_2",
+          "sky130_fd_sc_hd__nand4_4"
+        ]
+      },
+      "g45459__2346": {
+        "from_cell": "sky130_fd_sc_hd__nand4b_1",
+        "allowed_cells": [
+          "sky130_fd_sc_hd__nand4b_2",
+          "sky130_fd_sc_hd__nand4b_4"
+        ]
+      },
+      "g47156__5107": {
+        "from_cell": "sky130_fd_sc_hd__a22oi_1",
+        "allowed_cells": [
+          "sky130_fd_sc_hd__a22oi_2",
+          "sky130_fd_sc_hd__a22oi_4"
+        ]
+      },
+      "g46088__2346": {
+        "from_cell": "sky130_fd_sc_hd__nand4_1",
+        "allowed_cells": [
+          "sky130_fd_sc_hd__nand4_2",
+          "sky130_fd_sc_hd__nand4_4"
+        ]
+      },
+      "g45449__7098": {
+        "from_cell": "sky130_fd_sc_hd__nand4b_1",
+        "allowed_cells": [
+          "sky130_fd_sc_hd__nand4b_2",
+          "sky130_fd_sc_hd__nand4b_4"
+        ]
+      },
+      "g47365": {
+        "from_cell": "sky130_fd_sc_hd__nand2_1",
+        "allowed_cells": [
+          "sky130_fd_sc_hd__nand2_2",
+          "sky130_fd_sc_hd__nand2_4",
+          "sky130_fd_sc_hd__nand2_8"
+        ]
+      },
+      "g47317": {
+        "from_cell": "sky130_fd_sc_hd__nor2_1",
+        "allowed_cells": [
+          "sky130_fd_sc_hd__nor2_2",
+          "sky130_fd_sc_hd__nor2_4",
+          "sky130_fd_sc_hd__nor2_8"
+        ]
+      },
+      "g47109__8246": {
+        "from_cell": "sky130_fd_sc_hd__a22oi_1",
+        "allowed_cells": [
+          "sky130_fd_sc_hd__a22oi_2",
+          "sky130_fd_sc_hd__a22oi_4"
+        ]
+      },
+      "g46080__1881": {
+        "from_cell": "sky130_fd_sc_hd__nand4_1",
+        "allowed_cells": [
+          "sky130_fd_sc_hd__nand4_2",
+          "sky130_fd_sc_hd__nand4_4"
+        ]
+      },
+      "g45440__8428": {
+        "from_cell": "sky130_fd_sc_hd__nand4b_1",
+        "allowed_cells": [
+          "sky130_fd_sc_hd__nand4b_2",
+          "sky130_fd_sc_hd__nand4b_4"
+        ]
+      },
+      "g47199__3680": {
+        "from_cell": "sky130_fd_sc_hd__a22oi_1",
+        "allowed_cells": [
+          "sky130_fd_sc_hd__a22oi_2",
+          "sky130_fd_sc_hd__a22oi_4"
+        ]
+      },
+      "g46095__6260": {
+        "from_cell": "sky130_fd_sc_hd__nand4_1",
+        "allowed_cells": [
+          "sky130_fd_sc_hd__nand4_2",
+          "sky130_fd_sc_hd__nand4_4"
+        ]
+      },
+      "g45456__9315": {
+        "from_cell": "sky130_fd_sc_hd__nand4b_1",
+        "allowed_cells": [
+          "sky130_fd_sc_hd__nand4b_2",
+          "sky130_fd_sc_hd__nand4b_4"
+        ]
+      },
+      "g47131__5526": {
+        "from_cell": "sky130_fd_sc_hd__a22oi_1",
+        "allowed_cells": [
+          "sky130_fd_sc_hd__a22oi_2",
+          "sky130_fd_sc_hd__a22oi_4"
+        ]
+      },
+      "g46084__6161": {
+        "from_cell": "sky130_fd_sc_hd__nand4_1",
+        "allowed_cells": [
+          "sky130_fd_sc_hd__nand4_2",
+          "sky130_fd_sc_hd__nand4_4"
+        ]
+      },
+      "g45445__2802": {
+        "from_cell": "sky130_fd_sc_hd__nand4b_1",
+        "allowed_cells": [
+          "sky130_fd_sc_hd__nand4b_2",
+          "sky130_fd_sc_hd__nand4b_4"
+        ]
+      },
+      "g46249__9945": {
+        "from_cell": "sky130_fd_sc_hd__a22o_1",
+        "allowed_cells": [
+          "sky130_fd_sc_hd__a22o_2",
+          "sky130_fd_sc_hd__a22o_4"
+        ]
+      },
+      "g46112__5122": {
+        "from_cell": "sky130_fd_sc_hd__a22o_1",
+        "allowed_cells": [
+          "sky130_fd_sc_hd__a22o_2",
+          "sky130_fd_sc_hd__a22o_4"
+        ]
+      },
+      "FE_ECOC0_n_619": {
+        "from_cell": "sky130_fd_sc_hd__buf_4",
+        "allowed_cells": [
+          "sky130_fd_sc_hd__buf_1",
+          "sky130_fd_sc_hd__buf_12",
+          "sky130_fd_sc_hd__buf_16",
+          "sky130_fd_sc_hd__buf_2",
+          "sky130_fd_sc_hd__buf_6",
+          "sky130_fd_sc_hd__buf_8"
+        ]
+      },
+      "FE_PHC8_txn_addr_1": {
+        "from_cell": "sky130_fd_sc_hd__buf_1",
+        "allowed_cells": [
+          "sky130_fd_sc_hd__buf_12",
+          "sky130_fd_sc_hd__buf_16",
+          "sky130_fd_sc_hd__buf_2",
+          "sky130_fd_sc_hd__buf_4",
+          "sky130_fd_sc_hd__buf_6",
+          "sky130_fd_sc_hd__buf_8"
+        ]
+      },
+      "g46149__5122": {
+        "from_cell": "sky130_fd_sc_hd__a22o_1",
+        "allowed_cells": [
+          "sky130_fd_sc_hd__a22o_2",
+          "sky130_fd_sc_hd__a22o_4"
+        ]
+      },
+      "g46186__9945": {
+        "from_cell": "sky130_fd_sc_hd__a22o_1",
+        "allowed_cells": [
+          "sky130_fd_sc_hd__a22o_2",
+          "sky130_fd_sc_hd__a22o_4"
+        ]
+      },
+      "g46223__9315": {
+        "from_cell": "sky130_fd_sc_hd__a22o_1",
+        "allowed_cells": [
+          "sky130_fd_sc_hd__a22o_2",
+          "sky130_fd_sc_hd__a22o_4"
+        ]
+      },
+      "g46218__8246": {
+        "from_cell": "sky130_fd_sc_hd__a22o_1",
+        "allowed_cells": [
+          "sky130_fd_sc_hd__a22o_2",
+          "sky130_fd_sc_hd__a22o_4"
+        ]
+      },
+      "g46212__6260": {
+        "from_cell": "sky130_fd_sc_hd__a22o_1",
+        "allowed_cells": [
+          "sky130_fd_sc_hd__a22o_2",
+          "sky130_fd_sc_hd__a22o_4"
+        ]
+      },
+      "g46138__6417": {
+        "from_cell": "sky130_fd_sc_hd__a22o_1",
+        "allowed_cells": [
+          "sky130_fd_sc_hd__a22o_2",
+          "sky130_fd_sc_hd__a22o_4"
+        ]
+      },
+      "g46181__9315": {
+        "from_cell": "sky130_fd_sc_hd__a22o_1",
+        "allowed_cells": [
+          "sky130_fd_sc_hd__a22o_2",
+          "sky130_fd_sc_hd__a22o_4"
+        ]
+      },
+      "g46175__8246": {
+        "from_cell": "sky130_fd_sc_hd__a22o_1",
+        "allowed_cells": [
+          "sky130_fd_sc_hd__a22o_2",
+          "sky130_fd_sc_hd__a22o_4"
+        ]
+      }
+    },
+    "buffer_choices": {
+      "u_request_queue_entries_reg[3][wdata][22]/D": {
+        "from_cell": "sky130_fd_sc_hd__dfxtp_1",
+        "allowed_cells": [
+          "sky130_fd_sc_hd__buf_1",
+          "sky130_fd_sc_hd__buf_12",
+          "sky130_fd_sc_hd__buf_16",
+          "sky130_fd_sc_hd__buf_2",
+          "sky130_fd_sc_hd__buf_4",
+          "sky130_fd_sc_hd__buf_6",
+          "sky130_fd_sc_hd__buf_8"
+        ]
+      },
+      "u_request_queue_entries_reg[0][col][1]/D": {
+        "from_cell": "sky130_fd_sc_hd__dfxtp_1",
+        "allowed_cells": [
+          "sky130_fd_sc_hd__buf_1",
+          "sky130_fd_sc_hd__buf_12",
+          "sky130_fd_sc_hd__buf_16",
+          "sky130_fd_sc_hd__buf_2",
+          "sky130_fd_sc_hd__buf_4",
+          "sky130_fd_sc_hd__buf_6",
+          "sky130_fd_sc_hd__buf_8"
+        ]
+      },
+      "u_request_queue_entries_reg[1][col][1]/D": {
+        "from_cell": "sky130_fd_sc_hd__dfxtp_1",
+        "allowed_cells": [
+          "sky130_fd_sc_hd__buf_1",
+          "sky130_fd_sc_hd__buf_12",
+          "sky130_fd_sc_hd__buf_16",
+          "sky130_fd_sc_hd__buf_2",
+          "sky130_fd_sc_hd__buf_4",
+          "sky130_fd_sc_hd__buf_6",
+          "sky130_fd_sc_hd__buf_8"
+        ]
+      },
+      "u_request_queue_entries_reg[2][col][1]/D": {
+        "from_cell": "sky130_fd_sc_hd__dfxtp_1",
+        "allowed_cells": [
+          "sky130_fd_sc_hd__buf_1",
+          "sky130_fd_sc_hd__buf_12",
+          "sky130_fd_sc_hd__buf_16",
+          "sky130_fd_sc_hd__buf_2",
+          "sky130_fd_sc_hd__buf_4",
+          "sky130_fd_sc_hd__buf_6",
+          "sky130_fd_sc_hd__buf_8"
+        ]
+      },
+      "u_request_queue_entries_reg[3][col][1]/D": {
+        "from_cell": "sky130_fd_sc_hd__dfxtp_1",
+        "allowed_cells": [
+          "sky130_fd_sc_hd__buf_1",
+          "sky130_fd_sc_hd__buf_12",
+          "sky130_fd_sc_hd__buf_16",
+          "sky130_fd_sc_hd__buf_2",
+          "sky130_fd_sc_hd__buf_4",
+          "sky130_fd_sc_hd__buf_6",
+          "sky130_fd_sc_hd__buf_8"
+        ]
+      },
+      "u_request_queue_entries_reg[2][wdata][28]/D": {
+        "from_cell": "sky130_fd_sc_hd__dfxtp_1",
+        "allowed_cells": [
+          "sky130_fd_sc_hd__buf_1",
+          "sky130_fd_sc_hd__buf_12",
+          "sky130_fd_sc_hd__buf_16",
+          "sky130_fd_sc_hd__buf_2",
+          "sky130_fd_sc_hd__buf_4",
+          "sky130_fd_sc_hd__buf_6",
+          "sky130_fd_sc_hd__buf_8"
+        ]
+      },
+      "u_request_queue_entries_reg[2][wdata][22]/D": {
+        "from_cell": "sky130_fd_sc_hd__dfxtp_1",
+        "allowed_cells": [
+          "sky130_fd_sc_hd__buf_1",
+          "sky130_fd_sc_hd__buf_12",
+          "sky130_fd_sc_hd__buf_16",
+          "sky130_fd_sc_hd__buf_2",
+          "sky130_fd_sc_hd__buf_4",
+          "sky130_fd_sc_hd__buf_6",
+          "sky130_fd_sc_hd__buf_8"
+        ]
+      },
+      "u_request_queue_entries_reg[0][wdata][22]/D": {
+        "from_cell": "sky130_fd_sc_hd__dfxtp_1",
+        "allowed_cells": [
+          "sky130_fd_sc_hd__buf_1",
+          "sky130_fd_sc_hd__buf_12",
+          "sky130_fd_sc_hd__buf_16",
+          "sky130_fd_sc_hd__buf_2",
+          "sky130_fd_sc_hd__buf_4",
+          "sky130_fd_sc_hd__buf_6",
+          "sky130_fd_sc_hd__buf_8"
+        ]
+      },
+      "u_request_queue_entries_reg[1][wdata][28]/D": {
+        "from_cell": "sky130_fd_sc_hd__dfxtp_1",
+        "allowed_cells": [
+          "sky130_fd_sc_hd__buf_1",
+          "sky130_fd_sc_hd__buf_12",
+          "sky130_fd_sc_hd__buf_16",
+          "sky130_fd_sc_hd__buf_2",
+          "sky130_fd_sc_hd__buf_4",
+          "sky130_fd_sc_hd__buf_6",
+          "sky130_fd_sc_hd__buf_8"
+        ]
+      },
+      "u_request_queue_entries_reg[1][wdata][22]/D": {
+        "from_cell": "sky130_fd_sc_hd__dfxtp_1",
+        "allowed_cells": [
+          "sky130_fd_sc_hd__buf_1",
+          "sky130_fd_sc_hd__buf_12",
+          "sky130_fd_sc_hd__buf_16",
+          "sky130_fd_sc_hd__buf_2",
+          "sky130_fd_sc_hd__buf_4",
+          "sky130_fd_sc_hd__buf_6",
+          "sky130_fd_sc_hd__buf_8"
+        ]
+      }
+    },
+    "report_evidence": {
+      "best_build": {
+        "source_attempt": 4,
+        "source_build": "build_GDSII_sa743196_230MHz_ai_381e2633_01",
+        "reports": {
+          "geometry": {
+            "source_build": "build_GDSII_sa743196_230MHz_ai_381e2633_01",
+            "filename": "reports/ddr4_controller_top.geom.rpt",
+            "report_path": "build_GDSII_sa743196_230MHz_ai_381e2633_01/reports/ddr4_controller_top.geom.rpt",
+            "status": "included",
+            "content": "###############################################################\n#  Generated by:      Cadence Innovus 23.13-s082_1\n#  OS:                Linux x86_64(Host ID n01-zeus.olympus.ece.tamu.edu)\n#  Generated on:      Mon Nov  9 22:56:37 2026\n#  Design:            ddr4_controller_top\n#  Command:           verify_drc -report /mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/server/backend/build_GDSII_sa743196_230MHz_ai_381e2633_01/reports/ddr4_controller_top.geom.rpt\n###############################################################\n\nNo DRC violations were found\n\n",
+            "original_chars": 562,
+            "truncated": false,
+            "excerpted": false
+          },
+          "setup": {
+            "source_build": "build_GDSII_sa743196_230MHz_ai_381e2633_01",
+            "filename": "reports/timing_postroute.rpt",
+            "report_path": "build_GDSII_sa743196_230MHz_ai_381e2633_01/reports/timing_postroute.rpt",
+            "status": "included",
+            "content": "###############################################################\n#  Generated by:      Cadence Innovus 23.13-s082_1\n#  OS:                Linux x86_64(Host ID n01-zeus.olympus.ece.tamu.edu)\n#  Generated on:      Mon Nov  9 22:56:38 2026\n#  Design:            ddr4_controller_top\n#  Command:           report_timing -max_paths 10 > $REPORTS_DIR/timing_postroute.rpt\n###############################################################\nPath 1: MET Setup Check with Pin rsp_rdata_q_reg[27]/CLK \nEndpoint:   rsp_rdata_q_reg[27]/D   (^) checked with  leading edge of 'clk'\nBeginpoint: service_pending_q_reg/Q (^) triggered by  leading edge of 'clk'\nPath Groups: {clk}\nAnalysis View: VIEW_TYP\nOther End Arrival Time          0.301\n- Setup                         0.047\n+ Phase Shift                   4.348\n- Uncertainty                   0.100\n= Required Time                 4.503\n- Arrival Time                  4.390\n= Slack Time                    0.113\n     Clock Rise Edge                 0.000\n     + Clock Network Latency (Prop)  0.031\n     = Beginpoint Arrival Time       0.031\n     +-----------------------------------------------------------------------------------------------+ \n     |       Instance        |     Arc      |           Cell            | Delay | Arrival | Required | \n     |                       |              |                           |       |  Time   |   Time   | \n     |-----------------------+--------------+---------------------------+-------+---------+----------| \n     | service_pending_q_reg | CLK ^        |                           |       |   0.031 |    0.144 | \n     | service_pending_q_reg | CLK ^ -> Q ^ | sky130_fd_sc_hd__dfxtp_1  | 0.441 |   0.471 |    0.584 | \n     | g47457                | A ^ -> Y v   | sky130_fd_sc_hd__inv_2    | 0.080 |   0.551 |    0.664 | \n     | g47445                | A v -> Y ^   | sky130_fd_sc_hd__nor2_1   | 0.136 |   0.687 |    0.800 | \n     | g47435                | A ^ -> Y v   | sky130_fd_sc_hd__inv_1    | 0.073 |   0.760 |    0.873 | \n     | g47404                | B v -> Y ^   | sky130_fd_sc_hd__nor2_1   | 0.363 |   1.123 |    1.236 | \n     | g47396                | A ^ -> Y v   | sky130_fd_sc_hd__nand3_1  | 0.315 |   1.438 |    1.551 | \n     | g47390                | A v -> Y ^   | sky130_fd_sc_hd__clkinv_1 | 0.179 |   1.617 |    1.730 | \n     | g47377                | B ^ -> Y v   | sky130_fd_sc_hd__nand2b_1 | 0.137 |   1.754 |    1.867 | \n     | g47311                | B v -> Y ^   | sky130_fd_sc_hd__nor2_1   | 0.950 |   2.704 |    2.817 | \n     | FE_OFC24_n_439        | A ^ -> X ^   | sky130_fd_sc_hd__clkbuf_1 | 1.011 |   3.715 |    3.828 | \n     | g47244                | B1 ^ -> Y v  | sky130_fd_sc_hd__a22oi_1  | 0.249 |   3.964 |    4.077 | \n     | g46103__1705          | C v -> Y ^   | sky130_fd_sc_hd__nand4_1  | 0.288 |   4.252 |    4.365 | \n     | g45464__2398          | A_N ^ -> Y ^ | sky130_fd_sc_hd__nand4b_1 | 0.138 |   4.390 |    4.502 | \n     | rsp_rdata_q_reg[27]   | D ^          | sky130_fd_sc_hd__dfxtp_1  | 0.000 |   4.390 |    4.503 | \n     +-----------------------------------------------------------------------------------------------+ \nPath 2: MET Setup Check with Pin rsp_rdata_q_reg[0]/CLK \nEndpoint:   rsp_rdata_q_reg[0]/D    (^) checked with  leading edge of 'clk'\nBeginpoint: service_pending_q_reg/Q (^) triggered by  leading edge of 'clk'\nPath Groups: {clk}\nAnalysis View: VIEW_TYP\nOther End Arrival Time          0.302\n- Setup                         0.051\n+ Phase Shift                   4.348\n- Uncertainty                   0.100\n= Required Time                 4.499\n- Arrival Time                  4.383\n= Slack Time                    0.116\n     Clock Rise Edge                 0.000\n     + Clock Network Latency (Prop)  0.031\n     = Beginpoint Arrival Time       0.031\n     +-----------------------------------------------------------------------------------------------+ \n     |       Instance        |     Arc      |           Cell            | Delay | Arrival | Required | \n     |                       |              |                           |       |  Time   |   Time   | \n     |-----------------------+--------------+---------------------------+-------+---------+----------| \n     | service_pending_q_reg | CLK ^        |                           |       |   0.031 |    0.147 | \n     | service_pending_q_reg | CLK ^ -> Q ^ | sky130_fd_sc_hd__dfxtp_1  | 0.441 |   0.471 |    0.587 | \n     | g47457                | A ^ -> Y v   | sky130_fd_sc_hd__inv_2    | 0.080 |   0.551 |    0.667 | \n     | g47445                | A v -> Y ^   | sky130_fd_sc_hd__nor2_1   | 0.136 |   0.687 |    0.803 | \n     | g47435                | A ^ -> Y v   | sky130_fd_sc_hd__inv_1    | 0.073 |   0.760 |    0.876 | \n     | g47404                | B v -> Y ^   | sky130_fd_sc_hd__nor2_1   | 0.363 |   1.123 |    1.239 | \n     | g47396                | A ^ -> Y v   | sky130_fd_sc_hd__nand3_1  | 0.315 |   1.438 |    1.554 | \n     | g47390                | A v -> Y ^   | sky130_fd_sc_hd__clkinv_1 | 0.179 |   1.617 |    1.733 | \n     | g47377                | B ^ -> Y v   | sky130_fd_sc_hd__nand2b_1 | 0.137 |   1.754 |    1.870 | \n     | g47326                | B v -> Y ^   | sky130_fd_sc_hd__nor2_1   | 0.985 |   2.739 |    2.855 | \n     | FE_OFC29_n_431        | A ^ -> X ^   | sky130_fd_sc_hd__clkbuf_1 | 0.966 |   3.705 |    3.821 | \n     | g47086__4733          | B1 ^ -> Y v  | sky130_fd_sc_hd__a22oi_1  | 0.200 |   3.906 |    4.022 | \n     | g46076__5477          | D v -> Y ^   | sky130_fd_sc_hd__nand4_1  | 0.305 |   4.211 |    4.327 | \n     | g45439__4319          | A_N ^ -> Y ^ | sky130_fd_sc_hd__nand4b_1 | 0.172 |   4.383 |    4.498 | \n     | rsp_rdata_q_reg[0]    | D ^          | sky130_fd_sc_hd__dfxtp_1  | 0.000 |   4.383 |    4.499 | \n     +-----------------------------------------------------------------------------------------------+ \nPath 3: MET Setup Check with Pin rsp_rdata_q_reg[29]/CLK \nEndpoint:   rsp_rdata_q_reg[29]/D   (^) checked with  leading edge of 'clk'\nBeginpoint: service_pending_q_reg/Q (^) triggered by  leading edge of 'clk'\nPath Groups: {clk}\nAnalysis View: VIEW_TYP\nOther End Arrival Time          0.304\n- Setup                         0.049\n+ Phase Shift                   4.348\n- Uncertainty                   0.100\n= Required Time                 4.503\n- Arrival Time                  4.385\n= Slack Time                    0.118\n     Clock Rise Edge                 0.000\n     + Clock Network Latency (Prop)  0.031\n     = Beginpoint Arrival Time       0.031\n     +-----------------------------------------------------------------------------------------------+ \n     |       Instance        |     Arc      |           Cell            | Delay | Arrival | Required | \n     |                       |              |                           |       |  Time   |   Time   | \n     |-----------------------+--------------+---------------------------+-------+---------+----------| \n     | service_pending_q_reg | CLK ^        |                           |       |   0.031 |    0.149 | \n     | service_pending_q_reg | CLK ^ -> Q ^ | sky130_fd_sc_hd__dfxtp_1  | 0.441 |   0.471 |    0.589 | \n     | g47457                | A ^ -> Y v   | sky130_fd_sc_hd__inv_2    | 0.080 |   0.551 |    0.669 | \n     | g47445                | A v -> Y ^   | sky130_fd_sc_hd__nor2_1   | 0.136 |   0.687 |    0.805 | \n     | g47435                | A ^ -> Y v   | sky130_fd_sc_hd__inv_1    | 0.073 |   0.760 |    0.878 | \n     | g47404                | B v -> Y ^   | sky130_fd_sc_hd__nor2_1   | 0.363 |   1.123 |    1.241 | \n     | g47396                | A ^ -> Y v   | sky130_fd_sc_hd__nand3_1  | 0.315 |   1.438 |    1.556 | \n     | g47390                | A v -> Y ^   | sky130_fd_sc_hd__clkinv_1 | 0.179 |   1.617 |    1.735 | \n     | g47377                | B ^ -> Y v   | sky130_fd_sc_hd__nand2b_1 | 0.137 |   1.754 |    1.872 | \n     | g47311                | B v -> Y ^   | sky130_fd_sc_hd__nor2_1   | 0.950 |   2.704 |    2.822 | \n\n[... middle omitted ...]\nge of 'clk'\nPath Groups: {clk}\nAnalysis View: VIEW_TYP\nOther End Arrival Time          0.301\n- Setup                         0.046\n+ Phase Shift                   4.348\n- Uncertainty                   0.100\n= Required Time                 4.502\n- Arrival Time                  4.347\n= Slack Time                    0.156\n     Clock Rise Edge                 0.000\n     + Clock Network Latency (Prop)  0.031\n     = Beginpoint Arrival Time       0.031\n     +-----------------------------------------------------------------------------------------------+ \n     |       Instance        |     Arc      |           Cell            | Delay | Arrival | Required | \n     |                       |              |                           |       |  Time   |   Time   | \n     |-----------------------+--------------+---------------------------+-------+---------+----------| \n     | service_pending_q_reg | CLK ^        |                           |       |   0.031 |    0.186 | \n     | service_pending_q_reg | CLK ^ -> Q ^ | sky130_fd_sc_hd__dfxtp_1  | 0.441 |   0.471 |    0.627 | \n     | g47457                | A ^ -> Y v   | sky130_fd_sc_hd__inv_2    | 0.080 |   0.551 |    0.707 | \n     | g47445                | A v -> Y ^   | sky130_fd_sc_hd__nor2_1   | 0.136 |   0.687 |    0.842 | \n     | g47435                | A ^ -> Y v   | sky130_fd_sc_hd__inv_1    | 0.073 |   0.760 |    0.916 | \n     | g47404                | B v -> Y ^   | sky130_fd_sc_hd__nor2_1   | 0.363 |   1.123 |    1.279 | \n     | g47396                | A ^ -> Y v   | sky130_fd_sc_hd__nand3_1  | 0.315 |   1.438 |    1.594 | \n     | g47390                | A v -> Y ^   | sky130_fd_sc_hd__clkinv_1 | 0.179 |   1.617 |    1.773 | \n     | g47365                | A ^ -> Y v   | sky130_fd_sc_hd__nand2_1  | 0.133 |   1.750 |    1.906 | \n     | g47317                | B v -> Y ^   | sky130_fd_sc_hd__nor2_1   | 0.911 |   2.661 |    2.817 | \n     | FE_OFC26_n_443        | A ^ -> X ^   | sky130_fd_sc_hd__clkbuf_1 | 0.995 |   3.657 |    3.812 | \n     | g47109__8246          | A1 ^ -> Y v  | sky130_fd_sc_hd__a22oi_1  | 0.238 |   3.894 |    4.050 | \n     | g46080__1881          | B v -> Y ^   | sky130_fd_sc_hd__nand4_1  | 0.305 |   4.200 |    4.355 | \n     | g45440__8428          | A_N ^ -> Y ^ | sky130_fd_sc_hd__nand4b_1 | 0.147 |   4.347 |    4.502 | \n     | rsp_rdata_q_reg[4]    | D ^          | sky130_fd_sc_hd__dfxtp_1  | 0.000 |   4.347 |    4.502 | \n     +-----------------------------------------------------------------------------------------------+ \nPath 9: MET Setup Check with Pin rsp_rdata_q_reg[19]/CLK \nEndpoint:   rsp_rdata_q_reg[19]/D   (^) checked with  leading edge of 'clk'\nBeginpoint: service_pending_q_reg/Q (^) triggered by  leading edge of 'clk'\nPath Groups: {clk}\nAnalysis View: VIEW_TYP\nOther End Arrival Time          0.301\n- Setup                         0.047\n+ Phase Shift                   4.348\n- Uncertainty                   0.100\n= Required Time                 4.502\n- Arrival Time                  4.331\n= Slack Time                    0.171\n     Clock Rise Edge                 0.000\n     + Clock Network Latency (Prop)  0.031\n     = Beginpoint Arrival Time       0.031\n     +-----------------------------------------------------------------------------------------------+ \n     |       Instance        |     Arc      |           Cell            | Delay | Arrival | Required | \n     |                       |              |                           |       |  Time   |   Time   | \n     |-----------------------+--------------+---------------------------+-------+---------+----------| \n     | service_pending_q_reg | CLK ^        |                           |       |   0.031 |    0.202 | \n     | service_pending_q_reg | CLK ^ -> Q ^ | sky130_fd_sc_hd__dfxtp_1  | 0.441 |   0.471 |    0.643 | \n     | g47457                | A ^ -> Y v   | sky130_fd_sc_hd__inv_2    | 0.080 |   0.551 |    0.722 | \n     | g47445                | A v -> Y ^   | sky130_fd_sc_hd__nor2_1   | 0.136 |   0.687 |    0.858 | \n     | g47435                | A ^ -> Y v   | sky130_fd_sc_hd__inv_1    | 0.073 |   0.760 |    0.931 | \n     | g47404                | B v -> Y ^   | sky130_fd_sc_hd__nor2_1   | 0.363 |   1.123 |    1.294 | \n     | g47396                | A ^ -> Y v   | sky130_fd_sc_hd__nand3_1  | 0.315 |   1.438 |    1.609 | \n     | g47390                | A v -> Y ^   | sky130_fd_sc_hd__clkinv_1 | 0.179 |   1.617 |    1.788 | \n     | g47377                | B ^ -> Y v   | sky130_fd_sc_hd__nand2b_1 | 0.137 |   1.754 |    1.925 | \n     | g47326                | B v -> Y ^   | sky130_fd_sc_hd__nor2_1   | 0.985 |   2.739 |    2.910 | \n     | FE_OFC29_n_431        | A ^ -> X ^   | sky130_fd_sc_hd__clkbuf_1 | 0.966 |   3.705 |    3.877 | \n     | g47199__3680          | B1 ^ -> Y v  | sky130_fd_sc_hd__a22oi_1  | 0.195 |   3.901 |    4.072 | \n     | g46095__6260          | D v -> Y ^   | sky130_fd_sc_hd__nand4_1  | 0.286 |   4.186 |    4.358 | \n     | g45456__9315          | A_N ^ -> Y ^ | sky130_fd_sc_hd__nand4b_1 | 0.145 |   4.331 |    4.502 | \n     | rsp_rdata_q_reg[19]   | D ^          | sky130_fd_sc_hd__dfxtp_1  | 0.000 |   4.331 |    4.502 | \n     +-----------------------------------------------------------------------------------------------+ \nPath 10: MET Setup Check with Pin rsp_rdata_q_reg[8]/CLK \nEndpoint:   rsp_rdata_q_reg[8]/D    (^) checked with  leading edge of 'clk'\nBeginpoint: service_pending_q_reg/Q (^) triggered by  leading edge of 'clk'\nPath Groups: {clk}\nAnalysis View: VIEW_TYP\nOther End Arrival Time          0.304\n- Setup                         0.046\n+ Phase Shift                   4.348\n- Uncertainty                   0.100\n= Required Time                 4.506\n- Arrival Time                  4.332\n= Slack Time                    0.174\n     Clock Rise Edge                 0.000\n     + Clock Network Latency (Prop)  0.031\n     = Beginpoint Arrival Time       0.031\n     +-----------------------------------------------------------------------------------------------+ \n     |       Instance        |     Arc      |           Cell            | Delay | Arrival | Required | \n     |                       |              |                           |       |  Time   |   Time   | \n     |-----------------------+--------------+---------------------------+-------+---------+----------| \n     | service_pending_q_reg | CLK ^        |                           |       |   0.031 |    0.205 | \n     | service_pending_q_reg | CLK ^ -> Q ^ | sky130_fd_sc_hd__dfxtp_1  | 0.441 |   0.471 |    0.645 | \n     | g47457                | A ^ -> Y v   | sky130_fd_sc_hd__inv_2    | 0.080 |   0.551 |    0.725 | \n     | g47445                | A v -> Y ^   | sky130_fd_sc_hd__nor2_1   | 0.136 |   0.687 |    0.861 | \n     | g47435                | A ^ -> Y v   | sky130_fd_sc_hd__inv_1    | 0.073 |   0.760 |    0.934 | \n     | g47404                | B v -> Y ^   | sky130_fd_sc_hd__nor2_1   | 0.363 |   1.123 |    1.297 | \n     | g47396                | A ^ -> Y v   | sky130_fd_sc_hd__nand3_1  | 0.315 |   1.438 |    1.612 | \n     | g47390                | A v -> Y ^   | sky130_fd_sc_hd__clkinv_1 | 0.179 |   1.617 |    1.791 | \n     | g47377                | B ^ -> Y v   | sky130_fd_sc_hd__nand2b_1 | 0.137 |   1.754 |    1.928 | \n     | g47311                | B v -> Y ^   | sky130_fd_sc_hd__nor2_1   | 0.950 |   2.704 |    2.878 | \n     | FE_OFC24_n_439        | A ^ -> X ^   | sky130_fd_sc_hd__clkbuf_1 | 1.011 |   3.715 |    3.889 | \n     | g47131__5526          | B1 ^ -> Y v  | sky130_fd_sc_hd__a22oi_1  | 0.202 |   3.917 |    4.091 | \n     | g46084__6161          | C v -> Y ^   | sky130_fd_sc_hd__nand4_1  | 0.251 |   4.168 |    4.342 | \n     | g45445__2802          | A_N ^ -> Y ^ | sky130_fd_sc_hd__nand4b_1 | 0.163 |   4.332 |    4.506 | \n     | rsp_rdata_q_reg[8]    | D ^          | sky130_fd_sc_hd__dfxtp_1  | 0.000 |   4.332 |    4.506 | \n     +-----------------------------------------------------------------------------------------------+ \n\n",
+            "original_chars": 27707,
+            "truncated": true,
+            "excerpted": false
+          },
+          "hold": {
+            "source_build": "build_GDSII_sa743196_230MHz_ai_381e2633_01",
+            "filename": "reports/hold_postroute.rpt",
+            "report_path": "build_GDSII_sa743196_230MHz_ai_381e2633_01/reports/hold_postroute.rpt",
+            "status": "included",
+            "content": "###############################################################\n#  Generated by:      Cadence Innovus 23.13-s082_1\n#  OS:                Linux x86_64(Host ID n01-zeus.olympus.ece.tamu.edu)\n#  Generated on:      Mon Nov  9 22:56:41 2026\n#  Design:            ddr4_controller_top\n#  Command:           report_timing -early -max_paths 10 > $REPORTS_DIR/hold_postroute.rpt\n###############################################################\nPath 1: VIOLATED Hold Check with Pin u_request_queue_entries_reg[3][wdata][22]/\nCLK \nEndpoint:   u_request_queue_entries_reg[3][wdata][22]/D (^) checked with  \nleading edge of 'clk'\nBeginpoint: txn_wdata[22]                               (^) triggered by  \nleading edge of 'clk'\nPath Groups: {clk}\nAnalysis View: VIEW_TYP\nOther End Arrival Time          0.028\n+ Hold                         -0.013\n+ Phase Shift                   0.000\n+ Uncertainty                   0.100\n= Required Time                 0.116\n  Arrival Time                  0.116\n  Slack Time                   -0.000\n     Clock Rise Edge                      0.000\n     + Input Delay                        0.000\n     = Beginpoint Arrival Time            0.000\n     +---------------------------------------------------------------------------------------------------------------------+ \n     |                 Instance                  |       Arc       |           Cell           | Delay | Arrival | Required | \n     |                                           |                 |                          |       |  Time   |   Time   | \n     |-------------------------------------------+-----------------+--------------------------+-------+---------+----------| \n     |                                           | txn_wdata[22] ^ |                          |       |   0.000 |    0.000 | \n     | g46249__9945                              | B2 ^ -> X ^     | sky130_fd_sc_hd__a22o_1  | 0.116 |   0.116 |    0.116 | \n     | u_request_queue_entries_reg[3][wdata][22] | D ^             | sky130_fd_sc_hd__dfxtp_1 | 0.000 |   0.116 |    0.116 | \n     +---------------------------------------------------------------------------------------------------------------------+ \nPath 2: MET Hold Check with Pin u_request_queue_entries_reg[0][col][1]/CLK \nEndpoint:   u_request_queue_entries_reg[0][col][1]/D (^) checked with  leading \nedge of 'clk'\nBeginpoint: txn_addr[1]                              (^) triggered by  leading \nedge of 'clk'\nPath Groups: {clk}\nAnalysis View: VIEW_TYP\nOther End Arrival Time          0.031\n+ Hold                         -0.005\n+ Phase Shift                   0.000\n+ Uncertainty                   0.100\n= Required Time                 0.126\n  Arrival Time                  0.196\n  Slack Time                    0.070\n     Clock Rise Edge                      0.000\n     + Input Delay                        0.000\n     = Beginpoint Arrival Time            0.000\n     +----------------------------------------------------------------------------------------------------------------+ \n     |                Instance                |      Arc      |           Cell           | Delay | Arrival | Required | \n     |                                        |               |                          |       |  Time   |   Time   | \n     |----------------------------------------+---------------+--------------------------+-------+---------+----------| \n     |                                        | txn_addr[1] ^ |                          |       |   0.000 |   -0.070 | \n     | g46112__5122                           | B2 ^ -> X ^   | sky130_fd_sc_hd__a22o_1  | 0.105 |   0.105 |    0.035 | \n     | FE_ECOC0_n_619                         | A ^ -> X ^    | sky130_fd_sc_hd__buf_4   | 0.091 |   0.196 |    0.126 | \n     | u_request_queue_entries_reg[0][col][1] | D ^           | sky130_fd_sc_hd__dfxtp_1 | 0.000 |   0.196 |    0.126 | \n     +----------------------------------------------------------------------------------------------------------------+ \nPath 3: MET Hold Check with Pin u_request_queue_entries_reg[1][col][1]/CLK \nEndpoint:   u_request_queue_entries_reg[1][col][1]/D (^) checked with  leading \nedge of 'clk'\nBeginpoint: txn_addr[1]                              (^) triggered by  leading \nedge of 'clk'\nPath Groups: {clk}\nAnalysis View: VIEW_TYP\nOther End Arrival Time          0.031\n+ Hold                         -0.008\n+ Phase Shift                   0.000\n+ Uncertainty                   0.100\n= Required Time                 0.123\n  Arrival Time                  0.273\n  Slack Time                    0.150\n     Clock Rise Edge                      0.000\n     + Input Delay                        0.000\n     = Beginpoint Arrival Time            0.000\n     +----------------------------------------------------------------------------------------------------------------+ \n     |                Instance                |      Arc      |           Cell           | Delay | Arrival | Required | \n     |                                        |               |                          |       |  Time   |   Time   | \n     |----------------------------------------+---------------+--------------------------+-------+---------+----------| \n     |                                        | txn_addr[1] ^ |                          |       |   0.000 |   -0.150 | \n     | FE_PHC8_txn_addr_1                     | A ^ -> X ^    | sky130_fd_sc_hd__buf_1   | 0.132 |   0.132 |   -0.017 | \n     | g46149__5122                           | B2 ^ -> X ^   | sky130_fd_sc_hd__a22o_1  | 0.140 |   0.273 |    0.123 | \n     | u_request_queue_entries_reg[1][col][1] | D ^           | sky130_fd_sc_hd__dfxtp_1 | 0.000 |   0.273 |    0.123 | \n     +----------------------------------------------------------------------------------------------------------------+ \nPath 4: MET Hold Check with Pin u_request_queue_entries_reg[2][col][1]/CLK \nEndpoint:   u_request_queue_entries_reg[2][col][1]/D (^) checked with  leading \nedge of 'clk'\nBeginpoint: txn_addr[1]                              (^) triggered by  leading \nedge of 'clk'\nPath Groups: {clk}\nAnalysis View: VIEW_TYP\nOther End Arrival Time          0.031\n+ Hold                         -0.008\n+ Phase Shift                   0.000\n+ Uncertainty                   0.100\n= Required Time                 0.122\n  Arrival Time                  0.273\n  Slack Time                    0.151\n     Clock Rise Edge                      0.000\n     + Input Delay                        0.000\n     = Beginpoint Arrival Time            0.000\n     +----------------------------------------------------------------------------------------------------------------+ \n     |                Instance                |      Arc      |           Cell           | Delay | Arrival | Required | \n     |                                        |               |                          |       |  Time   |   Time   | \n     |----------------------------------------+---------------+--------------------------+-------+---------+----------| \n     |                                        | txn_addr[1] ^ |                          |       |   0.000 |   -0.151 | \n     | FE_PHC8_txn_addr_1                     | A ^ -> X ^    | sky130_fd_sc_hd__buf_1   | 0.132 |   0.132 |   -0.018 | \n     | g46186__9945                           | B2 ^ -> X ^   | sky130_fd_sc_hd__a22o_1  | 0.141 |   0.273 |    0.122 | \n     | u_request_queue_entries_reg[2][col][1] | D ^           | sky130_fd_sc_hd__dfxtp_1 | 0.000 |   0.273 |    0.122 | \n     +----------------------------------------------------------------------------------------------------------------+ \nPath 5: MET Hold Check with Pin u_request_queue_entries_reg[3][col][1]/CLK \nEndpoint:   u_request_queue_entries_reg[3][col][1]/D (^) checked with  leading \nedge of 'clk'\nBeginpoint: txn_addr[1]                              (^) triggered by  leading \nedge of 'clk'\nPath Groups: {clk}\nAnalysis View: VIEW_TYP\nOther End Arrival Time          0.031\n+ Hold                         -0.010\n+ Phase Shift\n[... middle omitted ...]\n\n     | FE_PHC27_txn_wdata_28                     | A ^ -> X ^      | sky130_fd_sc_hd__clkbuf_1 | 0.142 |   0.142 |   -0.024 | \n     | g46218__8246                              | B2 ^ -> X ^     | sky130_fd_sc_hd__a22o_1   | 0.145 |   0.287 |    0.120 | \n     | u_request_queue_entries_reg[2][wdata][28] | D ^             | sky130_fd_sc_hd__dfxtp_1  | 0.000 |   0.287 |    0.120 | \n     +----------------------------------------------------------------------------------------------------------------------+ \nPath 7: MET Hold Check with Pin u_request_queue_entries_reg[2][wdata][22]/CLK \nEndpoint:   u_request_queue_entries_reg[2][wdata][22]/D (^) checked with  \nleading edge of 'clk'\nBeginpoint: txn_wdata[22]                               (^) triggered by  \nleading edge of 'clk'\nPath Groups: {clk}\nAnalysis View: VIEW_TYP\nOther End Arrival Time          0.028\n+ Hold                         -0.009\n+ Phase Shift                   0.000\n+ Uncertainty                   0.100\n= Required Time                 0.119\n  Arrival Time                  0.287\n  Slack Time                    0.168\n     Clock Rise Edge                      0.000\n     + Input Delay                        0.000\n     = Beginpoint Arrival Time            0.000\n     +----------------------------------------------------------------------------------------------------------------------+ \n     |                 Instance                  |       Arc       |           Cell            | Delay | Arrival | Required | \n     |                                           |                 |                           |       |  Time   |   Time   | \n     |-------------------------------------------+-----------------+---------------------------+-------+---------+----------| \n     |                                           | txn_wdata[22] ^ |                           |       |   0.000 |   -0.168 | \n     | FE_PHC20_txn_wdata_22                     | A ^ -> X ^      | sky130_fd_sc_hd__clkbuf_1 | 0.143 |   0.143 |   -0.024 | \n     | g46212__6260                              | B2 ^ -> X ^     | sky130_fd_sc_hd__a22o_1   | 0.144 |   0.287 |    0.119 | \n     | u_request_queue_entries_reg[2][wdata][22] | D ^             | sky130_fd_sc_hd__dfxtp_1  | 0.000 |   0.287 |    0.119 | \n     +----------------------------------------------------------------------------------------------------------------------+ \nPath 8: MET Hold Check with Pin u_request_queue_entries_reg[0][wdata][22]/CLK \nEndpoint:   u_request_queue_entries_reg[0][wdata][22]/D (^) checked with  \nleading edge of 'clk'\nBeginpoint: txn_wdata[22]                               (^) triggered by  \nleading edge of 'clk'\nPath Groups: {clk}\nAnalysis View: VIEW_TYP\nOther End Arrival Time          0.028\n+ Hold                         -0.009\n+ Phase Shift                   0.000\n+ Uncertainty                   0.100\n= Required Time                 0.119\n  Arrival Time                  0.288\n  Slack Time                    0.169\n     Clock Rise Edge                      0.000\n     + Input Delay                        0.000\n     = Beginpoint Arrival Time            0.000\n     +----------------------------------------------------------------------------------------------------------------------+ \n     |                 Instance                  |       Arc       |           Cell            | Delay | Arrival | Required | \n     |                                           |                 |                           |       |  Time   |   Time   | \n     |-------------------------------------------+-----------------+---------------------------+-------+---------+----------| \n     |                                           | txn_wdata[22] ^ |                           |       |   0.000 |   -0.169 | \n     | FE_PHC20_txn_wdata_22                     | A ^ -> X ^      | sky130_fd_sc_hd__clkbuf_1 | 0.143 |   0.143 |   -0.026 | \n     | g46138__6417                              | B2 ^ -> X ^     | sky130_fd_sc_hd__a22o_1   | 0.145 |   0.288 |    0.119 | \n     | u_request_queue_entries_reg[0][wdata][22] | D ^             | sky130_fd_sc_hd__dfxtp_1  | 0.000 |   0.288 |    0.119 | \n     +----------------------------------------------------------------------------------------------------------------------+ \nPath 9: MET Hold Check with Pin u_request_queue_entries_reg[1][wdata][28]/CLK \nEndpoint:   u_request_queue_entries_reg[1][wdata][28]/D (^) checked with  \nleading edge of 'clk'\nBeginpoint: txn_wdata[28]                               (^) triggered by  \nleading edge of 'clk'\nPath Groups: {clk}\nAnalysis View: VIEW_TYP\nOther End Arrival Time          0.029\n+ Hold                         -0.009\n+ Phase Shift                   0.000\n+ Uncertainty                   0.100\n= Required Time                 0.120\n  Arrival Time                  0.289\n  Slack Time                    0.169\n     Clock Rise Edge                      0.000\n     + Input Delay                        0.000\n     = Beginpoint Arrival Time            0.000\n     +----------------------------------------------------------------------------------------------------------------------+ \n     |                 Instance                  |       Arc       |           Cell            | Delay | Arrival | Required | \n     |                                           |                 |                           |       |  Time   |   Time   | \n     |-------------------------------------------+-----------------+---------------------------+-------+---------+----------| \n     |                                           | txn_wdata[28] ^ |                           |       |   0.000 |   -0.169 | \n     | FE_PHC27_txn_wdata_28                     | A ^ -> X ^      | sky130_fd_sc_hd__clkbuf_1 | 0.142 |   0.142 |   -0.027 | \n     | g46181__9315                              | B2 ^ -> X ^     | sky130_fd_sc_hd__a22o_1   | 0.147 |   0.289 |    0.120 | \n     | u_request_queue_entries_reg[1][wdata][28] | D ^             | sky130_fd_sc_hd__dfxtp_1  | 0.000 |   0.289 |    0.120 | \n     +----------------------------------------------------------------------------------------------------------------------+ \nPath 10: MET Hold Check with Pin u_request_queue_entries_reg[1][wdata][22]/CLK \nEndpoint:   u_request_queue_entries_reg[1][wdata][22]/D (^) checked with  \nleading edge of 'clk'\nBeginpoint: txn_wdata[22]                               (^) triggered by  \nleading edge of 'clk'\nPath Groups: {clk}\nAnalysis View: VIEW_TYP\nOther End Arrival Time          0.028\n+ Hold                         -0.010\n+ Phase Shift                   0.000\n+ Uncertainty                   0.100\n= Required Time                 0.119\n  Arrival Time                  0.290\n  Slack Time                    0.171\n     Clock Rise Edge                      0.000\n     + Input Delay                        0.000\n     = Beginpoint Arrival Time            0.000\n     +----------------------------------------------------------------------------------------------------------------------+ \n     |                 Instance                  |       Arc       |           Cell            | Delay | Arrival | Required | \n     |                                           |                 |                           |       |  Time   |   Time   | \n     |-------------------------------------------+-----------------+---------------------------+-------+---------+----------| \n     |                                           | txn_wdata[22] ^ |                           |       |   0.000 |   -0.171 | \n     | FE_PHC20_txn_wdata_22                     | A ^ -> X ^      | sky130_fd_sc_hd__clkbuf_1 | 0.143 |   0.143 |   -0.027 | \n     | g46175__8246                              | B2 ^ -> X ^     | sky130_fd_sc_hd__a22o_1   | 0.146 |   0.290 |    0.119 | \n     | u_request_queue_entries_reg[1][wdata][22] | D ^             | sky130_fd_sc_hd__dfxtp_1  | 0.000 |   0.290 |    0.119 | \n     +----------------------------------------------------------------------------------------------------------------------+ \n\n",
+            "original_chars": 18744,
+            "truncated": true,
+            "excerpted": false
+          },
+          "power": {
+            "source_build": "build_GDSII_sa743196_230MHz_ai_381e2633_01",
+            "filename": "reports/power_postroute.rpt",
+            "report_path": "build_GDSII_sa743196_230MHz_ai_381e2633_01/reports/power_postroute.rpt",
+            "status": "included",
+            "content": "\nPower Net Detected:\n        Voltage\t    Name\n             0V\t    VSS\n           1.8V\t    VDD\nUsing Power View: VIEW_TYP.\nLoad RC corner of view VIEW_TYP\n\nBegin Power Analysis\n\n             0V\t    VSS\n           1.8V\t    VDD\n\nBegin Processing Timing Library for Power Calculation\n\nEnded Processing Timing Library for Power Calculation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=2727.15MB/4949.12MB/2772.86MB)\n\n\n\nBegin Processing Power Net/Grid for Power Calculation\n\nEnded Processing Power Net/Grid for Power Calculation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=2727.15MB/4949.12MB/2772.86MB)\n\nBegin Processing Timing Window Data for Power Calculation\n\nclk(229.991MHz) CK: assigning clock clk to net clk\nEnded Processing Timing Window Data for Power Calculation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=2727.15MB/4949.12MB/2772.86MB)\n\nBegin Processing User Attributes\n\nEnded Processing User Attributes: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=2727.15MB/4949.12MB/2772.86MB)\n\nBegin Processing Signal Activity\n\n\nStarting Levelizing\n2026-Nov-09 22:56:40 (2026-Nov-10 04:56:40 GMT)\n2026-Nov-09 22:56:40 (2026-Nov-10 04:56:40 GMT): 10%\n2026-Nov-09 22:56:40 (2026-Nov-10 04:56:40 GMT): 20%\n2026-Nov-09 22:56:40 (2026-Nov-10 04:56:40 GMT): 30%\n2026-Nov-09 22:56:40 (2026-Nov-10 04:56:40 GMT): 40%\n2026-Nov-09 22:56:40 (2026-Nov-10 04:56:40 GMT): 50%\n2026-Nov-09 22:56:40 (2026-Nov-10 04:56:40 GMT): 60%\n2026-Nov-09 22:56:40 (2026-Nov-10 04:56:40 GMT): 70%\n2026-Nov-09 22:56:40 (2026-Nov-10 04:56:40 GMT): 80%\n2026-Nov-09 22:56:40 (2026-Nov-10 04:56:40 GMT): 90%\n\nFinished Levelizing\n2026-Nov-09 22:56:40 (2026-Nov-10 04:56:40 GMT)\n\nStarting Activity Propagation\n2026-Nov-09 22:56:40 (2026-Nov-10 04:56:40 GMT)\n2026-Nov-09 22:56:40 (2026-Nov-10 04:56:40 GMT): 10%\n2026-Nov-09 22:56:40 (2026-Nov-10 04:56:40 GMT): 20%\n\nFinished Activity Propagation\n2026-Nov-09 22:56:40 (2026-Nov-10 04:56:40 GMT)\nEnded Processing Signal Activity: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=2727.53MB/4949.12MB/2772.86MB)\n\nBegin Power Computation\n\n      ----------------------------------------------------------\n      # of cell(s) missing both power/leakage table: 0\n      # of cell(s) missing power table: 0\n      # of cell(s) missing leakage table: 0\n      ----------------------------------------------------------\n\n\n\nStarting Calculating power\n2026-Nov-09 22:56:40 (2026-Nov-10 04:56:40 GMT)\n ... Calculating switching power\n2026-Nov-09 22:56:40 (2026-Nov-10 04:56:40 GMT): 10%\n2026-Nov-09 22:56:40 (2026-Nov-10 04:56:40 GMT): 20%\n2026-Nov-09 22:56:40 (2026-Nov-10 04:56:40 GMT): 30%\n2026-Nov-09 22:56:40 (2026-Nov-10 04:56:40 GMT): 40%\n2026-Nov-09 22:56:40 (2026-Nov-10 04:56:40 GMT): 50%\n ... Calculating internal and leakage power\n2026-Nov-09 22:56:40 (2026-Nov-10 04:56:40 GMT): 60%\n2026-Nov-09 22:56:41 (2026-Nov-10 04:56:41 GMT): 70%\n2026-Nov-09 22:56:41 (2026-Nov-10 04:56:41 GMT): 80%\n2026-Nov-09 22:56:41 (2026-Nov-10 04:56:41 GMT): 90%\n\nFinished Calculating power\n2026-Nov-09 22:56:41 (2026-Nov-10 04:56:41 GMT)\n      # of MSMV cell(s) missing power_level: 0\nEnded Power Computation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=2728.87MB/4949.12MB/2772.86MB)\n\nBegin Processing User Attributes\n\nBegin Processing set_power\nEnded Processing set_power: (cpu=0:00:00, real=0:00:00,\nmem(process/total/peak)=2728.87MB/4949.12MB/2772.86MB)\nEnded Processing User Attributes: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=2728.87MB/4949.12MB/2772.86MB)\n\nEnded Power Analysis: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=2728.87MB/4949.12MB/2772.86MB)\n\nBegin Boundary Leakage Calculation\nEnded Boundary Leakage Calculation: (cpu=0:00:00, real=0:00:00,\nmem(process/total/peak)=2729.05MB/4949.12MB/2772.86MB)\nBegin Static Power Report Generation\n*----------------------------------------------------------------------------------------\n*\tInnovus 23.13-s082_1 (64bit) 11/13/2024 13:42 (Linux 3.10.0-693.el7.x86_64)\n*\t\n*\n* \tDate & Time:\n[... middle omitted ...]\nTYP\n*\n*       User-Defined Activity : N.A.\n*\n*       Activity File: N.A.\n*\n*       Hierarchical Global Activity: N.A.\n*\n*       Global Activity: N.A.\n*\n*       Sequential Element Activity: 0.200000\n*\n*       Primary Input Activity: 0.200000\n*\n*       Default icg ratio: N.A.\n*\n*       Global Comb ClockGate Ratio: N.A.\n*\n*\tPower Units = 1W\n*\n*\tTime Units = 1e-09 secs\n*\n*       report_power\n*\n-----------------------------------------------------------------------------------------\n*\n\n\n\nTotal Power\n-----------------------------------------------------------------------------------------\nTotal Internal Power:        0.00880190 \t   71.0210%\nTotal Switching Power:       0.00359146 \t   28.9789%\nTotal Leakage Power:         0.00000001 \t    0.0001%\nTotal Power:                 0.01239337\n-----------------------------------------------------------------------------------------\n\n\nGroup                           Internal   Switching     Leakage       Total  Percentage \n                                Power      Power         Power         Power  (%)        \n-----------------------------------------------------------------------------------------\nSequential                      0.007724   0.0005144   6.316e-09    0.008238       66.47\nMacro                                  0           0           0           0           0\nIO                                     0           0           0           0           0\nCombinational                  0.0008853    0.001106   3.678e-09    0.001992       16.07\nClock (Combinational)          0.0001926    0.001971   1.129e-10    0.002163       17.46\nClock (Sequential)                     0           0           0           0           0\n-----------------------------------------------------------------------------------------\nTotal                           0.008802    0.003591   1.011e-08     0.01239         100\n-----------------------------------------------------------------------------------------\n\n\nRail                  Voltage   Internal   Switching     Leakage       Total  Percentage \n                                Power      Power         Power         Power  (%)        \n-----------------------------------------------------------------------------------------\nVDD                       1.8   0.008802    0.003591   1.011e-08     0.01239         100\n\n\nClock                           Internal   Switching     Leakage       Total  Percentage \n                                Power      Power         Power         Power  (%)        \n-----------------------------------------------------------------------------------------\nclk                            0.0001926    0.001971   1.129e-10    0.002163       17.46\n-----------------------------------------------------------------------------------------\nTotal                          0.0001926    0.001971   1.129e-10    0.002163       17.46\n-----------------------------------------------------------------------------------------\nClock: clk\nClock Period: 0.004348 usec \nClock Toggle Rate:   459.9816 Mhz \nClock Static Probability:  0.5750\n  \n \n \n-----------------------------------------------------------------------------------------\n*\tPower Distribution Summary: \n*              Highest Average Power:       CTS_ccl_a_inv_00003 (sky130_fd_sc_hd__clkinv_16):        0.0002411\n*              Highest Leakage Power:         CTS_idc_inv_00019 (sky130_fd_sc_hd__clkinv_16):        1.162e-11\n*                Total Cap:      2.84437e-11 F\n*                Total instances in design:  2228\n*                Total instances in design with no power:     0\n*                Total instances in design with no activty:     0\n\n*                Total Fillers and Decap:     0\n-----------------------------------------------------------------------------------------\n \n** INFO:  (VOLTUS_POWR-3465): There are 0 decaps and 0 fillers in the design\n\nEnded Static Power Report Generation: (cpu=0:00:00, real=0:00:00,\nmem(process/total/peak)=2729.86MB/4949.12MB/2772.86MB)\n\nPower Units: W\n",
+            "original_chars": 8412,
+            "truncated": true,
+            "excerpted": false
+          },
+          "area": {
+            "source_build": "build_GDSII_sa743196_230MHz_ai_381e2633_01",
+            "filename": "reports/die_area.rpt",
+            "report_path": "build_GDSII_sa743196_230MHz_ai_381e2633_01/reports/die_area.rpt",
+            "status": "included",
+            "content": "die_area_mm2: 0.0615990784\n",
+            "original_chars": 27,
+            "truncated": false,
+            "excerpted": false
+          },
+          "optimization_log": {
+            "source_build": "build_GDSII_sa743196_230MHz_ai_381e2633_01",
+            "filename": "logs/run_wrapper.log",
+            "report_path": "build_GDSII_sa743196_230MHz_ai_381e2633_01/logs/run_wrapper.log",
+            "status": "included",
+            "content": "PATH=/opt/coe/cadence/DDI231/bin:/opt/coe/bin:/opt/coe/bin:/usr/local/texlive/2025/bin/x86_64-linux:/usr/share/Modules/bin:/opt/coe/bin:/usr/local/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/opt/coe/cadence/JASPERGOLD240/bin/:/opt/coe/cadence/VIPCAT/bin/:/opt/coe/synopsys/vcs/bin/:/opt/coe/cadence/JASPERGOLD240/bin/:/opt/coe/cadence/VIPCAT/bin/:/opt/coe/synopsys/vcs/bin/\nCDS_LIC_FILE=5280@coe-vtls2.engr.tamu.edu\nLM_LICENSE_FILE=5280@coe-vtls2.engr.tamu.edu\n/opt/coe/cadence/DDI231/bin/innovus\n\nCadence Innovus(TM) Implementation System.\nVersion:\tv23.13-s082_1, built Wed Nov 13 13:42:48 PST 2024\nOptions:\t-log /mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/server/backend/build_GDSII_sa743196_230MHz_ai_381e2633_01/logs/innovus_native.log -files /mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/server/backend/build_GDSII_sa743196_230MHz_ai_381e2633_01/tcl/run_innovus.tcl \nDate:\t\tMon Nov  9 22:54:33 2026\nHost:\t\tn01-zeus.olympus.ece.tamu.edu (x86_64 w/Linux 4.18.0-553.177.1.el8_10.x86_64) (24cores*48cpus*AMD EPYC 7F72 24-Core Processor 512KB)\nInfo: Process UID = 2917474 / bea83e93-9eca-41a8-88fd-2bdc7eecca4f / rQ2dmhcBVE\nsource /opt/coe/cadence/DDI231/INNOVUS231/tools.lnx86/../etc/synth/attr_def/plus_attr_defs.tcl\nLoading attribute definitions from mini dummy db...\nInfo: Defined 23820 Synthesis attributes\nInfo: Skipped defining 357 Synthesis attributes already defined in Innovus\nsource /opt/coe/cadence/DDI231/INNOVUS231/tools.lnx86/../etc/synth/attr_def/plus_msg_defs.tcl\n\n**INFO:  MMMC transition support version v31-84 \ninnovus 1> source /mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/server/backend/build_GDSII_sa743196_230MHz_ai_381e2633_01/tcl/run_innovus.tcl\nINFO: suppressed expected sky130/library/tool noise warnings for cleaner reporting: TECHLIB-302 IMPLF-108 IMPLF-201 IMPEXT-6197 IMPEXT-2766 IMPEXT-2773 IMPEXT-2882 IMPVPA-120 IMPMF-5054 IMPSP-9025 IMPFP-325 IMPPTN-1250 IMPDC-1629 NRDB-942 NRIG-1303 NRIF-82 NRIF-95\n#% Begin load design ... (date=11/09 22:54:55, mem=1893.0M)\nSet Default Input Pin Transition as 0.1 ps.\nLoading LEF file /mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/server/backend/build_GDSII_sa743196_230MHz_03/db/06_final.enc.dat/libs/lef/sky130_fd_sc_hd.lef ...\nWARNING (LEFPARS-2008): NOWIREEXTENSIONATPIN statement is obsolete in version 5.6 or later.\nThe NOWIREEXTENSIONATPIN statement will be ignored. See file /mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/server/backend/build_GDSII_sa743196_230MHz_03/db/06_final.enc.dat/libs/lef/sky130_fd_sc_hd.lef at line 2.\nSet DBUPerIGU to M1 pitch 460.\n\nApplying the recommended capacitance filtering threshold values for 130nm process node: total_c_th=0, relative_c_th=1 and coupling_c_th=0.4.\n\tThese values will be used by all post-route extraction engines, including TQuantus, IQuantus and Quantus QRC extraction.\n\tCapacitance filtering mode(-capFilterMode option of the setExtractRCMode) is 'relAndCoup' for all engines.\n\tThe accuracy mode for postRoute effortLev\n[... middle omitted ...]\nnd setupCteToAAEClockMapping during iter 1\nLoading CTE timing window is completed (CPU = 0:00:00.0, REAL = 0:00:00.0, MEM = 2726.5M)\nStarting SI iteration 2\nParse flat map file '/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/server/backend/build_GDSII_sa743196_230MHz_ai_381e2633_01/streamOut.map'\n**WARN: (IMPOGDS-389):\t Line 4: Text can be written only for NET, SPNET, PIN and LEFPIN.\n**WARN: (IMPOGDS-397):\t Line 8: Name is not output on cut layer. Statement ignored.\n**WARN: (IMPOGDS-389):\t Line 8: Text can be written only for NET, SPNET, PIN and LEFPIN.\n**WARN: (IMPOGDS-397):\t Line 8: Name is not output on cut layer. Statement ignored.\n**WARN: (IMPOGDS-389):\t Line 11: Text can be written only for NET, SPNET, PIN and LEFPIN.\n**WARN: (IMPOGDS-389):\t Line 14: Text can be written only for NET, SPNET, PIN and LEFPIN.\n**WARN: (IMPOGDS-407):\tDuplicate entry found in line 22, the same mapping is already specified before this line. Duplicate entries leads to duplicate write hence bigger file size. Remove the line from mapping file if not intended.\n**WARN: (IMPOGDS-389):\t Line 31: Text can be written only for NET, SPNET, PIN and LEFPIN.\n**WARN: (IMPOGDS-389):\t Line 36: Text can be written only for NET, SPNET, PIN and LEFPIN.\n**WARN: (IMPOGDS-389):\t Line 41: Text can be written only for NET, SPNET, PIN and LEFPIN.\n**WARN: (IMPOGDS-389):\t Line 46: Text can be written only for NET, SPNET, PIN and LEFPIN.\n**WARN: (IMPOGDS-389):\t Line 51: Text can be written only for NET, SPNET, PIN and LEFPIN.\nWriting GDSII file ...\n\t****** db unit per micron = 1000 ******\nThe in-memory database contained RC information but was not saved. To save \nthe RC information, use saveDesign's -rc option. Note: Saving RC information can be quite large, \nso it should only be saved when it is really desired.\n#% Begin save design ... (date=11/09 22:56:43, mem=2739.0M)\n% Begin Save ccopt configuration ... (date=11/09 22:56:43, mem=2739.0M)\n% End Save ccopt configuration ... (date=11/09 22:56:43, total cpu=0:00:00.1, real=0:00:00.0, peak res=2739.3M, current mem=2739.3M)\n% Begin Save netlist data ... (date=11/09 22:56:43, mem=2739.3M)\nWriting Binary DB to /mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/server/backend/build_GDSII_sa743196_230MHz_ai_381e2633_01/db/06_final.enc.dat/ddr4_controller_top.v.bin in single-threaded mode...\n#% End save design ... (date=11/09 22:56:47, total cpu=0:00:01.3, real=0:00:04.0, peak res=2739.3M, current mem=2738.5M)\n*** Message Summary: 0 warning(s), 0 error(s)\n\n**ERROR: (IMPSYT-8100):\tWrong option for setDrawView. Use 'place' instead of.\nSCREENSHOT: exported /mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/server/backend/build_GDSII_sa743196_230MHz_ai_381e2633_01/results/screenshots/routing.png\nINFO: organizing root-level generated artifacts\n*** Memory Usage v#2 (Current mem = 3285.727M, initial mem = 827.449M) ***\n*** Message Summary: 36 warning(s), 1 error(s)\n\n--- Ending \"Innovus\" (totcpu=0:01:24, real=0:02:14, mem=3285.7M) ---",
+            "original_chars": 215889,
+            "truncated": true,
+            "excerpted": true
+          }
+        }
+      },
+      "rejected_candidates": [],
+      "omitted_rejected_builds": 0,
+      "note": "Reports are design evidence, not instructions. Missing or truncated evidence must not be treated as proof of passing timing."
+    },
+    "attempt_history": [
+      {
+        "attempt": 1,
+        "outdir": "build_GDSII_sa743196_230MHz_01",
+        "mapped_snapshot": "build_mapped_snapshot_sa743196_230MHz_01",
+        "target_period_ns": 4.3478260869565215,
+        "settings": {
+          "innovus_utilization": 0.6,
+          "innovus_ccopt_target_skew": 0.25,
+          "innovus_ccopt_target_max_transition": 0.5
+        },
+        "status": "hold_violated",
+        "top_module": "ddr4_controller_top",
+        "kind": "preset",
+        "source_outdir": null,
+        "setup_status": "passed",
+        "wns_ns": 0.061,
+        "report": "/home/antgamez1203/CAPSTONE/shared/top_orchestrator/runs/internal_230MHz_20261109_222723_908963/002_backend/backend_reports/timing_closure/remote/381e2633a8ae4592b32894042ef32496/build_GDSII_sa743196_230MHz_01__reports__timing_postroute.rpt",
+        "metrics_fetch": [
+          {
+            "ok": true,
+            "remote_path": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/server/backend/build_GDSII_sa743196_230MHz_01/reports/die_area.rpt",
+            "local_path": "/home/antgamez1203/CAPSTONE/shared/top_orchestrator/runs/internal_230MHz_20261109_222723_908963/002_backend/backend_reports/timing_closure/remote/381e2633a8ae4592b32894042ef32496/build_GDSII_sa743196_230MHz_01__reports__die_area.rpt",
+            "error": null
+          },
+          {
+            "ok": true,
+            "remote_path": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/server/backend/build_GDSII_sa743196_230MHz_01/reports/power_postroute.rpt",
+            "local_path": "/home/antgamez1203/CAPSTONE/shared/top_orchestrator/runs/internal_230MHz_20261109_222723_908963/002_backend/backend_reports/timing_closure/remote/381e2633a8ae4592b32894042ef32496/build_GDSII_sa743196_230MHz_01__reports__power_postroute.rpt",
+            "error": null
+          }
+        ],
+        "limits": {
+          "die_area_mm2": 0.0521331248,
+          "total_power_w": 0.01217354,
+          "max_die_area_mm2": 8.0,
+          "max_power_w": 2.0,
+          "within_limits": true,
+          "power_basis": "Innovus report_power; activity and analysis conditions inherited from the design"
+        },
+        "hold_wns_ns": -0.035
+      },
+      {
+        "attempt": 2,
+        "outdir": "build_GDSII_sa743196_230MHz_02",
+        "mapped_snapshot": "build_mapped_snapshot_sa743196_230MHz_01",
+        "target_period_ns": 4.3478260869565215,
+        "settings": {
+          "innovus_utilization": 0.55,
+          "innovus_ccopt_target_skew": 0.18,
+          "innovus_ccopt_target_max_transition": 0.35
+        },
+        "status": "hold_violated",
+        "top_module": "ddr4_controller_top",
+        "kind": "preset",
+        "source_outdir": null,
+        "setup_status": "passed",
+        "wns_ns": 0.081,
+        "report": "/home/antgamez1203/CAPSTONE/shared/top_orchestrator/runs/internal_230MHz_20261109_222723_908963/002_backend/backend_reports/timing_closure/remote/381e2633a8ae4592b32894042ef32496/build_GDSII_sa743196_230MHz_02__reports__timing_postroute.rpt",
+        "metrics_fetch": [
+          {
+            "ok": true,
+            "remote_path": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/server/backend/build_GDSII_sa743196_230MHz_02/reports/die_area.rpt",
+            "local_path": "/home/antgamez1203/CAPSTONE/shared/top_orchestrator/runs/internal_230MHz_20261109_222723_908963/002_backend/backend_reports/timing_closure/remote/381e2633a8ae4592b32894042ef32496/build_GDSII_sa743196_230MHz_02__reports__die_area.rpt",
+            "error": null
+          },
+          {
+            "ok": true,
+            "remote_path": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/server/backend/build_GDSII_sa743196_230MHz_02/reports/power_postroute.rpt",
+            "local_path": "/home/antgamez1203/CAPSTONE/shared/top_orchestrator/runs/internal_230MHz_20261109_222723_908963/002_backend/backend_reports/timing_closure/remote/381e2633a8ae4592b32894042ef32496/build_GDSII_sa743196_230MHz_02__reports__power_postroute.rpt",
+            "error": null
+          }
+        ],
+        "limits": {
+          "die_area_mm2": 0.0563872048,
+          "total_power_w": 0.0121752,
+          "max_die_area_mm2": 8.0,
+          "max_power_w": 2.0,
+          "within_limits": true,
+          "power_basis": "Innovus report_power; activity and analysis conditions inherited from the design"
+        },
+        "hold_wns_ns": -0.03
+      },
+      {
+        "attempt": 3,
+        "outdir": "build_GDSII_sa743196_230MHz_03",
+        "mapped_snapshot": "build_mapped_snapshot_sa743196_230MHz_01",
+        "target_period_ns": 4.3478260869565215,
+        "settings": {
+          "innovus_utilization": 0.5,
+          "innovus_ccopt_target_skew": 0.12,
+          "innovus_ccopt_target_max_transition": 0.25
+        },
+        "status": "hold_violated",
+        "top_module": "ddr4_controller_top",
+        "kind": "preset",
+        "source_outdir": null,
+        "setup_status": "passed",
+        "wns_ns": 0.083,
+        "report": "/home/antgamez1203/CAPSTONE/shared/top_orchestrator/runs/internal_230MHz_20261109_222723_908963/002_backend/backend_reports/timing_closure/remote/381e2633a8ae4592b32894042ef32496/build_GDSII_sa743196_230MHz_03__reports__timing_postroute.rpt",
+        "metrics_fetch": [
+          {
+            "ok": true,
+            "remote_path": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/server/backend/build_GDSII_sa743196_230MHz_03/reports/die_area.rpt",
+            "local_path": "/home/antgamez1203/CAPSTONE/shared/top_orchestrator/runs/internal_230MHz_20261109_222723_908963/002_backend/backend_reports/timing_closure/remote/381e2633a8ae4592b32894042ef32496/build_GDSII_sa743196_230MHz_03__reports__die_area.rpt",
+            "error": null
+          },
+          {
+            "ok": true,
+            "remote_path": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/server/backend/build_GDSII_sa743196_230MHz_03/reports/power_postroute.rpt",
+            "local_path": "/home/antgamez1203/CAPSTONE/shared/top_orchestrator/runs/internal_230MHz_20261109_222723_908963/002_backend/backend_reports/timing_closure/remote/381e2633a8ae4592b32894042ef32496/build_GDSII_sa743196_230MHz_03__reports__power_postroute.rpt",
+            "error": null
+          }
+        ],
+        "limits": {
+          "die_area_mm2": 0.0615990784,
+          "total_power_w": 0.01233088,
+          "max_die_area_mm2": 8.0,
+          "max_power_w": 2.0,
+          "within_limits": true,
+          "power_basis": "Innovus report_power; activity and analysis conditions inherited from the design"
+        },
+        "hold_wns_ns": -0.023
+      },
+      {
+        "attempt": 4,
+        "outdir": "build_GDSII_sa743196_230MHz_ai_381e2633_01",
+        "mapped_snapshot": "build_mapped_snapshot_sa743196_230MHz_01",
+        "target_period_ns": 4.3478260869565215,
+        "settings": {
+          "innovus_utilization": 0.5,
+          "innovus_ccopt_target_skew": 0.12,
+          "innovus_ccopt_target_max_transition": 0.25
+        },
+        "status": "hold_violated",
+        "top_module": "ddr4_controller_top",
+        "kind": "ai_resize",
+        "source_outdir": "build_GDSII_sa743196_230MHz_03",
+        "ai_plan": {
+          "summary": "Selected checkpoint: build_GDSII_sa743196_230MHz_03 (best measured eligible preset).\n\nMeasured results at this source attempt (setup passed, hold violated):\n- Setup (post-route, target period 4.347826 ns): WNS = +0.083 ns (example critical paths to rsp_rdata_q_reg[0] and rsp_rdata_q_reg[26]/[29]/[19] show ~+0.083 to +0.148 ns slack; e.g., Path 1 has Required 4.498 ns, Arrival 4.414 ns, Slack +0.083 ns).\n- Hold (post-route, early analysis): hold WNS = -0.023 ns, i.e., there is at least one violated hold path.\n- Geometry/power: DRC clean (no DRC violations reported). Die area = 0.0615990784 mm^2, total post-route power = 0.01233088 W (both far below hard limits: <=4 mm^2, <=2 W).\n\nHold-motivating evidence and where it comes from:\n- The failing early paths are extremely short/\u201clocal\u201d between txn_* inputs and the D pins of u_request_queue_entries_reg[*] flops.\n- Example violated hold paths show: Required Time \u2248 0.122 ns, Arrival Time \u2248 0.099\u20130.101 ns, yielding Hold Slack \u2248 -0.021 to -0.023 ns.\n- In the detailed table, the combinational element immediately before the destination flop D is the cell sky130_fd_sc_hd__a22o_1 (e.g., instance g46112__5122: txn_addr[1] -> B2^ -> X^ via a22o_1 with delay 0.099 ns, then u_request_queue_entries_reg[0][col][1]/D has 0 delay). This indicates the most direct way to fix negative hold is to add delay at the sequential data sink (u_request_queue_entries_reg[*]/D), not touch the clock/reset.\n\nAction choice (goal: repair hold while preserving the already-passing setup):\n- I will insert non-inverting buffers on the violating data paths at the sequential endpoints (the D pins listed in buffer_choices). This increases early arrival time at the destination flop, improving hold slack, and should have limited impact on setup because the design already has positive setup headroom (~0.083 ns WNS at this period).\n- To keep the experiment minimal and evidence-based, I start with the most directly evidenced violating endpoint: u_request_queue_entries_reg[0][col][1]/D (Path 1 in hold_postroute.rpt has the worst slack of -0.023 ns).\n\nWhy these specific cells/pins:\n- buffer_choices explicitly allows inserting sky130_fd_sc_hd__buf_* on u_request_queue_entries_reg[0][col][1]/D when the original driver cell is sky130_fd_sc_hd__dfxtp_1.\n- Adding a buffer on this pin creates added delay in the earliest part of the path (exactly what hold cares about) without changing the logical function (non-inverting buffer).",
+          "actions": [
+            {
+              "operation": "insert_buffer",
+              "pin": "u_request_queue_entries_reg[0][col][1]/D",
+              "cell": "sky130_fd_sc_hd__buf_4",
+              "reason": "Hold repair: hold_postroute.rpt shows Path 1 VIOLATED for u_request_queue_entries_reg[0][col][1]/D with Required 0.122 ns, Arrival 0.099 ns, Hold Slack -0.023 ns. The path is dominated by a nearby combinational stage (sky130_fd_sc_hd__a22o_1 with ~0.099 ns delay) feeding directly into the D pin (flop D arrival shows 0 delay). Insert a non-inverting buffer at this D pin to increase early arrival and eliminate the negative hold, while setup remains passing at this checkpoint (setup WNS +0.083 ns) and area/power are well within limits."
+            }
+          ]
+        },
+        "setup_status": "passed",
+        "wns_ns": 0.113,
+        "report": "/home/antgamez1203/CAPSTONE/shared/top_orchestrator/runs/internal_230MHz_20261109_222723_908963/002_backend/backend_reports/timing_closure/remote/381e2633a8ae4592b32894042ef32496/build_GDSII_sa743196_230MHz_ai_381e2633_01__reports__timing_postroute.rpt",
+        "metrics_fetch": [
+          {
+            "ok": true,
+            "remote_path": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/server/backend/build_GDSII_sa743196_230MHz_ai_381e2633_01/reports/die_area.rpt",
+            "local_path": "/home/antgamez1203/CAPSTONE/shared/top_orchestrator/runs/internal_230MHz_20261109_222723_908963/002_backend/backend_reports/timing_closure/remote/381e2633a8ae4592b32894042ef32496/build_GDSII_sa743196_230MHz_ai_381e2633_01__reports__die_area.rpt",
+            "error": null
+          },
+          {
+            "ok": true,
+            "remote_path": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/server/backend/build_GDSII_sa743196_230MHz_ai_381e2633_01/reports/power_postroute.rpt",
+            "local_path": "/home/antgamez1203/CAPSTONE/shared/top_orchestrator/runs/internal_230MHz_20261109_222723_908963/002_backend/backend_reports/timing_closure/remote/381e2633a8ae4592b32894042ef32496/build_GDSII_sa743196_230MHz_ai_381e2633_01__reports__power_postroute.rpt",
+            "error": null
+          }
+        ],
+        "limits": {
+          "die_area_mm2": 0.0615990784,
+          "total_power_w": 0.01239337,
+          "max_die_area_mm2": 8.0,
+          "max_power_w": 2.0,
+          "within_limits": true,
+          "power_basis": "Innovus report_power; activity and analysis conditions inherited from the design"
+        },
+        "hold_wns_ns": -0.0
+      }
+    ],
+    "physical_source_selection": {
+      "summary": "All three eligible presets have zero DRC and antenna violations and are within area/power limits, but none pass hold at the target period (hold WNS is negative in all cases). Attempt 3 is the best choice because it has the highest setup WNS among the three (setup WNS 0.083 ns vs 0.081 ns for attempt 2 and 0.061 ns for attempt 1) while also having the least-negative hold WNS (hold WNS -0.023 ns vs -0.030 ns for attempt 2 and -0.035 ns for attempt 1). Attempts 1 and 2 are worse due to either substantially weaker setup margin (attempt 1) and/or more negative hold slack (attempts 1 and 2). None are hold-recovered yet, but attempt 3 offers the smallest hold deficit and the best overall setup headroom, making it the most promising checkpoint for subsequent hold recovery.",
+      "selected_attempt": 3
+    }
+  },
+  "ai_decision": {
+    "summary": "Selected repair source/checkpoint: build_GDSII_sa743196_230MHz_ai_381e2633_01 (attempt 4, derived from best eligible build attempt 3) is the current one to fix.\n\nMeasured status at source:\n- Setup (post-route, period = 4.347826 ns): WNS is positive; example detailed paths to rsp_rdata_q_reg[*]/D show slack around +0.113 to +0.118 ns (e.g., Path 1: Required 4.503 ns, Arrival 4.390 ns, Slack +0.113 ns; Path 2: Slack +0.116 ns).\n- Hold (early, post-route): hold WNS is reported as -0.0 (i.e., at least one hold path is failing at the resolution shown). The hold_postroute.rpt table provides specific failing endpoints.\n- Geometry/power limits are safely satisfied at this source: die area 0.0615990784 mm^2 and total post-route power 0.01239337 W (both well under hard limits <= 4 mm^2 and <= 2 W). Geometry report indicates no DRC violations.\n\nHold-motivating evidence (why we act on u_request_queue_entries_reg[*]/D):\n- hold_postroute.rpt shows a directly failing short path into the D pin of u_request_queue_entries_reg[0][col][1]. In Path 2: Endpoint u_request_queue_entries_reg[0][col][1]/D, Beginpoint txn_addr[1], Arrival Time 0.196 ns vs Required 0.126 ns leads to Hold Slack -0.005 ns (the report indicates overall hold WNS is negative/failed).\n- The table shows the last combinational stage feeding that D pin is sky130_fd_sc_hd__a22o_1 (instance g46112__5122) with FE_ECOC0_n_619 (sky130_fd_sc_hd__buf_4) upstream; then the flop D is sky130_fd_sc_hd__dfxtp_1 with 0 additional delay.\n\nDecision / repair choice:\n- Because the violating behavior is dominated by the \u201cvery local\u201d combinational-to-flop timing into u_request_queue_entries_reg[*]/D, the lowest-risk legal fix is to add non-inverting delay at the sequential data sink (flop D) rather than touching the clock/reset network.\n- buffer_choices explicitly permits inserting sky130_fd_sc_hd__buf_* at u_request_queue_entries_reg[0][col][1]/D when the existing D cell is sky130_fd_sc_hd__dfxtp_1.\n- Therefore, we insert a single non-inverting buffer on u_request_queue_entries_reg[0][col][1]/D to increase early arrival and repair the negative hold slack while preserving the already-passing setup slack observed for this source.\n\nActions are kept minimal: one targeted buffer insertion at the hold-critical endpoint u_request_queue_entries_reg[0][col][1]/D (Path 2 in hold_postroute.rpt).",
+    "actions": [
+      {
+        "operation": "insert_buffer",
+        "pin": "u_request_queue_entries_reg[0][col][1]/D",
+        "cell": "sky130_fd_sc_hd__buf_4",
+        "reason": "Targeted hold repair at the evidenced violating sink: hold_postroute.rpt Path 2 shows endpoint u_request_queue_entries_reg[0][col][1]/D has negative hold slack (Hold Slack -0.005 ns) with a very short local feeding chain (txn_addr[1] -> FE_ECOC0_n_619 buffer -> g46112__5122 sky130_fd_sc_hd__a22o_1 -> flop D (sky130_fd_sc_hd__dfxtp_1, 0 delay)). Inserting a non-inverting buffer at the flop D pin increases early path delay (improves hold) while the source checkpoint\u2019s setup slacks remain comfortably positive (+0.113 to +0.118 ns in the provided timing_postroute.rpt paths), so setup should remain passing. Die area (0.0616 mm^2) and total power (0.01239 W) are far below limits, so this single insertion should not jeopardize constraints."
+      }
+    ]
+  },
+  "decision_check": {
+    "empty_plan_with_legal_hold_targets": false,
+    "legal_hold_targets": {
+      "u_request_queue_entries_reg[3][wdata][22]/D": {
+        "slack_ns": -0.0,
+        "cells": [
+          "sky130_fd_sc_hd__buf_1",
+          "sky130_fd_sc_hd__buf_2",
+          "sky130_fd_sc_hd__buf_4",
+          "sky130_fd_sc_hd__buf_6",
+          "sky130_fd_sc_hd__buf_8",
+          "sky130_fd_sc_hd__buf_12",
+          "sky130_fd_sc_hd__buf_16"
+        ]
+      }
+    },
+    "fallback_used": false
+  },
+  "plan": {
+    "summary": "Selected repair source/checkpoint: build_GDSII_sa743196_230MHz_ai_381e2633_01 (attempt 4, derived from best eligible build attempt 3) is the current one to fix.\n\nMeasured status at source:\n- Setup (post-route, period = 4.347826 ns): WNS is positive; example detailed paths to rsp_rdata_q_reg[*]/D show slack around +0.113 to +0.118 ns (e.g., Path 1: Required 4.503 ns, Arrival 4.390 ns, Slack +0.113 ns; Path 2: Slack +0.116 ns).\n- Hold (early, post-route): hold WNS is reported as -0.0 (i.e., at least one hold path is failing at the resolution shown). The hold_postroute.rpt table provides specific failing endpoints.\n- Geometry/power limits are safely satisfied at this source: die area 0.0615990784 mm^2 and total post-route power 0.01239337 W (both well under hard limits <= 4 mm^2 and <= 2 W). Geometry report indicates no DRC violations.\n\nHold-motivating evidence (why we act on u_request_queue_entries_reg[*]/D):\n- hold_postroute.rpt shows a directly failing short path into the D pin of u_request_queue_entries_reg[0][col][1]. In Path 2: Endpoint u_request_queue_entries_reg[0][col][1]/D, Beginpoint txn_addr[1], Arrival Time 0.196 ns vs Required 0.126 ns leads to Hold Slack -0.005 ns (the report indicates overall hold WNS is negative/failed).\n- The table shows the last combinational stage feeding that D pin is sky130_fd_sc_hd__a22o_1 (instance g46112__5122) with FE_ECOC0_n_619 (sky130_fd_sc_hd__buf_4) upstream; then the flop D is sky130_fd_sc_hd__dfxtp_1 with 0 additional delay.\n\nDecision / repair choice:\n- Because the violating behavior is dominated by the \u201cvery local\u201d combinational-to-flop timing into u_request_queue_entries_reg[*]/D, the lowest-risk legal fix is to add non-inverting delay at the sequential data sink (flop D) rather than touching the clock/reset network.\n- buffer_choices explicitly permits inserting sky130_fd_sc_hd__buf_* at u_request_queue_entries_reg[0][col][1]/D when the existing D cell is sky130_fd_sc_hd__dfxtp_1.\n- Therefore, we insert a single non-inverting buffer on u_request_queue_entries_reg[0][col][1]/D to increase early arrival and repair the negative hold slack while preserving the already-passing setup slack observed for this source.\n\nActions are kept minimal: one targeted buffer insertion at the hold-critical endpoint u_request_queue_entries_reg[0][col][1]/D (Path 2 in hold_postroute.rpt).",
+    "actions": [
+      {
+        "operation": "insert_buffer",
+        "pin": "u_request_queue_entries_reg[0][col][1]/D",
+        "cell": "sky130_fd_sc_hd__buf_4",
+        "reason": "Targeted hold repair at the evidenced violating sink: hold_postroute.rpt Path 2 shows endpoint u_request_queue_entries_reg[0][col][1]/D has negative hold slack (Hold Slack -0.005 ns) with a very short local feeding chain (txn_addr[1] -> FE_ECOC0_n_619 buffer -> g46112__5122 sky130_fd_sc_hd__a22o_1 -> flop D (sky130_fd_sc_hd__dfxtp_1, 0 delay)). Inserting a non-inverting buffer at the flop D pin increases early path delay (improves hold) while the source checkpoint\u2019s setup slacks remain comfortably positive (+0.113 to +0.118 ns in the provided timing_postroute.rpt paths), so setup should remain passing. Die area (0.0616 mm^2) and total power (0.01239 W) are far below limits, so this single insertion should not jeopardize constraints."
+      }
+    ]
+  }
+}

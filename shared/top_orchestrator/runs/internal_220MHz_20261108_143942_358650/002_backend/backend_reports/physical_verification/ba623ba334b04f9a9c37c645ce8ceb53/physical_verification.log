@@ -1,0 +1,4 @@
+Physical verification: build_GDSII_sa740304_220MHz_02: DRC=0, antenna=0.
+[2026-11-08 15:06:44 CST] build_GDSII_sa740304_220MHz_02: DRC=0, antenna=0.
+Physical verification: Physical reports are clean but final timing or area/power checks failed.
+[2026-11-08 15:06:44 CST] Physical reports are clean but final timing or area/power checks failed.

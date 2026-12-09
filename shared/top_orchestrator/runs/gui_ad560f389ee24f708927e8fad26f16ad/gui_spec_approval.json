@@ -1,0 +1,12 @@
+{
+  "description": "slow",
+  "assumptions": [
+    "Interpreted 'slow' as a conservative performance preset (slowest)."
+  ],
+  "preset": "slowest",
+  "digest": "edb7f547b49b48a48dea1236169fadfae07bd2aebcbc1dd8e5f7b4c3c4c30a65",
+  "proposed_digest": "edb7f547b49b48a48dea1236169fadfae07bd2aebcbc1dd8e5f7b4c3c4c30a65",
+  "edited": false,
+  "revision": 1,
+  "approved": true
+}

@@ -1,0 +1,4 @@
+{
+  "summary": "Selected attempt 1 is the best among the eligible checkpoints because all three have zero DRC/antenna and are within die area/power limits, but all three fail hold at the 4.1667 ns target (negative hold WNS). Attempt 1 has the largest setup WNS (0.312 ns) versus attempt 3 (0.283 ns) and attempt 2 (0.248 ns). For hold severity, attempt 3 shows the least negative hold WNS (-0.006 ns) compared to attempt 2 (-0.033 ns) and attempt 1 (-0.034 ns), but the selection logic prioritizes passing setup quality over recovering hold when all are failing hold; attempt 1 still has setup slack headroom and represents the best overall tradeoff given comparable (small) negative hold slack magnitudes. Other presets are worse mainly due to lower setup WNS (attempt 2/3) despite similar hold failure.",
+  "selected_attempt": 1
+}

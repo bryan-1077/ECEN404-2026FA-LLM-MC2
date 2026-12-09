@@ -1,0 +1,254 @@
+{
+  "schema_version": 1,
+  "mode": "system",
+  "top_module": "ddr4_controller_top",
+  "configuration": {
+    "bank_count": 1,
+    "scheduler": "simple",
+    "page_policy": "close_page",
+    "refresh_enabled": true,
+    "tfaw_enabled": false,
+    "trrd_enabled": false,
+    "protocol": "DDR4",
+    "memory_speed": "2400"
+  },
+  "host_ports": {
+    "txn_valid": "input",
+    "txn_ready": "output",
+    "txn_is_write": "input",
+    "txn_addr": "input",
+    "txn_wdata": "input",
+    "rsp_valid": "output",
+    "rsp_rdata": "output"
+  },
+  "clock": {
+    "name": "clk",
+    "edge": "posedge",
+    "profile_frequency_mhz": 1200
+  },
+  "reset": {
+    "name": "rst_n",
+    "active_low": true,
+    "synchronous": true
+  },
+  "widths": {
+    "address": 4,
+    "data": 32,
+    "bank": 1
+  },
+  "constants": {
+    "row_width": 2,
+    "col_width": 2,
+    "req_queue_depth": 4,
+    "hit_service_cycles": 1,
+    "slow_service_cycles": 3
+  },
+  "timing_cycles": {
+    "tRCD": 17,
+    "tRP": 17,
+    "tRAS": 39,
+    "tRC": 55,
+    "tRRD": 4,
+    "tFAW": 30,
+    "tRFC1": 420,
+    "tREFI": 9360
+  },
+  "tfaw_limit": 0,
+  "request_acceptance": "txn_valid && txn_ready at the consuming clock edge",
+  "dispatch": "dispatch_fire at the consuming edge removes selected_index from the request queue",
+  "write_completion": "completion_fire for the active write commits stimulus data to bank/address memory",
+  "write_completion_observability": "simulation-only service/completion monitor; no external write acknowledgement",
+  "read_response": {
+    "valid": "rsp_valid",
+    "data": "rsp_rdata",
+    "completion": "registered response after active read service completion",
+    "association": "observed dispatch order through a single service slot; no acceptance-order assumption"
+  },
+  "ordering": {
+    "global": "may reorder; no FIFO guarantee",
+    "reads": "may reorder before dispatch; responses follow serialized service order",
+    "writes": "may reorder before dispatch; commits follow serialized service order",
+    "same_bank": "no FIFO guarantee; lowest reusable slot and scheduler policy determine dispatch",
+    "same_address": "no FIFO guarantee; dependencies require drain barriers in ordering-sensitive stimulus",
+    "service": "one transaction in service; no simultaneous service dispatch and completion"
+  },
+  "max_simultaneous_read_responses": 1,
+  "reset_outstanding_policy": "cancel queued/in-service requests, discard pending responses, clear reference memory and row state",
+  "sampling": "drive on falling edge; monitor consuming rising edge with clocking input #1step; registered responses sampled next rising edge",
+  "timing_observation": "act_pulse is the frontend wrapper logical ACT request event, not a DDR4 PHY command pin",
+  "observability_limitations": [
+    "There are no external transaction IDs or write acknowledgements; identity/accounting uses independently reconstructed queue slots plus request tuples and serialized service.",
+    "Identical request tuples are externally indistinguishable; multiplicity and slot/tuple preservation are checked under the documented queue contract.",
+    "Logical row-buffer/page-policy and ACT admission are checked; physical DRAM PRE/ACT/REF pin sequencing is not exposed by this controller interface."
+  ],
+  "observability": {
+    "dispatch": "dispatch_fire",
+    "completion": "completion_fire",
+    "slot": "selected_index",
+    "selected_bank": "selected_bank",
+    "selected_addr": "selected_addr",
+    "selected_write": "selected_req.is_write",
+    "selected_data": "selected_req.wdata",
+    "service_pending": "service_pending_q",
+    "service_bank": "service_bank_q",
+    "service_addr": "service_addr_q",
+    "service_write": "service_is_write_q",
+    "service_data": "service_wdata_q",
+    "row_closed": "is_row_closed",
+    "row_hit": "is_row_hit",
+    "row_miss": "is_row_miss",
+    "row_open": "row_open_valid",
+    "open_rows": "open_row",
+    "queue_empty": "queue_empty",
+    "queue_full": "queue_full",
+    "bank_commands": "bank_cmd_valid",
+    "act": "act_pulse",
+    "refresh": "ref_req"
+  },
+  "semantics_guards": {
+    "acceptance": true,
+    "dispatch": true,
+    "completion": true,
+    "single_service": true,
+    "write_commit": true,
+    "read_response": true,
+    "memory_reset": true
+  },
+  "sources": {
+    "manifest": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/741356/validation_runs/run_6f29ba777c9b476e9e7d112cab790f4e/input/rtl/manifest.json",
+    "controller_rtl": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/741356/validation_runs/run_6f29ba777c9b476e9e7d112cab790f4e/input/rtl/ddr4_controller_top.sv",
+    "frontend_testbench": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/741356/validation_runs/run_6f29ba777c9b476e9e7d112cab790f4e/input/tb/tb_ddr4_controller_top.sv",
+    "module_specs": [
+      "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/741356/validation_runs/run_6f29ba777c9b476e9e7d112cab790f4e/input/microarch/gen_exp/ddr4_bank_activate_fsm.yaml",
+      "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/741356/validation_runs/run_6f29ba777c9b476e9e7d112cab790f4e/input/microarch/gen_exp/ddr4_bank_bank_sequencer.yaml",
+      "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/741356/validation_runs/run_6f29ba777c9b476e9e7d112cab790f4e/input/microarch/gen_exp/ddr4_bank_precharge_fsm.yaml",
+      "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/741356/validation_runs/run_6f29ba777c9b476e9e7d112cab790f4e/input/microarch/gen_exp/ddr4_bank_tRAS_fsm.yaml",
+      "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/741356/validation_runs/run_6f29ba777c9b476e9e7d112cab790f4e/input/microarch/gen_exp/ddr4_refresh_refresh_controller.yaml",
+      "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/741356/validation_runs/run_6f29ba777c9b476e9e7d112cab790f4e/input/microarch/gen_exp/ddr4_request_queue_request_queue.yaml",
+      "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/741356/validation_runs/run_6f29ba777c9b476e9e7d112cab790f4e/input/microarch/gen_exp/ddr4_scheduler_scheduler.yaml"
+    ],
+    "ir_files": [
+      "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/741356/validation_runs/run_6f29ba777c9b476e9e7d112cab790f4e/input/microarch/ir/ddr4_bank_activate_fsm_ir.json",
+      "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/741356/validation_runs/run_6f29ba777c9b476e9e7d112cab790f4e/input/microarch/ir/ddr4_bank_bank_sequencer_ir.json",
+      "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/741356/validation_runs/run_6f29ba777c9b476e9e7d112cab790f4e/input/microarch/ir/ddr4_bank_precharge_fsm_ir.json",
+      "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/741356/validation_runs/run_6f29ba777c9b476e9e7d112cab790f4e/input/microarch/ir/ddr4_bank_tRAS_fsm_ir.json",
+      "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/741356/validation_runs/run_6f29ba777c9b476e9e7d112cab790f4e/input/microarch/ir/ddr4_refresh_refresh_controller_ir.json",
+      "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/741356/validation_runs/run_6f29ba777c9b476e9e7d112cab790f4e/input/microarch/ir/ddr4_request_queue_ir.json",
+      "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/741356/validation_runs/run_6f29ba777c9b476e9e7d112cab790f4e/input/microarch/ir/ddr4_scheduler_scheduler_ir.json"
+    ],
+    "configuration_sources": [
+      "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/741356/validation_runs/run_6f29ba777c9b476e9e7d112cab790f4e/input/microarch/gen_basic/ddr4_bank.yaml",
+      "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/741356/validation_runs/run_6f29ba777c9b476e9e7d112cab790f4e/input/microarch/gen_basic/ddr4_refresh.yaml",
+      "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/741356/validation_runs/run_6f29ba777c9b476e9e7d112cab790f4e/input/microarch/gen_basic/ddr4_request_queue.yaml",
+      "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/741356/validation_runs/run_6f29ba777c9b476e9e7d112cab790f4e/input/microarch/gen_basic/ddr4_scheduler.yaml"
+    ]
+  },
+  "component_metadata": [
+    {
+      "design_name": "ddr4_bank_activate_fsm",
+      "path": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/741356/validation_runs/run_6f29ba777c9b476e9e7d112cab790f4e/input/microarch/gen_exp/ddr4_bank_activate_fsm.yaml",
+      "behavior_rules": [],
+      "correctness_criteria": []
+    },
+    {
+      "design_name": "ddr4_bank_bank_sequencer",
+      "path": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/741356/validation_runs/run_6f29ba777c9b476e9e7d112cab790f4e/input/microarch/gen_exp/ddr4_bank_bank_sequencer.yaml",
+      "behavior_rules": [],
+      "correctness_criteria": []
+    },
+    {
+      "design_name": "ddr4_bank_precharge_fsm",
+      "path": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/741356/validation_runs/run_6f29ba777c9b476e9e7d112cab790f4e/input/microarch/gen_exp/ddr4_bank_precharge_fsm.yaml",
+      "behavior_rules": [],
+      "correctness_criteria": []
+    },
+    {
+      "design_name": "ddr4_bank_tRAS_fsm",
+      "path": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/741356/validation_runs/run_6f29ba777c9b476e9e7d112cab790f4e/input/microarch/gen_exp/ddr4_bank_tRAS_fsm.yaml",
+      "behavior_rules": [],
+      "correctness_criteria": []
+    },
+    {
+      "design_name": "ddr4_refresh_refresh_controller",
+      "path": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/741356/validation_runs/run_6f29ba777c9b476e9e7d112cab790f4e/input/microarch/gen_exp/ddr4_refresh_refresh_controller.yaml",
+      "behavior_rules": [],
+      "correctness_criteria": []
+    },
+    {
+      "design_name": "ddr4_request_queue",
+      "path": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/741356/validation_runs/run_6f29ba777c9b476e9e7d112cab790f4e/input/microarch/gen_exp/ddr4_request_queue_request_queue.yaml",
+      "behavior_rules": [
+        "request_t does not contain a valid field; req_valid is the only validity source",
+        "enq_ready is high when any req_valid entry is 0, or when deq_en will free sel_idx in the same cycle",
+        "enqueue inserts into the lowest-index free slot; if the queue is full and deq_en is asserted, enqueue inserts at sel_idx",
+        "if enqueue and dequeue target the same index in one clock cycle, enqueue wins and the new request remains valid",
+        "define reuse_slot = deq_en && enq_valid && (insert_idx == sel_idx)",
+        "suppress dequeue when reuse_slot is true: use if (deq_en && !reuse_slot)",
+        "deq_en clears req_valid[sel_idx] only when no same-index enqueue wins",
+        "entries never shift",
+        "entries persist until explicitly dequeued"
+      ],
+      "correctness_criteria": []
+    },
+    {
+      "design_name": "ddr4_scheduler_scheduler",
+      "path": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/741356/validation_runs/run_6f29ba777c9b476e9e7d112cab790f4e/input/microarch/gen_exp/ddr4_scheduler_scheduler.yaml",
+      "behavior_rules": [],
+      "correctness_criteria": []
+    },
+    {
+      "design_name": "ddr4_bank_activate_fsm",
+      "path": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/741356/validation_runs/run_6f29ba777c9b476e9e7d112cab790f4e/input/microarch/ir/ddr4_bank_activate_fsm_ir.json",
+      "behavior_rules": [],
+      "correctness_criteria": []
+    },
+    {
+      "design_name": "ddr4_bank_bank_sequencer",
+      "path": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/741356/validation_runs/run_6f29ba777c9b476e9e7d112cab790f4e/input/microarch/ir/ddr4_bank_bank_sequencer_ir.json",
+      "behavior_rules": [],
+      "correctness_criteria": []
+    },
+    {
+      "design_name": "ddr4_bank_precharge_fsm",
+      "path": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/741356/validation_runs/run_6f29ba777c9b476e9e7d112cab790f4e/input/microarch/ir/ddr4_bank_precharge_fsm_ir.json",
+      "behavior_rules": [],
+      "correctness_criteria": []
+    },
+    {
+      "design_name": "ddr4_bank_tRAS_fsm",
+      "path": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/741356/validation_runs/run_6f29ba777c9b476e9e7d112cab790f4e/input/microarch/ir/ddr4_bank_tRAS_fsm_ir.json",
+      "behavior_rules": [],
+      "correctness_criteria": []
+    },
+    {
+      "design_name": "ddr4_refresh_refresh_controller",
+      "path": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/741356/validation_runs/run_6f29ba777c9b476e9e7d112cab790f4e/input/microarch/ir/ddr4_refresh_refresh_controller_ir.json",
+      "behavior_rules": [],
+      "correctness_criteria": []
+    },
+    {
+      "design_name": "ddr4_request_queue",
+      "path": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/741356/validation_runs/run_6f29ba777c9b476e9e7d112cab790f4e/input/microarch/ir/ddr4_request_queue_ir.json",
+      "behavior_rules": [
+        "request_t does not contain a valid field; req_valid is the only validity source",
+        "enq_ready is high when any req_valid entry is 0, or when deq_en will free sel_idx in the same cycle",
+        "enqueue inserts into the lowest-index free slot; if the queue is full and deq_en is asserted, enqueue inserts at sel_idx",
+        "if enqueue and dequeue target the same index in one clock cycle, enqueue wins and the new request remains valid",
+        "define reuse_slot = deq_en && enq_valid && (insert_idx == sel_idx)",
+        "suppress dequeue when reuse_slot is true: use if (deq_en && !reuse_slot)",
+        "deq_en clears req_valid[sel_idx] only when no same-index enqueue wins",
+        "entries never shift",
+        "entries persist until explicitly dequeued"
+      ],
+      "correctness_criteria": []
+    },
+    {
+      "design_name": "ddr4_scheduler_scheduler",
+      "path": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/741356/validation_runs/run_6f29ba777c9b476e9e7d112cab790f4e/input/microarch/ir/ddr4_scheduler_scheduler_ir.json",
+      "behavior_rules": [],
+      "correctness_criteria": []
+    }
+  ],
+  "supported": true,
+  "limitations": []
+}

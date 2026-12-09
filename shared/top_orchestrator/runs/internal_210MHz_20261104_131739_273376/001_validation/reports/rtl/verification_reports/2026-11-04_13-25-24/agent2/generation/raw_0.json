@@ -1,0 +1,21 @@
+{
+  "finish_reason": "stop",
+  "usage": {
+    "completion_tokens": 2454,
+    "prompt_tokens": 39939,
+    "total_tokens": 42393,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "text_tokens": 2454
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "text_tokens": 39939,
+      "cache_write_tokens": 0,
+      "cache_creation_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0
+  },
+  "requested_max_tokens": 16384
+}

@@ -1,0 +1,42 @@
+{
+  "passed": true,
+  "policy": "trusted_semantics_and_uvm_structure_v2",
+  "checks": {
+    "required_classes": "PASS",
+    "trusted_checker": "PASS",
+    "topology": "PASS",
+    "lifecycle": "PASS",
+    "interface_contract": "PASS"
+  },
+  "failures": {
+    "required_classes": [],
+    "trusted_checker": [],
+    "topology": [],
+    "lifecycle": [],
+    "interface_contract": []
+  },
+  "classes_detected": [
+    "dut_item",
+    "dut_sample",
+    "dut_driver",
+    "dut_monitor",
+    "dut_scoreboard",
+    "dut_sequence",
+    "dut_sequencer",
+    "dut_agent",
+    "dut_env",
+    "dut_test"
+  ],
+  "trusted_scaffolding_hash": "de422555850f4143ebdd21a9d4ef8caced6357942e08307c7737816b8e308b0d",
+  "components": [
+    "dut_item",
+    "dut_sequence",
+    "dut_sequencer",
+    "dut_driver",
+    "dut_monitor",
+    "dut_agent",
+    "dut_scoreboard",
+    "dut_env",
+    "dut_test"
+  ]
+}

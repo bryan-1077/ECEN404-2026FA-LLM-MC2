@@ -1,0 +1,358 @@
+[2026-11-08 21:49:58 CST] [CONFIG] Detected user config
+[2026-11-08 21:49:58 CST] [CONFIG] Generating internal input YAMLs...
+[2026-11-08 21:49:58 CST] [CONFIG] Generated: microarch/gen_basic/ddr4_bank.yaml
+[2026-11-08 21:49:58 CST] [CONFIG] Generated: microarch/gen_basic/ddr4_request_queue.yaml
+[2026-11-08 21:49:58 CST] [CONFIG] Generated: microarch/gen_basic/ddr4_scheduler.yaml
+[2026-11-08 21:49:58 CST] [CONFIG] Generated: microarch/gen_basic/ddr4_refresh.yaml
+[2026-11-08 21:49:58 CST] [FLOW] Running expand_spec...
+[2026-11-08 21:49:58 CST] [expand_spec] Loading: /home/antgamez1203/CAPSTONE/local/frontend/microarch/gen_basic/ddr4_bank.yaml
+[2026-11-08 21:49:58 CST] [expand_spec] Design:  ddr4_bank
+[2026-11-08 21:49:58 CST] [expand_spec] Profile: DDR4-2400
+[2026-11-08 21:49:58 CST] [expand_spec] Features: basic_commands
+[2026-11-08 21:49:58 CST] [expand_spec] Loading JEDEC dictionary: /home/antgamez1203/CAPSTONE/local/frontend/microarch/jedec/jedec_dictionary.yaml
+[2026-11-08 21:49:58 CST] [expand_spec] Verifying cycle counts for DDR4-2400 (1200 MHz)...
+[2026-11-08 21:49:58 CST] [expand_spec]   tRCD = 13.75 ns -> 17 cycles  OK
+[2026-11-08 21:49:58 CST] [expand_spec]   tRP = 13.75 ns -> 17 cycles  OK
+[2026-11-08 21:49:58 CST] [expand_spec]   tRAS = 32.0 ns -> 39 cycles  OK
+[2026-11-08 21:49:58 CST] [expand_spec]   tRC = 45.75 ns -> 55 cycles  OK
+[2026-11-08 21:49:58 CST] [expand_spec]   tRRD = 3.333 ns -> 4 cycles  OK
+[2026-11-08 21:49:58 CST] [expand_spec]   tFAW = 25.0 ns -> 30 cycles  OK
+[2026-11-08 21:49:58 CST] [expand_spec]   tRFC1 = 350.0 ns -> 420 cycles  OK
+[2026-11-08 21:49:58 CST] [expand_spec]   tREFI = 7800.0 ns -> 9360 cycles  OK
+[2026-11-08 21:49:58 CST] [expand_spec] Loading feature templates: /home/antgamez1203/CAPSTONE/local/frontend/microarch/jedec/feature_templates.yaml
+[2026-11-08 21:49:58 CST] [expand_spec] Output directory: /home/antgamez1203/CAPSTONE/local/frontend/microarch/gen_exp
+[2026-11-08 21:49:58 CST] [expand_spec] Processing feature: basic_commands
+[2026-11-08 21:49:58 CST] [expand_spec] Substitution map:
+[2026-11-08 21:49:58 CST] [expand_spec]   {tRCD_cycles} -> 17
+[2026-11-08 21:49:58 CST] [expand_spec]   {tRAS_cycles} -> 39
+[2026-11-08 21:49:58 CST] [expand_spec]   {tRP_cycles} -> 17
+[2026-11-08 21:49:58 CST] [expand_spec] Expanding submodule: activate_fsm
+[2026-11-08 21:49:58 CST] [expand_spec]   Written: /home/antgamez1203/CAPSTONE/local/frontend/microarch/gen_exp/ddr4_bank_activate_fsm.yaml
+[2026-11-08 21:49:58 CST] [expand_spec] Expanding submodule: tRAS_fsm
+[2026-11-08 21:49:58 CST] [expand_spec]   Written: /home/antgamez1203/CAPSTONE/local/frontend/microarch/gen_exp/ddr4_bank_tRAS_fsm.yaml
+[2026-11-08 21:49:58 CST] [expand_spec] Expanding submodule: precharge_fsm
+[2026-11-08 21:49:58 CST] [expand_spec]   Written: /home/antgamez1203/CAPSTONE/local/frontend/microarch/gen_exp/ddr4_bank_precharge_fsm.yaml
+[2026-11-08 21:49:58 CST] [expand_spec] Expanding submodule: bank_sequencer
+[2026-11-08 21:49:58 CST] [expand_spec]   Written: /home/antgamez1203/CAPSTONE/local/frontend/microarch/gen_exp/ddr4_bank_bank_sequencer.yaml
+[2026-11-08 21:49:58 CST] [expand_spec] Master YAML written: /home/antgamez1203/CAPSTONE/local/frontend/microarch/gen_exp/ddr4_bank_master.yaml
+
+[2026-11-08 21:49:58 CST] ============================================================
+[2026-11-08 21:49:58 CST] Expansion complete: ddr4_bank -> 4 submodules
+[2026-11-08 21:49:58 CST] Profile:  DDR4-2400  (1200 MHz)
+[2026-11-08 21:49:58 CST] Feature:  basic_commands
+
+[2026-11-08 21:49:58 CST] Generated files:
+[2026-11-08 21:49:58 CST]   /home/antgamez1203/CAPSTONE/local/frontend/microarch/gen_exp/ddr4_bank_activate_fsm.yaml
+[2026-11-08 21:49:58 CST]   /home/antgamez1203/CAPSTONE/local/frontend/microarch/gen_exp/ddr4_bank_tRAS_fsm.yaml
+[2026-11-08 21:49:58 CST]   /home/antgamez1203/CAPSTONE/local/frontend/microarch/gen_exp/ddr4_bank_precharge_fsm.yaml
+[2026-11-08 21:49:58 CST]   /home/antgamez1203/CAPSTONE/local/frontend/microarch/gen_exp/ddr4_bank_bank_sequencer.yaml
+[2026-11-08 21:49:58 CST]   /home/antgamez1203/CAPSTONE/local/frontend/microarch/gen_exp/ddr4_bank_master.yaml
+[2026-11-08 21:49:58 CST] ============================================================
+[2026-11-08 21:49:58 CST] [FLOW] Running expand_spec...
+[2026-11-08 21:49:58 CST] [expand_spec] Loading: /home/antgamez1203/CAPSTONE/local/frontend/microarch/gen_basic/ddr4_refresh.yaml
+[2026-11-08 21:49:58 CST] [expand_spec] Design:  ddr4_refresh
+[2026-11-08 21:49:58 CST] [expand_spec] Profile: DDR4-2400
+[2026-11-08 21:49:58 CST] [expand_spec] Features: refresh_controller
+[2026-11-08 21:49:58 CST] [expand_spec] Loading JEDEC dictionary: /home/antgamez1203/CAPSTONE/local/frontend/microarch/jedec/jedec_dictionary.yaml
+[2026-11-08 21:49:58 CST] [expand_spec] Verifying cycle counts for DDR4-2400 (1200 MHz)...
+[2026-11-08 21:49:58 CST] [expand_spec]   tRCD = 13.75 ns -> 17 cycles  OK
+[2026-11-08 21:49:58 CST] [expand_spec]   tRP = 13.75 ns -> 17 cycles  OK
+[2026-11-08 21:49:58 CST] [expand_spec]   tRAS = 32.0 ns -> 39 cycles  OK
+[2026-11-08 21:49:58 CST] [expand_spec]   tRC = 45.75 ns -> 55 cycles  OK
+[2026-11-08 21:49:58 CST] [expand_spec]   tRRD = 3.333 ns -> 4 cycles  OK
+[2026-11-08 21:49:58 CST] [expand_spec]   tFAW = 25.0 ns -> 30 cycles  OK
+[2026-11-08 21:49:58 CST] [expand_spec]   tRFC1 = 350.0 ns -> 420 cycles  OK
+[2026-11-08 21:49:58 CST] [expand_spec]   tREFI = 7800.0 ns -> 9360 cycles  OK
+[2026-11-08 21:49:58 CST] [expand_spec] Loading feature templates: /home/antgamez1203/CAPSTONE/local/frontend/microarch/jedec/feature_templates.yaml
+[2026-11-08 21:49:58 CST] [expand_spec] Output directory: /home/antgamez1203/CAPSTONE/local/frontend/microarch/gen_exp
+[2026-11-08 21:49:58 CST] [expand_spec] Processing feature: refresh_controller
+[2026-11-08 21:49:58 CST] [expand_spec] Substitution map:
+[2026-11-08 21:49:58 CST] [expand_spec]   {tREFI_cycles} -> 9360
+[2026-11-08 21:49:58 CST] [expand_spec] Expanding submodule: refresh_controller
+[2026-11-08 21:49:58 CST] [expand_spec]   Written: /home/antgamez1203/CAPSTONE/local/frontend/microarch/gen_exp/ddr4_refresh_refresh_controller.yaml
+
+[2026-11-08 21:49:58 CST] ============================================================
+[2026-11-08 21:49:58 CST] Expansion complete: ddr4_refresh -> 1 submodules
+[2026-11-08 21:49:58 CST] Profile:  DDR4-2400  (1200 MHz)
+[2026-11-08 21:49:58 CST] Feature:  refresh_controller
+
+[2026-11-08 21:49:58 CST] Generated files:
+[2026-11-08 21:49:58 CST]   /home/antgamez1203/CAPSTONE/local/frontend/microarch/gen_exp/ddr4_refresh_refresh_controller.yaml
+[2026-11-08 21:49:58 CST] ============================================================
+[2026-11-08 21:49:58 CST] [FLOW] Running expand_spec...
+[2026-11-08 21:49:58 CST] [expand_spec] Loading: /home/antgamez1203/CAPSTONE/local/frontend/microarch/gen_basic/ddr4_request_queue.yaml
+[2026-11-08 21:49:58 CST] [expand_spec] Design:  ddr4_request_queue
+[2026-11-08 21:49:58 CST] [expand_spec] Profile: DDR4-2400
+[2026-11-08 21:49:58 CST] [expand_spec] Features: request_queue
+[2026-11-08 21:49:58 CST] [expand_spec] Loading JEDEC dictionary: /home/antgamez1203/CAPSTONE/local/frontend/microarch/jedec/jedec_dictionary.yaml
+[2026-11-08 21:49:58 CST] [expand_spec] Verifying cycle counts for DDR4-2400 (1200 MHz)...
+[2026-11-08 21:49:58 CST] [expand_spec]   tRCD = 13.75 ns -> 17 cycles  OK
+[2026-11-08 21:49:58 CST] [expand_spec]   tRP = 13.75 ns -> 17 cycles  OK
+[2026-11-08 21:49:58 CST] [expand_spec]   tRAS = 32.0 ns -> 39 cycles  OK
+[2026-11-08 21:49:58 CST] [expand_spec]   tRC = 45.75 ns -> 55 cycles  OK
+[2026-11-08 21:49:58 CST] [expand_spec]   tRRD = 3.333 ns -> 4 cycles  OK
+[2026-11-08 21:49:58 CST] [expand_spec]   tFAW = 25.0 ns -> 30 cycles  OK
+[2026-11-08 21:49:58 CST] [expand_spec]   tRFC1 = 350.0 ns -> 420 cycles  OK
+[2026-11-08 21:49:58 CST] [expand_spec]   tREFI = 7800.0 ns -> 9360 cycles  OK
+[2026-11-08 21:49:58 CST] [expand_spec] Loading feature templates: /home/antgamez1203/CAPSTONE/local/frontend/microarch/jedec/feature_templates.yaml
+[2026-11-08 21:49:58 CST] [expand_spec] Output directory: /home/antgamez1203/CAPSTONE/local/frontend/microarch/gen_exp
+[2026-11-08 21:49:58 CST] [expand_spec] Processing feature: request_queue
+[2026-11-08 21:49:58 CST] [expand_spec] Substitution map:
+[2026-11-08 21:49:58 CST] [expand_spec] Expanding submodule: request_queue
+[2026-11-08 21:49:58 CST] [expand_spec]   Written: /home/antgamez1203/CAPSTONE/local/frontend/microarch/gen_exp/ddr4_request_queue_request_queue.yaml
+
+[2026-11-08 21:49:58 CST] ============================================================
+[2026-11-08 21:49:58 CST] Expansion complete: ddr4_request_queue -> 1 submodules
+[2026-11-08 21:49:58 CST] Profile:  DDR4-2400  (1200 MHz)
+[2026-11-08 21:49:58 CST] Feature:  request_queue
+
+[2026-11-08 21:49:58 CST] Generated files:
+[2026-11-08 21:49:58 CST]   /home/antgamez1203/CAPSTONE/local/frontend/microarch/gen_exp/ddr4_request_queue_request_queue.yaml
+[2026-11-08 21:49:58 CST] ============================================================
+[2026-11-08 21:49:58 CST] [FLOW] Running expand_spec...
+[2026-11-08 21:49:58 CST] [expand_spec] Loading: /home/antgamez1203/CAPSTONE/local/frontend/microarch/gen_basic/ddr4_scheduler.yaml
+[2026-11-08 21:49:58 CST] [expand_spec] Design:  ddr4_scheduler
+[2026-11-08 21:49:58 CST] [expand_spec] Profile: DDR4-2400
+[2026-11-08 21:49:58 CST] [expand_spec] Features: scheduler
+[2026-11-08 21:49:58 CST] [expand_spec] Loading JEDEC dictionary: /home/antgamez1203/CAPSTONE/local/frontend/microarch/jedec/jedec_dictionary.yaml
+[2026-11-08 21:49:58 CST] [expand_spec] Verifying cycle counts for DDR4-2400 (1200 MHz)...
+[2026-11-08 21:49:58 CST] [expand_spec]   tRCD = 13.75 ns -> 17 cycles  OK
+[2026-11-08 21:49:58 CST] [expand_spec]   tRP = 13.75 ns -> 17 cycles  OK
+[2026-11-08 21:49:58 CST] [expand_spec]   tRAS = 32.0 ns -> 39 cycles  OK
+[2026-11-08 21:49:58 CST] [expand_spec]   tRC = 45.75 ns -> 55 cycles  OK
+[2026-11-08 21:49:58 CST] [expand_spec]   tRRD = 3.333 ns -> 4 cycles  OK
+[2026-11-08 21:49:58 CST] [expand_spec]   tFAW = 25.0 ns -> 30 cycles  OK
+[2026-11-08 21:49:58 CST] [expand_spec]   tRFC1 = 350.0 ns -> 420 cycles  OK
+[2026-11-08 21:49:58 CST] [expand_spec]   tREFI = 7800.0 ns -> 9360 cycles  OK
+[2026-11-08 21:49:58 CST] [expand_spec] Loading feature templates: /home/antgamez1203/CAPSTONE/local/frontend/microarch/jedec/feature_templates.yaml
+[2026-11-08 21:49:59 CST] [expand_spec] Output directory: /home/antgamez1203/CAPSTONE/local/frontend/microarch/gen_exp
+[2026-11-08 21:49:59 CST] [expand_spec] Processing feature: scheduler
+[2026-11-08 21:49:59 CST] [expand_spec] Substitution map:
+[2026-11-08 21:49:59 CST] [expand_spec] Expanding submodule: scheduler
+[2026-11-08 21:49:59 CST] [expand_spec]   Written: /home/antgamez1203/CAPSTONE/local/frontend/microarch/gen_exp/ddr4_scheduler_scheduler.yaml
+
+[2026-11-08 21:49:59 CST] ============================================================
+[2026-11-08 21:49:59 CST] Expansion complete: ddr4_scheduler -> 1 submodules
+[2026-11-08 21:49:59 CST] Profile:  DDR4-2400  (1200 MHz)
+[2026-11-08 21:49:59 CST] Feature:  scheduler
+
+[2026-11-08 21:49:59 CST] Generated files:
+[2026-11-08 21:49:59 CST]   /home/antgamez1203/CAPSTONE/local/frontend/microarch/gen_exp/ddr4_scheduler_scheduler.yaml
+[2026-11-08 21:49:59 CST] ============================================================
+[2026-11-08 21:49:59 CST] [FLOW] Generating: microarch/gen_exp/ddr4_bank_activate_fsm.yaml
+[2026-11-08 21:49:59 CST] Validating YAML: /home/antgamez1203/CAPSTONE/local/frontend/microarch/gen_exp/ddr4_bank_activate_fsm.yaml ...
+[2026-11-08 21:49:59 CST] [INFO] IR saved to /home/antgamez1203/CAPSTONE/local/frontend/microarch/ir/ddr4_bank_activate_fsm_ir.json
+[2026-11-08 21:49:59 CST] ================================================================================
+[2026-11-08 21:49:59 CST] --- CREATING --- ddr4_bank_activate_fsm.sv file ------ FSM GENERATOR
+
+[2026-11-08 21:49:59 CST] [FLOW] Using FSM GENERATOR for ddr4_bank_activate_fsm
+
+[2026-11-08 21:49:59 CST] [TOKENS] Module ddr4_bank_activate_fsm completed: input=0 output=0 total=0 calls=0
+[2026-11-08 21:49:59 CST] [COST] Module ddr4_bank_activate_fsm completed: estimated USD cost=$0.000000
+[2026-11-08 21:49:59 CST] --- FINISHED --- ddr4_bank_activate_fsm.sv file ------- SUCCESS
+[2026-11-08 21:49:59 CST] ================================================================================
+
+
+[2026-11-08 21:49:59 CST] [FLOW] Generating: microarch/gen_exp/ddr4_bank_bank_sequencer.yaml
+[2026-11-08 21:49:59 CST] Validating YAML: /home/antgamez1203/CAPSTONE/local/frontend/microarch/gen_exp/ddr4_bank_bank_sequencer.yaml ...
+[2026-11-08 21:49:59 CST] [INFO] IR saved to /home/antgamez1203/CAPSTONE/local/frontend/microarch/ir/ddr4_bank_bank_sequencer_ir.json
+[2026-11-08 21:49:59 CST] ================================================================================
+[2026-11-08 21:49:59 CST] --- CREATING --- ddr4_bank_bank_sequencer.sv file ------ FSM GENERATOR
+
+[2026-11-08 21:49:59 CST] [FLOW] Using FSM GENERATOR for ddr4_bank_bank_sequencer
+
+[2026-11-08 21:49:59 CST] [TOKENS] Module ddr4_bank_bank_sequencer completed: input=0 output=0 total=0 calls=0
+[2026-11-08 21:49:59 CST] [COST] Module ddr4_bank_bank_sequencer completed: estimated USD cost=$0.000000
+[2026-11-08 21:49:59 CST] --- FINISHED --- ddr4_bank_bank_sequencer.sv file ------- SUCCESS
+[2026-11-08 21:49:59 CST] ================================================================================
+
+
+[2026-11-08 21:49:59 CST] [FLOW] Generating: microarch/gen_exp/ddr4_bank_precharge_fsm.yaml
+[2026-11-08 21:49:59 CST] Validating YAML: /home/antgamez1203/CAPSTONE/local/frontend/microarch/gen_exp/ddr4_bank_precharge_fsm.yaml ...
+[2026-11-08 21:49:59 CST] [INFO] IR saved to /home/antgamez1203/CAPSTONE/local/frontend/microarch/ir/ddr4_bank_precharge_fsm_ir.json
+[2026-11-08 21:49:59 CST] ================================================================================
+[2026-11-08 21:49:59 CST] --- CREATING --- ddr4_bank_precharge_fsm.sv file ------ FSM GENERATOR
+
+[2026-11-08 21:49:59 CST] [FLOW] Using FSM GENERATOR for ddr4_bank_precharge_fsm
+
+[2026-11-08 21:49:59 CST] [TOKENS] Module ddr4_bank_precharge_fsm completed: input=0 output=0 total=0 calls=0
+[2026-11-08 21:49:59 CST] [COST] Module ddr4_bank_precharge_fsm completed: estimated USD cost=$0.000000
+[2026-11-08 21:49:59 CST] --- FINISHED --- ddr4_bank_precharge_fsm.sv file ------- SUCCESS
+[2026-11-08 21:49:59 CST] ================================================================================
+
+
+[2026-11-08 21:49:59 CST] [FLOW] Generating: microarch/gen_exp/ddr4_bank_tRAS_fsm.yaml
+[2026-11-08 21:49:59 CST] Validating YAML: /home/antgamez1203/CAPSTONE/local/frontend/microarch/gen_exp/ddr4_bank_tRAS_fsm.yaml ...
+[2026-11-08 21:49:59 CST] [INFO] IR saved to /home/antgamez1203/CAPSTONE/local/frontend/microarch/ir/ddr4_bank_tRAS_fsm_ir.json
+[2026-11-08 21:49:59 CST] ================================================================================
+[2026-11-08 21:49:59 CST] --- CREATING --- ddr4_bank_tRAS_fsm.sv file ------ FSM GENERATOR
+
+[2026-11-08 21:49:59 CST] [FLOW] Using FSM GENERATOR for ddr4_bank_tRAS_fsm
+
+[2026-11-08 21:49:59 CST] [TOKENS] Module ddr4_bank_tRAS_fsm completed: input=0 output=0 total=0 calls=0
+[2026-11-08 21:49:59 CST] [COST] Module ddr4_bank_tRAS_fsm completed: estimated USD cost=$0.000000
+[2026-11-08 21:49:59 CST] --- FINISHED --- ddr4_bank_tRAS_fsm.sv file ------- SUCCESS
+[2026-11-08 21:49:59 CST] ================================================================================
+
+
+[2026-11-08 21:49:59 CST] [FLOW] Generating: microarch/gen_exp/ddr4_refresh_refresh_controller.yaml
+[2026-11-08 21:49:59 CST] Validating YAML: /home/antgamez1203/CAPSTONE/local/frontend/microarch/gen_exp/ddr4_refresh_refresh_controller.yaml ...
+[2026-11-08 21:49:59 CST] [INFO] IR saved to /home/antgamez1203/CAPSTONE/local/frontend/microarch/ir/ddr4_refresh_refresh_controller_ir.json
+[2026-11-08 21:49:59 CST] ================================================================================
+[2026-11-08 21:49:59 CST] --- CREATING --- ddr4_refresh_refresh_controller.sv file ------ FSM GENERATOR
+
+[2026-11-08 21:49:59 CST] [FLOW] Using FSM GENERATOR for ddr4_refresh_refresh_controller
+
+[2026-11-08 21:49:59 CST] [TOKENS] Module ddr4_refresh_refresh_controller completed: input=0 output=0 total=0 calls=0
+[2026-11-08 21:49:59 CST] [COST] Module ddr4_refresh_refresh_controller completed: estimated USD cost=$0.000000
+[2026-11-08 21:49:59 CST] --- FINISHED --- ddr4_refresh_refresh_controller.sv file ------- SUCCESS
+[2026-11-08 21:49:59 CST] ================================================================================
+
+
+[2026-11-08 21:49:59 CST] [FLOW] Generating: microarch/gen_exp/ddr4_request_queue_request_queue.yaml
+[2026-11-08 21:49:59 CST] Validating YAML: /home/antgamez1203/CAPSTONE/local/frontend/microarch/gen_exp/ddr4_request_queue_request_queue.yaml ...
+[2026-11-08 21:49:59 CST] [INFO] IR saved to /home/antgamez1203/CAPSTONE/local/frontend/microarch/ir/ddr4_request_queue_ir.json
+[2026-11-08 21:49:59 CST] ================================================================================
+[2026-11-08 21:49:59 CST] --- CREATING --- ddr4_request_queue.sv file ------ DUAL LLM BASED
+
+[2026-11-08 21:49:59 CST] [FLOW] Using DUAL LLM generator for ddr4_request_queue
+[2026-11-08 21:49:59 CST] [dual_llm] Starting dual-LLM loop | max_rounds=3 | LLM1=protected.Claude-Opus-5 | LLM2=protected.gpt-5.6-terra | lint=on
+
+[2026-11-08 21:49:59 CST] [dual_llm] ── Round 1/3 ──────────────────────────────
+[2026-11-08 21:49:59 CST] [dual_llm] Step 1: LLM #1 generating...
+[2026-11-08 21:49:59 CST] [dual_llm] LLM1-Generate: request_characters=12514 (system + user text; not tokens)
+[2026-11-08 21:49:59 CST] [dual_llm] LLM1-Generate: client_timeout_seconds=180
+[2026-11-08 21:49:59 CST] [TPM] LLM1-Generate/protected.Claude-Opus-5: reserving 23,220; rolling reservations 26,422/80,000 tokens (estimated)
+[2026-11-08 21:50:32 CST] [dual_llm] LLM1-Generate: model=protected.Claude-Opus-5 finish_reason=stop completion_tokens=3282 max_tokens=16384
+[2026-11-08 21:50:33 CST] [dual_llm] Step 2: Single-file lint OK.
+[2026-11-08 21:50:33 CST] [dual_llm] Step 3: LLM #2 reviewing...
+[2026-11-08 21:50:33 CST] [dual_llm] LLM2-Review: request_characters=15374 (system + user text; not tokens)
+[2026-11-08 21:50:33 CST] [dual_llm] LLM2-Review: client_timeout_seconds=180
+[2026-11-08 21:50:33 CST] [TPM] LLM2-Review/protected.gpt-5.6-terra: reserving 16,510; rolling reservations 42,932/80,000 tokens (estimated)
+[2026-11-08 21:50:40 CST] [dual_llm] LLM2-Review: model=protected.gpt-5.6-terra finish_reason=stop completion_tokens=725 max_tokens=8192
+[2026-11-08 21:50:40 CST] [dual_llm] Step 3: Reviewer status = INVALID
+[2026-11-08 21:50:40 CST] [dual_llm]   Issues: [SPEC_VIOLATION] The sel_idx port hardcodes a 2-bit queue index despite DEPTH being parameterized and the context requiring SEL_WIDTH for sel_idx.
+[2026-11-08 21:50:40 CST] [dual_llm] Step 4: LLM #1 merging both versions...
+[2026-11-08 21:50:40 CST] [dual_llm] LLM1-Merge: request_characters=16139 (system + user text; not tokens)
+[2026-11-08 21:50:40 CST] [dual_llm] LLM1-Merge: client_timeout_seconds=180
+[2026-11-08 21:50:40 CST] [TPM] LLM1-Merge/protected.Claude-Opus-5: reserving 25,092; rolling reservations 68,024/80,000 tokens (estimated)
+[2026-11-08 21:51:04 CST] [dual_llm] LLM1-Merge: model=protected.Claude-Opus-5 finish_reason=stop completion_tokens=2560 max_tokens=16384
+[2026-11-08 21:51:04 CST] [dual_llm] Step 4: Merged output passes local lint; reusing it for reviewer validation next round.
+
+[2026-11-08 21:51:04 CST] [dual_llm] ── Round 2/3 ──────────────────────────────
+[2026-11-08 21:51:04 CST] [dual_llm] Step 1: Reusing lint-clean merged RTL for reviewer validation.
+[2026-11-08 21:51:04 CST] [dual_llm] Step 2: Single-file lint OK.
+[2026-11-08 21:51:04 CST] [dual_llm] Step 3: LLM #2 reviewing...
+[2026-11-08 21:51:04 CST] [dual_llm] LLM2-Review: request_characters=16328 (system + user text; not tokens)
+[2026-11-08 21:51:04 CST] [dual_llm] LLM2-Review: client_timeout_seconds=180
+[2026-11-08 21:51:04 CST] [TPM] LLM2-Review/protected.gpt-5.6-terra: reserving 17,000; rolling reservations 58,602/80,000 tokens (estimated)
+[2026-11-08 21:51:15 CST] [dual_llm] LLM2-Review: model=protected.gpt-5.6-terra finish_reason=stop completion_tokens=973 max_tokens=8192
+[2026-11-08 21:51:15 CST] [dual_llm] Step 3: Reviewer status = VALID
+[2026-11-08 21:51:15 CST] [dual_llm] Step 4: Skipped (reviewer clean). Accepting output.
+[2026-11-08 21:51:15 CST] [dual_llm] ---GOOD---: Converged at round 2.
+[2026-11-08 21:51:15 CST] [dual_llm] Cached reviewed RTL: .llm_cache/ddr4_request_queue.sv
+[2026-11-08 21:51:15 CST] [dual_llm] Round report: /home/antgamez1203/CAPSTONE/local/frontend/microarch/usage/20261109T034958Z_5d7b5208f0ac/modules/ea182317ae5743d191e4156e69251123/rtl_review.json
+
+[2026-11-08 21:51:15 CST] [TOKENS] Module ddr4_request_queue completed: input=18,852 output=7,540 total=26,392 calls=4
+[2026-11-08 21:51:15 CST] [COST] Module ddr4_request_queue completed: estimated USD cost=$0.237925
+[2026-11-08 21:51:15 CST] --- FINISHED --- ddr4_request_queue.sv file ------- SUCCESS
+[2026-11-08 21:51:15 CST] ================================================================================
+
+
+[2026-11-08 21:51:15 CST] [FLOW] Generating: microarch/gen_exp/ddr4_scheduler_scheduler.yaml
+[2026-11-08 21:51:15 CST] Validating YAML: /home/antgamez1203/CAPSTONE/local/frontend/microarch/gen_exp/ddr4_scheduler_scheduler.yaml ...
+[2026-11-08 21:51:15 CST] [INFO] IR saved to /home/antgamez1203/CAPSTONE/local/frontend/microarch/ir/ddr4_scheduler_scheduler_ir.json
+[2026-11-08 21:51:15 CST] ================================================================================
+[2026-11-08 21:51:15 CST] --- CREATING --- ddr4_scheduler_scheduler.sv file ------ DUAL LLM BASED
+
+[2026-11-08 21:51:15 CST] [FLOW] Using DUAL LLM generator for ddr4_scheduler_scheduler
+[2026-11-08 21:51:15 CST] [dual_llm] Starting dual-LLM loop | max_rounds=3 | LLM1=protected.Claude-Opus-5 | LLM2=protected.gpt-5.6-terra | lint=on
+
+[2026-11-08 21:51:15 CST] [dual_llm] ── Round 1/3 ──────────────────────────────
+[2026-11-08 21:51:15 CST] [dual_llm] Step 1: LLM #1 generating...
+[2026-11-08 21:51:15 CST] [dual_llm] LLM1-Generate: request_characters=15904 (system + user text; not tokens)
+[2026-11-08 21:51:15 CST] [dual_llm] LLM1-Generate: client_timeout_seconds=180
+[2026-11-08 21:51:15 CST] [TPM] LLM1-Generate/protected.Claude-Opus-5: waiting 17.7s; 58,602 reserved, next request needs 24,982, limit 80,000
+[2026-11-08 21:51:33 CST] [TPM] LLM1-Generate/protected.Claude-Opus-5: reserving 24,982; rolling reservations 67,074/80,000 tokens (estimated)
+[2026-11-08 21:52:20 CST] [dual_llm] LLM1-Generate: model=protected.Claude-Opus-5 finish_reason=stop completion_tokens=5019 max_tokens=16384
+[2026-11-08 21:52:21 CST] [dual_llm] Step 2: Single-file lint OK.
+[2026-11-08 21:52:21 CST] [dual_llm] Step 3: LLM #2 reviewing...
+[2026-11-08 21:52:21 CST] [dual_llm] LLM2-Review: request_characters=21639 (system + user text; not tokens)
+[2026-11-08 21:52:21 CST] [dual_llm] LLM2-Review: client_timeout_seconds=180
+[2026-11-08 21:52:21 CST] [TPM] LLM2-Review/protected.gpt-5.6-terra: reserving 19,737; rolling reservations 44,719/80,000 tokens (estimated)
+[2026-11-08 21:52:31 CST] [dual_llm] LLM2-Review: model=protected.gpt-5.6-terra finish_reason=stop completion_tokens=1000 max_tokens=8192
+[2026-11-08 21:52:31 CST] [dual_llm] Step 3: Reviewer status = INVALID
+[2026-11-08 21:52:31 CST] [dual_llm]   Issues: [SPEC_VIOLATION] The output selected-index width is hardcoded to 2 bits despite DEPTH being parameterized, causing width mismatch or truncation for DEPTH values whose $clog2 differs from 2. | [SPEC_VIOLATION] Queue selection scans entries in descending index order rather than the required ascending index order.
+[2026-11-08 21:52:31 CST] [dual_llm] Step 4: LLM #1 merging both versions...
+[2026-11-08 21:52:31 CST] [dual_llm] LLM1-Merge: request_characters=22634 (system + user text; not tokens)
+[2026-11-08 21:52:31 CST] [dual_llm] LLM1-Merge: client_timeout_seconds=180
+[2026-11-08 21:52:31 CST] [TPM] LLM1-Merge/protected.Claude-Opus-5: reserving 28,435; rolling reservations 73,154/80,000 tokens (estimated)
+[2026-11-08 21:53:10 CST] [dual_llm] LLM1-Merge: model=protected.Claude-Opus-5 finish_reason=stop completion_tokens=4186 max_tokens=16384
+[2026-11-08 21:53:10 CST] [dual_llm] Step 4: Merged output passes local lint; reusing it for reviewer validation next round.
+
+[2026-11-08 21:53:10 CST] [dual_llm] ── Round 2/3 ──────────────────────────────
+[2026-11-08 21:53:10 CST] [dual_llm] Step 1: Reusing lint-clean merged RTL for reviewer validation.
+[2026-11-08 21:53:10 CST] [dual_llm] Step 2: Single-file lint OK.
+[2026-11-08 21:53:10 CST] [dual_llm] Step 3: LLM #2 reviewing...
+[2026-11-08 21:53:10 CST] [dual_llm] LLM2-Review: request_characters=23211 (system + user text; not tokens)
+[2026-11-08 21:53:10 CST] [dual_llm] LLM2-Review: client_timeout_seconds=180
+[2026-11-08 21:53:10 CST] [TPM] LLM2-Review/protected.gpt-5.6-terra: reserving 20,536; rolling reservations 68,708/80,000 tokens (estimated)
+[2026-11-08 21:53:16 CST] [dual_llm] LLM2-Review: model=protected.gpt-5.6-terra finish_reason=stop completion_tokens=483 max_tokens=8192
+[2026-11-08 21:53:16 CST] [dual_llm] Step 3: Reviewer status = INVALID
+[2026-11-08 21:53:16 CST] [dual_llm]   Issues: [SPEC_VIOLATION] ANSI port widths use localparams REQUEST_WIDTH and SEL_WIDTH, which are not module parameters despite being referenced in the port list.
+[2026-11-08 21:53:16 CST] [dual_llm] Step 4: LLM #1 merging both versions...
+[2026-11-08 21:53:16 CST] [dual_llm] LLM1-Merge: request_characters=24002 (system + user text; not tokens)
+[2026-11-08 21:53:16 CST] [dual_llm] LLM1-Merge: client_timeout_seconds=180
+[2026-11-08 21:53:16 CST] [TPM] LLM1-Merge/protected.Claude-Opus-5: waiting 5.0s; 68,708 reserved, next request needs 29,132, limit 80,000
+[2026-11-08 21:53:21 CST] [TPM] LLM1-Merge/protected.Claude-Opus-5: reserving 29,132; rolling reservations 78,103/80,000 tokens (estimated)
+[2026-11-08 21:53:54 CST] [dual_llm] LLM1-Merge: model=protected.Claude-Opus-5 finish_reason=stop completion_tokens=3657 max_tokens=16384
+[2026-11-08 21:53:54 CST] [dual_llm] Step 4: Merged output passes local lint; reusing it for reviewer validation next round.
+
+[2026-11-08 21:53:54 CST] [dual_llm] ── Round 3/3 ──────────────────────────────
+[2026-11-08 21:53:54 CST] [dual_llm] Step 1: Reusing lint-clean merged RTL for reviewer validation.
+[2026-11-08 21:53:54 CST] [dual_llm] Step 2: Single-file lint OK.
+[2026-11-08 21:53:54 CST] [dual_llm] Step 3: LLM #2 reviewing...
+[2026-11-08 21:53:54 CST] [dual_llm] LLM2-Review: request_characters=25336 (system + user text; not tokens)
+[2026-11-08 21:53:54 CST] [dual_llm] LLM2-Review: client_timeout_seconds=180
+[2026-11-08 21:53:54 CST] [TPM] LLM2-Review/protected.gpt-5.6-terra: reserving 21,614; rolling reservations 71,282/80,000 tokens (estimated)
+[2026-11-08 21:54:00 CST] [dual_llm] LLM2-Review: model=protected.gpt-5.6-terra finish_reason=stop completion_tokens=500 max_tokens=8192
+[2026-11-08 21:54:00 CST] [dual_llm] Step 3: Reviewer status = VALID
+[2026-11-08 21:54:00 CST] [dual_llm] Step 4: Skipped (reviewer clean). Accepting output.
+[2026-11-08 21:54:00 CST] [dual_llm] ---GOOD---: Converged at round 3.
+[2026-11-08 21:54:00 CST] [dual_llm] Cached reviewed RTL: .llm_cache/ddr4_scheduler_scheduler.sv
+[2026-11-08 21:54:00 CST] [dual_llm] Round report: /home/antgamez1203/CAPSTONE/local/frontend/microarch/usage/20261109T034958Z_5d7b5208f0ac/modules/ec93b740c7b14f9ba655099382fdefec/rtl_review.json
+
+[2026-11-08 21:54:00 CST] [TOKENS] Module ddr4_scheduler_scheduler completed: input=38,645 output=14,845 total=53,490 calls=6
+[2026-11-08 21:54:00 CST] [COST] Module ddr4_scheduler_scheduler completed: estimated USD cost=$0.493055
+[2026-11-08 21:54:00 CST] --- FINISHED --- ddr4_scheduler_scheduler.sv file ------- SUCCESS
+[2026-11-08 21:54:00 CST] ================================================================================
+
+
+[2026-11-08 21:54:00 CST] [FLOW] Generating wrapper...
+[2026-11-08 21:54:00 CST] [check_interfaces] Running interface validation...
+[2026-11-08 21:54:00 CST] [check_interfaces] PASS
+[2026-11-08 21:54:00 CST] [INFO] Wrote bank_top RTL to /home/antgamez1203/CAPSTONE/local/frontend/rtl_output/ddr4_bank_top.sv
+[2026-11-08 21:54:00 CST] [INFO] Wrote wrapper RTL to /home/antgamez1203/CAPSTONE/local/frontend/rtl_output/ddr4_controller_top.sv
+[2026-11-08 21:54:00 CST] [INFO] Wrote filelist to /home/antgamez1203/CAPSTONE/local/frontend/rtl_output/filelist.f
+[2026-11-08 21:54:00 CST] [INFO] Wrote manifest to /home/antgamez1203/CAPSTONE/local/frontend/rtl_output/manifest.json
+[2026-11-08 21:54:00 CST] [INFO] Wrote README to /home/antgamez1203/CAPSTONE/local/frontend/rtl_output/README.md
+[2026-11-08 21:54:00 CST] [generate_wrapper] Wrapper generation complete.
+[2026-11-08 21:54:00 CST] [TB] Generated: tb/tb_ddr4_controller_top.sv
+[2026-11-08 21:54:00 CST] [FLOW] Enforcing timescale directives...
+[2026-11-08 21:54:00 CST] [FLOW] Running full-system RTL lint...
+[2026-11-08 21:54:00 CST] [FLOW] Full-system RTL lint: 0 error(s), 0 warning(s), 0 blocking finding(s).
+[2026-11-08 21:54:00 CST] [FLOW] Full-system RTL lint OK.
+[2026-11-08 21:54:00 CST] [FLOW] COMPLETE
+[2026-11-08 21:54:00 CST] [SUMMARY]
+[2026-11-08 21:54:00 CST] Protocol : DDR4
+[2026-11-08 21:54:00 CST] Speed    : 2400
+[2026-11-08 21:54:00 CST] Banks    : 1
+[2026-11-08 21:54:00 CST] Scheduler: simple
+[2026-11-08 21:54:00 CST] PagePol  : close_page
+[2026-11-08 21:54:00 CST] Refresh  : enabled
+[2026-11-08 21:54:00 CST] tFAW     : disabled
+[2026-11-08 21:54:00 CST] tRRD     : disabled
+[2026-11-08 21:54:00 CST] [FLOW] Completed in 242.33 seconds
+[2026-11-08 21:54:00 CST] [TOKENS] Flow completed: input=57,497 output=22,385 total=79,882 calls=10
+[2026-11-08 21:54:00 CST] [COST] Flow completed: estimated USD cost=$0.730980
+[2026-11-08 21:54:00 CST] [TOKENS] Report: /home/antgamez1203/CAPSTONE/local/frontend/microarch/usage/20261109T034958Z_5d7b5208f0ac/usage.json

@@ -1,0 +1,7 @@
+{
+  "invocation_id": "5f4552661aa0448eaa02489020c62d23",
+  "snapshot_digest": "4645bdbe9713157577b45be1efe2c5e2e6acd2cdf06b988aba04755fee69cd70",
+  "pipeline": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/server/validation/run_pipeline.py",
+  "jobs": 1,
+  "validation_mode": "system"
+}

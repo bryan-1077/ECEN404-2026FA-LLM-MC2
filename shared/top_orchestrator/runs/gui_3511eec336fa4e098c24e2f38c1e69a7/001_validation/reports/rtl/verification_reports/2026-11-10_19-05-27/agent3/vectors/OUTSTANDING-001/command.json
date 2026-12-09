@@ -1,0 +1,7 @@
+[
+  "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745492/validation_runs/run_81162d2b0d8d4df69d5d18417a747f87/input/rtl/verification_reports/2026-11-10_19-05-27/agent3/work/simv",
+  "-no_save",
+  "+UVM_TESTNAME=agent3_system_test",
+  "+AGENT3_VECTOR_FILE=/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745492/validation_runs/run_81162d2b0d8d4df69d5d18417a747f87/input/rtl/verification_reports/2026-11-10_19-05-27/agent3/work/OUTSTANDING-001/vectors.txt",
+  "+ntb_random_seed=403404"
+]

@@ -1,0 +1,450 @@
+[2026-11-10 17:46:37 CST] [SIM] Collecting RTL files...
+[2026-11-10 17:46:37 CST] [SIM] Compiling with Verilator...
+[2026-11-10 17:46:38 CST] make: Entering directory '/home/antgamez1203/CAPSTONE/local/frontend/obj_dir'
+[2026-11-10 17:46:38 CST] g++ -Os  -I.  -MMD -I/usr/local/share/verilator/include -I/usr/local/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=1 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -DVL_TIME_CONTEXT   -fcoroutines -c -o verilated.o /usr/local/share/verilator/include/verilated.cpp
+[2026-11-10 17:46:41 CST] g++ -Os  -I.  -MMD -I/usr/local/share/verilator/include -I/usr/local/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=1 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -DVL_TIME_CONTEXT   -fcoroutines -c -o verilated_vcd_c.o /usr/local/share/verilator/include/verilated_vcd_c.cpp
+[2026-11-10 17:46:43 CST] g++ -Os  -I.  -MMD -I/usr/local/share/verilator/include -I/usr/local/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=1 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -DVL_TIME_CONTEXT   -fcoroutines -c -o verilated_timing.o /usr/local/share/verilator/include/verilated_timing.cpp
+[2026-11-10 17:46:44 CST] g++ -Os  -I.  -MMD -I/usr/local/share/verilator/include -I/usr/local/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=1 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -DVL_TIME_CONTEXT   -fcoroutines -c -o verilated_threads.o /usr/local/share/verilator/include/verilated_threads.cpp
+[2026-11-10 17:46:44 CST] g++ -Os  -I.  -MMD -I/usr/local/share/verilator/include -I/usr/local/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=1 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -DVL_TIME_CONTEXT   -fcoroutines -x c++-header Vtb_ddr4_controller_top__pch.h -o Vtb_ddr4_controller_top__pch.h.fast.gch
+[2026-11-10 17:46:47 CST] g++ -Os  -I.  -MMD -I/usr/local/share/verilator/include -I/usr/local/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=1 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -DVL_TIME_CONTEXT   -fcoroutines -include Vtb_ddr4_controller_top__pch.h.fast -c -o Vtb_ddr4_controller_top.o Vtb_ddr4_controller_top.cpp
+[2026-11-10 17:46:47 CST] g++ -Os  -I.  -MMD -I/usr/local/share/verilator/include -I/usr/local/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=1 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -DVL_TIME_CONTEXT   -fcoroutines -include Vtb_ddr4_controller_top__pch.h.fast -c -o Vtb_ddr4_controller_top___024root__DepSet_he0e3e7cd__0.o Vtb_ddr4_controller_top___024root__DepSet_he0e3e7cd__0.cpp
+[2026-11-10 17:46:47 CST] g++ -Os  -I.  -MMD -I/usr/local/share/verilator/include -I/usr/local/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=1 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -DVL_TIME_CONTEXT   -fcoroutines -include Vtb_ddr4_controller_top__pch.h.fast -c -o Vtb_ddr4_controller_top___024root__DepSet_h779f740c__0.o Vtb_ddr4_controller_top___024root__DepSet_h779f740c__0.cpp
+[2026-11-10 17:46:52 CST] g++ -Os  -I.  -MMD -I/usr/local/share/verilator/include -I/usr/local/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=1 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -DVL_TIME_CONTEXT   -fcoroutines -include Vtb_ddr4_controller_top__pch.h.fast -c -o Vtb_ddr4_controller_top___024root__DepSet_h779f740c__1.o Vtb_ddr4_controller_top___024root__DepSet_h779f740c__1.cpp
+[2026-11-10 17:46:57 CST] g++ -Os  -I.  -MMD -I/usr/local/share/verilator/include -I/usr/local/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=1 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -DVL_TIME_CONTEXT   -fcoroutines -include Vtb_ddr4_controller_top__pch.h.fast -c -o Vtb_ddr4_controller_top___024root__DepSet_h779f740c__2.o Vtb_ddr4_controller_top___024root__DepSet_h779f740c__2.cpp
+[2026-11-10 17:47:01 CST] g++ -Os  -I.  -MMD -I/usr/local/share/verilator/include -I/usr/local/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=1 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -DVL_TIME_CONTEXT   -fcoroutines -include Vtb_ddr4_controller_top__pch.h.fast -c -o Vtb_ddr4_controller_top___024root__DepSet_h779f740c__3.o Vtb_ddr4_controller_top___024root__DepSet_h779f740c__3.cpp
+[2026-11-10 17:47:05 CST] g++ -Os  -I.  -MMD -I/usr/local/share/verilator/include -I/usr/local/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=1 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -DVL_TIME_CONTEXT   -fcoroutines -include Vtb_ddr4_controller_top__pch.h.fast -c -o Vtb_ddr4_controller_top___024root__DepSet_h779f740c__4.o Vtb_ddr4_controller_top___024root__DepSet_h779f740c__4.cpp
+[2026-11-10 17:47:09 CST] g++ -Os  -I.  -MMD -I/usr/local/share/verilator/include -I/usr/local/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=1 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -DVL_TIME_CONTEXT   -fcoroutines -include Vtb_ddr4_controller_top__pch.h.fast -c -o Vtb_ddr4_controller_top___024root__DepSet_h779f740c__5.o Vtb_ddr4_controller_top___024root__DepSet_h779f740c__5.cpp
+[2026-11-10 17:47:09 CST] g++ -Os  -I.  -MMD -I/usr/local/share/verilator/include -I/usr/local/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=1 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -DVL_TIME_CONTEXT   -fcoroutines -include Vtb_ddr4_controller_top__pch.h.fast -c -o Vtb_ddr4_controller_top__main.o Vtb_ddr4_controller_top__main.cpp
+[2026-11-10 17:47:10 CST] g++ -Os  -I.  -MMD -I/usr/local/share/verilator/include -I/usr/local/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=1 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -DVL_TIME_CONTEXT   -fcoroutines -include Vtb_ddr4_controller_top__pch.h.fast -c -o Vtb_ddr4_controller_top__Trace__0.o Vtb_ddr4_controller_top__Trace__0.cpp
+[2026-11-10 17:47:10 CST] g++   -I.  -MMD -I/usr/local/share/verilator/include -I/usr/local/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=1 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -DVL_TIME_CONTEXT   -fcoroutines -x c++-header Vtb_ddr4_controller_top__pch.h -o Vtb_ddr4_controller_top__pch.h.slow.gch
+[2026-11-10 17:47:12 CST] g++   -I.  -MMD -I/usr/local/share/verilator/include -I/usr/local/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=1 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -DVL_TIME_CONTEXT   -fcoroutines -include Vtb_ddr4_controller_top__pch.h.slow -c -o Vtb_ddr4_controller_top__ConstPool_0.o Vtb_ddr4_controller_top__ConstPool_0.cpp
+[2026-11-10 17:47:12 CST] g++   -I.  -MMD -I/usr/local/share/verilator/include -I/usr/local/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=1 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -DVL_TIME_CONTEXT   -fcoroutines -include Vtb_ddr4_controller_top__pch.h.slow -c -o Vtb_ddr4_controller_top___024root__Slow.o Vtb_ddr4_controller_top___024root__Slow.cpp
+[2026-11-10 17:47:13 CST] g++   -I.  -MMD -I/usr/local/share/verilator/include -I/usr/local/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=1 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -DVL_TIME_CONTEXT   -fcoroutines -include Vtb_ddr4_controller_top__pch.h.slow -c -o Vtb_ddr4_controller_top___024root__DepSet_he0e3e7cd__0__Slow.o Vtb_ddr4_controller_top___024root__DepSet_he0e3e7cd__0__Slow.cpp
+[2026-11-10 17:47:13 CST] g++   -I.  -MMD -I/usr/local/share/verilator/include -I/usr/local/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=1 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -DVL_TIME_CONTEXT   -fcoroutines -include Vtb_ddr4_controller_top__pch.h.slow -c -o Vtb_ddr4_controller_top___024root__DepSet_h779f740c__0__Slow.o Vtb_ddr4_controller_top___024root__DepSet_h779f740c__0__Slow.cpp
+[2026-11-10 17:47:13 CST] g++   -I.  -MMD -I/usr/local/share/verilator/include -I/usr/local/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=1 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -DVL_TIME_CONTEXT   -fcoroutines -include Vtb_ddr4_controller_top__pch.h.slow -c -o Vtb_ddr4_controller_top__Syms.o Vtb_ddr4_controller_top__Syms.cpp
+[2026-11-10 17:47:13 CST] g++   -I.  -MMD -I/usr/local/share/verilator/include -I/usr/local/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=1 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -DVL_TIME_CONTEXT   -fcoroutines -include Vtb_ddr4_controller_top__pch.h.slow -c -o Vtb_ddr4_controller_top__Trace__0__Slow.o Vtb_ddr4_controller_top__Trace__0__Slow.cpp
+[2026-11-10 17:47:14 CST] g++   -I.  -MMD -I/usr/local/share/verilator/include -I/usr/local/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=1 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -DVL_TIME_CONTEXT   -fcoroutines -include Vtb_ddr4_controller_top__pch.h.slow -c -o Vtb_ddr4_controller_top__TraceDecls__0__Slow.o Vtb_ddr4_controller_top__TraceDecls__0__Slow.cpp
+[2026-11-10 17:47:14 CST] echo "" > Vtb_ddr4_controller_top__ALL.verilator_deplist.tmp
+[2026-11-10 17:47:14 CST] Archive ar -rcs Vtb_ddr4_controller_top__ALL.a Vtb_ddr4_controller_top.o Vtb_ddr4_controller_top___024root__DepSet_he0e3e7cd__0.o Vtb_ddr4_controller_top___024root__DepSet_h779f740c__0.o Vtb_ddr4_controller_top___024root__DepSet_h779f740c__1.o Vtb_ddr4_controller_top___024root__DepSet_h779f740c__2.o Vtb_ddr4_controller_top___024root__DepSet_h779f740c__3.o Vtb_ddr4_controller_top___024root__DepSet_h779f740c__4.o Vtb_ddr4_controller_top___024root__DepSet_h779f740c__5.o Vtb_ddr4_controller_top__main.o Vtb_ddr4_controller_top__Trace__0.o Vtb_ddr4_controller_top__ConstPool_0.o Vtb_ddr4_controller_top___024root__Slow.o Vtb_ddr4_controller_top___024root__DepSet_he0e3e7cd__0__Slow.o Vtb_ddr4_controller_top___024root__DepSet_h779f740c__0__Slow.o Vtb_ddr4_controller_top__Syms.o Vtb_ddr4_controller_top__Trace__0__Slow.o Vtb_ddr4_controller_top__TraceDecls__0__Slow.o
+[2026-11-10 17:47:14 CST] g++     verilated.o verilated_vcd_c.o verilated_timing.o verilated_threads.o Vtb_ddr4_controller_top__ALL.a    -pthread -lpthread -latomic   -o Vtb_ddr4_controller_top
+[2026-11-10 17:47:14 CST] rm Vtb_ddr4_controller_top__ALL.verilator_deplist.tmp
+[2026-11-10 17:47:14 CST] make: Leaving directory '/home/antgamez1203/CAPSTONE/local/frontend/obj_dir'
+[2026-11-10 17:47:14 CST] [SIM] Running simulation...
+[2026-11-10 17:47:14 CST] ===== DDR4 MEMORY SYSTEM DEMO START =====
+[2026-11-10 17:47:14 CST] === PHASE: RESET ===
+[2026-11-10 17:47:14 CST] [INFO] tb_ddr4_controller_top | time=0 | Reset phase
+[2026-11-10 17:47:14 CST] [INFO] tb_ddr4_controller_top | time=55000 | Scheduler policy checks: simple
+[2026-11-10 17:47:14 CST] [INFO] tb_ddr4_controller_top | time=76000 | Scheduler case 1: only refresh issues refresh
+[2026-11-10 17:47:14 CST] [INFO] tb_ddr4_controller_top | time=96000 | Scheduler case 2: only transaction issues transaction
+[2026-11-10 17:47:14 CST] [INFO] tb_ddr4_controller_top | time=116000 | Scheduler case 3: contention with cmd_ready low issues nothing
+[2026-11-10 17:47:14 CST] [INFO] tb_ddr4_controller_top | time=126000 | Scheduler case 4: contention grants refresh
+[2026-11-10 17:47:14 CST] [INFO] tb_ddr4_controller_top | time=146000 | Scheduler case 5: uncontested transaction still issues transaction
+[2026-11-10 17:47:14 CST] [INFO] tb_ddr4_controller_top | time=166000 | Scheduler case 6: later contention still grants refresh
+[2026-11-10 17:47:14 CST] [INFO] tb_ddr4_controller_top | time=196000 | Scheduler row-hit priority: req[1] beats non-hit req[0]
+[2026-11-10 17:47:14 CST] [INFO] tb_ddr4_controller_top | time=216000 | Scheduler fallback: no row hits selects first valid
+[2026-11-10 17:47:14 CST] [INFO] tb_ddr4_controller_top | time=236000 | Scheduler lock behavior: req[0] selected while blocked
+[2026-11-10 17:47:14 CST] [INFO] tb_ddr4_controller_top | time=246000 | Scheduler lock behavior: later row hit does not reselect
+[2026-11-10 17:47:14 CST] === PHASE: ROW BUFFER ===
+[2026-11-10 17:47:14 CST] [INFO] tb_ddr4_controller_top | time=266000 | Row-buffer phase
+[2026-11-10 17:47:14 CST] [TXN ][id=1][cycle=24] WRITE bank=0 addr=5 data=0x11110001
+[2026-11-10 17:47:14 CST] [ACPT][id=1][cycle=26] accepted (row_closed)
+[2026-11-10 17:47:14 CST] [ROW ][id=1][cycle=26] CLOSED -> OPEN bank=0 row=1
+[2026-11-10 17:47:14 CST] [WHY ][id=1][cycle=26] bank=0 addr=5 row=1 col=1 open_before=closed => ROW_CLOSED
+[2026-11-10 17:47:14 CST] [WRITE][id=1][cycle=26] bank=0 addr=5 <= 0x11110001
+[2026-11-10 17:47:14 CST] [COMP ][id=1][cycle=29] latency=3
+[2026-11-10 17:47:14 CST] [INFO] tb_ddr4_controller_top | time=316000 | First access to bank 0 opens row 1 on the slow path
+[2026-11-10 17:47:14 CST] [INFO] tb_ddr4_controller_top | time=317000 | Bank 0 keeps row 1 open after the first access
+[2026-11-10 17:47:14 CST] [INFO] tb_ddr4_controller_top | time=321000 | Row hit remains ready while shared tRRD blocking is active
+[2026-11-10 17:47:14 CST] [INFO] tb_ddr4_controller_top | time=331000 | Row miss stalls while shared tRRD blocking is active
+[2026-11-10 17:47:14 CST] [TXN ][id=2][cycle=31]  READ bank=0 addr=5 data=0x00000000
+[2026-11-10 17:47:14 CST] [ACPT][id=2][cycle=33] accepted (row_hit)
+[2026-11-10 17:47:14 CST] [ROW ][id=2][cycle=33] HIT bank=0 row=1
+[2026-11-10 17:47:14 CST] [WHY ][id=2][cycle=33] bank=0 addr=5 row=1 col=1 open_before=row1 => ROW_HIT
+[2026-11-10 17:47:14 CST] [READ ][id=2][cycle=33] bank=0 addr=5
+[2026-11-10 17:47:14 CST] [INFO] tb_ddr4_controller_top | time=366000 | Second access to bank 0 row 1 is a row hit on the fast path
+[2026-11-10 17:47:14 CST] [RSP  ][id=2][cycle=34] data=0x11110001
+[2026-11-10 17:47:14 CST] [COMP ][id=2][cycle=34] latency=1
+[2026-11-10 17:47:14 CST] [INFO] tb_ddr4_controller_top | time=377000 | Row hit keeps bank 0 row 1 open
+[2026-11-10 17:47:14 CST] [TXN ][id=3][cycle=35] WRITE bank=0 addr=8 data=0x22220002
+[2026-11-10 17:47:14 CST] [ACPT][id=3][cycle=37] accepted (row_miss)
+[2026-11-10 17:47:14 CST] [ROW ][id=3][cycle=37] MISS bank=0 old=1 new=2
+[2026-11-10 17:47:14 CST] [WHY ][id=3][cycle=37] bank=0 addr=8 row=2 col=0 open_before=row1 => ROW_MISS
+[2026-11-10 17:47:14 CST] [WRITE][id=3][cycle=37] bank=0 addr=8 <= 0x22220002
+[2026-11-10 17:47:14 CST] [COMP ][id=3][cycle=40] latency=3
+[2026-11-10 17:47:14 CST] [INFO] tb_ddr4_controller_top | time=426000 | Accessing bank 0 row 2 causes a row miss and row replacement
+[2026-11-10 17:47:14 CST] [INFO] tb_ddr4_controller_top | time=427000 | Row miss updates bank 0 to keep row 2 open
+[2026-11-10 17:47:14 CST] [TXN ][id=4][cycle=40]  READ bank=0 addr=8 data=0x00000000
+[2026-11-10 17:47:14 CST] [ACPT][id=4][cycle=42] accepted (row_hit)
+[2026-11-10 17:47:14 CST] [ROW ][id=4][cycle=42] HIT bank=0 row=2
+[2026-11-10 17:47:14 CST] [WHY ][id=4][cycle=42] bank=0 addr=8 row=2 col=0 open_before=row2 => ROW_HIT
+[2026-11-10 17:47:14 CST] [READ ][id=4][cycle=42] bank=0 addr=8
+[2026-11-10 17:47:14 CST] [INFO] tb_ddr4_controller_top | time=456000 | Reading bank 0 row 2 after replacement is a row hit
+[2026-11-10 17:47:14 CST] [RSP  ][id=4][cycle=43] data=0x22220002
+[2026-11-10 17:47:14 CST] [COMP ][id=4][cycle=43] latency=1
+[2026-11-10 17:47:14 CST] [TXN ][id=5][cycle=44]  READ bank=0 addr=5 data=0x00000000
+[2026-11-10 17:47:14 CST] [ACPT][id=5][cycle=46] accepted (row_miss)
+[2026-11-10 17:47:14 CST] [ROW ][id=5][cycle=46] MISS bank=0 old=2 new=1
+[2026-11-10 17:47:14 CST] [WHY ][id=5][cycle=46] bank=0 addr=5 row=1 col=1 open_before=row2 => ROW_MISS
+[2026-11-10 17:47:14 CST] [READ ][id=5][cycle=46] bank=0 addr=5
+[2026-11-10 17:47:14 CST] [INFO] tb_ddr4_controller_top | time=516000 | Returning to bank 0 row 1 preserves the original row-1 data
+[2026-11-10 17:47:14 CST] [RSP  ][id=5][cycle=49] data=0x11110001
+[2026-11-10 17:47:14 CST] [COMP ][id=5][cycle=49] latency=3
+[2026-11-10 17:47:14 CST] [INFO] tb_ddr4_controller_top | time=527000 | Bank 0 re-opens row 1 after reading it back
+[2026-11-10 17:47:14 CST] === PHASE: BANK ISOLATION ===
+[2026-11-10 17:47:14 CST] [INFO] tb_ddr4_controller_top | time=527000 | Bank isolation phase
+[2026-11-10 17:47:14 CST] [TXN ][id=6][cycle=50] WRITE bank=1 addr=13 data=0x33330003
+[2026-11-10 17:47:14 CST] [STALL][id=6][cycle=51] queued request awaiting dispatch
+[2026-11-10 17:47:14 CST] [STALL][id=6][cycle=52] queued request awaiting dispatch
+[2026-11-10 17:47:14 CST] [STALL][id=6][cycle=53] queued request awaiting dispatch
+[2026-11-10 17:47:14 CST] [STALL][id=6][cycle=54] queued request awaiting dispatch
+[2026-11-10 17:47:14 CST] [STALL][id=6][cycle=55] queued request awaiting dispatch
+[2026-11-10 17:47:14 CST] [STALL][id=6][cycle=56] queued request awaiting dispatch
+[2026-11-10 17:47:14 CST] [STALL][id=6][cycle=57] queued request awaiting dispatch
+[2026-11-10 17:47:14 CST] [STALL][id=6][cycle=58] queued request awaiting dispatch
+[2026-11-10 17:47:14 CST] [STALL][id=6][cycle=59] queued request awaiting dispatch
+[2026-11-10 17:47:14 CST] [STALL][id=6][cycle=60] queued request awaiting dispatch
+[2026-11-10 17:47:14 CST] [STALL][id=6][cycle=61] queued request awaiting dispatch
+[2026-11-10 17:47:14 CST] [STALL][id=6][cycle=62] queued request awaiting dispatch
+[2026-11-10 17:47:14 CST] [STALL][id=6][cycle=63] queued request awaiting dispatch
+[2026-11-10 17:47:14 CST] [STALL][id=6][cycle=64] queued request awaiting dispatch
+[2026-11-10 17:47:14 CST] [STALL][id=6][cycle=65] queued request awaiting dispatch
+[2026-11-10 17:47:14 CST] [ACPT][id=6][cycle=67] accepted (row_closed)
+[2026-11-10 17:47:14 CST] [ROW ][id=6][cycle=67] CLOSED -> OPEN bank=1 row=3
+[2026-11-10 17:47:14 CST] [WHY ][id=6][cycle=67] bank=1 addr=13 row=3 col=1 open_before=closed => ROW_CLOSED
+[2026-11-10 17:47:14 CST] [WRITE][id=6][cycle=67] bank=1 addr=13 <= 0x33330003
+[2026-11-10 17:47:14 CST] [COMP ][id=6][cycle=70] latency=3
+[2026-11-10 17:47:14 CST] [INFO] tb_ddr4_controller_top | time=726000 | Closed-bank WRITE on bank 1 opens an independent row
+[2026-11-10 17:47:14 CST] [INFO] tb_ddr4_controller_top | time=727000 | Bank 0 row state is preserved while bank 1 opens a row
+[2026-11-10 17:47:14 CST] [INFO] tb_ddr4_controller_top | time=728000 | Bank 1 tracks its own open row
+[2026-11-10 17:47:14 CST] [TXN ][id=7][cycle=70]  READ bank=1 addr=13 data=0x00000000
+[2026-11-10 17:47:14 CST] [ACPT][id=7][cycle=72] accepted (row_hit)
+[2026-11-10 17:47:14 CST] [ROW ][id=7][cycle=72] HIT bank=1 row=3
+[2026-11-10 17:47:14 CST] [WHY ][id=7][cycle=72] bank=1 addr=13 row=3 col=1 open_before=row3 => ROW_HIT
+[2026-11-10 17:47:14 CST] [READ ][id=7][cycle=72] bank=1 addr=13
+[2026-11-10 17:47:14 CST] [INFO] tb_ddr4_controller_top | time=756000 | Bank 1 row hit returns its own stored data
+[2026-11-10 17:47:14 CST] [RSP  ][id=7][cycle=73] data=0x33330003
+[2026-11-10 17:47:14 CST] [COMP ][id=7][cycle=73] latency=1
+[2026-11-10 17:47:14 CST] [TXN ][id=8][cycle=74]  READ bank=0 addr=5 data=0x00000000
+[2026-11-10 17:47:14 CST] [ACPT][id=8][cycle=76] accepted (row_hit)
+[2026-11-10 17:47:14 CST] [ROW ][id=8][cycle=76] HIT bank=0 row=1
+[2026-11-10 17:47:14 CST] [WHY ][id=8][cycle=76] bank=0 addr=5 row=1 col=1 open_before=row1 => ROW_HIT
+[2026-11-10 17:47:14 CST] [READ ][id=8][cycle=76] bank=0 addr=5
+[2026-11-10 17:47:14 CST] [INFO] tb_ddr4_controller_top | time=796000 | Bank 0 data and row-open state remain intact after bank 1 traffic
+[2026-11-10 17:47:14 CST] [RSP  ][id=8][cycle=77] data=0x11110001
+[2026-11-10 17:47:14 CST] [COMP ][id=8][cycle=77] latency=1
+[2026-11-10 17:47:14 CST] === PHASE: ACCESS PATTERNS ===
+[2026-11-10 17:47:14 CST] [INFO] tb_ddr4_controller_top | time=806000 | Pattern comparison phase
+[2026-11-10 17:47:14 CST] [INFO] tb_ddr4_controller_top | time=807000 | Pattern comparison begins with bank 0 row 1 open
+[2026-11-10 17:47:14 CST] === TEST PATTERN: HIGH LOCALITY ===
+[2026-11-10 17:47:14 CST] Pattern Detail Logging : first 6 accepted transactions
+[2026-11-10 17:47:14 CST] [TXN ][id=9][cycle=78] WRITE bank=0 addr=4 data=0xaaaa1000
+[2026-11-10 17:47:14 CST] [ACPT][id=9][cycle=80] accepted (row_hit)
+[2026-11-10 17:47:14 CST] [ROW ][id=9][cycle=80] HIT bank=0 row=1
+[2026-11-10 17:47:14 CST] [WHY ][id=9][cycle=80] bank=0 addr=4 row=1 col=0 open_before=row1 => ROW_HIT
+[2026-11-10 17:47:14 CST] [WRITE][id=9][cycle=80] bank=0 addr=4 <= 0xaaaa1000
+[2026-11-10 17:47:14 CST] [COMP ][id=9][cycle=81] latency=1
+[2026-11-10 17:47:14 CST] [INFO] tb_ddr4_controller_top | time=836000 | High locality: bank 0 stays on row 1 while columns change
+[2026-11-10 17:47:14 CST] [TXN ][id=10][cycle=81]  READ bank=0 addr=4 data=0x00000000
+[2026-11-10 17:47:14 CST] [ACPT][id=10][cycle=83] accepted (row_hit)
+[2026-11-10 17:47:14 CST] [ROW ][id=10][cycle=83] HIT bank=0 row=1
+[2026-11-10 17:47:14 CST] [WHY ][id=10][cycle=83] bank=0 addr=4 row=1 col=0 open_before=row1 => ROW_HIT
+[2026-11-10 17:47:14 CST] [READ ][id=10][cycle=83] bank=0 addr=4
+[2026-11-10 17:47:14 CST] [INFO] tb_ddr4_controller_top | time=866000 | High locality: bank 0 reuses the same open row for readback
+[2026-11-10 17:47:14 CST] [RSP  ][id=10][cycle=84] data=0xaaaa1000
+[2026-11-10 17:47:14 CST] [COMP ][id=10][cycle=84] latency=1
+[2026-11-10 17:47:14 CST] [TXN ][id=11][cycle=85] WRITE bank=0 addr=5 data=0xaaaa1011
+[2026-11-10 17:47:14 CST] [ACPT][id=11][cycle=87] accepted (row_hit)
+[2026-11-10 17:47:14 CST] [ROW ][id=11][cycle=87] HIT bank=0 row=1
+[2026-11-10 17:47:14 CST] [WHY ][id=11][cycle=87] bank=0 addr=5 row=1 col=1 open_before=row1 => ROW_HIT
+[2026-11-10 17:47:14 CST] [WRITE][id=11][cycle=87] bank=0 addr=5 <= 0xaaaa1011
+[2026-11-10 17:47:14 CST] [COMP ][id=11][cycle=88] latency=1
+[2026-11-10 17:47:14 CST] [INFO] tb_ddr4_controller_top | time=906000 | High locality: bank 0 stays on row 1 while columns change
+[2026-11-10 17:47:14 CST] [TXN ][id=12][cycle=88]  READ bank=0 addr=5 data=0x00000000
+[2026-11-10 17:47:14 CST] [ACPT][id=12][cycle=90] accepted (row_hit)
+[2026-11-10 17:47:14 CST] [ROW ][id=12][cycle=90] HIT bank=0 row=1
+[2026-11-10 17:47:14 CST] [WHY ][id=12][cycle=90] bank=0 addr=5 row=1 col=1 open_before=row1 => ROW_HIT
+[2026-11-10 17:47:14 CST] [READ ][id=12][cycle=90] bank=0 addr=5
+[2026-11-10 17:47:14 CST] [INFO] tb_ddr4_controller_top | time=936000 | High locality: bank 0 reuses the same open row for readback
+[2026-11-10 17:47:14 CST] [RSP  ][id=12][cycle=91] data=0xaaaa1011
+[2026-11-10 17:47:14 CST] [COMP ][id=12][cycle=91] latency=1
+[2026-11-10 17:47:14 CST] [TXN ][id=13][cycle=92] WRITE bank=0 addr=6 data=0xaaaa1022
+[2026-11-10 17:47:14 CST] [ACPT][id=13][cycle=94] accepted (row_hit)
+[2026-11-10 17:47:14 CST] [ROW ][id=13][cycle=94] HIT bank=0 row=1
+[2026-11-10 17:47:14 CST] [WHY ][id=13][cycle=94] bank=0 addr=6 row=1 col=2 open_before=row1 => ROW_HIT
+[2026-11-10 17:47:14 CST] [WRITE][id=13][cycle=94] bank=0 addr=6 <= 0xaaaa1022
+[2026-11-10 17:47:14 CST] [COMP ][id=13][cycle=95] latency=1
+[2026-11-10 17:47:14 CST] [INFO] tb_ddr4_controller_top | time=976000 | High locality: bank 0 stays on row 1 while columns change
+[2026-11-10 17:47:14 CST] [TXN ][id=14][cycle=95]  READ bank=0 addr=6 data=0x00000000
+[2026-11-10 17:47:14 CST] [ACPT][id=14][cycle=97] accepted (row_hit)
+[2026-11-10 17:47:14 CST] [ROW ][id=14][cycle=97] HIT bank=0 row=1
+[2026-11-10 17:47:14 CST] [WHY ][id=14][cycle=97] bank=0 addr=6 row=1 col=2 open_before=row1 => ROW_HIT
+[2026-11-10 17:47:14 CST] [READ ][id=14][cycle=97] bank=0 addr=6
+[2026-11-10 17:47:14 CST] [INFO] tb_ddr4_controller_top | time=996000 | Suppressing additional per-access logs for HIGH LOCALITY after 6 accepted transactions
+[2026-11-10 17:47:14 CST] [INFO] tb_ddr4_controller_top | time=1006000 | High locality: bank 0 reuses the same open row for readback
+[2026-11-10 17:47:14 CST] [RSP  ][id=14][cycle=98] data=0xaaaa1022
+[2026-11-10 17:47:14 CST] [COMP ][id=14][cycle=98] latency=1
+[2026-11-10 17:47:14 CST] ----- PATTERN SUMMARY: HIGH LOCALITY -----
+[2026-11-10 17:47:14 CST] Page Policy           : open_page
+[2026-11-10 17:47:14 CST] Accepted Transactions : 32
+[2026-11-10 17:47:14 CST] Row Hits              : 32
+[2026-11-10 17:47:14 CST] Non-Hits              : 0
+[2026-11-10 17:47:14 CST] Stall Cycles          : 0
+[2026-11-10 17:47:14 CST] Row Hit Ratio         : 100.00%
+[2026-11-10 17:47:14 CST] Non-Hit Ratio         : 0.00%
+[2026-11-10 17:47:14 CST] Stall / Accepted Txn  : 0.00 cycles
+[2026-11-10 17:47:14 CST] Average Hit Latency     : 1.00 cycles
+[2026-11-10 17:47:14 CST] Average Non-Hit Latency : n/a
+[2026-11-10 17:47:14 CST] Policy Observation    : Open-page preserved row reuse in HIGH LOCALITY.
+[2026-11-10 17:47:14 CST] Pattern Explanation   : bank 0 stayed on row 1 while columns changed, so the open row matched every request.
+[2026-11-10 17:47:14 CST] [INFO] tb_ddr4_controller_top | time=1927000 | High locality pattern keeps bank 0 row 1 open
+[2026-11-10 17:47:15 CST] === TEST PATTERN: LOW LOCALITY ===
+[2026-11-10 17:47:15 CST] Pattern Detail Logging : first 6 accepted transactions
+[2026-11-10 17:47:15 CST] [TXN ][id=41][cycle=190] WRITE bank=0 addr=8 data=0xbbbb2000
+[2026-11-10 17:47:15 CST] [ACPT][id=41][cycle=192] accepted (row_miss)
+[2026-11-10 17:47:15 CST] [ROW ][id=41][cycle=192] MISS bank=0 old=1 new=2
+[2026-11-10 17:47:15 CST] [WHY ][id=41][cycle=192] bank=0 addr=8 row=2 col=0 open_before=row1 => ROW_MISS
+[2026-11-10 17:47:15 CST] [WRITE][id=41][cycle=192] bank=0 addr=8 <= 0xbbbb2000
+[2026-11-10 17:47:15 CST] [COMP ][id=41][cycle=195] latency=3
+[2026-11-10 17:47:15 CST] [INFO] tb_ddr4_controller_top | time=1976000 | Low locality: alternating from row 1 to row 2 displaces the open row
+[2026-11-10 17:47:15 CST] [TXN ][id=42][cycle=195]  READ bank=0 addr=4 data=0x00000000
+[2026-11-10 17:47:15 CST] [STALL][id=42][cycle=196] queued request awaiting dispatch
+[2026-11-10 17:47:15 CST] [tRRD ][id=42][cycle=196] BLOCKED activation
+[2026-11-10 17:47:15 CST] [ACPT][id=42][cycle=198] accepted (row_miss)
+[2026-11-10 17:47:15 CST] [ROW ][id=42][cycle=198] MISS bank=0 old=2 new=1
+[2026-11-10 17:47:15 CST] [WHY ][id=42][cycle=198] bank=0 addr=4 row=1 col=0 open_before=row2 => ROW_MISS
+[2026-11-10 17:47:15 CST] [READ ][id=42][cycle=198] bank=0 addr=4
+[2026-11-10 17:47:15 CST] [INFO] tb_ddr4_controller_top | time=2036000 | Low locality: alternating back to row 1 forces another non-hit
+[2026-11-10 17:47:15 CST] [RSP  ][id=42][cycle=201] data=0xaaaa10c0
+[2026-11-10 17:47:15 CST] [COMP ][id=42][cycle=201] latency=3
+[2026-11-10 17:47:15 CST] [TXN ][id=43][cycle=202] WRITE bank=0 addr=9 data=0xbbbb2011
+[2026-11-10 17:47:15 CST] [ACPT][id=43][cycle=204] accepted (row_miss)
+[2026-11-10 17:47:15 CST] [ROW ][id=43][cycle=204] MISS bank=0 old=1 new=2
+[2026-11-10 17:47:15 CST] [WHY ][id=43][cycle=204] bank=0 addr=9 row=2 col=1 open_before=row1 => ROW_MISS
+[2026-11-10 17:47:15 CST] [WRITE][id=43][cycle=204] bank=0 addr=9 <= 0xbbbb2011
+[2026-11-10 17:47:15 CST] [COMP ][id=43][cycle=207] latency=3
+[2026-11-10 17:47:15 CST] [INFO] tb_ddr4_controller_top | time=2096000 | Low locality: alternating from row 1 to row 2 displaces the open row
+[2026-11-10 17:47:15 CST] [TXN ][id=44][cycle=207]  READ bank=0 addr=5 data=0x00000000
+[2026-11-10 17:47:15 CST] [STALL][id=44][cycle=208] queued request awaiting dispatch
+[2026-11-10 17:47:15 CST] [tRRD ][id=44][cycle=208] BLOCKED activation
+[2026-11-10 17:47:15 CST] [STALL][id=44][cycle=209] queued request awaiting dispatch
+[2026-11-10 17:47:15 CST] [STALL][id=44][cycle=210] queued request awaiting dispatch
+[2026-11-10 17:47:15 CST] [STALL][id=44][cycle=211] queued request awaiting dispatch
+[2026-11-10 17:47:15 CST] [STALL][id=44][cycle=212] queued request awaiting dispatch
+[2026-11-10 17:47:15 CST] [STALL][id=44][cycle=213] queued request awaiting dispatch
+[2026-11-10 17:47:15 CST] [STALL][id=44][cycle=214] queued request awaiting dispatch
+[2026-11-10 17:47:15 CST] [STALL][id=44][cycle=215] queued request awaiting dispatch
+[2026-11-10 17:47:15 CST] [STALL][id=44][cycle=216] queued request awaiting dispatch
+[2026-11-10 17:47:15 CST] [STALL][id=44][cycle=217] queued request awaiting dispatch
+[2026-11-10 17:47:15 CST] [STALL][id=44][cycle=218] queued request awaiting dispatch
+[2026-11-10 17:47:15 CST] [STALL][id=44][cycle=219] queued request awaiting dispatch
+[2026-11-10 17:47:15 CST] [STALL][id=44][cycle=220] queued request awaiting dispatch
+[2026-11-10 17:47:15 CST] [STALL][id=44][cycle=221] queued request awaiting dispatch
+[2026-11-10 17:47:15 CST] [STALL][id=44][cycle=222] queued request awaiting dispatch
+[2026-11-10 17:47:15 CST] [STALL][id=44][cycle=223] queued request awaiting dispatch
+[2026-11-10 17:47:15 CST] [STALL][id=44][cycle=224] queued request awaiting dispatch
+[2026-11-10 17:47:15 CST] [STALL][id=44][cycle=225] queued request awaiting dispatch
+[2026-11-10 17:47:15 CST] [STALL][id=44][cycle=226] queued request awaiting dispatch
+[2026-11-10 17:47:15 CST] [STALL][id=44][cycle=227] queued request awaiting dispatch
+[2026-11-10 17:47:15 CST] [STALL][id=44][cycle=228] queued request awaiting dispatch
+[2026-11-10 17:47:15 CST] [STALL][id=44][cycle=229] queued request awaiting dispatch
+[2026-11-10 17:47:15 CST] [STALL][id=44][cycle=230] queued request awaiting dispatch
+[2026-11-10 17:47:15 CST] [STALL][id=44][cycle=231] queued request awaiting dispatch
+[2026-11-10 17:47:15 CST] [ACPT][id=44][cycle=233] accepted (row_miss)
+[2026-11-10 17:47:15 CST] [ROW ][id=44][cycle=233] MISS bank=0 old=2 new=1
+[2026-11-10 17:47:15 CST] [WHY ][id=44][cycle=233] bank=0 addr=5 row=1 col=1 open_before=row2 => ROW_MISS
+[2026-11-10 17:47:15 CST] [READ ][id=44][cycle=233] bank=0 addr=5
+[2026-11-10 17:47:15 CST] [INFO] tb_ddr4_controller_top | time=2386000 | Low locality: alternating back to row 1 forces another non-hit
+[2026-11-10 17:47:15 CST] [RSP  ][id=44][cycle=236] data=0xaaaa10d1
+[2026-11-10 17:47:15 CST] [COMP ][id=44][cycle=236] latency=3
+[2026-11-10 17:47:15 CST] [TXN ][id=45][cycle=237] WRITE bank=0 addr=10 data=0xbbbb2022
+[2026-11-10 17:47:15 CST] [ACPT][id=45][cycle=239] accepted (row_miss)
+[2026-11-10 17:47:15 CST] [ROW ][id=45][cycle=239] MISS bank=0 old=1 new=2
+[2026-11-10 17:47:15 CST] [WHY ][id=45][cycle=239] bank=0 addr=10 row=2 col=2 open_before=row1 => ROW_MISS
+[2026-11-10 17:47:15 CST] [WRITE][id=45][cycle=239] bank=0 addr=10 <= 0xbbbb2022
+[2026-11-10 17:47:15 CST] [COMP ][id=45][cycle=242] latency=3
+[2026-11-10 17:47:15 CST] [INFO] tb_ddr4_controller_top | time=2446000 | Low locality: alternating from row 1 to row 2 displaces the open row
+[2026-11-10 17:47:15 CST] [TXN ][id=46][cycle=242]  READ bank=0 addr=6 data=0x00000000
+[2026-11-10 17:47:15 CST] [STALL][id=46][cycle=243] queued request awaiting dispatch
+[2026-11-10 17:47:15 CST] [tRRD ][id=46][cycle=243] BLOCKED activation
+[2026-11-10 17:47:15 CST] [ACPT][id=46][cycle=245] accepted (row_miss)
+[2026-11-10 17:47:15 CST] [ROW ][id=46][cycle=245] MISS bank=0 old=2 new=1
+[2026-11-10 17:47:15 CST] [WHY ][id=46][cycle=245] bank=0 addr=6 row=1 col=2 open_before=row2 => ROW_MISS
+[2026-11-10 17:47:15 CST] [READ ][id=46][cycle=245] bank=0 addr=6
+[2026-11-10 17:47:15 CST] [INFO] tb_ddr4_controller_top | time=2476000 | Suppressing additional per-access logs for LOW LOCALITY after 6 accepted transactions
+[2026-11-10 17:47:15 CST] [INFO] tb_ddr4_controller_top | time=2506000 | Low locality: alternating back to row 1 forces another non-hit
+[2026-11-10 17:47:15 CST] [RSP  ][id=46][cycle=248] data=0xaaaa10e2
+[2026-11-10 17:47:15 CST] [COMP ][id=46][cycle=248] latency=3
+[2026-11-10 17:47:15 CST] ----- PATTERN SUMMARY: LOW LOCALITY -----
+[2026-11-10 17:47:15 CST] Page Policy           : open_page
+[2026-11-10 17:47:15 CST] Accepted Transactions : 32
+[2026-11-10 17:47:15 CST] Row Hits              : 0
+[2026-11-10 17:47:15 CST] Non-Hits              : 32
+[2026-11-10 17:47:15 CST] Stall Cycles          : 246
+[2026-11-10 17:47:15 CST] Row Hit Ratio         : 0.00%
+[2026-11-10 17:47:15 CST] Non-Hit Ratio         : 100.00%
+[2026-11-10 17:47:15 CST] Stall / Accepted Txn  : 7.69 cycles
+[2026-11-10 17:47:15 CST] Average Hit Latency     : n/a
+[2026-11-10 17:47:15 CST] Average Non-Hit Latency : 3.00 cycles
+[2026-11-10 17:47:15 CST] Policy Observation    : Open-page helps most when requests stay on one row; LOW LOCALITY kept displacing the open row.
+[2026-11-10 17:47:15 CST] Pattern Explanation   : bank 0 alternated rows 1 and 2, so each new access displaced the prior open row.
+[2026-11-10 17:47:15 CST] [INFO] tb_ddr4_controller_top | time=6147000 | Low locality pattern ends with bank 0 row 1 reopened
+[2026-11-10 17:47:15 CST] === TEST PATTERN: TIMING STRESS ===
+[2026-11-10 17:47:15 CST] Pattern Detail Logging : first 6 accepted transactions
+[2026-11-10 17:47:15 CST] [TXN ][id=73][cycle=612] WRITE bank=0 addr=8 data=0xcc000008
+[2026-11-10 17:47:15 CST] [ACPT][id=73][cycle=614] accepted (row_miss)
+[2026-11-10 17:47:15 CST] [ROW ][id=73][cycle=614] MISS bank=0 old=1 new=2
+[2026-11-10 17:47:15 CST] [WHY ][id=73][cycle=614] bank=0 addr=8 row=2 col=0 open_before=row1 => ROW_MISS
+[2026-11-10 17:47:15 CST] [WRITE][id=73][cycle=614] bank=0 addr=8 <= 0xcc000008
+[2026-11-10 17:47:15 CST] [COMP ][id=73][cycle=617] latency=3
+[2026-11-10 17:47:15 CST] [INFO] tb_ddr4_controller_top | time=6196000 | Timing stress: alternating banks and rows keeps ACT pressure high under open-page
+[2026-11-10 17:47:15 CST] [TXN ][id=74][cycle=617] WRITE bank=1 addr=5 data=0xcc100045
+[2026-11-10 17:47:15 CST] [STALL][id=74][cycle=618] queued request awaiting dispatch
+[2026-11-10 17:47:15 CST] [tRRD ][id=74][cycle=618] BLOCKED activation
+[2026-11-10 17:47:15 CST] [STALL][id=74][cycle=619] queued request awaiting dispatch
+[2026-11-10 17:47:15 CST] [STALL][id=74][cycle=620] queued request awaiting dispatch
+[2026-11-10 17:47:15 CST] [STALL][id=74][cycle=621] queued request awaiting dispatch
+[2026-11-10 17:47:15 CST] [STALL][id=74][cycle=622] queued request awaiting dispatch
+[2026-11-10 17:47:15 CST] [STALL][id=74][cycle=623] queued request awaiting dispatch
+[2026-11-10 17:47:15 CST] [STALL][id=74][cycle=624] queued request awaiting dispatch
+[2026-11-10 17:47:15 CST] [STALL][id=74][cycle=625] queued request awaiting dispatch
+[2026-11-10 17:47:15 CST] [STALL][id=74][cycle=626] queued request awaiting dispatch
+[2026-11-10 17:47:15 CST] [STALL][id=74][cycle=627] queued request awaiting dispatch
+[2026-11-10 17:47:15 CST] [STALL][id=74][cycle=628] queued request awaiting dispatch
+[2026-11-10 17:47:15 CST] [STALL][id=74][cycle=629] queued request awaiting dispatch
+[2026-11-10 17:47:15 CST] [STALL][id=74][cycle=630] queued request awaiting dispatch
+[2026-11-10 17:47:15 CST] [STALL][id=74][cycle=631] queued request awaiting dispatch
+[2026-11-10 17:47:15 CST] [STALL][id=74][cycle=632] queued request awaiting dispatch
+[2026-11-10 17:47:15 CST] [STALL][id=74][cycle=633] queued request awaiting dispatch
+[2026-11-10 17:47:15 CST] [STALL][id=74][cycle=634] queued request awaiting dispatch
+[2026-11-10 17:47:15 CST] [STALL][id=74][cycle=635] queued request awaiting dispatch
+[2026-11-10 17:47:15 CST] [STALL][id=74][cycle=636] queued request awaiting dispatch
+[2026-11-10 17:47:15 CST] [STALL][id=74][cycle=637] queued request awaiting dispatch
+[2026-11-10 17:47:15 CST] [STALL][id=74][cycle=638] queued request awaiting dispatch
+[2026-11-10 17:47:15 CST] [STALL][id=74][cycle=639] queued request awaiting dispatch
+[2026-11-10 17:47:15 CST] [STALL][id=74][cycle=640] queued request awaiting dispatch
+[2026-11-10 17:47:15 CST] [STALL][id=74][cycle=641] queued request awaiting dispatch
+[2026-11-10 17:47:15 CST] [ACPT][id=74][cycle=643] accepted (row_miss)
+[2026-11-10 17:47:15 CST] [ROW ][id=74][cycle=643] MISS bank=1 old=3 new=1
+[2026-11-10 17:47:15 CST] [WHY ][id=74][cycle=643] bank=1 addr=5 row=1 col=1 open_before=row3 => ROW_MISS
+[2026-11-10 17:47:15 CST] [WRITE][id=74][cycle=643] bank=1 addr=5 <= 0xcc100045
+[2026-11-10 17:47:15 CST] [COMP ][id=74][cycle=646] latency=3
+[2026-11-10 17:47:15 CST] [INFO] tb_ddr4_controller_top | time=6486000 | Timing stress: alternating banks and rows keeps ACT pressure high under open-page
+[2026-11-10 17:47:15 CST] [TXN ][id=75][cycle=646] WRITE bank=2 addr=2 data=0xcc200082
+[2026-11-10 17:47:15 CST] [STALL][id=75][cycle=647] queued request awaiting dispatch
+[2026-11-10 17:47:15 CST] [tRRD ][id=75][cycle=647] BLOCKED activation
+[2026-11-10 17:47:15 CST] [ACPT][id=75][cycle=649] accepted (row_closed)
+[2026-11-10 17:47:15 CST] [ROW ][id=75][cycle=649] CLOSED -> OPEN bank=2 row=0
+[2026-11-10 17:47:15 CST] [WHY ][id=75][cycle=649] bank=2 addr=2 row=0 col=2 open_before=closed => ROW_CLOSED
+[2026-11-10 17:47:15 CST] [WRITE][id=75][cycle=649] bank=2 addr=2 <= 0xcc200082
+[2026-11-10 17:47:15 CST] [COMP ][id=75][cycle=652] latency=3
+[2026-11-10 17:47:15 CST] [INFO] tb_ddr4_controller_top | time=6546000 | Timing stress: alternating banks and rows keeps ACT pressure high under open-page
+[2026-11-10 17:47:15 CST] [TXN ][id=76][cycle=652] WRITE bank=3 addr=3 data=0xcc3000c3
+[2026-11-10 17:47:15 CST] [STALL][id=76][cycle=653] queued request awaiting dispatch
+[2026-11-10 17:47:15 CST] [tRRD ][id=76][cycle=653] BLOCKED activation
+[2026-11-10 17:47:15 CST] [ACPT][id=76][cycle=655] accepted (row_closed)
+[2026-11-10 17:47:15 CST] [ROW ][id=76][cycle=655] CLOSED -> OPEN bank=3 row=0
+[2026-11-10 17:47:15 CST] [WHY ][id=76][cycle=655] bank=3 addr=3 row=0 col=3 open_before=closed => ROW_CLOSED
+[2026-11-10 17:47:15 CST] [WRITE][id=76][cycle=655] bank=3 addr=3 <= 0xcc3000c3
+[2026-11-10 17:47:15 CST] [COMP ][id=76][cycle=658] latency=3
+[2026-11-10 17:47:15 CST] [INFO] tb_ddr4_controller_top | time=6606000 | Timing stress: alternating banks and rows keeps ACT pressure high under open-page
+[2026-11-10 17:47:15 CST] [TXN ][id=77][cycle=658] WRITE bank=0 addr=4 data=0xcc000104
+[2026-11-10 17:47:15 CST] [STALL][id=77][cycle=659] queued request awaiting dispatch
+[2026-11-10 17:47:15 CST] [tRRD ][id=77][cycle=659] BLOCKED activation
+[2026-11-10 17:47:15 CST] [STALL][id=77][cycle=660] queued request awaiting dispatch
+[2026-11-10 17:47:15 CST] [STALL][id=77][cycle=661] queued request awaiting dispatch
+[2026-11-10 17:47:15 CST] [STALL][id=77][cycle=662] queued request awaiting dispatch
+[2026-11-10 17:47:15 CST] [STALL][id=77][cycle=663] queued request awaiting dispatch
+[2026-11-10 17:47:15 CST] [STALL][id=77][cycle=664] queued request awaiting dispatch
+[2026-11-10 17:47:15 CST] [STALL][id=77][cycle=665] queued request awaiting dispatch
+[2026-11-10 17:47:15 CST] [STALL][id=77][cycle=666] queued request awaiting dispatch
+[2026-11-10 17:47:15 CST] [STALL][id=77][cycle=667] queued request awaiting dispatch
+[2026-11-10 17:47:15 CST] [STALL][id=77][cycle=668] queued request awaiting dispatch
+[2026-11-10 17:47:15 CST] [STALL][id=77][cycle=669] queued request awaiting dispatch
+[2026-11-10 17:47:15 CST] [STALL][id=77][cycle=670] queued request awaiting dispatch
+[2026-11-10 17:47:15 CST] [STALL][id=77][cycle=671] queued request awaiting dispatch
+[2026-11-10 17:47:15 CST] [STALL][id=77][cycle=672] queued request awaiting dispatch
+[2026-11-10 17:47:15 CST] [STALL][id=77][cycle=673] queued request awaiting dispatch
+[2026-11-10 17:47:15 CST] [STALL][id=77][cycle=674] queued request awaiting dispatch
+[2026-11-10 17:47:15 CST] [STALL][id=77][cycle=675] queued request awaiting dispatch
+[2026-11-10 17:47:15 CST] [STALL][id=77][cycle=676] queued request awaiting dispatch
+[2026-11-10 17:47:15 CST] [STALL][id=77][cycle=677] queued request awaiting dispatch
+[2026-11-10 17:47:15 CST] [STALL][id=77][cycle=678] queued request awaiting dispatch
+[2026-11-10 17:47:15 CST] [STALL][id=77][cycle=679] queued request awaiting dispatch
+[2026-11-10 17:47:15 CST] [STALL][id=77][cycle=680] queued request awaiting dispatch
+[2026-11-10 17:47:15 CST] [STALL][id=77][cycle=681] queued request awaiting dispatch
+[2026-11-10 17:47:15 CST] [STALL][id=77][cycle=682] queued request awaiting dispatch
+[2026-11-10 17:47:15 CST] [ACPT][id=77][cycle=684] accepted (row_miss)
+[2026-11-10 17:47:15 CST] [ROW ][id=77][cycle=684] MISS bank=0 old=2 new=1
+[2026-11-10 17:47:15 CST] [WHY ][id=77][cycle=684] bank=0 addr=4 row=1 col=0 open_before=row2 => ROW_MISS
+[2026-11-10 17:47:15 CST] [WRITE][id=77][cycle=684] bank=0 addr=4 <= 0xcc000104
+[2026-11-10 17:47:15 CST] [COMP ][id=77][cycle=687] latency=3
+[2026-11-10 17:47:15 CST] [INFO] tb_ddr4_controller_top | time=6896000 | Timing stress: alternating banks and rows keeps ACT pressure high under open-page
+[2026-11-10 17:47:15 CST] [TXN ][id=78][cycle=687] WRITE bank=1 addr=1 data=0xcc100141
+[2026-11-10 17:47:15 CST] [STALL][id=78][cycle=688] queued request awaiting dispatch
+[2026-11-10 17:47:15 CST] [tRRD ][id=78][cycle=688] BLOCKED activation
+[2026-11-10 17:47:15 CST] [ACPT][id=78][cycle=690] accepted (row_miss)
+[2026-11-10 17:47:15 CST] [ROW ][id=78][cycle=690] MISS bank=1 old=1 new=0
+[2026-11-10 17:47:15 CST] [WHY ][id=78][cycle=690] bank=1 addr=1 row=0 col=1 open_before=row1 => ROW_MISS
+[2026-11-10 17:47:15 CST] [WRITE][id=78][cycle=690] bank=1 addr=1 <= 0xcc100141
+[2026-11-10 17:47:15 CST] [INFO] tb_ddr4_controller_top | time=6926000 | Suppressing additional per-access logs for TIMING STRESS after 6 accepted transactions
+[2026-11-10 17:47:15 CST] [COMP ][id=78][cycle=693] latency=3
+[2026-11-10 17:47:15 CST] [INFO] tb_ddr4_controller_top | time=6956000 | Timing stress: alternating banks and rows keeps ACT pressure high under open-page
+[2026-11-10 17:47:15 CST] ----- PATTERN SUMMARY: TIMING STRESS -----
+[2026-11-10 17:47:15 CST] Page Policy           : open_page
+[2026-11-10 17:47:15 CST] Accepted Transactions : 32
+[2026-11-10 17:47:15 CST] Row Hits              : 0
+[2026-11-10 17:47:15 CST] Non-Hits              : 32
+[2026-11-10 17:47:15 CST] Stall Cycles          : 284
+[2026-11-10 17:47:15 CST] Row Hit Ratio         : 0.00%
+[2026-11-10 17:47:15 CST] Non-Hit Ratio         : 100.00%
+[2026-11-10 17:47:15 CST] Stall / Accepted Txn  : 8.88 cycles
+[2026-11-10 17:47:15 CST] Average Hit Latency     : n/a
+[2026-11-10 17:47:15 CST] Average Non-Hit Latency : 3.00 cycles
+[2026-11-10 17:47:15 CST] Policy Observation    : Open-page still lost row reuse once the timing-stress pattern kept switching rows and banks.
+[2026-11-10 17:47:15 CST] ----- TIMING STRESS SUMMARY -----
+[2026-11-10 17:47:15 CST] Accepted Transactions   : 32
+[2026-11-10 17:47:15 CST] Busy Stall Cycles        : 0
+[2026-11-10 17:47:15 CST] tRRD Stall Cycles        : 31
+[2026-11-10 17:47:15 CST] Refresh Stall Cycles     : 0
+[2026-11-10 17:47:15 CST] Other Stall Cycles       : 253
+[2026-11-10 17:47:15 CST] Stall / Accepted Txn     : 8.88 cycles
+[2026-11-10 17:47:15 CST] tFAW Admission Stalls    : 253
+[2026-11-10 17:47:15 CST] tFAW Hard-Block Cycles   : 0
+[2026-11-10 17:47:15 CST] Timing Observation      : tRRD throttled requests; additional ACT pressure also showed up as tFAW admission stalls inside the 'other' bucket.
+[2026-11-10 17:47:15 CST] tFAW Status             : enabled, but the hard block threshold is not realistically reachable in this config (window=40, limit=4).
+[2026-11-10 17:47:15 CST] Pattern Explanation     : consecutive non-hit accesses across banks increased ACT pressure and exposed timing throttling.
+[2026-11-10 17:47:15 CST] === PHASE: CORNER CASES ===
+[2026-11-10 17:47:15 CST] [INFO] tb_ddr4_controller_top | time=10586000 | Corner cases
+[2026-11-10 17:47:15 CST] ===== PERFORMANCE SUMMARY =====
+[2026-11-10 17:47:15 CST] Page Policy           : open_page
+[2026-11-10 17:47:15 CST] Accepted Transactions : 104
+[2026-11-10 17:47:15 CST] Host Accepted         : 104
+[2026-11-10 17:47:15 CST] Requests Dispatched   : 104
+[2026-11-10 17:47:15 CST] Requests Completed    : 104
+[2026-11-10 17:47:15 CST] Row Hits              : 36
+[2026-11-10 17:47:15 CST] Row Misses            : 64
+[2026-11-10 17:47:15 CST] Row Closed            : 4
+[2026-11-10 17:47:15 CST] Non-Hits              : 68
+[2026-11-10 17:47:15 CST] Stall Cycles          : 545
+[2026-11-10 17:47:15 CST] Row Hit Ratio         : 34.62%
+[2026-11-10 17:47:15 CST] Non-Hit Ratio         : 65.38%
+[2026-11-10 17:47:15 CST] Policy Observation    : Open-page preserved row reuse whenever the workload stayed on an already-open row.
+[2026-11-10 17:47:15 CST] ===== STALL BREAKDOWN =====
+[2026-11-10 17:47:15 CST] Busy Stall Cycles     : 0
+[2026-11-10 17:47:15 CST] tRRD Stall Cycles     : 47
+[2026-11-10 17:47:15 CST] Refresh Stall Cycles  : 0
+[2026-11-10 17:47:15 CST] Other Stall Cycles    : 498
+[2026-11-10 17:47:15 CST] ===== PER-BANK SUMMARY =====
+[2026-11-10 17:47:15 CST] Bank 0 : accepted=78 hit=35 miss=42 closed=1
+[2026-11-10 17:47:15 CST] Bank 1 : accepted=10 hit=1 miss=8 closed=1
+[2026-11-10 17:47:15 CST] Bank 2 : accepted=8 hit=0 miss=7 closed=1
+[2026-11-10 17:47:15 CST] Bank 3 : accepted=8 hit=0 miss=7 closed=1
+[2026-11-10 17:47:15 CST] ===== LATENCY BREAKDOWN =====
+[2026-11-10 17:47:15 CST] Average Hit Latency     : 1.00 cycles
+[2026-11-10 17:47:15 CST] Average Non-Hit Latency : 3.00 cycles
+[2026-11-10 17:47:15 CST] =================================
+[2026-11-10 17:47:15 CST] =========== TEST PASS ===========
+[2026-11-10 17:47:15 CST] =================================
+[2026-11-10 17:47:15 CST] - /home/antgamez1203/CAPSTONE/local/frontend/tb/tb_ddr4_controller_top.sv:1355: Verilog $finish
+[2026-11-10 17:47:15 CST] [SIM] Waveform generated: tb_ddr4_controller_top.vcd
+[2026-11-10 17:47:15 CST] [SIM] Done.

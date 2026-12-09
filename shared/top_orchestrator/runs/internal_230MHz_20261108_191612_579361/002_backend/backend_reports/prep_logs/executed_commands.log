@@ -1,0 +1,1811 @@
+=== rtl_prep_generate_1_command ===
+bash -lc 'cd /mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/server/backend && srun --jobid=741271 --nodes=1 --ntasks=1 --cpus-per-task=6 --exact --job-name=capstone-backend-step /bin/bash -lc '"'"'set -e; source ~/.bashrc; export MAKEFLAGS=-j6; export OMP_NUM_THREADS=6; export PYTHONDONTWRITEBYTECODE=1; set -e; cd /mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/server/backend; export EDA_RTL_PREP_ITERATION=1; export EDA_RTL_PREP_RULES_PATH='"'"'"'"'"'"'"'"'/home/antgamez1203/CAPSTONE/local/backend/templates/universal genus prep instruction.md'"'"'"'"'"'"'"'"'; export EDA_RTL_PREP_REVIEW_ERRORS='"'"'"'"'"'"'"'"''"'"'"'"'"'"'"'"'; export EDA_RTL_PREP_REVIEW_ERRORS_JSON='"'"'"'"'"'"'"'"'[]'"'"'"'"'"'"'"'"'; printf '"'"'"'"'"'"'"'"'[PREP] Generation running on %s\n'"'"'"'"'"'"'"'"' "${HOSTNAME:-unknown}"; rm -rf build_prep_sa741271_230MHz_01 && python3.11 scripts_sa741271_230MHz_01/prepare_rtl_for_genus_sa741271_230MHz_01.py --input /mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/server/backend/mailbox_inputs/ca74fd5dba4fac3e_c1ae7281aa5f4eb38e8e08061acfccbf --outdir build_prep_sa741271_230MHz_01 --top ddr4_controller_top'"'"''
+
+=== rtl_prep_review_1_command ===
+bash -lc 'srun --jobid=741271 --nodes=1 --ntasks=1 --cpus-per-task=6 --exact --job-name=capstone-backend-step /bin/bash -lc '"'"'set -e; source ~/.bashrc; export MAKEFLAGS=-j6; export OMP_NUM_THREADS=6; export PYTHONDONTWRITEBYTECODE=1; set -e; cd /mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/server/backend; printf '"'"'"'"'"'"'"'"'%s running on %s\n'"'"'"'"'"'"'"'"' '"'"'"'"'"'"'"'"'[BACKEND] RTL prep review'"'"'"'"'"'"'"'"' "${HOSTNAME:-unknown}" >&2; exec python3.11 -c '"'"'"'"'"'"'"'"'
+import json
+import pathlib
+import re
+
+candidate = pathlib.Path('"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'build_prep_sa741271_230MHz_01'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"')
+rules_path = '"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'/home/antgamez1203/CAPSTONE/local/backend/templates/universal genus prep instruction.md'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'
+rules_text = '"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'# Universal Genus Prep Instruction\n\nThis file explains the repository\'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'s universal RTL prep flow in a way that an agent or LLM can follow directly.\n\nIt is designed to work better across multiple RTL codebases than the older project-specific prep flow.\n\nThe corresponding script is:\n\n- `prepare_rtl_for_genus_universal.py`\n\n## Goal\n\nPrepare an arbitrary RTL zip or RTL directory for a smoother Cadence Genus bring-up run without hardcoding one project\'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'s wrapper structure.\n\nThis prep flow is intentionally generic. It does not try to rewrite architecture, flatten interfaces into custom wrappers, or silently change behavior.\n\nIt focuses on:\n\n- discovering RTL files automatically\n- removing common simulation-only noise\n- excluding obvious unit-test or testbench files\n- inferring a likely synthesis top\n- generating a usable filelist, starter SDC, and Genus Tcl\n\nIn the current agent flow, prep review is always deterministic first. Optional AI review/edit feedback may be merged in when the backend is available, but the prep stage can still apply deterministic bounded fixes without AI.\n\n## What This Prep Flow Is Good For\n\nUse the universal prep script when:\n\n- the design is not the original `MemoryController.zip` project\n- the RTL hierarchy is different from the old controller-specific wrapper flow\n- the design already has reasonable synthesizable module structure\n- you want a broad "get me to first Genus elaboration" prep step\n\nExamples:\n\n- `MemoryController.zip`\n- `MemoryController_2.zip`\n- other moderately clean SV/V RTL trees with modules, packages, and interfaces\n\n## What This Prep Flow Does\n\nThe universal prep script:\n\n1. Accepts either a `.zip` file or an extracted RTL directory.\n2. Extracts or copies the source into a staging area.\n3. Recursively discovers `.sv`, `.v`, `.svh`, and `.vh` files.\n4. Copies RTL into a prep directory while sanitizing common synthesis-hostile constructs.\n5. Preserves packages, interfaces, and module hierarchy.\n6. Excludes obvious unit-test / testbench files when they are clearly named that way.\n7. Infers a likely top module using heuristics.\n8. Detects likely clock and reset ports from the inferred top.\n9. Generates:\n   - `filelist_genus.f`\n   - `constraints/mc_genus.sdc`\n   - `run_genus_mc.tcl`\n   - `README_prepared.txt`\n   - `top_module.txt`\n\n## What It Removes\n\nThe universal prep script strips or suppresses:\n\n- `sequence ... endsequence`\n- `property ... endproperty`\n- `assert property`\n- `cover property`\n- `assume property`\n- debug macros like `` `DPRINT ``\n- `$display`, `$strobe`, `$monitor`\n\nThis is meant to reduce Genus noise and avoid requiring verification-only constructs in the synthesis filelist.\n\n## What It Preserves\n\nThe universal prep script intentionally preserves:\n\n- ordinary modules\n- packages\n- SystemVerilog interfaces\n- modports\n- hierarchy\n- parameterization\n- project-specific file naming\n\nThis is important because the script is supposed to be broadly reusable, not silently rewrite one project into another project\'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'s structure.\n\n## What It Does Not Do\n\nThe universal prep script does not:\n\n- generate project-specific `_impl` wrappers\n- flatten interfaces into hand-authored port bundles\n- rewrite DDR behavior into a custom approximation\n- pipeline logic\n- optimize timing behavior\n- guarantee the inferred top is correct in every project\n- generate signoff-quality constraints\n\nAgents should treat the universal prep as a bring-up tool, not a full architectural translation layer.\n\nOne important nuance for the repository flow:\n\n- the prep script itself stays generic\n- bounded synthesis-only adaptation, when allowed, is handled by the prep review/edit loop rather than by silently changing the generic prep script into a project-specific transformer\n\n## Top Inference Rules\n\nThe script tries to choose a likely top automatically.\n\nIt prefers modules that:\n\n- are not instantiated by other design modules\n- are only referenced by obvious testbench-like wrappers\n- instantiate other modules\n- look like integration-level blocks\n- have clock/reset-like ports\n\nIt penalizes modules that:\n\n- look like `tb`, `test`, `bench`, or `unit_test`\n- contain `initial` blocks\n- look like obvious verification wrappers\n\nImportant:\n\n- auto top inference is helpful, not perfect\n- if the chosen top is wrong, rerun with `--top <module_name>`\n\nThe detected top is written to:\n\n- `top_module.txt`\n- `README_prepared.txt`\n\n## Clock and Reset Detection\n\nThe script tries to detect:\n\n- clock-like input ports such as names containing `clk`, `clock`, or `aclk`\n- reset-like input ports such as names containing `rst`, `reset`, or `areset`\n\nIt then creates a starter SDC with:\n\n- `create_clock`\n- `set_clock_uncertainty`\n- `set_false_path -from` resets\n- generic `set_input_delay` / `set_output_delay` on normal timed ports\n\nThis SDC is intentionally conservative and incomplete.\n\nAgents must understand:\n\n- this is only a bring-up constraint file\n- interface timing, PHY timing, DDR timing, board timing, and multi-clock constraints still need manual review\n\n## Interface Handling\n\nUnlike the old controller-specific prep flow, the universal prep flow does not assume that interfaces must be flattened away.\n\nIt allows designs that use:\n\n- `interface`\n- `modport`\n- package imports\n\nThis makes it more compatible with newer codebases like `MemoryController_2.zip`.\n\nHowever:\n\n- some interface-heavy projects may still require custom wrapper work for synthesis or backend use\n- preserving interfaces is not the same as guaranteeing downstream tool compatibility\n\n## Testbench Exclusion Rules\n\nThe universal prep script excludes files that are clearly named like testbench sources, such as:\n\n- `*_tb.sv`\n- `*_unit_test.sv`\n- names containing `testbench`\n- names containing `svunit`\n\nIt also treats `svunit_pkg` usage as a strong sign that a file is verification-only.\n\nIt does not aggressively exclude generic names like `Top.sv`, because in some projects that may be a real top.\n\n## Defines and Macros\n\nThe script detects preprocessor macros used in the source and lists them in `README_prepared.txt`.\n\nIt does not automatically enable all detected macros because that can change architecture.\n\nIf a project needs a macro, pass it explicitly:\n\n```bash\npython3 prepare_rtl_for_genus_universal.py --input my_design.zip --define DDR4 --define FPGA\n```\n\nAgents should prefer explicit macro enabling over guessing.\n\n## Typical Usage\n\nBasic:\n\n```bash\npython3 prepare_rtl_for_genus_universal.py --input MemoryController.zip --outdir build_prep_universal_mc1\n```\n\nWith explicit top:\n\n```bash\npython3 prepare_rtl_for_genus_universal.py --input MemoryController_2.zip --outdir build_prep_universal_mc2 --top mem_ctrl_top\n```\n\nWith defines:\n\n```bash\npython3 prepare_rtl_for_genus_universal.py --input MemoryController_2.zip --outdir build_prep_universal_mc2 --top mem_ctrl_top --define DDR4\n```\n\nThen run Genus:\n\n```bash\npython3 run_genus_netlist_universal.py --builddir build_prep_universal_mc2\npython3 run_genus_mapped_universal.py --netlistdir build_netlist_mc\n```\n\nThe downstream Genus wrappers now read `top_module.txt` automatically when `--top` is not given.\n\n## How This Differs From The Old Prep Script\n\nThe old prep flow in `prepare_rtl_for_genus.py` is specialized for the original memory controller project.\n\nIt assumes:\n\n- a specific file list\n- specific original module names\n- specific generated `_impl` wrappers\n- specific DDR modeling replacements\n\nThe universal prep flow avoids those assumptions.\n\nThat means:\n\n- it is more reusable\n- it is less invasive\n- it is less likely to preserve a broken project by accident through hidden rewrites\n- it may require more manual review on complex designs\n\n## LLM Operating Rules\n\nIf you are an agent using the universal prep flow:\n\n1. Prefer the universal prep script for unfamiliar RTL trees.\n2. Read `README_prepared.txt` after prep and confirm the inferred top makes sense.\n3. Check `top_module.txt` before launching Genus.\n4. Review detected macros and decide whether any `--define` flags are required.\n5. Treat the generated SDC as a starting point only.\n6. Do not assume interface-heavy designs are automatically backend-ready.\n7. Do not silently rewrite user RTL unless there is a strong, explicit reason.\n8. If timing or elaboration fails, inspect whether the issue is:\n   - architectural\n   - constraint-related\n   - interface-related\n   - top-selection-related\n\n## Practical Interpretation\n\nThe universal prep flow is best thought of as:\n\n- a generic synthesis hygiene pass\n- a project discovery pass\n- a Genus bring-up accelerator\n\nIt is not:\n\n- a complete synthesis adaptation layer\n- a replacement for project-specific wrapper engineering\n- a signoff constraint generator\n\nUse it to get unknown RTL into a cleaner, more diagnosable state first.\n'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'
+preflight_errors = []
+recipe_library = json.loads('"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'{"recipes": [{"recipe_id": "generic_interface_top_to_impl", "recipe_class": "generic_interface_top_to_impl", "description": "Generate a build-only *_impl copy of the selected synthesis top and rewrite raw generic interface ports to inferred typed modports.", "match_conditions": ["Selected top exposes raw generic interface ports.", "Typed modport mapping for every raw port is high-confidence and unambiguous."], "confidence_rules": ["Require consistent evidence from top instantiations or explicit mapping hints.", "Do not guess when multiple mappings are observed for the same port."], "generated_file_targets": ["generated/<Top>_impl.sv"], "metadata_updates": ["top_module.txt", "filelist_genus.f", "README_prepared.txt"], "reviewer_validation_checks": ["Generated *_impl top exists.", "New top no longer exposes raw generic interface ports.", "Original top source remains unchanged in the prepared build."]}, {"recipe_id": "interface_wrapper_to_flat_ports", "recipe_class": "interface_wrapper_to_flat_ports", "description": "Replace a known interface-only wrapper with a build-only flattened port wrapper.", "match_conditions": ["Wrapper behavior is a simple projection of interface fields to local ports.", "All interface field widths and directions are known from trusted project evidence."], "confidence_rules": ["Only apply to wrappers with a reviewed deterministic template."], "generated_file_targets": ["generated/<Module>_impl.sv"], "metadata_updates": ["filelist_genus.f", "README_prepared.txt"], "reviewer_validation_checks": ["Generated wrapper compiles with the prepared bundle."]}, {"recipe_id": "ddr_behavioral_readwrite_to_clock2x_abstraction", "recipe_class": "ddr_behavioral_readwrite_to_clock2x_abstraction", "description": "Replace known DDR behavioral DQS-driven transport logic with a build-only clock2x-based synthesis abstraction.", "match_conditions": ["Known ReadWrite-style module uses DQS pins as behavioral clocks or multi-edge event controls.", "An approved synthesis abstraction template exists for the project class."], "confidence_rules": ["Only apply when the affected module set matches a registered recipe."], "generated_file_targets": ["generated/ReadWrite_synth.sv"], "metadata_updates": ["filelist_genus.f", "README_prepared.txt"], "reviewer_validation_checks": ["Original unsynthesizable ReadWrite file is excluded from the synthesis filelist.", "Generated abstraction file is present in the filelist."]}, {"recipe_id": "tri_state_bus_model_to_synth_abstraction", "recipe_class": "tri_state_bus_model_to_synth_abstraction", "description": "Replace a known tri-state-heavy behavioral bus model with an approved synthesis-safe abstraction in the prepared build.", "match_conditions": ["Module is a recognized behavioral bus model and an approved abstraction exists."], "confidence_rules": ["Do not apply to unknown tri-state logic without an approved recipe."], "generated_file_targets": ["generated/<Module>_synth.sv"], "metadata_updates": ["filelist_genus.f", "README_prepared.txt"], "reviewer_validation_checks": ["Generated abstraction replaces the original only in the prepared build."]}, {"recipe_id": "communication_wrapper_to_flat_transaction_ports", "recipe_class": "communication_wrapper_to_flat_transaction_ports", "description": "Generate build-only flattened communication wrappers that expose explicit transaction/data ports instead of interface handles.", "match_conditions": ["Wrapper is a known communication adapter with deterministic signal mapping."], "confidence_rules": ["Only apply when the wrapper matches a reviewed project recipe or explicit mapping."], "generated_file_targets": ["generated/receive_command_impl.sv", "generated/send_read_data_impl.sv"], "metadata_updates": ["filelist_genus.f", "README_prepared.txt"], "reviewer_validation_checks": ["Generated communication wrappers are used by the generated synthesis top."]}, {"recipe_id": "memory_controller_impl_bundle", "recipe_class": "project_impl_bundle", "description": "Project-class MemoryController adaptation bundle that generates MemoryController_impl, MemContFSM_impl, flattened communication wrappers, and a synthesis-safe ReadWrite replacement.", "match_conditions": ["Selected top is MemoryController.", "Prepared bundle contains Controller_FSM.sv, Receive_command.sv, Read_data_comm.sv, and ReadWrite.sv.", "Detected raw generic interface top and DDR behavioral ReadWrite patterns."], "confidence_rules": ["Prefer this recipe over generic top-only adaptation when all expected source files are present.", "Fail safely if any required source file is missing."], "generated_file_targets": ["generated/MemoryController_impl.sv", "generated/MemContFSM_impl.sv", "generated/receive_command_impl.sv", "generated/send_read_data_impl.sv", "generated/ReadWrite_synth.sv"], "metadata_updates": ["top_module.txt", "filelist_genus.f", "README_prepared.txt"], "reviewer_validation_checks": ["top_module.txt points to MemoryController_impl.", "Original interface-heavy source files are preserved but excluded from the synthesis filelist.", "Generated *_impl files are present in the prepared build."]}], "hint_filenames": ["synthesis_adaptation_hints.json", "synthesis_mapping_hints.json"], "default_mapping_hints": {"interface_port_mappings": {"MemoryController": {"DDR4Bus": "DDR4Interface.Controller", "MCTx": "C2MInterface.Mem_data", "MCRx": "C2MInterface.Mem_tran"}}, "interface_type_port_mappings": {}, "interface_type_default_modports": {}, "mapping_hint_schema": {"interface_port_mappings": {"<TopModule>": {"<port_name>": "<Interface>.<Modport> or <Modport>", "*": "<Interface>.<Modport> or <Modport>"}, "*": {"<port_name>": "<Interface>.<Modport> or <Modport>"}}, "interface_type_port_mappings": {"<InterfaceType>": {"<TopModule>.<port_name>": "<Interface>.<Modport> or <Modport>", "<port_name>": "<Interface>.<Modport> or <Modport>", "*": "<Interface>.<Modport> or <Modport>"}}, "interface_type_default_modports": {"<InterfaceType>": "<Interface>.<Modport> or <Modport>"}}, "preferred_recipe_by_top": {"MemoryController": "memory_controller_impl_bundle"}, "project_recipe_requirements": {"memory_controller_impl_bundle": {"top_modules": ["MemoryController"], "required_files": ["rtl/MemoryController.sv", "rtl/Controller_FSM.sv", "rtl/Receive_command.sv", "rtl/Read_data_comm.sv", "rtl/ReadWrite.sv", "rtl/DDR4Interface.sv", "rtl/C2MInterface.sv"]}}}}'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"')
+def tcl_selects_top(script: str, top_module: str) -> bool:
+    """Recognize literal tops and the generated file-backed TOP assignment.
+
+    This is a prep contract check, not a Tcl interpreter. Unknown assignments
+    invalidate the tracked value; comments and mere name mentions never prove
+    that the intended top is elaborated.
+    """
+    import re
+
+    if not top_module:
+        return False
+    paths = set()
+    handles = set()
+    literal_tops = set()
+    top_matches = False
+    elaborated = False
+
+    def literal(value):
+        value = value.strip()
+        if len(value) >= 2 and (value[0], value[-1]) in (('"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"', '"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'), ('"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'{'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"', '"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'}'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"')):
+            value = value[1:-1]
+        return value
+
+    for raw_line in script.splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith('"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'#'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'):
+            continue
+        assignment = re.fullmatch(r'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'set\s+(\w+)\s+(.+)'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"', line)
+        if assignment:
+            name, value = assignment.groups()
+            alias = re.fullmatch(r'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'\$(?:([A-Za-z_]\w*)|\{([A-Za-z_]\w*)\})'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"', literal(value))
+            literal_matches = (literal(value) == top_module
+                               or bool(alias and (alias[1] or alias[2]) in literal_tops))
+            literal_tops.discard(name)
+            if literal_matches:
+                literal_tops.add(name)
+            paths.discard(name)
+            handles.discard(name)
+            normalized = re.fullmatch(r'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'\[file normalize (.+)\]'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"', value)
+            path_value = normalized[1] if normalized else value
+            if literal(path_value) in ('"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'top_module.txt'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"', '"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'./top_module.txt'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'):
+                paths.add(name)
+            opened = re.fullmatch(r'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'\[open (.+?) r\]'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"', value)
+            if opened and (literal(opened[1]) in ('"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'top_module.txt'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"', '"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'./top_module.txt'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"')
+                           or opened[1] in {'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'$'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"' + item for item in paths}):
+                handles.add(name)
+            if name == '"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'TOP'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"':
+                read = re.fullmatch(r'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'\[string trim \[(?:read|gets) \$(\w+)\]\]'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"', value)
+                if value == '"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'[string trim $::env(TOP)]'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"':
+                    # The generator permits a runtime override, but must
+                    # still provide a valid default from the prepared bundle.
+                    continue
+                top_matches = (literal_matches
+                               or bool(read and read[1] in handles))
+        command = re.fullmatch(r'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'elaborate\s+(.+)'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"', line)
+        if command:
+            target = literal(command[1])
+            if not (top_matches if target in ('"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'$TOP'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"', '"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'${TOP}'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"') else target == top_module):
+                return False
+            elaborated = True
+    return elaborated
+
+MAX_CONTEXT_FILES = 400
+MAX_CONTEXT_CHARS = 6000
+MAX_RTL_SAMPLES = 12
+MAX_RTL_SAMPLE_CHARS = 2500
+MAX_DEPENDENCY_EXAMPLES = 16
+
+result = {
+    "pass": False,
+    "errors": list(preflight_errors),
+    "warnings": [],
+    "suggested_fixes": [],
+    "summary": "",
+    "rules_path": rules_path,
+    "candidate_path": str(candidate),
+    "prep_dependency_errors": [],
+    "context": {
+        "inventory": {},
+        "artifact_status": {},
+        "key_files": {},
+        "rtl_samples": [],
+        "dependency_analysis": {},
+    },
+}
+
+errors = result["errors"]
+warnings = result["warnings"]
+suggested_fixes = result["suggested_fixes"]
+context = result["context"]
+dependency_errors = result["prep_dependency_errors"]
+required_files = [
+    "filelist_genus.f",
+    "run_genus_mc.tcl",
+    "README_prepared.txt",
+    "top_module.txt",
+    "constraints/mc_genus.sdc",
+]
+rtl_suffixes = {".sv", ".v", ".svh", ".vh"}
+tb_name_re = re.compile(r"(^|[_\-.])(tb|testbench|unit[_\-.]?test|svunit)([_\-.]|$)", re.IGNORECASE)
+prohibited_patterns = [
+    (re.compile(r"(?m)^\s*sequence\b"), "contains sequence blocks"),
+    (re.compile(r"(?m)^\s*endsequence\b"), "contains sequence blocks"),
+    (re.compile(r"(?m)^\s*property\b"), "contains property blocks"),
+    (re.compile(r"(?m)^\s*endproperty\b"), "contains property blocks"),
+    (re.compile(r"\bassert\s+property\b"), "contains assert property"),
+    (re.compile(r"\bcover\s+property\b"), "contains cover property"),
+    (re.compile(r"\bassume\s+property\b"), "contains assume property"),
+    (re.compile(r"\$display\s*\("), "contains $display"),
+    (re.compile(r"\$strobe\s*\("), "contains $strobe"),
+    (re.compile(r"\$monitor\s*\("), "contains $monitor"),
+]
+ignored_instance_heads = {
+    "if", "else", "for", "foreach", "while", "case", "casex", "casez", "randcase",
+    "assign", "always", "always_comb", "always_ff", "always_latch", "initial",
+    "begin", "end", "generate", "endgenerate", "module", "endmodule", "package",
+    "endpackage", "interface", "endinterface", "program", "endprogram", "class",
+    "endclass", "function", "endfunction", "task", "endtask", "property",
+    "endproperty", "sequence", "endsequence", "assert", "assume", "cover", "bind",
+    "typedef", "return", "wire", "logic", "reg", "input", "output", "inout",
+    "localparam", "parameter", "genvar", "import", "export", "typedef", "struct",
+    "union", "enum", "virtual", "const", "static", "signed", "unsigned", "default",
+    "modport", "ifdef", "ifndef", "elsif", "else", "endif", "define", "include",
+    "timescale", "celldefine", "endcelldefine", "pragma",
+    "bit", "byte", "shortint", "int", "longint", "integer", "time", "realtime",
+    "real", "shortreal", "string", "event", "chandle", "void", "var", "uwire",
+    "tri", "tri0", "tri1", "triand", "trior", "trireg", "wand", "wor", "supply0",
+    "supply1", "interconnect", "rand", "randc", "ref",
+}
+primitive_modules = {
+    "and", "nand", "or", "nor", "xor", "xnor", "buf", "not", "bufif0", "bufif1",
+    "notif0", "notif1", "nmos", "pmos", "rnmos", "rpmos", "cmos", "rcmos", "tran",
+    "rtran", "tranif0", "tranif1", "rtranif0", "rtranif1", "pullup", "pulldown",
+}
+ignored_instance_name_tokens = {"if", "for", "while", "case", "assign", "modport"}
+compiler_directive_re = re.compile(r"(?m)^\s*`.*$")
+preprocessor_directive_re = re.compile(
+    r"^\s*`(?P<directive>ifdef|ifndef|elsif|else|endif)\b(?:\s+(?P<name>[A-Za-z_][A-Za-z0-9_$]*))?"
+)
+active_defines = set()
+fpga_vendor_instance_re = re.compile(r"\b(?:blk_mem_gen(?:_[A-Za-z0-9]+)?|ddr4_0)\b")
+recipe_by_id = {
+    item.get("recipe_id", ""): item
+    for item in recipe_library.get("recipes", [])
+    if isinstance(item, dict) and item.get("recipe_id")
+}
+
+def deep_merge_dict(base, override):
+    merged = dict(base)
+    for key, value in override.items():
+        if isinstance(merged.get(key), dict) and isinstance(value, dict):
+            merged[key] = deep_merge_dict(merged[key], value)
+        else:
+            merged[key] = value
+    return merged
+
+def load_adaptation_hints(candidate_root: pathlib.Path):
+    hints = dict(recipe_library.get("default_mapping_hints", {}))
+    for filename in recipe_library.get("hint_filenames", []):
+        if not filename:
+            continue
+        for probe in [candidate_root / filename, candidate_root.parent / filename]:
+            if not probe.exists() or not probe.is_file():
+                continue
+            try:
+                loaded = json.loads(probe.read_text(encoding="utf-8", errors="replace"))
+            except Exception:
+                continue
+            if isinstance(loaded, dict):
+                hints = deep_merge_dict(hints, loaded)
+    return hints
+
+def read_text_snippet(path: pathlib.Path, *, limit: int) -> str:
+    text = path.read_text(encoding="utf-8", errors="replace")
+    if len(text) <= limit:
+        return text
+    return text[:limit] + "\n...<truncated>..."
+
+def strip_comments(text: str) -> str:
+    text = re.sub(r"/\*.*?\*/", "", text, flags=re.DOTALL)
+    return re.sub(r"//.*", "", text)
+
+def strip_non_syntax_noise(text: str) -> str:
+    cleaned = strip_comments(text)
+    return compiler_directive_re.sub("", cleaned)
+
+def extract_detected_macros(readme_text: str):
+    match = re.search(
+        r"Preprocessor macros detected in source:\n(?P<body>(?:  - .+\n)+)",
+        readme_text or "",
+    )
+    if not match:
+        return []
+
+    macros = []
+    for line in match.group("body").splitlines():
+        stripped = line.strip()
+        if not stripped.startswith("- "):
+            continue
+        macro = stripped[2:].strip()
+        if macro and macro.lower() != "none" and macro not in macros:
+            macros.append(macro)
+    return macros
+
+def preferred_genus_macros(macros):
+    preferred = []
+    seen = set()
+    excluded = {"FPGA"}
+    for macro in macros:
+        normalized = str(macro).strip()
+        if not normalized or normalized in excluded or normalized in seen:
+            continue
+        seen.add(normalized)
+        preferred.append(normalized)
+    return preferred
+
+def extract_active_defines(run_tcl_text: str, readme_text: str):
+    match = re.search(
+        r"set\s+ACTIVE_DEFINES\s+\[list\s+(?P<body>[^\]]*)\]",
+        run_tcl_text or "",
+    )
+    if match:
+        return preferred_genus_macros(match.group("body").split())
+    return preferred_genus_macros(extract_detected_macros(readme_text))
+
+def preprocess_for_active_defines(text: str, defines):
+    active = []
+    stack = []
+    current_active = True
+    for raw_line in text.splitlines(True):
+        match = preprocessor_directive_re.match(raw_line)
+        if match:
+            directive = match.group("directive")
+            name = (match.group("name") or "").strip()
+            if directive == "ifdef":
+                parent_active = current_active
+                branch_active = parent_active and name in defines
+                stack.append({
+                    "parent_active": parent_active,
+                    "branch_taken": branch_active,
+                    "active": branch_active,
+                })
+                current_active = branch_active
+            elif directive == "ifndef":
+                parent_active = current_active
+                branch_active = parent_active and name not in defines
+                stack.append({
+                    "parent_active": parent_active,
+                    "branch_taken": branch_active,
+                    "active": branch_active,
+                })
+                current_active = branch_active
+            elif directive == "elsif":
+                if not stack:
+                    continue
+                frame = stack[-1]
+                branch_active = (
+                    frame["parent_active"]
+                    and not frame["branch_taken"]
+                    and name in defines
+                )
+                frame["active"] = branch_active
+                if branch_active:
+                    frame["branch_taken"] = True
+                current_active = branch_active
+            elif directive == "else":
+                if not stack:
+                    continue
+                frame = stack[-1]
+                branch_active = frame["parent_active"] and not frame["branch_taken"]
+                frame["active"] = branch_active
+                if branch_active:
+                    frame["branch_taken"] = True
+                current_active = branch_active
+            elif directive == "endif":
+                if stack:
+                    stack.pop()
+                current_active = stack[-1]["active"] if stack else True
+            continue
+        if current_active:
+            active.append(raw_line)
+    return "".join(active)
+
+def prepare_rtl_text(text: str):
+    return preprocess_for_active_defines(text, active_defines)
+
+def classify_fpga_only_artifact(rel_path: str, text: str, defines):
+    if "FPGA" in defines:
+        return ""
+    prepared = prepare_rtl_text(text)
+    if re.search(r"(?m)^\s*module\s+bram_fifo_[A-Za-z0-9_]+\b", prepared):
+        return "contains FPGA BRAM wrapper RTL for generated Xilinx memory IP"
+    if fpga_vendor_instance_re.search(prepared):
+        return "instantiates FPGA-only vendor IP"
+    return ""
+
+def parse_module_definitions(text):
+    cleaned = strip_non_syntax_noise(prepare_rtl_text(text))
+    return re.findall(r"(?m)^\s*module\s+([A-Za-z_][A-Za-z0-9_$]*)\b", cleaned)
+
+def parse_interface_definitions(text):
+    cleaned = strip_non_syntax_noise(prepare_rtl_text(text))
+    return re.findall(r"(?m)^\s*interface\s+([A-Za-z_][A-Za-z0-9_$]*)\b", cleaned)
+
+def parse_type_aliases(text):
+    cleaned = strip_non_syntax_noise(prepare_rtl_text(text))
+    aliases = []
+    for match in re.finditer(r"(?s)\btypedef\b.*?\b([A-Za-z_][A-Za-z0-9_$]*)\s*;", cleaned):
+        alias = (match.group(1) or "").strip()
+        if alias and alias not in aliases:
+            aliases.append(alias)
+    return aliases
+
+def find_matching_paren(text: str, start_index: int) -> int:
+    depth = 0
+    for index in range(start_index, len(text)):
+        char = text[index]
+        if char == "(":
+            depth += 1
+        elif char == ")":
+            depth -= 1
+            if depth == 0:
+                return index
+    return -1
+
+def extract_module_port_list(text: str, module_name: str) -> str:
+    cleaned = strip_comments(text)
+    match = re.search(
+        rf"(?m)^\s*module\s+{re.escape(module_name)}\b",
+        cleaned,
+    )
+    if not match:
+        return ""
+
+    cursor = match.end()
+    while cursor < len(cleaned) and cleaned[cursor].isspace():
+        cursor += 1
+
+    if cursor < len(cleaned) and cleaned[cursor] == "#":
+        param_start = cleaned.find("(", cursor)
+        if param_start == -1:
+            return ""
+        param_end = find_matching_paren(cleaned, param_start)
+        if param_end == -1:
+            return ""
+        cursor = param_end + 1
+        while cursor < len(cleaned) and cleaned[cursor].isspace():
+            cursor += 1
+
+    if cursor >= len(cleaned) or cleaned[cursor] != "(":
+        return ""
+
+    ports_end = find_matching_paren(cleaned, cursor)
+    if ports_end == -1:
+        return ""
+
+    return cleaned[cursor + 1 : ports_end]
+
+def extract_interface_port_details(port_text: str, known_interface_names=None):
+    if not port_text:
+        return []
+
+    known_interface_names = sorted(
+        {
+            str(item).strip()
+            for item in (known_interface_names or [])
+            if str(item).strip()
+        },
+        key=len,
+        reverse=True,
+    )
+    details = []
+    seen = set()
+
+    def append_detail(raw_snippet: str, normalized: str, ports, interface_type="", modport=""):
+        ports = [port for port in ports if port]
+        if not normalized or not ports:
+            return
+        key = (normalized, tuple(ports), interface_type, modport)
+        if key in seen:
+            return
+        seen.add(key)
+        details.append({
+            "raw_snippet": raw_snippet,
+            "normalized_snippet": normalized,
+            "ports": ports,
+            "interface_type": interface_type,
+            "modport": modport,
+            "has_explicit_modport": bool(modport),
+        })
+
+    for match in re.finditer(r"(?im)(?:^|,)(\s*interface\b[^\n;]*)", port_text):
+        raw_snippet = match.group(1)
+        normalized = re.sub(r"\s+", " ", raw_snippet).strip()
+        body = re.sub(r"^interface\b", "", normalized, flags=re.IGNORECASE).strip()
+        ports = []
+        for item in body.split(","):
+            token_match = re.match(r"([A-Za-z_][A-Za-z0-9_$]*)", item.strip())
+            if not token_match:
+                continue
+            token = token_match.group(1)
+            if token not in ports:
+                ports.append(token)
+        append_detail(raw_snippet, normalized, ports, interface_type="interface", modport="")
+
+    for interface_name in known_interface_names:
+        pattern = re.compile(
+            rf"(?im)(?:^|,)(\s*{re.escape(interface_name)}(?:\s*\.\s*[A-Za-z_][A-Za-z0-9_$]*)?\s+[^,;\n]+)"
+        )
+        for match in pattern.finditer(port_text):
+            raw_snippet = match.group(1)
+            normalized = re.sub(r"\s+", " ", raw_snippet).strip()
+            modport_match = re.match(
+                rf"^{re.escape(interface_name)}(?:\s*\.\s*([A-Za-z_][A-Za-z0-9_$]*))?",
+                normalized,
+                flags=re.IGNORECASE,
+            )
+            modport = (modport_match.group(1) or "").strip() if modport_match else ""
+            body = re.sub(
+                rf"^{re.escape(interface_name)}(?:\s*\.\s*[A-Za-z_][A-Za-z0-9_$]*)?",
+                "",
+                normalized,
+                flags=re.IGNORECASE,
+            ).strip()
+            ports = []
+            for item in body.split(","):
+                token_match = re.search(r"([A-Za-z_][A-Za-z0-9_$]*)", item.strip())
+                if not token_match:
+                    continue
+                token = token_match.group(1)
+                if token not in ports:
+                    ports.append(token)
+            append_detail(
+                raw_snippet,
+                normalized,
+                ports,
+                interface_type=interface_name,
+                modport=modport,
+            )
+
+    return details
+
+def extract_generic_interface_port_details(port_text: str, known_interface_names=None):
+    return [
+        item
+        for item in extract_interface_port_details(port_text, known_interface_names)
+        if not bool(item.get("has_explicit_modport"))
+    ]
+
+def extract_typed_interface_port_details(port_text: str, known_interface_names=None):
+    return [
+        item
+        for item in extract_interface_port_details(port_text, known_interface_names)
+        if bool(item.get("has_explicit_modport"))
+    ]
+
+def detect_generic_interface_ports(port_text: str, known_interface_names=None):
+    return [
+        str(item.get("normalized_snippet", "")).strip()
+        for item in extract_generic_interface_port_details(port_text, known_interface_names)
+        if str(item.get("normalized_snippet", "")).strip()
+    ]
+
+def detect_typed_interface_ports(port_text: str, known_interface_names=None):
+    return [
+        str(item.get("normalized_snippet", "")).strip()
+        for item in extract_typed_interface_port_details(port_text, known_interface_names)
+        if str(item.get("normalized_snippet", "")).strip()
+    ]
+
+def detect_testbench_markers(module_name: str, rel_path: str, port_text: str, text: str):
+    prepared = prepare_rtl_text(text)
+    marker_examples = []
+
+    def add_marker(marker: str):
+        if marker not in marker_examples:
+            marker_examples.append(marker)
+
+    has_no_ports = not port_text.strip()
+    has_initial_blocks = bool(re.search(r"(?m)initial", prepared))
+    has_testbench_tasks = bool(
+        re.search(r"(?m)\$(?:display|finish|stop|monitor|strobe)", prepared)
+    )
+    has_clock_generator = bool(
+        re.search(r"(?is)forever\s*#\s*\d+|always\s*#\s*\d+", prepared)
+    )
+    instantiated_names = parse_instantiated_modules(prepared)
+    has_bfm_like_instantiations = any(
+        re.search(r"(?i)(?:tb|bfm|memory|send_|receive_)", name)
+        for name in instantiated_names
+    )
+
+    if has_no_ports:
+        add_marker("declares no top-level ports")
+    if has_initial_blocks:
+        add_marker("contains initial blocks")
+    if has_testbench_tasks:
+        add_marker("uses $display/$finish/$stop/$monitor-style testbench tasks")
+    if has_clock_generator:
+        add_marker("contains delay-based clock generation")
+    if has_bfm_like_instantiations:
+        add_marker("instantiates testbench/BFM-like helper modules")
+    if tb_name_re.search(module_name) or tb_name_re.search(rel_path):
+        add_marker("name/path looks testbench-like")
+
+    likely_testbench_or_harness = (
+        (has_no_ports and (has_initial_blocks or has_clock_generator))
+        or (has_initial_blocks and has_testbench_tasks)
+        or (has_no_ports and has_bfm_like_instantiations)
+        or bool(tb_name_re.search(module_name) or tb_name_re.search(rel_path))
+    )
+
+    return {
+        "has_no_ports": has_no_ports,
+        "likely_testbench_or_harness": likely_testbench_or_harness,
+        "marker_examples": marker_examples[:8],
+    }
+
+def analyze_module_ports(module_name: str, rel_path: str, text: str, known_interface_names=None):
+    port_text = extract_module_port_list(text, module_name)
+    generic_interface_ports = detect_generic_interface_ports(port_text, known_interface_names)
+    generic_interface_port_details = extract_generic_interface_port_details(port_text, known_interface_names)
+    typed_interface_ports = detect_typed_interface_ports(port_text, known_interface_names)
+    typed_interface_port_details = extract_typed_interface_port_details(port_text, known_interface_names)
+    testbench_markers = detect_testbench_markers(module_name, rel_path, port_text, text)
+    return {
+        "module": module_name,
+        "path": rel_path,
+        "has_generic_interface_ports": bool(generic_interface_ports),
+        "generic_interface_ports": generic_interface_ports[:8],
+        "generic_interface_port_details": generic_interface_port_details[:8],
+        "has_typed_interface_modports": bool(typed_interface_ports),
+        "typed_interface_ports": typed_interface_ports[:8],
+        "typed_interface_port_details": typed_interface_port_details[:8],
+        "has_any_interface_ports": bool(generic_interface_ports or typed_interface_ports),
+        "has_no_ports": bool(testbench_markers.get("has_no_ports")),
+        "likely_testbench_or_harness": bool(
+            testbench_markers.get("likely_testbench_or_harness")
+        ),
+        "testbench_marker_examples": testbench_markers.get("marker_examples", [])[:8],
+    }
+
+def parse_interface_instances(text, known_interface_names):
+    cleaned = strip_comments(prepare_rtl_text(text))
+    instances = {}
+    pattern = re.compile(
+        r"(?m)^\s*([A-Za-z_][A-Za-z0-9_$]*)\s*(?:#\s*\([^;]*?\))?\s+([A-Za-z_][A-Za-z0-9_$]*)\s*\(",
+        re.DOTALL,
+    )
+    for match in pattern.finditer(cleaned):
+        type_name = match.group(1).strip()
+        instance_name = match.group(2).strip()
+        if type_name not in known_interface_names:
+            continue
+        instances.setdefault(instance_name, type_name)
+    return instances
+
+def find_module_instantiations(text, module_name):
+    cleaned = strip_comments(prepare_rtl_text(text))
+    instantiations = []
+    pattern = re.compile(rf"(?<![A-Za-z0-9_$]){re.escape(module_name)}\b")
+    cursor = 0
+    while True:
+        match = pattern.search(cleaned, cursor)
+        if not match:
+            break
+        cursor = match.end()
+        index = cursor
+        while index < len(cleaned) and cleaned[index].isspace():
+            index += 1
+
+        if index < len(cleaned) and cleaned[index] == "#":
+            param_start = cleaned.find("(", index)
+            if param_start == -1:
+                continue
+            param_end = find_matching_paren(cleaned, param_start)
+            if param_end == -1:
+                continue
+            index = param_end + 1
+            while index < len(cleaned) and cleaned[index].isspace():
+                index += 1
+
+        instance_match = re.match(r"([A-Za-z_][A-Za-z0-9_$]*)", cleaned[index:])
+        if not instance_match:
+            continue
+        instance_name = instance_match.group(1)
+        index += instance_match.end()
+        while index < len(cleaned) and cleaned[index].isspace():
+            index += 1
+        if index >= len(cleaned) or cleaned[index] != "(":
+            continue
+        body_end = find_matching_paren(cleaned, index)
+        if body_end == -1:
+            continue
+        body = cleaned[index + 1 : body_end]
+        instantiations.append({
+            "instance_name": instance_name,
+            "connections": body,
+        })
+        cursor = body_end + 1
+    return instantiations
+
+def parse_named_connections(connection_text):
+    connections = {}
+    for match in re.finditer(r"\.([A-Za-z_][A-Za-z0-9_$]*)\s*\(\s*([^()]+?)\s*\)", connection_text, re.DOTALL):
+        port_name = match.group(1).strip()
+        expression = re.sub(r"\s+", " ", match.group(2)).strip()
+        if port_name and expression and port_name not in connections:
+            connections[port_name] = expression
+    return connections
+
+def normalize_interface_mapping(raw_mapping, interface_type_hint=""):
+    mapping = str(raw_mapping).strip()
+    hinted_type = str(interface_type_hint).strip()
+    if not mapping:
+        return ""
+    if "." in mapping:
+        interface_type, modport = mapping.split(".", 1)
+        interface_type = interface_type.strip()
+        modport = modport.strip()
+        if not interface_type or not modport:
+            return ""
+        if hinted_type and interface_type != hinted_type:
+            return ""
+        return f"{interface_type}.{modport}"
+    if not hinted_type:
+        return ""
+    return f"{hinted_type}.{mapping}"
+
+def build_interface_top_adaptation(selected_top_analysis, all_interface_definitions, adaptation_hints):
+    top_module = selected_top_analysis.get("module", "")
+    top_path = selected_top_analysis.get("path", "")
+    port_details = selected_top_analysis.get("generic_interface_port_details", [])
+    if not top_module or not top_path or not port_details:
+        return {
+            "inferable": False,
+            "deterministic": False,
+            "reason": "Selected top does not expose raw generic interface ports requiring adaptation.",
+            "generic_interface_ports": [],
+            "inferred_modport_map": {},
+            "ambiguous_ports": [],
+            "missing_ports": [],
+            "generated_top_module": "",
+            "generated_top_file": "",
+            "plan": {},
+            "applicable_recipe_ids": [],
+            "chosen_recipe_id": "",
+        }
+
+    raw_ports = []
+    for detail in port_details:
+        for port_name in detail.get("ports", []):
+            if port_name not in raw_ports:
+                raw_ports.append(port_name)
+
+    known_interface_names = set(all_interface_definitions.keys())
+    observations = {}
+    for path in rtl_files:
+        rel_path = str(path.relative_to(candidate))
+        if rel_path == top_path or rel_path in fpga_only_artifacts:
+            continue
+        text = path.read_text(encoding="utf-8", errors="replace")
+        interface_instances = parse_interface_instances(text, known_interface_names)
+        if not interface_instances:
+            continue
+        for instantiation in find_module_instantiations(text, top_module):
+            named_connections = parse_named_connections(instantiation.get("connections", ""))
+            for port_name in raw_ports:
+                expression = named_connections.get(port_name, "")
+                expr_match = re.fullmatch(
+                    r"([A-Za-z_][A-Za-z0-9_$]*)\.([A-Za-z_][A-Za-z0-9_$]*)",
+                    expression,
+                )
+                if not expr_match:
+                    continue
+                base_signal = expr_match.group(1)
+                modport_name = expr_match.group(2)
+                interface_type = interface_instances.get(base_signal, "")
+                if not interface_type:
+                    continue
+                observations.setdefault(port_name, []).append({
+                    "mapping": f"{interface_type}.{modport_name}",
+                    "interface_type": interface_type,
+                    "modport": modport_name,
+                    "evidence_file": rel_path,
+                    "instance_name": instantiation.get("instance_name", ""),
+                    "expression": expression,
+                })
+
+    inferred_modport_map = {}
+    evidence = {}
+    ambiguous_ports = []
+    missing_ports = []
+    hint_backed_ports = []
+
+    def resolve_explicit_mapping(port_name, interface_type):
+        if not isinstance(adaptation_hints, dict):
+            return "", ""
+
+        explicit_root = adaptation_hints.get("interface_port_mappings", {})
+        if isinstance(explicit_root, dict):
+            for scope_key in (top_module, "*"):
+                scoped_mappings = explicit_root.get(scope_key, {})
+                if not isinstance(scoped_mappings, dict):
+                    continue
+                for mapping_key in (port_name, "*"):
+                    normalized_mapping = normalize_interface_mapping(
+                        scoped_mappings.get(mapping_key, ""),
+                        interface_type,
+                    )
+                    if normalized_mapping:
+                        return normalized_mapping, f"interface_port_mappings.{scope_key}.{mapping_key}"
+
+        interface_type_root = adaptation_hints.get("interface_type_port_mappings", {})
+        if isinstance(interface_type_root, dict) and interface_type:
+            type_scoped_mappings = interface_type_root.get(interface_type, {})
+            if isinstance(type_scoped_mappings, dict):
+                for mapping_key in (
+                    f"{top_module}.{port_name}",
+                    port_name,
+                    "*",
+                ):
+                    normalized_mapping = normalize_interface_mapping(
+                        type_scoped_mappings.get(mapping_key, ""),
+                        interface_type,
+                    )
+                    if normalized_mapping:
+                        return normalized_mapping, f"interface_type_port_mappings.{interface_type}.{mapping_key}"
+
+        interface_type_defaults = adaptation_hints.get("interface_type_default_modports", {})
+        if isinstance(interface_type_defaults, dict) and interface_type:
+            normalized_mapping = normalize_interface_mapping(
+                interface_type_defaults.get(interface_type, ""),
+                interface_type,
+            )
+            if normalized_mapping:
+                return normalized_mapping, f"interface_type_default_modports.{interface_type}"
+
+        return "", ""
+
+    for port_name in raw_ports:
+        port_interface_type = ""
+        for detail in port_details:
+            if port_name not in detail.get("ports", []):
+                continue
+            port_interface_type = str(detail.get("interface_type", "")).strip()
+            if port_interface_type:
+                break
+        explicit_mapping, explicit_source = resolve_explicit_mapping(
+            port_name,
+            port_interface_type,
+        )
+        if explicit_mapping:
+            inferred_modport_map[port_name] = explicit_mapping
+            hint_backed_ports.append(port_name)
+            evidence[port_name] = [{
+                "mapping": explicit_mapping,
+                "interface_type": explicit_mapping.split(".", 1)[0],
+                "modport": explicit_mapping.split(".", 1)[1] if "." in explicit_mapping else "",
+                "evidence_file": explicit_source or "explicit_hint",
+                "instance_name": "",
+                "expression": port_name,
+            }]
+            continue
+        port_observations = observations.get(port_name, [])
+        unique_mappings = []
+        for item in port_observations:
+            mapping = item.get("mapping", "")
+            if mapping and mapping not in unique_mappings:
+                unique_mappings.append(mapping)
+        if len(unique_mappings) == 1:
+            inferred_modport_map[port_name] = unique_mappings[0]
+            evidence[port_name] = port_observations[:4]
+        elif len(unique_mappings) > 1:
+            ambiguous_ports.append({
+                "port": port_name,
+                "mappings": unique_mappings,
+                "evidence": port_observations[:6],
+            })
+        else:
+            missing_ports.append(port_name)
+
+    inferable = len(inferred_modport_map) == len(raw_ports) and not ambiguous_ports and not missing_ports
+    applicable_recipe_ids = ["generic_interface_top_to_impl"]
+    if inferable:
+        generated_top_module = f"{top_module}_impl"
+        generated_top_file = f"generated/{generated_top_module}.sv"
+        port_rewrites = []
+        for detail in port_details:
+            raw_snippet = detail.get("raw_snippet", "")
+            replacement_items = []
+            for port_name in detail.get("ports", []):
+                replacement_items.append(f"{inferred_modport_map[port_name]} {port_name}")
+            indent_match = re.match(r"\s*", raw_snippet or "")
+            indent = indent_match.group(0) if indent_match else ""
+            replacement_text = (",\n" + indent).join(replacement_items)
+            port_rewrites.append({
+                "raw_snippet": raw_snippet,
+                "replacement_text": replacement_text,
+                "ports": detail.get("ports", []),
+            })
+        plan = {
+            "recipe_id": "generic_interface_top_to_impl",
+            "source_top_file": top_path,
+            "source_top_module": top_module,
+            "generated_top_file": generated_top_file,
+            "generated_top_module": generated_top_module,
+            "port_rewrites": port_rewrites,
+            "metadata_updates": [
+                "top_module.txt",
+                "filelist_genus.f",
+                "README_prepared.txt",
+            ],
+        }
+        if hint_backed_ports and len(hint_backed_ports) == len(raw_ports):
+            reason = (
+                "Deterministic modport adaptation is inferable from explicit mapping hints "
+                "for every raw interface port."
+            )
+        elif hint_backed_ports:
+            reason = (
+                "Deterministic modport adaptation is inferable from a combination of explicit "
+                "mapping hints and observed typed interface-modport instantiations."
+            )
+        else:
+            reason = (
+                "Deterministic modport adaptation is inferable from existing top instantiations "
+                "that connect the selected top through typed interface modports."
+            )
+        chosen_recipe_id = "generic_interface_top_to_impl"
+    else:
+        generated_top_module = ""
+        generated_top_file = ""
+        plan = {}
+        if ambiguous_ports:
+            reason = "Generic interface port mapping is ambiguous across available instantiation evidence."
+        elif missing_ports:
+            reason = "Generic interface port mapping could not be inferred for every raw interface port."
+        else:
+            reason = "No trusted instantiation evidence was found to infer typed interface modports."
+        chosen_recipe_id = ""
+
+    return {
+        "inferable": inferable,
+        "deterministic": inferable,
+        "reason": reason,
+        "generic_interface_ports": raw_ports,
+        "inferred_modport_map": inferred_modport_map,
+        "mapping_evidence": evidence,
+        "ambiguous_ports": ambiguous_ports,
+        "missing_ports": missing_ports,
+        "hint_backed_ports": hint_backed_ports,
+        "generated_top_module": generated_top_module,
+        "generated_top_file": generated_top_file,
+        "plan": plan,
+        "applicable_recipe_ids": applicable_recipe_ids,
+        "chosen_recipe_id": chosen_recipe_id,
+    }
+
+def rel_path_exists(rel_path: str):
+    target = candidate / rel_path
+    return target.exists() and target.is_file()
+
+def read_rel_path(rel_path: str):
+    target = candidate / rel_path
+    if not target.exists() or not target.is_file():
+        return ""
+    return target.read_text(encoding="utf-8", errors="replace")
+
+def build_memory_controller_bundle_recipe(selected_top_analysis, adaptation_hints):
+    top_module = str(selected_top_analysis.get("module", "")).strip()
+    selected_top_path = str(selected_top_analysis.get("path", "")).strip()
+    required_rel_paths = [
+        "rtl/MemoryController.sv",
+        "rtl/Controller_FSM.sv",
+        "rtl/Receive_command.sv",
+        "rtl/Read_data_comm.sv",
+        "rtl/ReadWrite.sv",
+        "rtl/DDR4Interface.sv",
+        "rtl/C2MInterface.sv",
+    ]
+    missing_files = [item for item in required_rel_paths if not rel_path_exists(item)]
+    readwrite_text = read_rel_path("rtl/ReadWrite.sv")
+    has_dual_edge_dqs = bool(
+        re.search(r"always_ff\s*@\(\s*posedge\s+DQS_t\s*,\s*posedge\s+DQS_c\s*\)", readwrite_text)
+    )
+    has_tristate_behavior = bool(re.search(r"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'z", readwrite_text))
+    has_ddr_behavioral_model = has_dual_edge_dqs or has_tristate_behavior
+    explicit_recipe = ""
+    if isinstance(adaptation_hints, dict):
+        preferred = adaptation_hints.get("preferred_recipe_by_top", {})
+        if isinstance(preferred, dict):
+            explicit_recipe = str(preferred.get(top_module, "")).strip()
+
+    matches = (
+        top_module == "MemoryController"
+        and selected_top_path.endswith("MemoryController.sv")
+        and not missing_files
+        and bool(selected_top_analysis.get("has_any_interface_ports"))
+        and has_ddr_behavioral_model
+        and (not explicit_recipe or explicit_recipe == "memory_controller_impl_bundle")
+    )
+    generated_files = [
+        "generated/MemoryController_impl.sv",
+        "generated/MemContFSM_impl.sv",
+        "generated/receive_command_impl.sv",
+        "generated/send_read_data_impl.sv",
+        "generated/ReadWrite_synth.sv",
+    ]
+    excluded_sources = [
+        "./rtl/MemoryController.sv",
+        "./rtl/Controller_FSM.sv",
+        "./rtl/Receive_command.sv",
+        "./rtl/Read_data_comm.sv",
+        "./rtl/ReadWrite.sv",
+        "./rtl/Memory.sv",
+    ]
+    if not matches:
+        if missing_files:
+            reason = "Known MemoryController synthesis recipe is missing required source files."
+        elif top_module != "MemoryController":
+            reason = "Selected top does not match the known MemoryController project recipe."
+        elif not selected_top_analysis.get("has_any_interface_ports"):
+            reason = "Selected top does not expose the interface-heavy top pattern expected by the MemoryController recipe."
+        elif not has_ddr_behavioral_model:
+            reason = "Known DDR behavioral ReadWrite pattern was not detected for the MemoryController recipe."
+        else:
+            reason = "MemoryController project recipe requirements were not met."
+        return {
+            "matches": False,
+            "recipe_id": "memory_controller_impl_bundle",
+            "reason": reason,
+            "generated_files": generated_files,
+            "excluded_sources": excluded_sources,
+            "missing_files": missing_files,
+            "plan": {},
+        }
+
+    plan = {
+        "recipe_id": "memory_controller_impl_bundle",
+        "selected_top_module": top_module,
+        "selected_top_file": selected_top_path,
+        "generated_top_module": "MemoryController_impl",
+        "generated_top_file": "generated/MemoryController_impl.sv",
+        "generated_files": generated_files,
+        "excluded_source_files": excluded_sources,
+        "metadata_updates": ["top_module.txt", "filelist_genus.f", "README_prepared.txt"],
+        "required_source_files": required_rel_paths,
+        "interface_port_mappings": {
+            "DDR4Bus": "DDR4Interface.Controller",
+            "MCTx": "C2MInterface.Mem_data",
+            "MCRx": "C2MInterface.Mem_tran",
+        },
+        "adaptation_reason": (
+            "Known MemoryController project recipe matched: raw generic top interfaces plus "
+            "DDR behavioral ReadWrite transport logic were detected, so generate the reviewed *_impl bundle."
+        ),
+    }
+    return {
+        "matches": True,
+        "recipe_id": "memory_controller_impl_bundle",
+        "reason": plan["adaptation_reason"],
+        "generated_files": generated_files,
+        "excluded_sources": excluded_sources,
+        "missing_files": [],
+        "plan": plan,
+    }
+
+def top_candidate_score(module_name: str, rel_path: str, analysis: dict, instantiated_names):
+    score = 0
+    reasons = []
+    lowered_name = module_name.lower()
+    lowered_path = rel_path.lower()
+    if module_name not in instantiated_names:
+        score += 40
+        reasons.append("not instantiated by another prepared module")
+    if analysis.get("has_generic_interface_ports"):
+        score -= 100
+        reasons.append("exposes raw generic interface ports")
+    if analysis.get("has_no_ports"):
+        score -= 80
+        reasons.append("declares no top-level ports")
+    if analysis.get("likely_testbench_or_harness"):
+        score -= 200
+        reasons.append("looks like a testbench or simulation harness")
+    if re.search(r"(wrapper|synth|genus|asic|integration|chip|system|top)$", lowered_name):
+        score += 20
+        reasons.append("name looks like a synthesis/integration wrapper")
+    if any(token in lowered_path for token in ("wrapper", "synth", "genus", "asic", "integration", "top")):
+        score += 10
+        reasons.append("source path looks wrapper/top-oriented")
+    if tb_name_re.search(module_name) or tb_name_re.search(rel_path):
+        score -= 100
+        reasons.append("looks testbench-like")
+    return score, reasons
+
+def parse_instantiated_modules(text):
+    cleaned = strip_non_syntax_noise(prepare_rtl_text(text))
+    matches = re.findall(
+        r"(?s)(?<![A-Za-z0-9_$])([A-Za-z_][A-Za-z0-9_$]*)\s*(?:#\s*\([^;]*?\))?\s+([A-Za-z_][A-Za-z0-9_$]*)\s*\(",
+        cleaned,
+    )
+    modules = []
+    for module_name, instance_name in matches:
+        lowered = module_name.lower()
+        if lowered in ignored_instance_heads or lowered in primitive_modules:
+            continue
+        if instance_name.lower() in ignored_instance_name_tokens:
+            continue
+        modules.append(module_name)
+    return modules
+
+def resolve_filelist_entry(entry: str) -> pathlib.Path:
+    raw = entry.strip()
+    if raw.startswith("+incdir+"):
+        raw = raw[len("+incdir+"):]
+    resolved = pathlib.Path(raw)
+    if not resolved.is_absolute():
+        resolved = candidate / raw
+    return resolved.resolve()
+
+def unique_list(values):
+    seen = set()
+    ordered = []
+    for value in values:
+        item = str(value).strip()
+        if not item or item in seen:
+            continue
+        seen.add(item)
+        ordered.append(item)
+    return ordered
+
+def unique_messages(values):
+    return unique_list(values)
+
+if not candidate.exists():
+    errors.append(f"Prepared RTL candidate does not exist: {candidate}")
+else:
+    if not candidate.is_dir():
+        errors.append(f"Prepared RTL candidate is not a directory: {candidate}")
+
+    all_files = sorted(
+        str(path.relative_to(candidate))
+        for path in candidate.rglob("*")
+        if path.is_file()
+    )
+    context["inventory"] = {
+        "total_files": len(all_files),
+        "files": all_files[:MAX_CONTEXT_FILES],
+        "truncated": len(all_files) > MAX_CONTEXT_FILES,
+    }
+
+    if rules_text:
+        required_phrases = [
+            "filelist_genus.f",
+            "constraints/mc_genus.sdc",
+            "run_genus_mc.tcl",
+            "README_prepared.txt",
+            "top_module.txt",
+        ]
+        missing_rule_phrases = [
+            phrase for phrase in required_phrases if phrase not in rules_text
+        ]
+        if missing_rule_phrases:
+            errors.append(
+                "Universal rules file is missing expected references: "
+                + ", ".join(missing_rule_phrases)
+            )
+
+    for rel_path in required_files:
+        full_path = candidate / rel_path
+        context["artifact_status"][rel_path] = full_path.exists()
+        if not full_path.exists():
+            errors.append(f"Missing required prep artifact: {rel_path}")
+            suggested_fixes.append(f"Regenerate prep outputs so {rel_path} is emitted.")
+        elif full_path.is_file() and not full_path.read_text(encoding="utf-8", errors="replace").strip():
+            errors.append(f"Prep artifact is empty: {rel_path}")
+            suggested_fixes.append(f"Populate {rel_path} with valid generated content.")
+        elif full_path.is_file():
+            context["key_files"][rel_path] = read_text_snippet(full_path, limit=MAX_CONTEXT_CHARS)
+
+    readme_text = (candidate / "README_prepared.txt").read_text(encoding="utf-8", errors="replace") if (candidate / "README_prepared.txt").exists() else ""
+    run_tcl_text = (candidate / "run_genus_mc.tcl").read_text(encoding="utf-8", errors="replace") if (candidate / "run_genus_mc.tcl").exists() else ""
+    active_defines = set(extract_active_defines(run_tcl_text, readme_text))
+    context["dependency_analysis"]["active_defines"] = sorted(active_defines)
+
+    rtl_files = sorted(
+        path for path in candidate.rglob("*")
+        if path.is_file() and path.suffix.lower() in rtl_suffixes
+    )
+    if not rtl_files:
+        errors.append("Prepared RTL directory does not contain any RTL source files.")
+
+    fpga_only_artifacts = {}
+    for path in rtl_files:
+        rel_path = str(path.relative_to(candidate))
+        text = path.read_text(encoding="utf-8", errors="replace")
+        reason = classify_fpga_only_artifact(rel_path, text, active_defines)
+        if reason:
+            fpga_only_artifacts[rel_path] = reason
+
+    all_module_definitions = {}
+    all_interface_definitions = {}
+    all_type_aliases = {}
+    for path in rtl_files:
+        rel_path = str(path.relative_to(candidate))
+        if rel_path in fpga_only_artifacts:
+            continue
+        text = path.read_text(encoding="utf-8", errors="replace")
+        for module_name in parse_module_definitions(text):
+            all_module_definitions.setdefault(module_name, []).append(rel_path)
+        for interface_name in parse_interface_definitions(text):
+            all_interface_definitions.setdefault(interface_name, []).append(rel_path)
+        for alias_name in parse_type_aliases(text):
+            all_type_aliases.setdefault(alias_name, []).append(rel_path)
+
+    bad_rtl_names = [
+        str(path.relative_to(candidate))
+        for path in rtl_files
+        if tb_name_re.search(path.name)
+    ]
+    for rel_path in bad_rtl_names[:10]:
+        errors.append(f"Prepared RTL still includes testbench-like source: {rel_path}")
+    if len(bad_rtl_names) > 10:
+        errors.append(
+            f"Prepared RTL contains {len(bad_rtl_names)} testbench-like sources; only the first 10 are listed."
+        )
+
+    for path in rtl_files[:200]:
+        rel_path = str(path.relative_to(candidate))
+        if rel_path in fpga_only_artifacts:
+            continue
+        text = path.read_text(encoding="utf-8", errors="replace")
+        cleaned_text = strip_non_syntax_noise(prepare_rtl_text(text))
+        for pattern, message in prohibited_patterns:
+            if pattern.search(cleaned_text):
+                errors.append(f"Prepared RTL file {rel_path} {message}.")
+                suggested_fixes.append(
+                    f"Remove or sanitize the synthesis-hostile construct in {rel_path}: {message}."
+                )
+                break
+
+    for path in rtl_files[:MAX_RTL_SAMPLES]:
+        rel_path = str(path.relative_to(candidate))
+        if rel_path in fpga_only_artifacts:
+            continue
+        context["rtl_samples"].append(
+            {
+                "path": rel_path,
+                "content": read_text_snippet(path, limit=MAX_RTL_SAMPLE_CHARS),
+            }
+        )
+
+    filelist_path = candidate / "filelist_genus.f"
+    filelist_entries = []
+    source_entries = []
+    resolved_source_entries = []
+    filelist_module_definitions = {}
+    filelist_interface_definitions = {}
+    filelist_type_aliases = {}
+    instantiated_modules = {}
+    if filelist_path.exists():
+        filelist_entries = [
+            line.strip()
+            for line in filelist_path.read_text(encoding="utf-8", errors="replace").splitlines()
+            if line.strip() and not line.lstrip().startswith("#")
+        ]
+        if not filelist_entries:
+            errors.append("filelist_genus.f does not list any source files.")
+        seen_filelist_entries = {}
+        duplicate_filelist_entries = []
+        for entry in filelist_entries:
+            normalized_entry = entry.replace("\\", "/").strip()
+            if normalized_entry in seen_filelist_entries:
+                if normalized_entry not in duplicate_filelist_entries:
+                    duplicate_filelist_entries.append(normalized_entry)
+                continue
+            seen_filelist_entries[normalized_entry] = True
+        if duplicate_filelist_entries:
+            duplicate_examples = ", ".join(duplicate_filelist_entries[:12])
+            errors.append(
+                f"filelist_genus.f contains duplicate source entries (e.g., {duplicate_examples}). "
+                "This can cause double-definition/parse-order noise and violates prep bundle cleanliness expectations."
+            )
+            suggested_fixes.append(
+                "Deduplicate filelist_genus.f so each RTL source appears exactly once and preserve deliberate package/interface ordering."
+            )
+        for entry in filelist_entries[:400]:
+            entry_name = pathlib.Path(entry).name
+            if tb_name_re.search(entry_name):
+                errors.append(f"filelist_genus.f references testbench-like source: {entry}")
+        source_entries = [
+            entry for entry in filelist_entries
+            if not entry.startswith("+incdir+")
+        ]
+        allowed_entry_errors = [
+            entry for entry in source_entries
+            if pathlib.Path(entry).suffix.lower() not in rtl_suffixes
+        ]
+        for entry in allowed_entry_errors[:10]:
+            errors.append(f"filelist_genus.f contains a non-RTL entry: {entry}")
+            suggested_fixes.append(
+                f"Remove or rewrite the non-RTL filelist entry '"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'{entry}'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"' so Genus sees valid source directives only."
+            )
+        for entry in source_entries[:400]:
+            resolved_entry = resolve_filelist_entry(entry)
+            resolved_source_entries.append({
+                "entry": entry,
+                "resolved": str(resolved_entry),
+                "exists": resolved_entry.exists(),
+            })
+            if not resolved_entry.exists():
+                dependency_errors.append(
+                    f"Prepared bundle is missing the filelist dependency '"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'{entry}'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'."
+                )
+                suggested_fixes.append(
+                    f"Regenerate the prep bundle or repair filelist_genus.f so '"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'{entry}'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"' resolves to an existing RTL file."
+                )
+                continue
+            try:
+                resolved_entry.relative_to(candidate.resolve())
+            except ValueError:
+                warnings.append(
+                    f"filelist_genus.f entry resolves outside the prepared bundle: {entry}"
+                )
+            if resolved_entry.suffix.lower() not in rtl_suffixes:
+                continue
+            rel_path = str(resolved_entry.relative_to(candidate.resolve()))
+            if rel_path in fpga_only_artifacts:
+                continue
+            entry_text = resolved_entry.read_text(encoding="utf-8", errors="replace")
+            for module_name in parse_module_definitions(entry_text):
+                filelist_module_definitions.setdefault(module_name, []).append(rel_path)
+            for interface_name in parse_interface_definitions(entry_text):
+                filelist_interface_definitions.setdefault(interface_name, []).append(rel_path)
+            for alias_name in parse_type_aliases(entry_text):
+                filelist_type_aliases.setdefault(alias_name, []).append(rel_path)
+            for module_name in parse_instantiated_modules(entry_text):
+                instantiated_modules.setdefault(module_name, set()).add(rel_path)
+
+    if not instantiated_modules:
+        for path in rtl_files[:400]:
+            rel_path = str(path.relative_to(candidate))
+            if rel_path in fpga_only_artifacts:
+                continue
+            text = path.read_text(encoding="utf-8", errors="replace")
+            for module_name in parse_instantiated_modules(text):
+                instantiated_modules.setdefault(module_name, set()).add(rel_path)
+
+    fpga_only_filelist_entries = []
+    for entry_info in resolved_source_entries:
+        rel_path = ""
+        try:
+            rel_path = str(pathlib.Path(entry_info["resolved"]).resolve().relative_to(candidate.resolve()))
+        except Exception:
+            rel_path = ""
+        if rel_path and rel_path in fpga_only_artifacts:
+            fpga_only_filelist_entries.append(entry_info["entry"])
+
+    for rel_path, reason in sorted(fpga_only_artifacts.items())[:MAX_DEPENDENCY_EXAMPLES]:
+        dependency_errors.append(
+            f"Prepared bundle includes FPGA-only RTL artifact '"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'{rel_path}'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"' which should be excluded from the non-FPGA Cadence flow because it {reason}."
+        )
+    if len(fpga_only_artifacts) > MAX_DEPENDENCY_EXAMPLES:
+        dependency_errors.append(
+            f"Prepared bundle includes {len(fpga_only_artifacts)} FPGA-only RTL artifacts; only the first {MAX_DEPENDENCY_EXAMPLES} are listed."
+        )
+    if fpga_only_artifacts:
+        suggested_fixes.append(
+            "Remove FPGA-only RTL artifacts from the prepared bundle and filelist_genus.f when the Cadence flow is not using the FPGA define path."
+        )
+
+    missing_from_bundle = []
+    missing_from_filelist = []
+    interface_references = {}
+    type_alias_references = {}
+    for module_name, sources in sorted(instantiated_modules.items()):
+        if module_name in all_interface_definitions:
+            interface_references[module_name] = sorted(sources)
+            continue
+        if module_name in all_type_aliases:
+            type_alias_references[module_name] = sorted(sources)
+            continue
+        if module_name in all_module_definitions:
+            if module_name not in filelist_module_definitions:
+                example_source = sorted(sources)[0]
+                defining_paths = all_module_definitions.get(module_name, [])
+                defining_rel = defining_paths[0] if defining_paths else "unknown"
+                missing_from_filelist.append(
+                    f"Prepared RTL instantiates module '"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'{module_name}'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"' in '"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'{example_source}'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"', "
+                    f"but filelist_genus.f does not include its definition from '"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'{defining_rel}'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'."
+                )
+            continue
+        example_source = sorted(sources)[0]
+        missing_from_bundle.append(
+            f"Prepared RTL instantiates module '"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'{module_name}'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"' in '"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'{example_source}'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"', "
+            "but no module definition for it exists in the prepared bundle."
+        )
+
+    dependency_errors.extend(missing_from_bundle[:MAX_DEPENDENCY_EXAMPLES])
+    dependency_errors.extend(missing_from_filelist[:MAX_DEPENDENCY_EXAMPLES])
+    if len(missing_from_bundle) > MAX_DEPENDENCY_EXAMPLES:
+        dependency_errors.append(
+            f"Prepared bundle is missing definitions for {len(missing_from_bundle)} instantiated modules; only the first {MAX_DEPENDENCY_EXAMPLES} are listed."
+        )
+    if len(missing_from_filelist) > MAX_DEPENDENCY_EXAMPLES:
+        dependency_errors.append(
+            f"filelist_genus.f omits definitions for {len(missing_from_filelist)} instantiated modules; only the first {MAX_DEPENDENCY_EXAMPLES} are listed."
+        )
+
+    if missing_from_bundle:
+        suggested_fixes.append(
+            "Regenerate the prep bundle so every instantiated helper RTL module is copied into the prepared directory."
+        )
+    if missing_from_filelist:
+        suggested_fixes.append(
+            "Repair filelist_genus.f so it includes the prepared RTL files that define the instantiated helper modules."
+        )
+
+    instantiated_module_names = set(instantiated_modules.keys())
+    module_port_analysis = {}
+    top_selection_candidates = []
+    for module_name, defining_paths in sorted(all_module_definitions.items()):
+        if not defining_paths:
+            continue
+        rel_path = defining_paths[0]
+        source_path = candidate / rel_path
+        if not source_path.exists():
+            continue
+        source_text = source_path.read_text(encoding="utf-8", errors="replace")
+        analysis = analyze_module_ports(
+            module_name,
+            rel_path,
+            source_text,
+            set(all_interface_definitions),
+        )
+        module_port_analysis[module_name] = analysis
+        score, reasons = top_candidate_score(
+            module_name,
+            rel_path,
+            analysis,
+            instantiated_module_names,
+        )
+        top_selection_candidates.append({
+            "module": module_name,
+            "path": rel_path,
+            "score": score,
+            "reasons": reasons,
+            "has_generic_interface_ports": analysis["has_generic_interface_ports"],
+            "generic_interface_ports": analysis["generic_interface_ports"],
+            "has_no_ports": analysis["has_no_ports"],
+            "likely_testbench_or_harness": analysis["likely_testbench_or_harness"],
+            "testbench_marker_examples": analysis["testbench_marker_examples"],
+        })
+
+    top_selection_candidates.sort(
+        key=lambda item: (
+            -int(item.get("score", 0)),
+            int(bool(item.get("has_generic_interface_ports"))),
+            str(item.get("module", "")),
+        )
+    )
+
+    context["dependency_analysis"] = {
+        "module_definitions_in_bundle": sorted(all_module_definitions)[:MAX_CONTEXT_FILES],
+        "module_definitions_in_filelist": sorted(filelist_module_definitions)[:MAX_CONTEXT_FILES],
+        "interface_definitions_in_bundle": sorted(all_interface_definitions)[:MAX_CONTEXT_FILES],
+        "interface_definitions_in_filelist": sorted(filelist_interface_definitions)[:MAX_CONTEXT_FILES],
+        "type_aliases_in_bundle": sorted(all_type_aliases)[:MAX_CONTEXT_FILES],
+        "type_aliases_in_filelist": sorted(filelist_type_aliases)[:MAX_CONTEXT_FILES],
+        "instantiated_modules": sorted(instantiated_modules)[:MAX_CONTEXT_FILES],
+        "interface_references": sorted(interface_references)[:MAX_CONTEXT_FILES],
+        "type_alias_references": sorted(type_alias_references)[:MAX_CONTEXT_FILES],
+        "fpga_only_artifacts": [
+            {"path": rel_path, "reason": reason}
+            for rel_path, reason in sorted(fpga_only_artifacts.items())[:MAX_CONTEXT_FILES]
+        ],
+        "fpga_only_filelist_entries": fpga_only_filelist_entries[:MAX_CONTEXT_FILES],
+        "missing_from_bundle": missing_from_bundle[:MAX_CONTEXT_FILES],
+        "missing_from_filelist": missing_from_filelist[:MAX_CONTEXT_FILES],
+        "duplicate_filelist_entries": duplicate_filelist_entries[:MAX_CONTEXT_FILES] if filelist_path.exists() else [],
+        "resolved_source_entries": resolved_source_entries[:MAX_CONTEXT_FILES],
+        "truncated": (
+            len(all_module_definitions) > MAX_CONTEXT_FILES
+            or len(filelist_module_definitions) > MAX_CONTEXT_FILES
+            or len(all_interface_definitions) > MAX_CONTEXT_FILES
+            or len(filelist_interface_definitions) > MAX_CONTEXT_FILES
+            or len(all_type_aliases) > MAX_CONTEXT_FILES
+            or len(filelist_type_aliases) > MAX_CONTEXT_FILES
+            or len(instantiated_modules) > MAX_CONTEXT_FILES
+            or len(interface_references) > MAX_CONTEXT_FILES
+            or len(type_alias_references) > MAX_CONTEXT_FILES
+            or len(fpga_only_artifacts) > MAX_CONTEXT_FILES
+            or len(fpga_only_filelist_entries) > MAX_CONTEXT_FILES
+            or len(missing_from_bundle) > MAX_CONTEXT_FILES
+            or len(missing_from_filelist) > MAX_CONTEXT_FILES
+            or (filelist_path.exists() and len(duplicate_filelist_entries) > MAX_CONTEXT_FILES)
+            or len(resolved_source_entries) > MAX_CONTEXT_FILES
+        ),
+    }
+
+    intended_top_module = '"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'ddr4_controller_top'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'
+    top_module_path = candidate / "top_module.txt"
+    top_module = ""
+    if top_module_path.exists():
+        top_module = top_module_path.read_text(encoding="utf-8", errors="replace").strip()
+        if not top_module:
+            errors.append("top_module.txt is empty.")
+            suggested_fixes.append("Write the inferred synthesis top module into top_module.txt.")
+    else:
+        suggested_fixes.append("Emit top_module.txt if the prep flow supports top inference output.")
+
+    selected_top_analysis = module_port_analysis.get(top_module, {})
+    intended_top_analysis = module_port_analysis.get(intended_top_module, {})
+    adaptation_hints = load_adaptation_hints(candidate)
+    adaptation = build_interface_top_adaptation(
+        selected_top_analysis,
+        all_interface_definitions,
+        adaptation_hints,
+    )
+    selected_memory_controller_recipe = build_memory_controller_bundle_recipe(
+        selected_top_analysis,
+        adaptation_hints,
+    )
+    intended_memory_controller_recipe = (
+        build_memory_controller_bundle_recipe(
+            intended_top_analysis,
+            adaptation_hints,
+        )
+        if intended_top_module and intended_top_module != top_module
+        else {"matches": False, "plan": {}, "generated_files": [], "reason": ""}
+    )
+    memory_controller_recipe = (
+        selected_memory_controller_recipe
+        if selected_memory_controller_recipe.get("matches")
+        else intended_memory_controller_recipe
+    )
+    recommended_top_override = ""
+    auto_apply_top_override = False
+    non_testbench_candidates = [
+        item for item in top_selection_candidates
+        if not item.get("likely_testbench_or_harness")
+    ]
+    safe_candidates = [
+        item for item in non_testbench_candidates
+        if not item.get("has_generic_interface_ports")
+    ]
+    if selected_top_analysis.get("likely_testbench_or_harness") and non_testbench_candidates:
+        best_candidate = non_testbench_candidates[0]
+        if top_module and best_candidate.get("module") != top_module:
+            recommended_top_override = str(best_candidate.get("module", "")).strip()
+            auto_apply_top_override = bool(recommended_top_override)
+    elif safe_candidates:
+        best_candidate = safe_candidates[0]
+        second_score = safe_candidates[1]["score"] if len(safe_candidates) > 1 else None
+        if (
+            top_module
+            and best_candidate.get("module") != top_module
+            and int(best_candidate.get("score", 0)) >= 45
+            and (second_score is None or int(best_candidate.get("score", 0)) - int(second_score) >= 10)
+        ):
+            recommended_top_override = str(best_candidate.get("module", "")).strip()
+            auto_apply_top_override = bool(recommended_top_override)
+
+    if (
+        memory_controller_recipe.get("matches")
+        and intended_top_module
+        and intended_top_module != top_module
+    ):
+        recommended_top_override = intended_top_module
+        auto_apply_top_override = True
+
+    detected_patterns = []
+    applicable_recipe_ids = []
+    chosen_recipe_id = ""
+    ambiguity_reason = ""
+    generated_files = []
+    original_files_preserved = True
+
+    if selected_top_analysis.get("has_generic_interface_ports"):
+        detected_patterns.append({
+            "pattern_id": "raw_generic_interface_top",
+            "subclass": "generic_interface_top",
+            "owner": "prep",
+            "evidence": selected_top_analysis.get("generic_interface_ports", [])[:8],
+        })
+        applicable_recipe_ids.extend(adaptation.get("applicable_recipe_ids", []))
+
+    if memory_controller_recipe.get("matches"):
+        detected_patterns.extend(
+            [
+                {
+                    "pattern_id": "ddr_behavioral_readwrite",
+                    "subclass": "ddr_behavioral_readwrite_to_clock2x_abstraction",
+                    "owner": "prep",
+                    "evidence": ["rtl/ReadWrite.sv uses DQS-driven always_ff and tri-state behavior."],
+                },
+                {
+                    "pattern_id": "interface_heavy_communication_wrappers",
+                    "subclass": "communication_wrapper_to_flat_transaction_ports",
+                    "owner": "prep",
+                    "evidence": ["rtl/Receive_command.sv", "rtl/Read_data_comm.sv"],
+                },
+            ]
+        )
+        applicable_recipe_ids.extend(
+            [
+                "memory_controller_impl_bundle",
+                "ddr_behavioral_readwrite_to_clock2x_abstraction",
+                "communication_wrapper_to_flat_transaction_ports",
+            ]
+        )
+        chosen_recipe_id = "memory_controller_impl_bundle"
+        generated_files = memory_controller_recipe.get("generated_files", [])
+        ambiguity_reason = ""
+    elif selected_top_analysis.get("has_generic_interface_ports") and adaptation.get("inferable"):
+        chosen_recipe_id = str(adaptation.get("chosen_recipe_id", "")).strip()
+        generated_files = [str(adaptation.get("generated_top_file", "")).strip()] if adaptation.get("generated_top_file") else []
+    elif selected_top_analysis.get("has_generic_interface_ports"):
+        ambiguity_reason = str(adaptation.get("reason", "")).strip()
+
+    applicable_recipe_ids = unique_list(
+        [str(item).strip() for item in applicable_recipe_ids if str(item).strip()]
+    )
+
+    synthesis_top_checks = {
+        "selected_top_module": top_module or "",
+        "intended_top_module": intended_top_module,
+        "selection_source": "top_module.txt" if top_module_path.exists() else "missing_top_module.txt",
+        "selected_top_path": selected_top_analysis.get("path", ""),
+        "selected_top_has_generic_interface_ports": bool(
+            selected_top_analysis.get("has_generic_interface_ports")
+        ),
+        "selected_top_has_typed_interface_modports": bool(
+            selected_top_analysis.get("has_typed_interface_modports")
+        ),
+        "selected_top_has_any_interface_ports": bool(
+            selected_top_analysis.get("has_any_interface_ports")
+        ),
+        "selected_top_likely_testbench_or_harness": bool(
+            selected_top_analysis.get("likely_testbench_or_harness")
+        ),
+        "selected_top_testbench_marker_examples": selected_top_analysis.get(
+            "testbench_marker_examples",
+            [],
+        )[:8],
+        "generic_interface_port_examples": selected_top_analysis.get(
+            "generic_interface_ports",
+            [],
+        )[:8],
+        "typed_interface_port_examples": selected_top_analysis.get(
+            "typed_interface_ports",
+            [],
+        )[:8],
+        "generic_interface_ports": adaptation.get("generic_interface_ports", []),
+        "selected_top_file": selected_top_analysis.get("path", ""),
+        "adaptation_inferable": bool(adaptation.get("inferable")),
+        "adaptation_deterministic": bool(adaptation.get("deterministic")),
+        "adaptation_reason": adaptation.get("reason", ""),
+        "inferred_modport_map": adaptation.get("inferred_modport_map", {}),
+        "mapping_evidence": adaptation.get("mapping_evidence", {}),
+        "ambiguous_interface_ports": adaptation.get("ambiguous_ports", []),
+        "missing_interface_ports": adaptation.get("missing_ports", []),
+        "generated_top_module": (
+            memory_controller_recipe.get("plan", {}).get("generated_top_module", "")
+            if memory_controller_recipe.get("matches")
+            else adaptation.get("generated_top_module", "")
+        ),
+        "generated_top_file": (
+            memory_controller_recipe.get("plan", {}).get("generated_top_file", "")
+            if memory_controller_recipe.get("matches")
+            else adaptation.get("generated_top_file", "")
+        ),
+        "adaptation_plan": (
+            memory_controller_recipe.get("plan", {})
+            if memory_controller_recipe.get("matches")
+            else adaptation.get("plan", {})
+        ),
+        "detected_patterns": detected_patterns,
+        "applicable_recipe_ids": applicable_recipe_ids,
+        "chosen_recipe_id": chosen_recipe_id,
+        "generated_files": generated_files,
+        "original_files_preserved": original_files_preserved,
+        "ambiguity_reason": ambiguity_reason,
+        "adaptation_hints": adaptation_hints,
+        "recommended_top_override": recommended_top_override,
+        "auto_apply_top_override": auto_apply_top_override,
+        "preferred_recipe_top_module": (
+            intended_top_module
+            if memory_controller_recipe.get("matches") and intended_top_module
+            else ""
+        ),
+        "top_selection_candidates": top_selection_candidates[:12],
+    }
+    context["synthesis_top_checks"] = synthesis_top_checks
+    summary_details = []
+
+    if top_module and not selected_top_analysis:
+        warnings.append(
+            f"Selected synthesis top '"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'{top_module}'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"' was not found among prepared module definitions."
+        )
+    elif selected_top_analysis.get("likely_testbench_or_harness"):
+        examples = ", ".join(
+            selected_top_analysis.get("testbench_marker_examples", [])[:4]
+        )
+        errors.append(
+            f"Selected synthesis top '"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'{top_module}'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"' looks like a testbench or simulation harness"
+            + (f": {examples}" if examples else ".")
+        )
+        suggested_fixes.append(
+            "Choose the real RTL design top instead of a harness/testbench module with initial blocks, delay-based clocks, or no external ports."
+        )
+        if recommended_top_override:
+            suggested_fixes.append(
+                f"Consider updating top_module.txt to '"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'{recommended_top_override}'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"', which ranks as the likelier RTL design top in the prepared bundle."
+            )
+    elif selected_top_analysis.get("has_generic_interface_ports"):
+        examples = ", ".join(selected_top_analysis.get("generic_interface_ports", [])[:4])
+        errors.append(
+            f"Selected synthesis top '"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'{top_module}'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"' exposes raw generic interface ports that are not suitable for direct Genus elaboration"
+            + (f": {examples}" if examples else ".")
+        )
+        if chosen_recipe_id == "memory_controller_impl_bundle":
+            summary_details.append(
+                "Recognized a deterministic MemoryController-specific synthesis adaptation path for the raw-interface top."
+            )
+            errors.append(
+                "Known MemoryController synthesis adaptation recipe is required because the selected top also depends on DDR behavioral ReadWrite transport logic that is not synthesis-safe as-is."
+            )
+            suggested_fixes.append(
+                "Apply the approved '"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'memory_controller_impl_bundle'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"' recipe to generate build-only *_impl modules plus a synthesis-safe ReadWrite replacement, then switch the prepared build to MemoryController_impl."
+            )
+        elif adaptation.get("inferable"):
+            summary_details.append(
+                f"Recognized generic_interface_top_to_impl and built a deterministic wrapper plan for '"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'{adaptation.get('"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'generated_top_module'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"', '"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"''"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"') or top_module}'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'."
+            )
+            suggested_fixes.append(
+                f"Apply the approved '"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'{chosen_recipe_id or adaptation.get('"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'chosen_recipe_id'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"', '"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'generic_interface_top_to_impl'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"')}'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"' recipe to generate a synthesis-only adapted copy '"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'{adaptation.get('"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'generated_top_module'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"', '"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"''"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"')}'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"' from '"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'{top_module}'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"' that rewrites the raw interface ports to inferred typed modports, then switch top_module.txt and filelist_genus.f to use that generated copy."
+            )
+        else:
+            missing_ports = [
+                str(item).strip()
+                for item in adaptation.get("missing_ports", [])
+                if str(item).strip()
+            ]
+            ambiguous_ports = []
+            for item in adaptation.get("ambiguous_ports", []):
+                if not isinstance(item, dict):
+                    continue
+                port_name = str(item.get("port", "")).strip()
+                mappings = [
+                    str(mapping).strip()
+                    for mapping in item.get("mappings", [])
+                    if str(mapping).strip()
+                ]
+                if port_name:
+                    detail = port_name
+                    if mappings:
+                        detail += " -> " + ", ".join(mappings[:4])
+                    ambiguous_ports.append(detail)
+            adaptation_reason = str(adaptation.get("reason", "")).strip()
+            detail_parts = []
+            if missing_ports:
+                detail_parts.append(
+                    "missing deterministic modport mappings for ports: " + ", ".join(missing_ports)
+                )
+            if ambiguous_ports:
+                detail_parts.append(
+                    "ambiguous mapping evidence for ports: " + "; ".join(ambiguous_ports)
+                )
+            if adaptation_reason:
+                detail_parts.append(adaptation_reason)
+            detail_text = "; ".join(part for part in detail_parts if part).strip()
+            if detail_text:
+                errors.append(
+                    "Deterministic synthesis-only wrapper generation could not be completed: "
+                    + detail_text
+                    + "."
+                )
+                summary_details.append(
+                    "Recognized generic_interface_top_to_impl, but deterministic wrapper generation was blocked because "
+                    + detail_text
+                    + "."
+                )
+            else:
+                summary_details.append(
+                    "Recognized generic_interface_top_to_impl, but deterministic wrapper generation was blocked because the interface mapping evidence was incomplete."
+                )
+            suggested_fixes.append(
+                "Choose a synthesis-safe wrapper or explicit top override that does not expose raw generic interface ports at the top boundary."
+            )
+            if missing_ports or ambiguous_ports:
+                suggested_fixes.append(
+                    "Provide explicit deterministic interface-port mapping hints for the raw top ports so prep can generate the approved synthesis-only wrapper automatically."
+                )
+            if recommended_top_override:
+                suggested_fixes.append(
+                    f"Consider updating top_module.txt to '"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'{recommended_top_override}'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"', which ranks as a safer synthesis-top candidate in the prepared bundle."
+                )
+            else:
+                suggested_fixes.append(
+                    "No approved synthesis adaptation recipe or clear wrapper candidate was auto-selected from the prepared bundle; provide an explicit top override, mapping file, or manual recipe."
+                )
+
+    if not selected_top_analysis.get("has_generic_interface_ports"):
+        recipe_requirements = adaptation_hints.get("project_recipe_requirements", {})
+        memory_requirements = (
+            recipe_requirements.get("memory_controller_impl_bundle", {})
+            if isinstance(recipe_requirements, dict)
+            else {}
+        )
+        memory_recipe_required = bool(
+            top_module in memory_requirements.get("top_modules", [])
+            and memory_controller_recipe.get("missing_files")
+        )
+        if memory_recipe_required:
+            errors.append(
+                "Known MemoryController synthesis adaptation recipe cannot be applied because required source files are missing from the prepared bundle."
+            )
+            suggested_fixes.append(
+                "Repair the prepared bundle so the approved MemoryController synthesis recipe has all required source files before retrying prep."
+            )
+
+    run_tcl_path = candidate / "run_genus_mc.tcl"
+    if run_tcl_path.exists():
+        if "filelist_genus.f" not in run_tcl_text:
+            errors.append("run_genus_mc.tcl does not reference filelist_genus.f.")
+            suggested_fixes.append("Update run_genus_mc.tcl to read filelist_genus.f.")
+        if top_module and not tcl_selects_top(run_tcl_text, top_module):
+            errors.append(
+                f"run_genus_mc.tcl does not reference the inferred top module '"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'{top_module}'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'."
+            )
+            suggested_fixes.append(
+                f"Update run_genus_mc.tcl to read TOP from top_module.txt and call elaborate $TOP, or directly elaborate the inferred top module '"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'{top_module}'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'."
+            )
+        if extract_detected_macros(readme_text) and "set_db hdl_define" not in run_tcl_text:
+            errors.append(
+                "Prep bundle detects source macros but run_genus_mc.tcl does not apply any `define settings."
+            )
+            suggested_fixes.append(
+                "Update run_genus_mc.tcl so detected synthesis defines are applied explicitly before read_hdl."
+            )
+
+    sdc_path = candidate / "constraints" / "mc_genus.sdc"
+    if sdc_path.exists():
+        sdc_text = sdc_path.read_text(encoding="utf-8", errors="replace")
+        if "create_clock" not in sdc_text:
+            errors.append("constraints/mc_genus.sdc is missing create_clock.")
+            suggested_fixes.append("Add a create_clock constraint to constraints/mc_genus.sdc.")
+
+    readme_path = candidate / "README_prepared.txt"
+    if readme_path.exists():
+        readme_text = readme_path.read_text(encoding="utf-8", errors="replace")
+        if top_module and top_module not in readme_text:
+            errors.append(
+                f"README_prepared.txt does not mention the inferred top module '"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'{top_module}'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'."
+            )
+            warnings.append(
+                f"README_prepared.txt is missing the inferred top module '"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'{top_module}'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'."
+            )
+
+errors.extend(unique_messages(dependency_errors))
+result["prep_dependency_errors"] = unique_messages(dependency_errors)
+result["errors"] = unique_messages(errors)
+result["warnings"] = unique_messages(warnings)
+result["suggested_fixes"] = unique_messages(suggested_fixes)
+result["detected_patterns"] = detected_patterns
+result["applicable_recipe_ids"] = applicable_recipe_ids
+result["chosen_recipe_id"] = chosen_recipe_id or None
+result["subclass"] = None
+result["pass"] = not result["errors"]
+if context.get("synthesis_top_checks", {}).get("selected_top_has_generic_interface_ports"):
+    result["failure_stage_owner"] = "prep"
+    result["failure_class"] = "generic_interface_top"
+    result["subclass"] = "raw_generic_interface_top"
+    result["route_back_to_stage"] = "rtl_prep"
+elif detected_patterns and not applicable_recipe_ids and result["errors"]:
+    result["failure_stage_owner"] = "prep"
+    result["failure_class"] = "unsupported_synthesis_recipe_needed"
+    result["subclass"] = detected_patterns[0].get("subclass")
+    result["route_back_to_stage"] = "rtl_prep"
+elif result["prep_dependency_errors"] or result["errors"]:
+    result["failure_stage_owner"] = "prep"
+    result["failure_class"] = "prep_bundle_completeness_problem"
+    result["route_back_to_stage"] = "rtl_prep"
+else:
+    result["failure_stage_owner"] = None
+    result["failure_class"] = None
+    result["route_back_to_stage"] = None
+result["summary"] = (
+    f"Local prep review {'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'passed'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"' if result['"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'pass'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'] else '"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'failed'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'} "
+    f"with {len(result['"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'errors'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'])} errors and {len(result['"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'warnings'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'"'])} warnings."
+)
+if summary_details:
+    result["summary"] += " " + " ".join(summary_details)
+print(json.dumps(result))
+'"'"'"'"'"'"'"'"''"'"''

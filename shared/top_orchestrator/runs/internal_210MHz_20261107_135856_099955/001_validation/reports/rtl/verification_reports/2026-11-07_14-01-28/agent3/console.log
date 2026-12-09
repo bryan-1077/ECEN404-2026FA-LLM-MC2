@@ -1,0 +1,78 @@
+[REPORTS] /mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/739397/validation_runs/run_b87774fac26e4af5835caabcaac361b2/input/rtl/verification_reports/2026-11-07_14-01-28/agent3/report.json
+[AGENT3] Running QUEUE-001 (6 transactions)
+[AGENT3] Running QUEUE-002 (8 transactions)
+[AGENT3] Running QUEUE-003 (9 transactions)
+[AGENT3] Running QUEUE-004 (56 transactions)
+[AGENT3] Running QUEUE-005 (196 transactions)
+[AGENT3] Running QUEUE-006 (132 transactions)
+[AGENT3] Running CONSECUTIVE-001 (68 transactions)
+[AGENT3] Running OUTSTANDING-001 (68 transactions)
+[AGENT3] Running SIMULTANEOUS-001 (132 transactions)
+[AGENT3] Running BANK-001 (132 transactions)
+[AGENT3] Running BANK-003 (12 transactions)
+[AGENT3] Running WRITE-001 (132 transactions)
+[AGENT3] Running READ-001 (132 transactions)
+[AGENT3] Running MIXED-001 (324 transactions)
+[AGENT3] Running ADDRESS-001 (129 transactions)
+[AGENT3] Running RESET-001 (41 transactions)
+[AGENT3] Running RESET-002 (3 transactions)
+[AGENT3] Running RESET-003 (3 transactions)
+[AGENT3] Running REFRESH-001 (388 transactions)
+[AGENT3] Running TRAS-001 (164 transactions)
+[AGENT3] Running TRCD-001 (164 transactions)
+[AGENT3] Running TRP-001 (164 transactions)
+[AGENT3] Running LONG-001 (2052 transactions)
+[AGENT3] Running RANDOM-001 (2064 transactions)
+
+AGENT 3 — FULL SYSTEM DIRECTED / RANDOM / TIMING STRESS
+Vectors: 28
+VCS compile: PASS
+VCS simulation: PASS
+QUEUE-001 queue_boundary: PASS
+QUEUE-002 queue_boundary: PASS
+QUEUE-003 queue_boundary: PASS
+QUEUE-004 repeated_fill_drain: PASS
+QUEUE-005 long_saturation: PASS
+QUEUE-006 full_at_completion: PASS
+CONSECUTIVE-001 consecutive: PASS
+OUTSTANDING-001 outstanding: PASS
+SIMULTANEOUS-001 simultaneous: PASS
+BANK-001 same_bank: PASS
+BANK-002 cross_bank: NOT_APPLICABLE
+BANK-003 bank_isolation: PASS
+ROW-001 row_hit: NOT_APPLICABLE
+ROW-002 row_replacement: NOT_APPLICABLE
+ROW-003 closed_page: NOT_APPLICABLE
+WRITE-001 back_to_back_writes: PASS
+READ-001 back_to_back_reads: PASS
+MIXED-001 mixed: PASS
+ADDRESS-001 same_address: PASS
+RESET-001 reset_outstanding: PASS
+RESET-002 reset_pending_response: PASS
+RESET-003 reset_active_service: PASS
+REFRESH-001 refresh: PASS
+TRAS-001 timing: PASS
+TRCD-001 timing: PASS
+TRP-001 timing: PASS
+LONG-001 long: PASS
+RANDOM-001 random: PASS
+UVM_ERROR: 0
+UVM_FATAL: 0
+Scoreboard PASS: 145273
+Scoreboard FAIL: 0
+Traffic: {"accepted": 6579, "accounting_proven": true, "cancelled_by_reset": 6, "completed": 6573, "data_mismatches": 0, "dispatched": 6575, "duplicated": 0, "lost": 0, "outstanding": 0, "presented": 6579, "responses_checked": 2560}
+tCCD_L: NOT_APPLICABLE scope=None required=None comparisons=0 min=None max=None boundary_hits=0 early_host_attempts=0 violations=0
+tCCD_S: NOT_APPLICABLE scope=None required=None comparisons=0 min=None max=None boundary_hits=0 early_host_attempts=0 violations=0
+tCL: NOT_OBSERVABLE scope=None required=None comparisons=0 min=None max=None boundary_hits=0 early_host_attempts=0 violations=0
+tFAW: NOT_APPLICABLE scope=None required=30 comparisons=0 min=None max=None boundary_hits=0 early_host_attempts=0 violations=0
+tRAS: PASS scope=bank_FSM_start_to_done_minimum required=39 comparisons=334 min=41 max=41 boundary_hits=0 early_host_attempts=0 violations=0
+tRC: NOT_OBSERVABLE scope=None required=55 comparisons=0 min=None max=None boundary_hits=0 early_host_attempts=0 violations=0
+tRCD: PASS scope=bank_FSM_start_to_done_minimum required=17 comparisons=334 min=19 max=19 boundary_hits=0 early_host_attempts=0 violations=0
+tREFI: NOT_OBSERVABLE scope=None required=9360 comparisons=0 min=None max=None boundary_hits=0 early_host_attempts=0 violations=0
+tRFC1: NOT_OBSERVABLE scope=None required=420 comparisons=0 min=None max=None boundary_hits=0 early_host_attempts=0 violations=0
+tRP: PASS scope=bank_FSM_start_to_done_minimum required=17 comparisons=334 min=19 max=19 boundary_hits=0 early_host_attempts=0 violations=0
+tRRD: NOT_APPLICABLE scope=None required=4 comparisons=0 min=None max=None boundary_hits=0 early_host_attempts=0 violations=0
+tWR: NOT_APPLICABLE scope=None required=None comparisons=0 min=None max=None boundary_hits=0 early_host_attempts=0 violations=0
+refresh_blocking: PASS scope=controller_dispatch_exclusion required=0 comparisons=7 min=0 max=0 boundary_hits=7 early_host_attempts=0 violations=0
+AGENT 3 SYSTEM RESULT : PASS_WITH_GAPS
+Readiness: READY_FOR_BACKEND

@@ -1,0 +1,1244 @@
+{
+  "overall_status": "PASS_WITH_GAPS",
+  "total_requirements": 15,
+  "startup_reset": {
+    "required": false,
+    "status": "NOT_REQUIRED"
+  },
+  "failure_stage": null,
+  "failure_reason": null,
+  "tested_requirements": 9,
+  "passed_requirements": 9,
+  "failed_requirements": 0,
+  "not_tested_requirements": 6,
+  "requirements": [
+    {
+      "id": "SYS-REQ-001",
+      "category": "reset",
+      "source": "manifest.configuration + controller RTL + component YAML/IR + frontend TB semantics",
+      "requirement": "Reset clears memory/queue/service and cancels outstanding requests.",
+      "status": "PASS",
+      "evidence": "executable controller comparisons; zero checks means unexercised",
+      "checks": 7,
+      "failures": 0,
+      "verification_method": "simulation",
+      "requires_static_support": false,
+      "verification_label": "UVM simulation",
+      "static": {
+        "status": "NOT_TESTED",
+        "method": "static",
+        "evidence": "Requires executable full-controller verification."
+      },
+      "simulation": {
+        "status": "PASS",
+        "evidence": "executable controller comparisons; zero checks means unexercised",
+        "checks": 7,
+        "failures": 0,
+        "comparison_evidence": [
+          {
+            "scenario": "RESET-003",
+            "cycle_or_time": "cycle=2",
+            "expected": "expected=reset idle, no response/acceptance, empty queue",
+            "observed": "observed=rsp=0 ready=0 pending=0 empty=1"
+          },
+          {
+            "scenario": "RESET-003",
+            "cycle_or_time": "cycle=3",
+            "expected": "expected=reset idle, no response/acceptance, empty queue",
+            "observed": "observed=rsp=0 ready=0 pending=0 empty=1"
+          },
+          {
+            "scenario": "RESET-003",
+            "cycle_or_time": "cycle=4",
+            "expected": "expected=reset idle, no response/acceptance, empty queue",
+            "observed": "observed=rsp=0 ready=0 pending=0 empty=1"
+          },
+          {
+            "scenario": "RESET-003",
+            "cycle_or_time": "cycle=5",
+            "expected": "expected=reset idle, no response/acceptance, empty queue",
+            "observed": "observed=rsp=0 ready=0 pending=0 empty=1"
+          },
+          {
+            "scenario": "RESET-003",
+            "cycle_or_time": "cycle=12",
+            "expected": "expected=reset idle, no response/acceptance, empty queue",
+            "observed": "observed=rsp=0 ready=0 pending=0 empty=1"
+          },
+          {
+            "scenario": "RESET-003",
+            "cycle_or_time": "cycle=13",
+            "expected": "expected=reset idle, no response/acceptance, empty queue",
+            "observed": "observed=rsp=0 ready=0 pending=0 empty=1"
+          },
+          {
+            "scenario": "RESET-003",
+            "cycle_or_time": "cycle=14",
+            "expected": "expected=reset idle, no response/acceptance, empty queue",
+            "observed": "observed=rsp=0 ready=0 pending=0 empty=1"
+          }
+        ]
+      },
+      "gap_kind": "",
+      "comparison_evidence": [
+        {
+          "scenario": "RESET-003",
+          "cycle_or_time": "cycle=2",
+          "expected": "expected=reset idle, no response/acceptance, empty queue",
+          "observed": "observed=rsp=0 ready=0 pending=0 empty=1"
+        },
+        {
+          "scenario": "RESET-003",
+          "cycle_or_time": "cycle=3",
+          "expected": "expected=reset idle, no response/acceptance, empty queue",
+          "observed": "observed=rsp=0 ready=0 pending=0 empty=1"
+        },
+        {
+          "scenario": "RESET-003",
+          "cycle_or_time": "cycle=4",
+          "expected": "expected=reset idle, no response/acceptance, empty queue",
+          "observed": "observed=rsp=0 ready=0 pending=0 empty=1"
+        },
+        {
+          "scenario": "RESET-003",
+          "cycle_or_time": "cycle=5",
+          "expected": "expected=reset idle, no response/acceptance, empty queue",
+          "observed": "observed=rsp=0 ready=0 pending=0 empty=1"
+        },
+        {
+          "scenario": "RESET-003",
+          "cycle_or_time": "cycle=12",
+          "expected": "expected=reset idle, no response/acceptance, empty queue",
+          "observed": "observed=rsp=0 ready=0 pending=0 empty=1"
+        },
+        {
+          "scenario": "RESET-003",
+          "cycle_or_time": "cycle=13",
+          "expected": "expected=reset idle, no response/acceptance, empty queue",
+          "observed": "observed=rsp=0 ready=0 pending=0 empty=1"
+        },
+        {
+          "scenario": "RESET-003",
+          "cycle_or_time": "cycle=14",
+          "expected": "expected=reset idle, no response/acceptance, empty queue",
+          "observed": "observed=rsp=0 ready=0 pending=0 empty=1"
+        }
+      ],
+      "evidence_gap": ""
+    },
+    {
+      "id": "SYS-REQ-002",
+      "category": "acceptance",
+      "source": "manifest.configuration + controller RTL + component YAML/IR + frontend TB semantics",
+      "requirement": "Host requests are accepted only by the ready/valid handshake.",
+      "status": "PASS",
+      "evidence": "executable controller comparisons; zero checks means unexercised",
+      "checks": 3,
+      "failures": 0,
+      "verification_method": "simulation",
+      "requires_static_support": false,
+      "verification_label": "UVM simulation",
+      "static": {
+        "status": "NOT_TESTED",
+        "method": "static",
+        "evidence": "Requires executable full-controller verification."
+      },
+      "simulation": {
+        "status": "PASS",
+        "evidence": "executable controller comparisons; zero checks means unexercised",
+        "checks": 3,
+        "failures": 0,
+        "comparison_evidence": [
+          {
+            "scenario": "RESET-003",
+            "cycle_or_time": "cycle=9",
+            "expected": "expected=ready/valid handshake with valid bank",
+            "observed": "observed=valid=1 ready=1 bank=0"
+          },
+          {
+            "scenario": "RESET-003",
+            "cycle_or_time": "cycle=18",
+            "expected": "expected=ready/valid handshake with valid bank",
+            "observed": "observed=valid=1 ready=1 bank=0"
+          },
+          {
+            "scenario": "RESET-003",
+            "cycle_or_time": "cycle=25",
+            "expected": "expected=ready/valid handshake with valid bank",
+            "observed": "observed=valid=1 ready=1 bank=0"
+          }
+        ]
+      },
+      "gap_kind": "",
+      "comparison_evidence": [
+        {
+          "scenario": "RESET-003",
+          "cycle_or_time": "cycle=9",
+          "expected": "expected=ready/valid handshake with valid bank",
+          "observed": "observed=valid=1 ready=1 bank=0"
+        },
+        {
+          "scenario": "RESET-003",
+          "cycle_or_time": "cycle=18",
+          "expected": "expected=ready/valid handshake with valid bank",
+          "observed": "observed=valid=1 ready=1 bank=0"
+        },
+        {
+          "scenario": "RESET-003",
+          "cycle_or_time": "cycle=25",
+          "expected": "expected=ready/valid handshake with valid bank",
+          "observed": "observed=valid=1 ready=1 bank=0"
+        }
+      ],
+      "evidence_gap": ""
+    },
+    {
+      "id": "SYS-REQ-003",
+      "category": "backpressure",
+      "source": "manifest.configuration + controller RTL + component YAML/IR + frontend TB semantics",
+      "requirement": "Held requests remain stable under backpressure and are not lost.",
+      "status": "NOT_TESTED",
+      "evidence": "executable controller comparisons; zero checks means unexercised",
+      "checks": 0,
+      "failures": 0,
+      "verification_method": "simulation",
+      "requires_static_support": false,
+      "verification_label": "UVM simulation",
+      "static": {
+        "status": "NOT_TESTED",
+        "method": "static",
+        "evidence": "Requires executable full-controller verification."
+      },
+      "simulation": {
+        "status": "NOT_TESTED",
+        "evidence": "executable controller comparisons; zero checks means unexercised",
+        "checks": 0,
+        "failures": 0,
+        "comparison_evidence": []
+      },
+      "gap_kind": "simulation_check",
+      "comparison_evidence": [],
+      "evidence_gap": ""
+    },
+    {
+      "id": "SYS-REQ-004",
+      "category": "preservation",
+      "source": "manifest.configuration + controller RTL + component YAML/IR + frontend TB semantics",
+      "requirement": "Every dispatch/completion maps to an independently accepted request.",
+      "status": "PASS",
+      "evidence": "executable controller comparisons; zero checks means unexercised",
+      "checks": 30,
+      "failures": 0,
+      "verification_method": "simulation",
+      "requires_static_support": false,
+      "verification_label": "UVM simulation",
+      "static": {
+        "status": "NOT_TESTED",
+        "method": "static",
+        "evidence": "Requires executable full-controller verification."
+      },
+      "simulation": {
+        "status": "PASS",
+        "evidence": "executable controller comparisons; zero checks means unexercised",
+        "checks": 30,
+        "failures": 0,
+        "comparison_evidence": [
+          {
+            "scenario": "RESET-003",
+            "cycle_or_time": "cycle=9",
+            "expected": "expected=service pending=0 queue empty=1 full=0",
+            "observed": "observed=pending=0 empty=1 full=0"
+          },
+          {
+            "scenario": "RESET-003",
+            "cycle_or_time": "cycle=9",
+            "expected": "expected=free or simultaneously dequeued queue slot",
+            "observed": "observed=slot=0"
+          },
+          {
+            "scenario": "RESET-003",
+            "cycle_or_time": "cycle=9",
+            "expected": "expected=accepted=1",
+            "observed": "observed=completed=0 cancelled=0 outstanding=1"
+          },
+          {
+            "scenario": "RESET-003",
+            "cycle_or_time": "cycle=10",
+            "expected": "expected=service pending=0 queue empty=0 full=0",
+            "observed": "observed=pending=0 empty=0 full=0"
+          },
+          {
+            "scenario": "RESET-003",
+            "cycle_or_time": "cycle=10",
+            "expected": "expected=dispatch from an accepted queue slot with idle service",
+            "observed": "observed=slot=0 present=1 active=0"
+          },
+          {
+            "scenario": "RESET-003",
+            "cycle_or_time": "cycle=10",
+            "expected": "expected=accepted=1",
+            "observed": "observed=completed=0 cancelled=0 outstanding=1"
+          },
+          {
+            "scenario": "RESET-003",
+            "cycle_or_time": "cycle=18",
+            "expected": "expected=service pending=0 queue empty=1 full=0",
+            "observed": "observed=pending=0 empty=1 full=0"
+          },
+          {
+            "scenario": "RESET-003",
+            "cycle_or_time": "cycle=18",
+            "expected": "expected=free or simultaneously dequeued queue slot",
+            "observed": "observed=slot=0"
+          },
+          {
+            "scenario": "RESET-003",
+            "cycle_or_time": "cycle=18",
+            "expected": "expected=accepted=2",
+            "observed": "observed=completed=0 cancelled=1 outstanding=1"
+          },
+          {
+            "scenario": "RESET-003",
+            "cycle_or_time": "cycle=19",
+            "expected": "expected=service pending=0 queue empty=0 full=0",
+            "observed": "observed=pending=0 empty=0 full=0"
+          },
+          {
+            "scenario": "RESET-003",
+            "cycle_or_time": "cycle=19",
+            "expected": "expected=dispatch from an accepted queue slot with idle service",
+            "observed": "observed=slot=0 present=1 active=0"
+          },
+          {
+            "scenario": "RESET-003",
+            "cycle_or_time": "cycle=19",
+            "expected": "expected=accepted=2",
+            "observed": "observed=completed=0 cancelled=1 outstanding=1"
+          },
+          {
+            "scenario": "RESET-003",
+            "cycle_or_time": "cycle=20",
+            "expected": "expected=service pending=1 queue empty=1 full=0",
+            "observed": "observed=pending=1 empty=1 full=0"
+          },
+          {
+            "scenario": "RESET-003",
+            "cycle_or_time": "cycle=20",
+            "expected": "expected=accepted=2",
+            "observed": "observed=completed=0 cancelled=1 outstanding=1"
+          },
+          {
+            "scenario": "RESET-003",
+            "cycle_or_time": "cycle=21",
+            "expected": "expected=service pending=1 queue empty=1 full=0",
+            "observed": "observed=pending=1 empty=1 full=0"
+          },
+          {
+            "scenario": "RESET-003",
+            "cycle_or_time": "cycle=21",
+            "expected": "expected=accepted=2",
+            "observed": "observed=completed=0 cancelled=1 outstanding=1"
+          },
+          {
+            "scenario": "RESET-003",
+            "cycle_or_time": "cycle=22",
+            "expected": "expected=service pending=1 queue empty=1 full=0",
+            "observed": "observed=pending=1 empty=1 full=0"
+          },
+          {
+            "scenario": "RESET-003",
+            "cycle_or_time": "cycle=22",
+            "expected": "expected=accepted=2",
+            "observed": "observed=completed=0 cancelled=1 outstanding=1"
+          },
+          {
+            "scenario": "RESET-003",
+            "cycle_or_time": "cycle=23",
+            "expected": "expected=service pending=0 queue empty=1 full=0",
+            "observed": "observed=pending=0 empty=1 full=0"
+          },
+          {
+            "scenario": "RESET-003",
+            "cycle_or_time": "cycle=23",
+            "expected": "expected=accepted=2",
+            "observed": "observed=completed=1 cancelled=1 outstanding=0"
+          },
+          {
+            "scenario": "RESET-003",
+            "cycle_or_time": "cycle=25",
+            "expected": "expected=service pending=0 queue empty=1 full=0",
+            "observed": "observed=pending=0 empty=1 full=0"
+          },
+          {
+            "scenario": "RESET-003",
+            "cycle_or_time": "cycle=25",
+            "expected": "expected=free or simultaneously dequeued queue slot",
+            "observed": "observed=slot=0"
+          },
+          {
+            "scenario": "RESET-003",
+            "cycle_or_time": "cycle=25",
+            "expected": "expected=accepted=3",
+            "observed": "observed=completed=1 cancelled=1 outstanding=1"
+          },
+          {
+            "scenario": "RESET-003",
+            "cycle_or_time": "cycle=26",
+            "expected": "expected=service pending=0 queue empty=0 full=0",
+            "observed": "observed=pending=0 empty=0 full=0"
+          },
+          {
+            "scenario": "RESET-003",
+            "cycle_or_time": "cycle=26",
+            "expected": "expected=dispatch from an accepted queue slot with idle service",
+            "observed": "observed=slot=0 present=1 active=0"
+          },
+          {
+            "scenario": "RESET-003",
+            "cycle_or_time": "cycle=26",
+            "expected": "expected=accepted=3",
+            "observed": "observed=completed=1 cancelled=1 outstanding=1"
+          },
+          {
+            "scenario": "RESET-003",
+            "cycle_or_time": "cycle=27",
+            "expected": "expected=service pending=1 queue empty=1 full=0",
+            "observed": "observed=pending=1 empty=1 full=0"
+          },
+          {
+            "scenario": "RESET-003",
+            "cycle_or_time": "cycle=27",
+            "expected": "expected=accepted=3",
+            "observed": "observed=completed=1 cancelled=1 outstanding=1"
+          },
+          {
+            "scenario": "RESET-003",
+            "cycle_or_time": "cycle=28",
+            "expected": "expected=service pending=0 queue empty=1 full=0",
+            "observed": "observed=pending=0 empty=1 full=0"
+          },
+          {
+            "scenario": "RESET-003",
+            "cycle_or_time": "cycle=28",
+            "expected": "expected=accepted=3",
+            "observed": "observed=completed=2 cancelled=1 outstanding=0"
+          }
+        ]
+      },
+      "gap_kind": "",
+      "comparison_evidence": [
+        {
+          "scenario": "RESET-003",
+          "cycle_or_time": "cycle=9",
+          "expected": "expected=service pending=0 queue empty=1 full=0",
+          "observed": "observed=pending=0 empty=1 full=0"
+        },
+        {
+          "scenario": "RESET-003",
+          "cycle_or_time": "cycle=9",
+          "expected": "expected=free or simultaneously dequeued queue slot",
+          "observed": "observed=slot=0"
+        },
+        {
+          "scenario": "RESET-003",
+          "cycle_or_time": "cycle=9",
+          "expected": "expected=accepted=1",
+          "observed": "observed=completed=0 cancelled=0 outstanding=1"
+        },
+        {
+          "scenario": "RESET-003",
+          "cycle_or_time": "cycle=10",
+          "expected": "expected=service pending=0 queue empty=0 full=0",
+          "observed": "observed=pending=0 empty=0 full=0"
+        },
+        {
+          "scenario": "RESET-003",
+          "cycle_or_time": "cycle=10",
+          "expected": "expected=dispatch from an accepted queue slot with idle service",
+          "observed": "observed=slot=0 present=1 active=0"
+        },
+        {
+          "scenario": "RESET-003",
+          "cycle_or_time": "cycle=10",
+          "expected": "expected=accepted=1",
+          "observed": "observed=completed=0 cancelled=0 outstanding=1"
+        },
+        {
+          "scenario": "RESET-003",
+          "cycle_or_time": "cycle=18",
+          "expected": "expected=service pending=0 queue empty=1 full=0",
+          "observed": "observed=pending=0 empty=1 full=0"
+        },
+        {
+          "scenario": "RESET-003",
+          "cycle_or_time": "cycle=18",
+          "expected": "expected=free or simultaneously dequeued queue slot",
+          "observed": "observed=slot=0"
+        },
+        {
+          "scenario": "RESET-003",
+          "cycle_or_time": "cycle=18",
+          "expected": "expected=accepted=2",
+          "observed": "observed=completed=0 cancelled=1 outstanding=1"
+        },
+        {
+          "scenario": "RESET-003",
+          "cycle_or_time": "cycle=19",
+          "expected": "expected=service pending=0 queue empty=0 full=0",
+          "observed": "observed=pending=0 empty=0 full=0"
+        },
+        {
+          "scenario": "RESET-003",
+          "cycle_or_time": "cycle=19",
+          "expected": "expected=dispatch from an accepted queue slot with idle service",
+          "observed": "observed=slot=0 present=1 active=0"
+        },
+        {
+          "scenario": "RESET-003",
+          "cycle_or_time": "cycle=19",
+          "expected": "expected=accepted=2",
+          "observed": "observed=completed=0 cancelled=1 outstanding=1"
+        },
+        {
+          "scenario": "RESET-003",
+          "cycle_or_time": "cycle=20",
+          "expected": "expected=service pending=1 queue empty=1 full=0",
+          "observed": "observed=pending=1 empty=1 full=0"
+        },
+        {
+          "scenario": "RESET-003",
+          "cycle_or_time": "cycle=20",
+          "expected": "expected=accepted=2",
+          "observed": "observed=completed=0 cancelled=1 outstanding=1"
+        },
+        {
+          "scenario": "RESET-003",
+          "cycle_or_time": "cycle=21",
+          "expected": "expected=service pending=1 queue empty=1 full=0",
+          "observed": "observed=pending=1 empty=1 full=0"
+        },
+        {
+          "scenario": "RESET-003",
+          "cycle_or_time": "cycle=21",
+          "expected": "expected=accepted=2",
+          "observed": "observed=completed=0 cancelled=1 outstanding=1"
+        },
+        {
+          "scenario": "RESET-003",
+          "cycle_or_time": "cycle=22",
+          "expected": "expected=service pending=1 queue empty=1 full=0",
+          "observed": "observed=pending=1 empty=1 full=0"
+        },
+        {
+          "scenario": "RESET-003",
+          "cycle_or_time": "cycle=22",
+          "expected": "expected=accepted=2",
+          "observed": "observed=completed=0 cancelled=1 outstanding=1"
+        },
+        {
+          "scenario": "RESET-003",
+          "cycle_or_time": "cycle=23",
+          "expected": "expected=service pending=0 queue empty=1 full=0",
+          "observed": "observed=pending=0 empty=1 full=0"
+        },
+        {
+          "scenario": "RESET-003",
+          "cycle_or_time": "cycle=23",
+          "expected": "expected=accepted=2",
+          "observed": "observed=completed=1 cancelled=1 outstanding=0"
+        },
+        {
+          "scenario": "RESET-003",
+          "cycle_or_time": "cycle=25",
+          "expected": "expected=service pending=0 queue empty=1 full=0",
+          "observed": "observed=pending=0 empty=1 full=0"
+        },
+        {
+          "scenario": "RESET-003",
+          "cycle_or_time": "cycle=25",
+          "expected": "expected=free or simultaneously dequeued queue slot",
+          "observed": "observed=slot=0"
+        },
+        {
+          "scenario": "RESET-003",
+          "cycle_or_time": "cycle=25",
+          "expected": "expected=accepted=3",
+          "observed": "observed=completed=1 cancelled=1 outstanding=1"
+        },
+        {
+          "scenario": "RESET-003",
+          "cycle_or_time": "cycle=26",
+          "expected": "expected=service pending=0 queue empty=0 full=0",
+          "observed": "observed=pending=0 empty=0 full=0"
+        },
+        {
+          "scenario": "RESET-003",
+          "cycle_or_time": "cycle=26",
+          "expected": "expected=dispatch from an accepted queue slot with idle service",
+          "observed": "observed=slot=0 present=1 active=0"
+        },
+        {
+          "scenario": "RESET-003",
+          "cycle_or_time": "cycle=26",
+          "expected": "expected=accepted=3",
+          "observed": "observed=completed=1 cancelled=1 outstanding=1"
+        },
+        {
+          "scenario": "RESET-003",
+          "cycle_or_time": "cycle=27",
+          "expected": "expected=service pending=1 queue empty=1 full=0",
+          "observed": "observed=pending=1 empty=1 full=0"
+        },
+        {
+          "scenario": "RESET-003",
+          "cycle_or_time": "cycle=27",
+          "expected": "expected=accepted=3",
+          "observed": "observed=completed=1 cancelled=1 outstanding=1"
+        },
+        {
+          "scenario": "RESET-003",
+          "cycle_or_time": "cycle=28",
+          "expected": "expected=service pending=0 queue empty=1 full=0",
+          "observed": "observed=pending=0 empty=1 full=0"
+        },
+        {
+          "scenario": "RESET-003",
+          "cycle_or_time": "cycle=28",
+          "expected": "expected=accepted=3",
+          "observed": "observed=completed=2 cancelled=1 outstanding=0"
+        }
+      ],
+      "evidence_gap": ""
+    },
+    {
+      "id": "SYS-REQ-005",
+      "category": "no_duplication",
+      "source": "manifest.configuration + controller RTL + component YAML/IR + frontend TB semantics",
+      "requirement": "No accepted request dispatches, completes or responds more than once.",
+      "status": "PASS",
+      "evidence": "executable controller comparisons; zero checks means unexercised",
+      "checks": 9,
+      "failures": 0,
+      "verification_method": "simulation",
+      "requires_static_support": false,
+      "verification_label": "UVM simulation",
+      "static": {
+        "status": "NOT_TESTED",
+        "method": "static",
+        "evidence": "Requires executable full-controller verification."
+      },
+      "simulation": {
+        "status": "PASS",
+        "evidence": "executable controller comparisons; zero checks means unexercised",
+        "checks": 9,
+        "failures": 0,
+        "comparison_evidence": [
+          {
+            "scenario": "RESET-003",
+            "cycle_or_time": "cycle=10",
+            "expected": "expected=unique accepted dispatch",
+            "observed": "observed=slot=0"
+          },
+          {
+            "scenario": "RESET-003",
+            "cycle_or_time": "cycle=19",
+            "expected": "expected=unique accepted dispatch",
+            "observed": "observed=slot=0"
+          },
+          {
+            "scenario": "RESET-003",
+            "cycle_or_time": "cycle=22",
+            "expected": "expected=one independently dispatched active service",
+            "observed": "observed=active=1"
+          },
+          {
+            "scenario": "RESET-003",
+            "cycle_or_time": "cycle=22",
+            "expected": "expected=empty response association slot",
+            "observed": "observed=pending=0"
+          },
+          {
+            "scenario": "RESET-003",
+            "cycle_or_time": "cycle=23",
+            "expected": "expected=one pending dispatched read response",
+            "observed": "observed=pending=1"
+          },
+          {
+            "scenario": "RESET-003",
+            "cycle_or_time": "cycle=26",
+            "expected": "expected=unique accepted dispatch",
+            "observed": "observed=slot=0"
+          },
+          {
+            "scenario": "RESET-003",
+            "cycle_or_time": "cycle=27",
+            "expected": "expected=one independently dispatched active service",
+            "observed": "observed=active=1"
+          },
+          {
+            "scenario": "RESET-003",
+            "cycle_or_time": "cycle=27",
+            "expected": "expected=empty response association slot",
+            "observed": "observed=pending=0"
+          },
+          {
+            "scenario": "RESET-003",
+            "cycle_or_time": "cycle=28",
+            "expected": "expected=one pending dispatched read response",
+            "observed": "observed=pending=1"
+          }
+        ]
+      },
+      "gap_kind": "",
+      "comparison_evidence": [
+        {
+          "scenario": "RESET-003",
+          "cycle_or_time": "cycle=10",
+          "expected": "expected=unique accepted dispatch",
+          "observed": "observed=slot=0"
+        },
+        {
+          "scenario": "RESET-003",
+          "cycle_or_time": "cycle=19",
+          "expected": "expected=unique accepted dispatch",
+          "observed": "observed=slot=0"
+        },
+        {
+          "scenario": "RESET-003",
+          "cycle_or_time": "cycle=22",
+          "expected": "expected=one independently dispatched active service",
+          "observed": "observed=active=1"
+        },
+        {
+          "scenario": "RESET-003",
+          "cycle_or_time": "cycle=22",
+          "expected": "expected=empty response association slot",
+          "observed": "observed=pending=0"
+        },
+        {
+          "scenario": "RESET-003",
+          "cycle_or_time": "cycle=23",
+          "expected": "expected=one pending dispatched read response",
+          "observed": "observed=pending=1"
+        },
+        {
+          "scenario": "RESET-003",
+          "cycle_or_time": "cycle=26",
+          "expected": "expected=unique accepted dispatch",
+          "observed": "observed=slot=0"
+        },
+        {
+          "scenario": "RESET-003",
+          "cycle_or_time": "cycle=27",
+          "expected": "expected=one independently dispatched active service",
+          "observed": "observed=active=1"
+        },
+        {
+          "scenario": "RESET-003",
+          "cycle_or_time": "cycle=27",
+          "expected": "expected=empty response association slot",
+          "observed": "observed=pending=0"
+        },
+        {
+          "scenario": "RESET-003",
+          "cycle_or_time": "cycle=28",
+          "expected": "expected=one pending dispatched read response",
+          "observed": "observed=pending=1"
+        }
+      ],
+      "evidence_gap": ""
+    },
+    {
+      "id": "SYS-REQ-006",
+      "category": "readback",
+      "source": "manifest.configuration + controller RTL + component YAML/IR + frontend TB semantics",
+      "requirement": "Read response data equals stimulus-derived memory after completed writes.",
+      "status": "PASS",
+      "evidence": "executable controller comparisons; zero checks means unexercised",
+      "checks": 2,
+      "failures": 0,
+      "verification_method": "simulation",
+      "requires_static_support": false,
+      "verification_label": "UVM simulation",
+      "static": {
+        "status": "NOT_TESTED",
+        "method": "static",
+        "evidence": "Requires executable full-controller verification."
+      },
+      "simulation": {
+        "status": "PASS",
+        "evidence": "executable controller comparisons; zero checks means unexercised",
+        "checks": 2,
+        "failures": 0,
+        "comparison_evidence": [
+          {
+            "scenario": "RESET-003",
+            "cycle_or_time": "cycle=23",
+            "expected": "expected=id=2 bank=0 address=0 data=00000000",
+            "observed": "observed=data=00000000"
+          },
+          {
+            "scenario": "RESET-003",
+            "cycle_or_time": "cycle=28",
+            "expected": "expected=id=3 bank=0 address=0 data=00000000",
+            "observed": "observed=data=00000000"
+          }
+        ]
+      },
+      "gap_kind": "",
+      "comparison_evidence": [
+        {
+          "scenario": "RESET-003",
+          "cycle_or_time": "cycle=23",
+          "expected": "expected=id=2 bank=0 address=0 data=00000000",
+          "observed": "observed=data=00000000"
+        },
+        {
+          "scenario": "RESET-003",
+          "cycle_or_time": "cycle=28",
+          "expected": "expected=id=3 bank=0 address=0 data=00000000",
+          "observed": "observed=data=00000000"
+        }
+      ],
+      "evidence_gap": ""
+    },
+    {
+      "id": "SYS-REQ-007",
+      "category": "bank_routing",
+      "source": "manifest.configuration + controller RTL + component YAML/IR + frontend TB semantics",
+      "requirement": "Dispatch/service preserve the accepted bank, address, operation and data.",
+      "status": "PASS",
+      "evidence": "executable controller comparisons; zero checks means unexercised",
+      "checks": 8,
+      "failures": 0,
+      "verification_method": "simulation",
+      "requires_static_support": false,
+      "verification_label": "UVM simulation",
+      "static": {
+        "status": "NOT_TESTED",
+        "method": "static",
+        "evidence": "Requires executable full-controller verification."
+      },
+      "simulation": {
+        "status": "PASS",
+        "evidence": "executable controller comparisons; zero checks means unexercised",
+        "checks": 8,
+        "failures": 0,
+        "comparison_evidence": [
+          {
+            "scenario": "RESET-003",
+            "cycle_or_time": "cycle=10",
+            "expected": "expected=id=1 bank=0 address=0 write=1 data=00000000",
+            "observed": "observed=bank=0 address=0 write=1 data=00000000"
+          },
+          {
+            "scenario": "RESET-003",
+            "cycle_or_time": "cycle=10",
+            "expected": "expected=bank command routing=0001",
+            "observed": "observed=actual=0001"
+          },
+          {
+            "scenario": "RESET-003",
+            "cycle_or_time": "cycle=19",
+            "expected": "expected=id=2 bank=0 address=0 write=0 data=00000000",
+            "observed": "observed=bank=0 address=0 write=0 data=00000000"
+          },
+          {
+            "scenario": "RESET-003",
+            "cycle_or_time": "cycle=19",
+            "expected": "expected=bank command routing=0001",
+            "observed": "observed=actual=0001"
+          },
+          {
+            "scenario": "RESET-003",
+            "cycle_or_time": "cycle=22",
+            "expected": "expected=id=2 bank=0 address=0 write=0 data=00000000",
+            "observed": "observed=bank=0 address=0 write=0 data=00000000"
+          },
+          {
+            "scenario": "RESET-003",
+            "cycle_or_time": "cycle=26",
+            "expected": "expected=id=3 bank=0 address=0 write=0 data=00000000",
+            "observed": "observed=bank=0 address=0 write=0 data=00000000"
+          },
+          {
+            "scenario": "RESET-003",
+            "cycle_or_time": "cycle=26",
+            "expected": "expected=bank command routing=0000",
+            "observed": "observed=actual=0000"
+          },
+          {
+            "scenario": "RESET-003",
+            "cycle_or_time": "cycle=27",
+            "expected": "expected=id=3 bank=0 address=0 write=0 data=00000000",
+            "observed": "observed=bank=0 address=0 write=0 data=00000000"
+          }
+        ]
+      },
+      "gap_kind": "",
+      "comparison_evidence": [
+        {
+          "scenario": "RESET-003",
+          "cycle_or_time": "cycle=10",
+          "expected": "expected=id=1 bank=0 address=0 write=1 data=00000000",
+          "observed": "observed=bank=0 address=0 write=1 data=00000000"
+        },
+        {
+          "scenario": "RESET-003",
+          "cycle_or_time": "cycle=10",
+          "expected": "expected=bank command routing=0001",
+          "observed": "observed=actual=0001"
+        },
+        {
+          "scenario": "RESET-003",
+          "cycle_or_time": "cycle=19",
+          "expected": "expected=id=2 bank=0 address=0 write=0 data=00000000",
+          "observed": "observed=bank=0 address=0 write=0 data=00000000"
+        },
+        {
+          "scenario": "RESET-003",
+          "cycle_or_time": "cycle=19",
+          "expected": "expected=bank command routing=0001",
+          "observed": "observed=actual=0001"
+        },
+        {
+          "scenario": "RESET-003",
+          "cycle_or_time": "cycle=22",
+          "expected": "expected=id=2 bank=0 address=0 write=0 data=00000000",
+          "observed": "observed=bank=0 address=0 write=0 data=00000000"
+        },
+        {
+          "scenario": "RESET-003",
+          "cycle_or_time": "cycle=26",
+          "expected": "expected=id=3 bank=0 address=0 write=0 data=00000000",
+          "observed": "observed=bank=0 address=0 write=0 data=00000000"
+        },
+        {
+          "scenario": "RESET-003",
+          "cycle_or_time": "cycle=26",
+          "expected": "expected=bank command routing=0000",
+          "observed": "observed=actual=0000"
+        },
+        {
+          "scenario": "RESET-003",
+          "cycle_or_time": "cycle=27",
+          "expected": "expected=id=3 bank=0 address=0 write=0 data=00000000",
+          "observed": "observed=bank=0 address=0 write=0 data=00000000"
+        }
+      ],
+      "evidence_gap": ""
+    },
+    {
+      "id": "SYS-REQ-008",
+      "category": "bank_isolation",
+      "source": "manifest.configuration + controller RTL + component YAML/IR + frontend TB semantics",
+      "requirement": "Distinct banks retain independent reference contents at the same addresses.",
+      "status": "NOT_TESTED",
+      "evidence": "executable controller comparisons; zero checks means unexercised",
+      "checks": 0,
+      "failures": 0,
+      "verification_method": "simulation",
+      "requires_static_support": false,
+      "verification_label": "UVM simulation",
+      "static": {
+        "status": "NOT_TESTED",
+        "method": "static",
+        "evidence": "Requires executable full-controller verification."
+      },
+      "simulation": {
+        "status": "NOT_TESTED",
+        "evidence": "executable controller comparisons; zero checks means unexercised",
+        "checks": 0,
+        "failures": 0,
+        "comparison_evidence": []
+      },
+      "gap_kind": "simulation_check",
+      "comparison_evidence": [],
+      "evidence_gap": ""
+    },
+    {
+      "id": "SYS-REQ-009",
+      "category": "row_hit",
+      "source": "manifest.configuration + controller RTL + component YAML/IR + frontend TB semantics",
+      "requirement": "Open-page same-row dispatches follow the independently predicted hit path.",
+      "status": "PASS",
+      "evidence": "executable controller comparisons; zero checks means unexercised",
+      "checks": 1,
+      "failures": 0,
+      "verification_method": "simulation",
+      "requires_static_support": false,
+      "verification_label": "UVM simulation",
+      "static": {
+        "status": "NOT_TESTED",
+        "method": "static",
+        "evidence": "Requires executable full-controller verification."
+      },
+      "simulation": {
+        "status": "PASS",
+        "evidence": "executable controller comparisons; zero checks means unexercised",
+        "checks": 1,
+        "failures": 0,
+        "comparison_evidence": [
+          {
+            "scenario": "RESET-003",
+            "cycle_or_time": "cycle=26",
+            "expected": "expected=same-row hit without ACT",
+            "observed": "observed=hit=1 act=0"
+          }
+        ]
+      },
+      "gap_kind": "",
+      "comparison_evidence": [
+        {
+          "scenario": "RESET-003",
+          "cycle_or_time": "cycle=26",
+          "expected": "expected=same-row hit without ACT",
+          "observed": "observed=hit=1 act=0"
+        }
+      ],
+      "evidence_gap": ""
+    },
+    {
+      "id": "SYS-REQ-010",
+      "category": "row_miss",
+      "source": "manifest.configuration + controller RTL + component YAML/IR + frontend TB semantics",
+      "requirement": "Open-page different-row dispatches follow the predicted replacement path.",
+      "status": "NOT_TESTED",
+      "evidence": "executable controller comparisons; zero checks means unexercised",
+      "checks": 0,
+      "failures": 0,
+      "verification_method": "simulation",
+      "requires_static_support": false,
+      "verification_label": "UVM simulation",
+      "static": {
+        "status": "NOT_TESTED",
+        "method": "static",
+        "evidence": "Requires executable full-controller verification."
+      },
+      "simulation": {
+        "status": "NOT_TESTED",
+        "evidence": "executable controller comparisons; zero checks means unexercised",
+        "checks": 0,
+        "failures": 0,
+        "comparison_evidence": []
+      },
+      "gap_kind": "simulation_check",
+      "comparison_evidence": [],
+      "evidence_gap": ""
+    },
+    {
+      "id": "SYS-REQ-011",
+      "category": "page_policy",
+      "source": "manifest.configuration + controller RTL + component YAML/IR + frontend TB semantics",
+      "requirement": "Completed service updates row state according to the selected page policy.",
+      "status": "PASS",
+      "evidence": "executable controller comparisons; zero checks means unexercised",
+      "checks": 4,
+      "failures": 0,
+      "verification_method": "simulation",
+      "requires_static_support": false,
+      "verification_label": "UVM simulation",
+      "static": {
+        "status": "NOT_TESTED",
+        "method": "static",
+        "evidence": "Requires executable full-controller verification."
+      },
+      "simulation": {
+        "status": "PASS",
+        "evidence": "executable controller comparisons; zero checks means unexercised",
+        "checks": 4,
+        "failures": 0,
+        "comparison_evidence": [
+          {
+            "scenario": "RESET-003",
+            "cycle_or_time": "cycle=10",
+            "expected": "expected=closed-row access",
+            "observed": "observed=closed=1"
+          },
+          {
+            "scenario": "RESET-003",
+            "cycle_or_time": "cycle=19",
+            "expected": "expected=closed-row access",
+            "observed": "observed=closed=1"
+          },
+          {
+            "scenario": "RESET-003",
+            "cycle_or_time": "cycle=23",
+            "expected": "expected=bank=0 open=1 row=0",
+            "observed": "observed=open=1 row=0"
+          },
+          {
+            "scenario": "RESET-003",
+            "cycle_or_time": "cycle=28",
+            "expected": "expected=bank=0 open=1 row=0",
+            "observed": "observed=open=1 row=0"
+          }
+        ]
+      },
+      "gap_kind": "",
+      "comparison_evidence": [
+        {
+          "scenario": "RESET-003",
+          "cycle_or_time": "cycle=10",
+          "expected": "expected=closed-row access",
+          "observed": "observed=closed=1"
+        },
+        {
+          "scenario": "RESET-003",
+          "cycle_or_time": "cycle=19",
+          "expected": "expected=closed-row access",
+          "observed": "observed=closed=1"
+        },
+        {
+          "scenario": "RESET-003",
+          "cycle_or_time": "cycle=23",
+          "expected": "expected=bank=0 open=1 row=0",
+          "observed": "observed=open=1 row=0"
+        },
+        {
+          "scenario": "RESET-003",
+          "cycle_or_time": "cycle=28",
+          "expected": "expected=bank=0 open=1 row=0",
+          "observed": "observed=open=1 row=0"
+        }
+      ],
+      "evidence_gap": ""
+    },
+    {
+      "id": "SYS-REQ-012",
+      "category": "refresh",
+      "source": "manifest.configuration + controller RTL + component YAML/IR + frontend TB semantics",
+      "requirement": "Traffic outstanding during refresh resumes and remains accounted for.",
+      "status": "NOT_TESTED",
+      "evidence": "executable controller comparisons; zero checks means unexercised",
+      "checks": 0,
+      "failures": 0,
+      "verification_method": "simulation",
+      "requires_static_support": false,
+      "verification_label": "UVM simulation",
+      "static": {
+        "status": "NOT_TESTED",
+        "method": "static",
+        "evidence": "Requires executable full-controller verification."
+      },
+      "simulation": {
+        "status": "NOT_TESTED",
+        "evidence": "executable controller comparisons; zero checks means unexercised",
+        "checks": 0,
+        "failures": 0,
+        "comparison_evidence": []
+      },
+      "gap_kind": "simulation_check",
+      "comparison_evidence": [],
+      "evidence_gap": ""
+    },
+    {
+      "id": "SYS-REQ-013",
+      "category": "trrd",
+      "source": "manifest.configuration + controller RTL + component YAML/IR + frontend TB semantics",
+      "requirement": "ACT spacing satisfies the configured tRRD cycle restriction.",
+      "status": "NOT_TESTED",
+      "evidence": "executable controller comparisons; zero checks means unexercised",
+      "checks": 0,
+      "failures": 0,
+      "verification_method": "simulation",
+      "requires_static_support": false,
+      "verification_label": "UVM simulation",
+      "static": {
+        "status": "NOT_TESTED",
+        "method": "static",
+        "evidence": "Requires executable full-controller verification."
+      },
+      "simulation": {
+        "status": "NOT_TESTED",
+        "evidence": "executable controller comparisons; zero checks means unexercised",
+        "checks": 0,
+        "failures": 0,
+        "comparison_evidence": []
+      },
+      "gap_kind": "simulation_check",
+      "comparison_evidence": [],
+      "evidence_gap": ""
+    },
+    {
+      "id": "SYS-REQ-014",
+      "category": "tfaw",
+      "source": "manifest.configuration + controller RTL + component YAML/IR + frontend TB semantics",
+      "requirement": "ACT count in each configured rolling tFAW window does not exceed its limit.",
+      "status": "NOT_TESTED",
+      "evidence": "executable controller comparisons; zero checks means unexercised",
+      "checks": 0,
+      "failures": 0,
+      "verification_method": "simulation",
+      "requires_static_support": false,
+      "verification_label": "UVM simulation",
+      "static": {
+        "status": "NOT_TESTED",
+        "method": "static",
+        "evidence": "Requires executable full-controller verification."
+      },
+      "simulation": {
+        "status": "NOT_TESTED",
+        "evidence": "executable controller comparisons; zero checks means unexercised",
+        "checks": 0,
+        "failures": 0,
+        "comparison_evidence": []
+      },
+      "gap_kind": "simulation_check",
+      "comparison_evidence": [],
+      "evidence_gap": ""
+    },
+    {
+      "id": "SYS-REQ-015",
+      "category": "completion",
+      "source": "manifest.configuration + controller RTL + component YAML/IR + frontend TB semantics",
+      "requirement": "At final drain all non-cancelled accepted requests and read responses are accounted for.",
+      "status": "PASS",
+      "evidence": "executable controller comparisons; zero checks means unexercised",
+      "checks": 1,
+      "failures": 0,
+      "verification_method": "simulation",
+      "requires_static_support": false,
+      "verification_label": "UVM simulation",
+      "static": {
+        "status": "NOT_TESTED",
+        "method": "static",
+        "evidence": "Requires executable full-controller verification."
+      },
+      "simulation": {
+        "status": "PASS",
+        "evidence": "executable controller comparisons; zero checks means unexercised",
+        "checks": 1,
+        "failures": 0,
+        "comparison_evidence": [
+          {
+            "scenario": "final_drain",
+            "cycle_or_time": "cycle=171",
+            "expected": "expected=accepted=3 completed+cancelled=3 outstanding=0",
+            "observed": "observed=accepted=3 completed=2 cancelled=1 outstanding=0 held=0 pending=0 empty=1 rsp=0"
+          }
+        ]
+      },
+      "gap_kind": "",
+      "comparison_evidence": [
+        {
+          "scenario": "final_drain",
+          "cycle_or_time": "cycle=171",
+          "expected": "expected=accepted=3 completed+cancelled=3 outstanding=0",
+          "observed": "observed=accepted=3 completed=2 cancelled=1 outstanding=0 held=0 pending=0 empty=1 rsp=0"
+        }
+      ],
+      "evidence_gap": ""
+    }
+  ],
+  "simulation_passed_requirements": 9,
+  "structural_passed_requirements": 0,
+  "simulation_gaps": 6,
+  "structural_gaps": 0,
+  "simulation_completed": true,
+  "scoreboard_passed_checks": 65,
+  "scoreboard_failed_checks": 0,
+  "uvm_errors": 0,
+  "uvm_fatals": 0,
+  "simulation_errors": []
+}

@@ -1,0 +1,174 @@
+0
+39
++incdir+/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/742859/validation_runs/run_73628e910c7c438897a56a81fd758b45/input/rtl
+-Mamsrun=
+-Masflags=
+-Mcc=gcc
+-Mcfl= -pipe -fPIC -O -I/opt/coe/synopsys/vcs/W-2024.09-SP2-4/include
+-Mcplusplus=g++
+-Mcrt0=
+-Mcrtn=
+-Mcsrc=
+-Mexternalobj=
+-Mldflags= -rdynamic
+-Mobjects= /opt/coe/synopsys/vcs/W-2024.09-SP2-4/linux64/lib/libvirsim.so /opt/coe/synopsys/vcs/W-2024.09-SP2-4/linux64/lib/liberrorinf.so /opt/coe/synopsys/vcs/W-2024.09-SP2-4/linux64/lib/libsnpsmalloc.so /opt/coe/synopsys/vcs/W-2024.09-SP2-4/linux64/lib/libvfs.so
+-Mout=/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/742859/validation_runs/run_73628e910c7c438897a56a81fd758b45/input/rtl/verification_reports/2026-11-09_20-22-01/agent1/work/compile/simv
+-Msaverestoreobj=/opt/coe/synopsys/vcs/W-2024.09-SP2-4/linux64/lib/vcs_save_restore_new.o
+-Msyslibs=-ldl
+-Mvcsaceobjs=
+-Mxcflags= -pipe -fPIC -I/opt/coe/synopsys/vcs/W-2024.09-SP2-4/include
+-Mxllcflags=
+-full64
+-gen_obj
+-o /mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/742859/validation_runs/run_73628e910c7c438897a56a81fd758b45/input/rtl/verification_reports/2026-11-09_20-22-01/agent1/work/compile/simv
+-picarchive
+-sverilog
+-timescale=1ns/1ps
+-top
+/opt/coe/synopsys/vcs/W-2024.09-SP2-4/linux64/bin/vcs1
+ddr4_controller_top
+/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/742859/validation_runs/run_73628e910c7c438897a56a81fd758b45/input/rtl/verification_reports/2026-11-09_20-22-01/agent1/work/compile/simv
+/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/742859/validation_runs/run_73628e910c7c438897a56a81fd758b45/input/rtl/ddr4_bank_activate_fsm.sv
+/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/742859/validation_runs/run_73628e910c7c438897a56a81fd758b45/input/rtl/ddr4_bank_bank_sequencer.sv
+/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/742859/validation_runs/run_73628e910c7c438897a56a81fd758b45/input/rtl/ddr4_bank_precharge_fsm.sv
+/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/742859/validation_runs/run_73628e910c7c438897a56a81fd758b45/input/rtl/ddr4_bank_tRAS_fsm.sv
+/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/742859/validation_runs/run_73628e910c7c438897a56a81fd758b45/input/rtl/ddr4_bank_top.sv
+/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/742859/validation_runs/run_73628e910c7c438897a56a81fd758b45/input/rtl/ddr4_controller_top.sv
+/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/742859/validation_runs/run_73628e910c7c438897a56a81fd758b45/input/rtl/ddr4_refresh_refresh_controller.sv
+/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/742859/validation_runs/run_73628e910c7c438897a56a81fd758b45/input/rtl/ddr4_request_queue.sv
+/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/742859/validation_runs/run_73628e910c7c438897a56a81fd758b45/input/rtl/ddr4_scheduler_scheduler.sv
+/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/742859/validation_runs/run_73628e910c7c438897a56a81fd758b45/input/rtl/ddr4_tFAW_tFAW_tracker.sv
+/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/742859/validation_runs/run_73628e910c7c438897a56a81fd758b45/input/rtl/ddr4_tRRD_simple_tRRD.sv
+111
+which_declare=declare -f
+XDG_SESSION_ID=136856
+XDG_RUNTIME_DIR=/run/user/632002469
+VSCODE_AGENT_FOLDER=/tmp/antgamez1203/.vscode-server
+VMR_MODE_FLAG=64
+VCS_PYTHON3=/opt/coe/synopsys/vcs/W-2024.09-SP2-4/linux64/bin/Python3/bin/python3
+VCS_PATHMAP_PRELOAD_DONE=1
+VCS_MX_HOME_INTERNAL=1
+VCS_MODE_FLAG=64
+VCS_INTERNAL_CONVERTEDLIBS=
+VCS_HOME=/opt/coe/synopsys/vcs/W-2024.09-SP2-4
+VCS_EXEC_DONE=1
+VCS_DEPTH=0
+VCS_ARG_ADDED_FOR_TMP=1
+VCS_ARCH_OVERRIDE=linux
+VCS_ARCH=linux64
+USER_PRINCIPAL_NAME=antgamez1203@AUTH.TAMU.EDU
+UNAME=/bin/uname
+TOOL_HOME=/opt/coe/synopsys/vcs/W-2024.09-SP2-4/linux64
+S_COLORS=auto
+SSH_CONNECTION=172.31.46.197 64934 128.194.17.178 22
+SSH_CLIENT=172.31.46.197 64934 22
+SRUN_DEBUG=3
+SNPS_VCS_PYTHON3=/opt/coe/synopsys/vcs/W-2024.09-SP2-4/linux64/bin/Python3/bin/python3
+SNPS_VCS_CLANG_PATH=/opt/coe/synopsys/vcs/W-2024.09-SP2-4/linux64/clang
+SNPS_INTERNAL_VCS_LINUX_OS=linux
+SLURM_WORKING_CLUSTER=olympus:olympus-head:6817:9984:109
+SLURM_UMASK=0002
+SLURM_TOPOLOGY_ADDR_PATTERN=node
+SLURM_TOPOLOGY_ADDR=n01-zeus
+SLURM_TASK_PID=2673416
+SLURM_TASKS_PER_NODE=1
+SLURM_STEP_TASKS_PER_NODE=1
+SLURM_STEP_NUM_TASKS=1
+SLURM_STEP_NUM_NODES=1
+SLURM_STEP_NODELIST=n01-zeus
+SLURM_STEP_LAUNCHER_PORT=39511
+SLURM_STEP_ID=1
+SLURM_STEPID=1
+SLURM_SRUN_COMM_PORT=39511
+SLURM_SRUN_COMM_HOST=192.168.2.6
+SLURM_PROCID=0
+SLURM_PRIO_PROCESS=0
+SLURM_NTASKS=1
+SLURM_NPROCS=1
+SLURM_NODELIST=n01-zeus
+SLURM_NODEID=0
+SLURM_NNODES=1
+SLURM_LOCALID=0
+SLURM_LAUNCH_NODE_IPADDR=192.168.2.6
+SLURM_JOB_USER=antgamez1203
+SLURM_JOB_UID=632002469
+SLURM_JOB_START_TIME=1794277308
+SLURM_JOB_PARTITION=adademic
+SLURM_JOB_NODELIST=n01-zeus
+SLURM_JOB_NAME=capstone-verif-73628e910c7c438897a56a81fd758b45
+SLURM_JOB_ID=742859
+SLURM_JOB_GID=632002469
+SLURM_JOB_END_TIME=1794291708
+SLURM_JOB_CPUS_PER_NODE_PACK_GROUP_0=6
+SLURM_JOBID=742859
+SLURM_GTIDS=0
+SLURM_DISTRIBUTION=cyclic
+SLURM_CPU_BIND_VERBOSE=quiet
+SLURM_CPU_BIND_TYPE=mask_cpu:
+SLURM_CPU_BIND_LIST=0x0000000003F0
+SLURM_CPU_BIND=quiet,mask_cpu:0x0000000003F0
+SLURM_CPUS_PER_TASK=6
+SLURM_CPUS_ON_NODE=6
+SLURM_CONF=/etc/slurm/slurm.conf
+SLURMD_NODENAME=n01-zeus
+SLURMD_DEBUG=2
+SELINUX_USE_CURRENT_RANGE=
+SELINUX_ROLE_REQUESTED=
+SELINUX_LEVEL_REQUESTED=
+SCRNAME=vcs
+SCRIPT_NAME=vcs
+RTL_VERIFICATION_REPORT_RUN=/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/742859/validation_runs/run_73628e910c7c438897a56a81fd758b45/input/rtl/verification_reports/2026-11-09_20-22-01
+RTL_VALIDATION_RESULT_FILE=/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/742859/validation_runs/run_73628e910c7c438897a56a81fd758b45/input/rtl/verification_reports/2026-11-09_20-22-01/agent1/validation_result.json
+PYTHONDONTWRITEBYTECODE=1
+OVA_UUM=0
+OMP_NUM_THREADS=6
+MODULES_RUN_QUARANTINE=LD_LIBRARY_PATH LD_PRELOAD
+MODULES_CMD=/usr/share/Modules/libexec/modulecmd.tcl
+MODULESHOME=/usr/share/Modules
+MODULEPATH=/etc/scl/modulefiles:/etc/scl/modulefiles:/etc/modulefiles/:/usr/local/modules:/mnt/nfs-scratch/modules/:/etc/modulefiles/:/usr/local/modules:/mnt/nfs-scratch/modules/
+MAKEFLAGS=-j6
+LOADEDMODULES=
+LESSOPEN=||/usr/bin/lesspipe.sh %s
+LC_ALL=C
+HISTTIMEFORMAT=%F %T:%F %T
+HISTCONTROL=ignoredups
+GUESTFISH_RESTORE=\e[0m
+GUESTFISH_PS1=\[\e[1;32m\]><fs>\[\e[0;31m\] 
+GUESTFISH_OUTPUT=\e[0m
+GUESTFISH_INIT=\e[1;34m
+DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/632002469/bus
+DA_SESSION_ID_AUTH=bb018aa9-0395-4f40-b228-186564a034a4
+C_INCLUDE_PATH=/opt/coe/cadence/JASPERGOLD240/include/:/opt/coe/cadence/VIPCAT/include/:/opt/coe/synopsys/vcs/include/
+CURSOR_AGENT_FOLDER=/tmp/antgamez1203/.cursor-server
+CDC_PREW2KHOST=olympus-login
+CDC_LOCALHOST=olympus-login.engr.tamu.edu
+CDC_JOINED_ZONE=CN=Login_Nodes,CN=HPC,CN=Global,CN=Zones,OU=Centrify,OU=Services,DC=engr,DC=tamu,DC=edu
+CDC_JOINED_SITE=TAMU
+CDC_JOINED_DOMAIN=engr.tamu.edu
+CDC_JOINED_DC=ops3.engr.tamu.edu
+BASH_FUNC_which%%=() {  ( alias;_ eval ${which_declare} ) | /usr/bin/which --tty-only --read-alias --read-functions --show-tilde --show-dot $@_}
+BASH_FUNC_switchml%%=() {  typeset swfound=1;_ if [ "${MODULES_USE_COMPAT_VERSION:-0}" = '1' ]; then_ typeset swname='main';_ if [ -e /usr/share/Modules/libexec/modulecmd.tcl ]; then_ typeset swfound=0;_ unset MODULES_USE_COMPAT_VERSION;_ fi;_ else_ typeset swname='compatibility';_ if [ -e /usr/share/Modules/libexec/modulecmd-compat ]; then_ typeset swfound=0;_ MODULES_USE_COMPAT_VERSION=1;_ export MODULES_USE_COMPAT_VERSION;_ fi;_ fi;_ if [ $swfound -eq 0 ]; then_ echo "Switching to Modules $swname version";_ source /usr/share/Modules/init/bash;_ else_ echo "Cannot switch to Modules $swname version, command not found";_ return 1;_ fi_}
+BASH_FUNC_scl%%=() {  if [ "$1" = "load" -o "$1" = "unload" ]; then_ eval "module $@";_ else_ /usr/bin/scl "$@";_ fi_}
+BASH_FUNC_module%%=() {  unset _mlshdbg;_ if [ "${MODULES_SILENT_SHELL_DEBUG:-0}" = '1' ]; then_ case "$-" in _ *v*x*)_ set +vx;_ _mlshdbg='vx'_ ;;_ *v*)_ set +v;_ _mlshdbg='v'_ ;;_ *x*)_ set +x;_ _mlshdbg='x'_ ;;_ *)_ _mlshdbg=''_ ;;_ esac;_ fi;_ unset _mlre _mlIFS;_ if [ -n "${IFS+x}" ]; then_ _mlIFS=$IFS;_ fi;_ IFS=' ';_ for _mlv in ${MODULES_RUN_QUARANTINE:-};_ do_ if [ "${_mlv}" = "${_mlv##*[!A-Za-z0-9_]}" -a "${_mlv}" = "${_mlv#[0-9]}" ]; then_ if [ -n "`eval 'echo ${'$_mlv'+x}'`" ]; then_ _mlre="${_mlre:-}${_mlv}_modquar='`eval 'echo ${'$_mlv'}'`' ";_ fi;_ _mlrv="MODULES_RUNENV_${_mlv}";_ _mlre="${_mlre:-}${_mlv}='`eval 'echo ${'$_mlrv':-}'`' ";_ fi;_ done;_ if [ -n "${_mlre:-}" ]; then_ eval `eval ${_mlre} /usr/bin/tclsh /usr/share/Modules/libexec/modulecmd.tcl bash '"$@"'`;_ else_ eval `/usr/bin/tclsh /usr/share/Modules/libexec/modulecmd.tcl bash "$@"`;_ fi;_ _mlstatus=$?;_ if [ -n "${_mlIFS+x}" ]; then_ IFS=$_mlIFS;_ else_ unset IFS;_ fi;_ unset _mlre _mlv _mlrv _mlIFS;_ if [ -n "${_mlshdbg:-}" ]; then_ set -$_mlshdbg;_ fi;_ unset _mlshdbg;_ return $_mlstatus_}
+BASH_FUNC_ml%%=() {  module ml "$@"_}
+0
+0
+11
+1794277319 /mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/742859/validation_runs/run_73628e910c7c438897a56a81fd758b45/input/rtl/ddr4_tRRD_simple_tRRD.sv
+1794277319 /mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/742859/validation_runs/run_73628e910c7c438897a56a81fd758b45/input/rtl/ddr4_tFAW_tFAW_tracker.sv
+1794277319 /mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/742859/validation_runs/run_73628e910c7c438897a56a81fd758b45/input/rtl/ddr4_scheduler_scheduler.sv
+1794277319 /mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/742859/validation_runs/run_73628e910c7c438897a56a81fd758b45/input/rtl/ddr4_request_queue.sv
+1794277319 /mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/742859/validation_runs/run_73628e910c7c438897a56a81fd758b45/input/rtl/ddr4_refresh_refresh_controller.sv
+1794277319 /mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/742859/validation_runs/run_73628e910c7c438897a56a81fd758b45/input/rtl/ddr4_controller_top.sv
+1794277319 /mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/742859/validation_runs/run_73628e910c7c438897a56a81fd758b45/input/rtl/ddr4_bank_top.sv
+1794277319 /mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/742859/validation_runs/run_73628e910c7c438897a56a81fd758b45/input/rtl/ddr4_bank_tRAS_fsm.sv
+1794277319 /mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/742859/validation_runs/run_73628e910c7c438897a56a81fd758b45/input/rtl/ddr4_bank_precharge_fsm.sv
+1794277319 /mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/742859/validation_runs/run_73628e910c7c438897a56a81fd758b45/input/rtl/ddr4_bank_bank_sequencer.sv
+1794277319 /mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/742859/validation_runs/run_73628e910c7c438897a56a81fd758b45/input/rtl/ddr4_bank_activate_fsm.sv
+4
+1754650608 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/linux64/lib/libvirsim.so
+1754649147 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/linux64/lib/liberrorinf.so
+1754649143 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/linux64/lib/libsnpsmalloc.so
+1754649136 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/linux64/lib/libvfs.so
+1794277325 /mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/742859/validation_runs/run_73628e910c7c438897a56a81fd758b45/input/rtl/verification_reports/2026-11-09_20-22-01/agent1/work/compile/simv.daidir
+-1 partitionlib

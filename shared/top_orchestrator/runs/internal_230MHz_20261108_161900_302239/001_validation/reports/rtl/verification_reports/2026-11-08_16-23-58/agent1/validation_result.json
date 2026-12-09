@@ -1,0 +1,1705 @@
+{
+  "mode": "system",
+  "verification_scope": "structural_integration_only",
+  "functional_verification_passed": false,
+  "ready_for_backend": false,
+  "manifest_path": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/740699/validation_runs/run_17f88d12d8344c55a5cc3b34ab472fcf/input/rtl/manifest.json",
+  "top_module": "ddr4_controller_top",
+  "rtl_files": [
+    "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/740699/validation_runs/run_17f88d12d8344c55a5cc3b34ab472fcf/input/rtl/ddr4_bank_activate_fsm.sv",
+    "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/740699/validation_runs/run_17f88d12d8344c55a5cc3b34ab472fcf/input/rtl/ddr4_bank_bank_sequencer.sv",
+    "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/740699/validation_runs/run_17f88d12d8344c55a5cc3b34ab472fcf/input/rtl/ddr4_bank_precharge_fsm.sv",
+    "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/740699/validation_runs/run_17f88d12d8344c55a5cc3b34ab472fcf/input/rtl/ddr4_bank_tRAS_fsm.sv",
+    "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/740699/validation_runs/run_17f88d12d8344c55a5cc3b34ab472fcf/input/rtl/ddr4_bank_top.sv",
+    "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/740699/validation_runs/run_17f88d12d8344c55a5cc3b34ab472fcf/input/rtl/ddr4_controller_top.sv",
+    "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/740699/validation_runs/run_17f88d12d8344c55a5cc3b34ab472fcf/input/rtl/ddr4_refresh_refresh_controller.sv",
+    "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/740699/validation_runs/run_17f88d12d8344c55a5cc3b34ab472fcf/input/rtl/ddr4_request_queue.sv",
+    "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/740699/validation_runs/run_17f88d12d8344c55a5cc3b34ab472fcf/input/rtl/ddr4_scheduler_scheduler.sv",
+    "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/740699/validation_runs/run_17f88d12d8344c55a5cc3b34ab472fcf/input/rtl/ddr4_tFAW_tFAW_tracker.sv",
+    "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/740699/validation_runs/run_17f88d12d8344c55a5cc3b34ab472fcf/input/rtl/ddr4_tRRD_simple_tRRD.sv"
+  ],
+  "module_definitions": [
+    {
+      "name": "ddr4_bank_activate_fsm",
+      "source_file": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/740699/validation_runs/run_17f88d12d8344c55a5cc3b34ab472fcf/input/rtl/ddr4_bank_activate_fsm.sv",
+      "parameters": [
+        {
+          "name": "TRCD_COUNTER_WIDTH",
+          "expression": "$bits(tRCD_counter)",
+          "local": true,
+          "type_parameter": false
+        },
+        {
+          "name": "TRCD_COUNTER_ZERO_L",
+          "expression": "TRCD_COUNTER_WIDTH'(0)",
+          "local": true,
+          "type_parameter": false
+        },
+        {
+          "name": "TRCD_COUNTER_ONE_L",
+          "expression": "TRCD_COUNTER_WIDTH'(1)",
+          "local": true,
+          "type_parameter": false
+        }
+      ],
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "width_text": null,
+          "declaration_text": "input  logic        clk",
+          "custom_type": null
+        },
+        {
+          "name": "rst_n",
+          "direction": "input",
+          "width_text": null,
+          "declaration_text": "input  logic        rst_n",
+          "custom_type": null
+        },
+        {
+          "name": "start",
+          "direction": "input",
+          "width_text": null,
+          "declaration_text": "input  logic        start",
+          "custom_type": null
+        },
+        {
+          "name": "ack",
+          "direction": "input",
+          "width_text": null,
+          "declaration_text": "input  logic        ack",
+          "custom_type": null
+        },
+        {
+          "name": "tRCD_done",
+          "direction": "output",
+          "width_text": null,
+          "declaration_text": "output logic        tRCD_done",
+          "custom_type": null
+        }
+      ],
+      "instantiated_modules": [],
+      "deferred_checks": []
+    },
+    {
+      "name": "ddr4_bank_bank_sequencer",
+      "source_file": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/740699/validation_runs/run_17f88d12d8344c55a5cc3b34ab472fcf/input/rtl/ddr4_bank_bank_sequencer.sv",
+      "parameters": [],
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "width_text": null,
+          "declaration_text": "input  logic        clk",
+          "custom_type": null
+        },
+        {
+          "name": "rst_n",
+          "direction": "input",
+          "width_text": null,
+          "declaration_text": "input  logic        rst_n",
+          "custom_type": null
+        },
+        {
+          "name": "cmd_valid",
+          "direction": "input",
+          "width_text": null,
+          "declaration_text": "input  logic        cmd_valid",
+          "custom_type": null
+        },
+        {
+          "name": "cmd_type",
+          "direction": "input",
+          "width_text": "[ 1:0]",
+          "declaration_text": "input  logic [ 1:0] cmd_type",
+          "custom_type": null
+        },
+        {
+          "name": "tRCD_done",
+          "direction": "input",
+          "width_text": null,
+          "declaration_text": "input  logic        tRCD_done",
+          "custom_type": null
+        },
+        {
+          "name": "tRAS_done",
+          "direction": "input",
+          "width_text": null,
+          "declaration_text": "input  logic        tRAS_done",
+          "custom_type": null
+        },
+        {
+          "name": "tRP_done",
+          "direction": "input",
+          "width_text": null,
+          "declaration_text": "input  logic        tRP_done",
+          "custom_type": null
+        },
+        {
+          "name": "bank_idle",
+          "direction": "output",
+          "width_text": null,
+          "declaration_text": "output logic        bank_idle",
+          "custom_type": null
+        },
+        {
+          "name": "bank_active",
+          "direction": "output",
+          "width_text": null,
+          "declaration_text": "output logic        bank_active",
+          "custom_type": null
+        },
+        {
+          "name": "cmd_ready",
+          "direction": "output",
+          "width_text": null,
+          "declaration_text": "output logic        cmd_ready",
+          "custom_type": null
+        },
+        {
+          "name": "tRCD_start",
+          "direction": "output",
+          "width_text": null,
+          "declaration_text": "output logic        tRCD_start",
+          "custom_type": null
+        },
+        {
+          "name": "tRAS_start",
+          "direction": "output",
+          "width_text": null,
+          "declaration_text": "output logic        tRAS_start",
+          "custom_type": null
+        },
+        {
+          "name": "tRP_start",
+          "direction": "output",
+          "width_text": null,
+          "declaration_text": "output logic        tRP_start",
+          "custom_type": null
+        },
+        {
+          "name": "tRCD_ack",
+          "direction": "output",
+          "width_text": null,
+          "declaration_text": "output logic        tRCD_ack",
+          "custom_type": null
+        },
+        {
+          "name": "tRAS_ack",
+          "direction": "output",
+          "width_text": null,
+          "declaration_text": "output logic        tRAS_ack",
+          "custom_type": null
+        },
+        {
+          "name": "tRP_ack",
+          "direction": "output",
+          "width_text": null,
+          "declaration_text": "output logic        tRP_ack",
+          "custom_type": null
+        }
+      ],
+      "instantiated_modules": [],
+      "deferred_checks": []
+    },
+    {
+      "name": "ddr4_bank_precharge_fsm",
+      "source_file": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/740699/validation_runs/run_17f88d12d8344c55a5cc3b34ab472fcf/input/rtl/ddr4_bank_precharge_fsm.sv",
+      "parameters": [
+        {
+          "name": "TRP_COUNTER_WIDTH",
+          "expression": "$bits(tRP_counter)",
+          "local": true,
+          "type_parameter": false
+        },
+        {
+          "name": "TRP_COUNTER_ZERO_L",
+          "expression": "TRP_COUNTER_WIDTH'(0)",
+          "local": true,
+          "type_parameter": false
+        },
+        {
+          "name": "TRP_COUNTER_ONE_L",
+          "expression": "TRP_COUNTER_WIDTH'(1)",
+          "local": true,
+          "type_parameter": false
+        }
+      ],
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "width_text": null,
+          "declaration_text": "input  logic        clk",
+          "custom_type": null
+        },
+        {
+          "name": "rst_n",
+          "direction": "input",
+          "width_text": null,
+          "declaration_text": "input  logic        rst_n",
+          "custom_type": null
+        },
+        {
+          "name": "start",
+          "direction": "input",
+          "width_text": null,
+          "declaration_text": "input  logic        start",
+          "custom_type": null
+        },
+        {
+          "name": "ack",
+          "direction": "input",
+          "width_text": null,
+          "declaration_text": "input  logic        ack",
+          "custom_type": null
+        },
+        {
+          "name": "tRP_done",
+          "direction": "output",
+          "width_text": null,
+          "declaration_text": "output logic        tRP_done",
+          "custom_type": null
+        }
+      ],
+      "instantiated_modules": [],
+      "deferred_checks": []
+    },
+    {
+      "name": "ddr4_bank_tRAS_fsm",
+      "source_file": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/740699/validation_runs/run_17f88d12d8344c55a5cc3b34ab472fcf/input/rtl/ddr4_bank_tRAS_fsm.sv",
+      "parameters": [
+        {
+          "name": "TRAS_COUNTER_WIDTH",
+          "expression": "$bits(tRAS_counter)",
+          "local": true,
+          "type_parameter": false
+        },
+        {
+          "name": "TRAS_COUNTER_ZERO_L",
+          "expression": "TRAS_COUNTER_WIDTH'(0)",
+          "local": true,
+          "type_parameter": false
+        },
+        {
+          "name": "TRAS_COUNTER_ONE_L",
+          "expression": "TRAS_COUNTER_WIDTH'(1)",
+          "local": true,
+          "type_parameter": false
+        }
+      ],
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "width_text": null,
+          "declaration_text": "input  logic        clk",
+          "custom_type": null
+        },
+        {
+          "name": "rst_n",
+          "direction": "input",
+          "width_text": null,
+          "declaration_text": "input  logic        rst_n",
+          "custom_type": null
+        },
+        {
+          "name": "start",
+          "direction": "input",
+          "width_text": null,
+          "declaration_text": "input  logic        start",
+          "custom_type": null
+        },
+        {
+          "name": "ack",
+          "direction": "input",
+          "width_text": null,
+          "declaration_text": "input  logic        ack",
+          "custom_type": null
+        },
+        {
+          "name": "tRAS_done",
+          "direction": "output",
+          "width_text": null,
+          "declaration_text": "output logic        tRAS_done",
+          "custom_type": null
+        }
+      ],
+      "instantiated_modules": [],
+      "deferred_checks": []
+    },
+    {
+      "name": "ddr4_bank_top",
+      "source_file": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/740699/validation_runs/run_17f88d12d8344c55a5cc3b34ab472fcf/input/rtl/ddr4_bank_top.sv",
+      "parameters": [],
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "width_text": null,
+          "declaration_text": "input  logic       clk",
+          "custom_type": null
+        },
+        {
+          "name": "rst_n",
+          "direction": "input",
+          "width_text": null,
+          "declaration_text": "input  logic       rst_n",
+          "custom_type": null
+        },
+        {
+          "name": "cmd_valid",
+          "direction": "input",
+          "width_text": null,
+          "declaration_text": "input  logic       cmd_valid",
+          "custom_type": null
+        },
+        {
+          "name": "cmd_type",
+          "direction": "input",
+          "width_text": "[1:0]",
+          "declaration_text": "input  logic [1:0] cmd_type",
+          "custom_type": null
+        },
+        {
+          "name": "bank_idle",
+          "direction": "output",
+          "width_text": null,
+          "declaration_text": "output logic       bank_idle",
+          "custom_type": null
+        },
+        {
+          "name": "bank_active",
+          "direction": "output",
+          "width_text": null,
+          "declaration_text": "output logic       bank_active",
+          "custom_type": null
+        },
+        {
+          "name": "cmd_ready",
+          "direction": "output",
+          "width_text": null,
+          "declaration_text": "output logic       cmd_ready",
+          "custom_type": null
+        },
+        {
+          "name": "activating",
+          "direction": "output",
+          "width_text": null,
+          "declaration_text": "output logic       activating",
+          "custom_type": null
+        }
+      ],
+      "instantiated_modules": [
+        {
+          "module": "ddr4_bank_bank_sequencer",
+          "name": "u_bank_sequencer",
+          "parameters": "",
+          "connections": "\n        .clk(clk),\n        .rst_n(rst_n),\n        .cmd_valid(cmd_valid),\n        .cmd_type(cmd_type),\n        .tRCD_done(tRCD_done),\n        .tRAS_done(tRAS_done),\n        .tRP_done(tRP_done),\n        .bank_idle(bank_idle),\n        .bank_active(bank_active),\n        .cmd_ready(cmd_ready),\n        .tRCD_start(tRCD_start),\n        .tRAS_start(tRAS_start),\n        .tRP_start(tRP_start),\n        .tRCD_ack(tRCD_ack),\n        .tRAS_ack(tRAS_ack),\n        .tRP_ack(tRP_ack)\n    ",
+          "array": false
+        },
+        {
+          "module": "ddr4_bank_activate_fsm",
+          "name": "u_activate_fsm",
+          "parameters": "",
+          "connections": "\n        .clk(clk),\n        .rst_n(rst_n),\n        .start(tRCD_start),\n        .ack(tRCD_ack),\n        .tRCD_done(tRCD_done)\n    ",
+          "array": false
+        },
+        {
+          "module": "ddr4_bank_tRAS_fsm",
+          "name": "u_tRAS_fsm",
+          "parameters": "",
+          "connections": "\n        .clk(clk),\n        .rst_n(rst_n),\n        .start(tRAS_start),\n        .ack(tRAS_ack),\n        .tRAS_done(tRAS_done)\n    ",
+          "array": false
+        },
+        {
+          "module": "ddr4_bank_precharge_fsm",
+          "name": "u_precharge_fsm",
+          "parameters": "",
+          "connections": "\n        .clk(clk),\n        .rst_n(rst_n),\n        .start(tRP_start),\n        .ack(tRP_ack),\n        .tRP_done(tRP_done)\n    ",
+          "array": false
+        }
+      ],
+      "deferred_checks": []
+    },
+    {
+      "name": "ddr4_controller_top",
+      "source_file": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/740699/validation_runs/run_17f88d12d8344c55a5cc3b34ab472fcf/input/rtl/ddr4_controller_top.sv",
+      "parameters": [
+        {
+          "name": "BANK_COUNT",
+          "expression": "4",
+          "local": true,
+          "type_parameter": false
+        },
+        {
+          "name": "ADDR_WIDTH",
+          "expression": "4",
+          "local": true,
+          "type_parameter": false
+        },
+        {
+          "name": "DATA_WIDTH",
+          "expression": "32",
+          "local": true,
+          "type_parameter": false
+        },
+        {
+          "name": "BANK_SEL_WIDTH",
+          "expression": "2",
+          "local": true,
+          "type_parameter": false
+        },
+        {
+          "name": "MEM_DEPTH",
+          "expression": "1 << ADDR_WIDTH",
+          "local": true,
+          "type_parameter": false
+        },
+        {
+          "name": "ROW_WIDTH",
+          "expression": "2",
+          "local": true,
+          "type_parameter": false
+        },
+        {
+          "name": "COL_WIDTH",
+          "expression": "2",
+          "local": true,
+          "type_parameter": false
+        },
+        {
+          "name": "HIT_SERVICE_CYCLES",
+          "expression": "1",
+          "local": true,
+          "type_parameter": false
+        },
+        {
+          "name": "SLOW_SERVICE_CYCLES",
+          "expression": "3",
+          "local": true,
+          "type_parameter": false
+        },
+        {
+          "name": "SERVICE_COUNTER_WIDTH",
+          "expression": "2",
+          "local": true,
+          "type_parameter": false
+        },
+        {
+          "name": "REQ_QUEUE_DEPTH",
+          "expression": "4",
+          "local": true,
+          "type_parameter": false
+        },
+        {
+          "name": "REQ_SEL_WIDTH",
+          "expression": "$clog2(REQ_QUEUE_DEPTH)",
+          "local": true,
+          "type_parameter": false
+        },
+        {
+          "name": "SCHED_BANK_COUNT",
+          "expression": "4",
+          "local": true,
+          "type_parameter": false
+        },
+        {
+          "name": "KEEP_ROWS_OPEN",
+          "expression": "1'b1",
+          "local": true,
+          "type_parameter": false
+        },
+        {
+          "name": "TFAW_ACT_LIMIT_MINUS_ONE",
+          "expression": "3'd3",
+          "local": true,
+          "type_parameter": false
+        }
+      ],
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "width_text": null,
+          "declaration_text": "input  logic clk",
+          "custom_type": null
+        },
+        {
+          "name": "rst_n",
+          "direction": "input",
+          "width_text": null,
+          "declaration_text": "input  logic rst_n",
+          "custom_type": null
+        },
+        {
+          "name": "txn_valid",
+          "direction": "input",
+          "width_text": null,
+          "declaration_text": "input  logic txn_valid",
+          "custom_type": null
+        },
+        {
+          "name": "txn_is_write",
+          "direction": "input",
+          "width_text": null,
+          "declaration_text": "input  logic txn_is_write",
+          "custom_type": null
+        },
+        {
+          "name": "txn_addr",
+          "direction": "input",
+          "width_text": "[3:0]",
+          "declaration_text": "input  logic [3:0] txn_addr",
+          "custom_type": null
+        },
+        {
+          "name": "txn_wdata",
+          "direction": "input",
+          "width_text": "[31:0]",
+          "declaration_text": "input  logic [31:0] txn_wdata",
+          "custom_type": null
+        },
+        {
+          "name": "txn_bank",
+          "direction": "input",
+          "width_text": "[1:0]",
+          "declaration_text": "input  logic [1:0] txn_bank",
+          "custom_type": null
+        },
+        {
+          "name": "txn_ready",
+          "direction": "output",
+          "width_text": null,
+          "declaration_text": "output logic txn_ready",
+          "custom_type": null
+        },
+        {
+          "name": "cmd_ready",
+          "direction": "output",
+          "width_text": null,
+          "declaration_text": "output logic cmd_ready",
+          "custom_type": null
+        },
+        {
+          "name": "rsp_valid",
+          "direction": "output",
+          "width_text": null,
+          "declaration_text": "output logic rsp_valid",
+          "custom_type": null
+        },
+        {
+          "name": "rsp_rdata",
+          "direction": "output",
+          "width_text": "[31:0]",
+          "declaration_text": "output logic [31:0] rsp_rdata",
+          "custom_type": null
+        }
+      ],
+      "instantiated_modules": [
+        {
+          "module": "ddr4_request_queue",
+          "name": "u_request_queue",
+          "parameters": ".DEPTH(REQ_QUEUE_DEPTH)",
+          "connections": "\n        .clk(clk),\n        .rst_n(rst_n),\n        .enq_valid(enqueue_req_valid),\n        .enq_req(decoded_req_packed),\n        .enq_ready(enq_ready),\n        .req_array(req_array_packed),\n        .req_valid(req_valid_packed),\n        .sel_idx(sel_idx),\n        .deq_en(deq_en)\n    ",
+          "array": false
+        },
+        {
+          "module": "ddr4_scheduler_scheduler",
+          "name": "u_scheduler",
+          "parameters": "",
+          "connections": "\n        .clk(clk),\n        .rst_n(rst_n),\n        .ref_req(ref_req),\n        .bank_active(scheduler_bank_active),\n        .bank_open_row(scheduler_bank_open_row_packed),\n        .req_array(req_array_packed),\n        .req_valid(req_valid_packed),\n        .cmd_ready(downstream_cmd_ready),\n        .timing_ok(ref_req ? slow_path_allowed : scheduler_timing_ok),\n        .sel_idx(sel_idx),\n        .issue_valid(issue_valid),\n        .issue_ref(issue_ref),\n        .issue_txn(issue_txn)\n    ",
+          "array": false
+        },
+        {
+          "module": "ddr4_bank_top",
+          "name": "u_bank0",
+          "parameters": "",
+          "connections": "\n        .clk(clk),\n        .rst_n(rst_n),\n        .cmd_valid(bank_cmd_valid[0]),\n        .cmd_type(bank0_cmd_type),\n        .bank_idle(bank_bank_idle[0]),\n        .bank_active(bank_bank_active[0]),\n        .cmd_ready(bank_cmd_ready[0]),\n        .activating(bank_activating[0])\n    ",
+          "array": false
+        },
+        {
+          "module": "ddr4_bank_top",
+          "name": "u_bank1",
+          "parameters": "",
+          "connections": "\n        .clk(clk),\n        .rst_n(rst_n),\n        .cmd_valid(bank_cmd_valid[1]),\n        .cmd_type(bank1_cmd_type),\n        .bank_idle(bank_bank_idle[1]),\n        .bank_active(bank_bank_active[1]),\n        .cmd_ready(bank_cmd_ready[1]),\n        .activating(bank_activating[1])\n    ",
+          "array": false
+        },
+        {
+          "module": "ddr4_bank_top",
+          "name": "u_bank2",
+          "parameters": "",
+          "connections": "\n        .clk(clk),\n        .rst_n(rst_n),\n        .cmd_valid(bank_cmd_valid[2]),\n        .cmd_type(bank2_cmd_type),\n        .bank_idle(bank_bank_idle[2]),\n        .bank_active(bank_bank_active[2]),\n        .cmd_ready(bank_cmd_ready[2]),\n        .activating(bank_activating[2])\n    ",
+          "array": false
+        },
+        {
+          "module": "ddr4_bank_top",
+          "name": "u_bank3",
+          "parameters": "",
+          "connections": "\n        .clk(clk),\n        .rst_n(rst_n),\n        .cmd_valid(bank_cmd_valid[3]),\n        .cmd_type(bank3_cmd_type),\n        .bank_idle(bank_bank_idle[3]),\n        .bank_active(bank_bank_active[3]),\n        .cmd_ready(bank_cmd_ready[3]),\n        .activating(bank_activating[3])\n    ",
+          "array": false
+        },
+        {
+          "module": "ddr4_refresh_refresh_controller",
+          "name": "u_refresh_controller",
+          "parameters": "",
+          "connections": "\n        .clk(clk),\n        .rst_n(rst_n),\n        .ref_ack(ref_ack),\n        .ref_req(ref_req)\n    ",
+          "array": false
+        },
+        {
+          "module": "ddr4_tFAW_tFAW_tracker",
+          "name": "u_tFAW_tracker",
+          "parameters": "",
+          "connections": "\n        .clk(clk),\n        .rst_n(rst_n),\n        .act_pulse(act_pulse),\n        .act_count(tFAW_act_count),\n        .tFAW_block(tFAW_block),\n        .tFAW_ok(tFAW_ok)\n    ",
+          "array": false
+        },
+        {
+          "module": "ddr4_tRRD_simple_tRRD",
+          "name": "u_tRRD",
+          "parameters": "",
+          "connections": "\n        .clk(clk),\n        .rst_n(rst_n),\n        .act_pulse(act_pulse),\n        .tRRD_block(tRRD_block)\n    ",
+          "array": false
+        }
+      ],
+      "deferred_checks": []
+    },
+    {
+      "name": "ddr4_refresh_refresh_controller",
+      "source_file": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/740699/validation_runs/run_17f88d12d8344c55a5cc3b34ab472fcf/input/rtl/ddr4_refresh_refresh_controller.sv",
+      "parameters": [
+        {
+          "name": "COUNTER_WIDTH",
+          "expression": "$bits(counter)",
+          "local": true,
+          "type_parameter": false
+        },
+        {
+          "name": "COUNTER_ZERO_L",
+          "expression": "COUNTER_WIDTH'(0)",
+          "local": true,
+          "type_parameter": false
+        },
+        {
+          "name": "COUNTER_ONE_L",
+          "expression": "COUNTER_WIDTH'(1)",
+          "local": true,
+          "type_parameter": false
+        }
+      ],
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "width_text": null,
+          "declaration_text": "input  logic        clk",
+          "custom_type": null
+        },
+        {
+          "name": "rst_n",
+          "direction": "input",
+          "width_text": null,
+          "declaration_text": "input  logic        rst_n",
+          "custom_type": null
+        },
+        {
+          "name": "ref_ack",
+          "direction": "input",
+          "width_text": null,
+          "declaration_text": "input  logic        ref_ack",
+          "custom_type": null
+        },
+        {
+          "name": "ref_req",
+          "direction": "output",
+          "width_text": null,
+          "declaration_text": "output logic        ref_req",
+          "custom_type": null
+        }
+      ],
+      "instantiated_modules": [],
+      "deferred_checks": []
+    },
+    {
+      "name": "ddr4_request_queue",
+      "source_file": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/740699/validation_runs/run_17f88d12d8344c55a5cc3b34ab472fcf/input/rtl/ddr4_request_queue.sv",
+      "parameters": [
+        {
+          "name": "DEPTH",
+          "expression": "4",
+          "local": false,
+          "type_parameter": false
+        },
+        {
+          "name": "SEL_WIDTH",
+          "expression": "(DEPTH <= 1) ? 1 : $clog2(DEPTH)",
+          "local": false,
+          "type_parameter": false
+        },
+        {
+          "name": "REQUEST_WIDTH",
+          "expression": "51",
+          "local": true,
+          "type_parameter": false
+        }
+      ],
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "width_text": null,
+          "declaration_text": "input  logic                   clk",
+          "custom_type": null
+        },
+        {
+          "name": "rst_n",
+          "direction": "input",
+          "width_text": null,
+          "declaration_text": "input  logic                   rst_n",
+          "custom_type": null
+        },
+        {
+          "name": "enq_valid",
+          "direction": "input",
+          "width_text": null,
+          "declaration_text": "input  logic                   enq_valid",
+          "custom_type": null
+        },
+        {
+          "name": "enq_req",
+          "direction": "input",
+          "width_text": "[50:0]",
+          "declaration_text": "input  logic [50:0]            enq_req",
+          "custom_type": null
+        },
+        {
+          "name": "enq_ready",
+          "direction": "output",
+          "width_text": null,
+          "declaration_text": "output logic                   enq_ready",
+          "custom_type": null
+        },
+        {
+          "name": "deq_en",
+          "direction": "input",
+          "width_text": null,
+          "declaration_text": "input  logic                   deq_en",
+          "custom_type": null
+        },
+        {
+          "name": "sel_idx",
+          "direction": "input",
+          "width_text": "[SEL_WIDTH-1:0]",
+          "declaration_text": "input  logic [SEL_WIDTH-1:0]   sel_idx",
+          "custom_type": null
+        },
+        {
+          "name": "req_array",
+          "direction": "output",
+          "width_text": "[DEPTH*51-1:0]",
+          "declaration_text": "output logic [DEPTH*51-1:0]    req_array",
+          "custom_type": null
+        },
+        {
+          "name": "req_valid",
+          "direction": "output",
+          "width_text": "[DEPTH-1:0]",
+          "declaration_text": "output logic [DEPTH-1:0]       req_valid",
+          "custom_type": null
+        }
+      ],
+      "instantiated_modules": [],
+      "deferred_checks": []
+    },
+    {
+      "name": "ddr4_scheduler_scheduler",
+      "source_file": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/740699/validation_runs/run_17f88d12d8344c55a5cc3b34ab472fcf/input/rtl/ddr4_scheduler_scheduler.sv",
+      "parameters": [
+        {
+          "name": "DEPTH",
+          "expression": "4",
+          "local": false,
+          "type_parameter": false
+        },
+        {
+          "name": "SEL_WIDTH",
+          "expression": "(DEPTH <= 1) ? 1 : $clog2(DEPTH)",
+          "local": false,
+          "type_parameter": false
+        },
+        {
+          "name": "REQUEST_WIDTH",
+          "expression": "51",
+          "local": true,
+          "type_parameter": false
+        },
+        {
+          "name": "NUM_BANKS",
+          "expression": "4",
+          "local": true,
+          "type_parameter": false
+        },
+        {
+          "name": "ROW_WIDTH",
+          "expression": "10",
+          "local": true,
+          "type_parameter": false
+        }
+      ],
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "width_text": null,
+          "declaration_text": "input  logic                 clk",
+          "custom_type": null
+        },
+        {
+          "name": "rst_n",
+          "direction": "input",
+          "width_text": null,
+          "declaration_text": "input  logic                 rst_n",
+          "custom_type": null
+        },
+        {
+          "name": "bank_active",
+          "direction": "input",
+          "width_text": "[3:0]",
+          "declaration_text": "input  logic [3:0]           bank_active",
+          "custom_type": null
+        },
+        {
+          "name": "bank_open_row",
+          "direction": "input",
+          "width_text": "[39:0]",
+          "declaration_text": "input  logic [39:0]          bank_open_row",
+          "custom_type": null
+        },
+        {
+          "name": "cmd_ready",
+          "direction": "input",
+          "width_text": null,
+          "declaration_text": "input  logic                 cmd_ready",
+          "custom_type": null
+        },
+        {
+          "name": "ref_req",
+          "direction": "input",
+          "width_text": null,
+          "declaration_text": "input  logic                 ref_req",
+          "custom_type": null
+        },
+        {
+          "name": "req_array",
+          "direction": "input",
+          "width_text": "[203:0]",
+          "declaration_text": "input  logic [203:0]         req_array",
+          "custom_type": null
+        },
+        {
+          "name": "req_valid",
+          "direction": "input",
+          "width_text": "[3:0]",
+          "declaration_text": "input  logic [3:0]           req_valid",
+          "custom_type": null
+        },
+        {
+          "name": "timing_ok",
+          "direction": "input",
+          "width_text": null,
+          "declaration_text": "input  logic                 timing_ok",
+          "custom_type": null
+        },
+        {
+          "name": "issue_ref",
+          "direction": "output",
+          "width_text": null,
+          "declaration_text": "output logic                 issue_ref",
+          "custom_type": null
+        },
+        {
+          "name": "issue_txn",
+          "direction": "output",
+          "width_text": null,
+          "declaration_text": "output logic                 issue_txn",
+          "custom_type": null
+        },
+        {
+          "name": "issue_valid",
+          "direction": "output",
+          "width_text": null,
+          "declaration_text": "output logic                 issue_valid",
+          "custom_type": null
+        },
+        {
+          "name": "sel_idx",
+          "direction": "output",
+          "width_text": "[SEL_WIDTH-1:0]",
+          "declaration_text": "output logic [SEL_WIDTH-1:0] sel_idx",
+          "custom_type": null
+        }
+      ],
+      "instantiated_modules": [],
+      "deferred_checks": []
+    },
+    {
+      "name": "ddr4_tFAW_tFAW_tracker",
+      "source_file": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/740699/validation_runs/run_17f88d12d8344c55a5cc3b34ab472fcf/input/rtl/ddr4_tFAW_tFAW_tracker.sv",
+      "parameters": [
+        {
+          "name": "TFAW_CYCLES",
+          "expression": "40",
+          "local": false,
+          "type_parameter": false
+        },
+        {
+          "name": "TFAW_LIMIT",
+          "expression": "4",
+          "local": false,
+          "type_parameter": false
+        },
+        {
+          "name": "NEXT_COUNT_WIDTH",
+          "expression": "$clog2(TFAW_CYCLES + 1)",
+          "local": true,
+          "type_parameter": false
+        },
+        {
+          "name": "ACT_COUNT_WIDTH",
+          "expression": "$bits(act_count)",
+          "local": true,
+          "type_parameter": false
+        },
+        {
+          "name": "TFAW_LIMIT_L",
+          "expression": "NEXT_COUNT_WIDTH'(TFAW_LIMIT)",
+          "local": true,
+          "type_parameter": false
+        },
+        {
+          "name": "TFAW_LIMIT_ACT_COUNT_L",
+          "expression": "ACT_COUNT_WIDTH'(TFAW_LIMIT)",
+          "local": true,
+          "type_parameter": false
+        },
+        {
+          "name": "ACT_COUNT_ZERO_L",
+          "expression": "ACT_COUNT_WIDTH'(0)",
+          "local": true,
+          "type_parameter": false
+        }
+      ],
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "width_text": null,
+          "declaration_text": "input logic clk",
+          "custom_type": null
+        },
+        {
+          "name": "rst_n",
+          "direction": "input",
+          "width_text": null,
+          "declaration_text": "input logic rst_n",
+          "custom_type": null
+        },
+        {
+          "name": "act_pulse",
+          "direction": "input",
+          "width_text": null,
+          "declaration_text": "input logic act_pulse",
+          "custom_type": null
+        },
+        {
+          "name": "act_count",
+          "direction": "output",
+          "width_text": "[2:0]",
+          "declaration_text": "output logic [2:0] act_count",
+          "custom_type": null
+        },
+        {
+          "name": "tFAW_block",
+          "direction": "output",
+          "width_text": null,
+          "declaration_text": "output logic tFAW_block",
+          "custom_type": null
+        },
+        {
+          "name": "tFAW_ok",
+          "direction": "output",
+          "width_text": null,
+          "declaration_text": "output logic tFAW_ok",
+          "custom_type": null
+        }
+      ],
+      "instantiated_modules": [],
+      "deferred_checks": []
+    },
+    {
+      "name": "ddr4_tRRD_simple_tRRD",
+      "source_file": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/740699/validation_runs/run_17f88d12d8344c55a5cc3b34ab472fcf/input/rtl/ddr4_tRRD_simple_tRRD.sv",
+      "parameters": [
+        {
+          "name": "TRRD_CYCLES",
+          "expression": "6",
+          "local": false,
+          "type_parameter": false
+        },
+        {
+          "name": "COUNTER_WIDTH",
+          "expression": "$clog2(TRRD_CYCLES + 1)",
+          "local": true,
+          "type_parameter": false
+        },
+        {
+          "name": "TRRD_CYCLES_L",
+          "expression": "COUNTER_WIDTH'(TRRD_CYCLES)",
+          "local": true,
+          "type_parameter": false
+        },
+        {
+          "name": "COUNTER_ZERO_L",
+          "expression": "COUNTER_WIDTH'(0)",
+          "local": true,
+          "type_parameter": false
+        },
+        {
+          "name": "COUNTER_ONE_L",
+          "expression": "COUNTER_WIDTH'(1)",
+          "local": true,
+          "type_parameter": false
+        }
+      ],
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "width_text": null,
+          "declaration_text": "input logic clk",
+          "custom_type": null
+        },
+        {
+          "name": "rst_n",
+          "direction": "input",
+          "width_text": null,
+          "declaration_text": "input logic rst_n",
+          "custom_type": null
+        },
+        {
+          "name": "act_pulse",
+          "direction": "input",
+          "width_text": null,
+          "declaration_text": "input logic act_pulse",
+          "custom_type": null
+        },
+        {
+          "name": "tRRD_block",
+          "direction": "output",
+          "width_text": null,
+          "declaration_text": "output logic tRRD_block",
+          "custom_type": null
+        }
+      ],
+      "instantiated_modules": [],
+      "deferred_checks": []
+    }
+  ],
+  "generated_modules": [
+    "ddr4_bank_activate_fsm",
+    "ddr4_bank_bank_sequencer",
+    "ddr4_bank_precharge_fsm",
+    "ddr4_bank_tRAS_fsm",
+    "ddr4_bank_top",
+    "ddr4_controller_top",
+    "ddr4_refresh_refresh_controller",
+    "ddr4_request_queue",
+    "ddr4_scheduler_scheduler",
+    "ddr4_tFAW_tFAW_tracker",
+    "ddr4_tRRD_simple_tRRD"
+  ],
+  "generated_module_count": 11,
+  "reachable_modules": [
+    "ddr4_bank_activate_fsm",
+    "ddr4_bank_bank_sequencer",
+    "ddr4_bank_precharge_fsm",
+    "ddr4_bank_tRAS_fsm",
+    "ddr4_bank_top",
+    "ddr4_controller_top",
+    "ddr4_refresh_refresh_controller",
+    "ddr4_request_queue",
+    "ddr4_scheduler_scheduler",
+    "ddr4_tFAW_tFAW_tracker",
+    "ddr4_tRRD_simple_tRRD"
+  ],
+  "unused_generated_modules": [],
+  "missing_modules": [],
+  "duplicate_modules": [],
+  "module_spec_status": {
+    "ddr4_bank_activate_fsm": "PASS",
+    "ddr4_bank_bank_sequencer": "PASS",
+    "ddr4_bank_precharge_fsm": "PASS",
+    "ddr4_bank_tRAS_fsm": "PASS",
+    "ddr4_refresh_refresh_controller": "PASS",
+    "ddr4_request_queue": "PASS",
+    "ddr4_scheduler_scheduler": "PASS",
+    "ddr4_tFAW_tFAW_tracker": "PASS",
+    "ddr4_tRRD_simple_tRRD": "PASS",
+    "ddr4_bank_top": "NO_MODULE_SPEC",
+    "ddr4_controller_top": "NO_MODULE_SPEC"
+  },
+  "module_spec_results": {
+    "ddr4_bank_activate_fsm": {
+      "path": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/740699/validation_runs/run_17f88d12d8344c55a5cc3b34ab472fcf/input/microarch/gen_exp/ddr4_bank_activate_fsm.yaml",
+      "status": "PASS",
+      "errors": [],
+      "warnings": [],
+      "checks": [
+        "YAML syntax/root structure",
+        "design_name and design_type",
+        "clock definition",
+        "reset definition",
+        "YAML port names/directions/widths",
+        "duplicate YAML ports",
+        "clock/reset signal validity",
+        "behavior field types and numeric ranges",
+        "request_struct definition when present",
+        "correctness criteria and behavior rules",
+        "invariants",
+        "implementation constraints",
+        "forbidden patterns",
+        "verification section",
+        "top module name vs YAML design_name",
+        "YAML clock exists in RTL",
+        "YAML reset exists in RTL",
+        "reset synchronous/asynchronous style for sequential state",
+        "combinational reset gating for stateless modules",
+        "reset active-high/active-low polarity",
+        "YAML ports exist in RTL",
+        "YAML port directions",
+        "YAML port widths when statically resolvable"
+      ]
+    },
+    "ddr4_bank_bank_sequencer": {
+      "path": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/740699/validation_runs/run_17f88d12d8344c55a5cc3b34ab472fcf/input/microarch/gen_exp/ddr4_bank_bank_sequencer.yaml",
+      "status": "PASS",
+      "errors": [],
+      "warnings": [],
+      "checks": [
+        "YAML syntax/root structure",
+        "design_name and design_type",
+        "clock definition",
+        "reset definition",
+        "YAML port names/directions/widths",
+        "duplicate YAML ports",
+        "clock/reset signal validity",
+        "behavior field types and numeric ranges",
+        "request_struct definition when present",
+        "correctness criteria and behavior rules",
+        "invariants",
+        "implementation constraints",
+        "forbidden patterns",
+        "verification section",
+        "top module name vs YAML design_name",
+        "YAML clock exists in RTL",
+        "YAML reset exists in RTL",
+        "reset synchronous/asynchronous style for sequential state",
+        "combinational reset gating for stateless modules",
+        "reset active-high/active-low polarity",
+        "YAML ports exist in RTL",
+        "YAML port directions",
+        "YAML port widths when statically resolvable"
+      ]
+    },
+    "ddr4_bank_precharge_fsm": {
+      "path": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/740699/validation_runs/run_17f88d12d8344c55a5cc3b34ab472fcf/input/microarch/gen_exp/ddr4_bank_precharge_fsm.yaml",
+      "status": "PASS",
+      "errors": [],
+      "warnings": [],
+      "checks": [
+        "YAML syntax/root structure",
+        "design_name and design_type",
+        "clock definition",
+        "reset definition",
+        "YAML port names/directions/widths",
+        "duplicate YAML ports",
+        "clock/reset signal validity",
+        "behavior field types and numeric ranges",
+        "request_struct definition when present",
+        "correctness criteria and behavior rules",
+        "invariants",
+        "implementation constraints",
+        "forbidden patterns",
+        "verification section",
+        "top module name vs YAML design_name",
+        "YAML clock exists in RTL",
+        "YAML reset exists in RTL",
+        "reset synchronous/asynchronous style for sequential state",
+        "combinational reset gating for stateless modules",
+        "reset active-high/active-low polarity",
+        "YAML ports exist in RTL",
+        "YAML port directions",
+        "YAML port widths when statically resolvable"
+      ]
+    },
+    "ddr4_bank_tRAS_fsm": {
+      "path": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/740699/validation_runs/run_17f88d12d8344c55a5cc3b34ab472fcf/input/microarch/gen_exp/ddr4_bank_tRAS_fsm.yaml",
+      "status": "PASS",
+      "errors": [],
+      "warnings": [],
+      "checks": [
+        "YAML syntax/root structure",
+        "design_name and design_type",
+        "clock definition",
+        "reset definition",
+        "YAML port names/directions/widths",
+        "duplicate YAML ports",
+        "clock/reset signal validity",
+        "behavior field types and numeric ranges",
+        "request_struct definition when present",
+        "correctness criteria and behavior rules",
+        "invariants",
+        "implementation constraints",
+        "forbidden patterns",
+        "verification section",
+        "top module name vs YAML design_name",
+        "YAML clock exists in RTL",
+        "YAML reset exists in RTL",
+        "reset synchronous/asynchronous style for sequential state",
+        "combinational reset gating for stateless modules",
+        "reset active-high/active-low polarity",
+        "YAML ports exist in RTL",
+        "YAML port directions",
+        "YAML port widths when statically resolvable"
+      ]
+    },
+    "ddr4_refresh_refresh_controller": {
+      "path": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/740699/validation_runs/run_17f88d12d8344c55a5cc3b34ab472fcf/input/microarch/gen_exp/ddr4_refresh_refresh_controller.yaml",
+      "status": "PASS",
+      "errors": [],
+      "warnings": [],
+      "checks": [
+        "YAML syntax/root structure",
+        "design_name and design_type",
+        "clock definition",
+        "reset definition",
+        "YAML port names/directions/widths",
+        "duplicate YAML ports",
+        "clock/reset signal validity",
+        "behavior field types and numeric ranges",
+        "request_struct definition when present",
+        "correctness criteria and behavior rules",
+        "invariants",
+        "implementation constraints",
+        "forbidden patterns",
+        "verification section",
+        "top module name vs YAML design_name",
+        "YAML clock exists in RTL",
+        "YAML reset exists in RTL",
+        "reset synchronous/asynchronous style for sequential state",
+        "combinational reset gating for stateless modules",
+        "reset active-high/active-low polarity",
+        "YAML ports exist in RTL",
+        "YAML port directions",
+        "YAML port widths when statically resolvable"
+      ]
+    },
+    "ddr4_request_queue": {
+      "path": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/740699/validation_runs/run_17f88d12d8344c55a5cc3b34ab472fcf/input/microarch/gen_exp/ddr4_request_queue_request_queue.yaml",
+      "status": "PASS",
+      "errors": [],
+      "warnings": [
+        "Port 'req_array' RTL width is parameterized or typedef-based, so Agent 1 could not statically compare its numeric width to YAML=204. VCS compilation still checks type legality.",
+        "Port 'req_valid' RTL width is parameterized or typedef-based, so Agent 1 could not statically compare its numeric width to YAML=4. VCS compilation still checks type legality.",
+        "Port 'sel_idx' RTL width is parameterized or typedef-based, so Agent 1 could not statically compare its numeric width to YAML=2. VCS compilation still checks type legality."
+      ],
+      "checks": [
+        "YAML syntax/root structure",
+        "design_name and design_type",
+        "clock definition",
+        "reset definition",
+        "YAML port names/directions/widths",
+        "duplicate YAML ports",
+        "clock/reset signal validity",
+        "behavior field types and numeric ranges",
+        "request_struct definition when present",
+        "correctness criteria and behavior rules",
+        "invariants",
+        "implementation constraints",
+        "forbidden patterns",
+        "verification section",
+        "top module name vs YAML design_name",
+        "YAML clock exists in RTL",
+        "YAML reset exists in RTL",
+        "reset synchronous/asynchronous style for sequential state",
+        "combinational reset gating for stateless modules",
+        "reset active-high/active-low polarity",
+        "YAML ports exist in RTL",
+        "YAML port directions",
+        "YAML port widths when statically resolvable"
+      ]
+    },
+    "ddr4_scheduler_scheduler": {
+      "path": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/740699/validation_runs/run_17f88d12d8344c55a5cc3b34ab472fcf/input/microarch/gen_exp/ddr4_scheduler_scheduler.yaml",
+      "status": "PASS",
+      "errors": [],
+      "warnings": [
+        "Port 'sel_idx' RTL width is parameterized or typedef-based, so Agent 1 could not statically compare its numeric width to YAML=2. VCS compilation still checks type legality."
+      ],
+      "checks": [
+        "YAML syntax/root structure",
+        "design_name and design_type",
+        "clock definition",
+        "reset definition",
+        "YAML port names/directions/widths",
+        "duplicate YAML ports",
+        "clock/reset signal validity",
+        "behavior field types and numeric ranges",
+        "request_struct definition when present",
+        "correctness criteria and behavior rules",
+        "invariants",
+        "implementation constraints",
+        "forbidden patterns",
+        "verification section",
+        "top module name vs YAML design_name",
+        "YAML clock exists in RTL",
+        "YAML reset exists in RTL",
+        "reset synchronous/asynchronous style for sequential state",
+        "combinational reset gating for stateless modules",
+        "reset active-high/active-low polarity",
+        "YAML ports exist in RTL",
+        "YAML port directions",
+        "YAML port widths when statically resolvable"
+      ]
+    },
+    "ddr4_tFAW_tFAW_tracker": {
+      "path": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/740699/validation_runs/run_17f88d12d8344c55a5cc3b34ab472fcf/input/microarch/gen_exp/ddr4_tFAW_tFAW_tracker.yaml",
+      "status": "PASS",
+      "errors": [],
+      "warnings": [],
+      "checks": [
+        "YAML syntax/root structure",
+        "design_name and design_type",
+        "clock definition",
+        "reset definition",
+        "YAML port names/directions/widths",
+        "duplicate YAML ports",
+        "clock/reset signal validity",
+        "behavior field types and numeric ranges",
+        "request_struct definition when present",
+        "correctness criteria and behavior rules",
+        "invariants",
+        "implementation constraints",
+        "forbidden patterns",
+        "verification section",
+        "top module name vs YAML design_name",
+        "YAML clock exists in RTL",
+        "YAML reset exists in RTL",
+        "reset synchronous/asynchronous style for sequential state",
+        "combinational reset gating for stateless modules",
+        "reset active-high/active-low polarity",
+        "YAML ports exist in RTL",
+        "YAML port directions",
+        "YAML port widths when statically resolvable"
+      ]
+    },
+    "ddr4_tRRD_simple_tRRD": {
+      "path": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/740699/validation_runs/run_17f88d12d8344c55a5cc3b34ab472fcf/input/microarch/gen_exp/ddr4_tRRD_simple_tRRD.yaml",
+      "status": "PASS",
+      "errors": [],
+      "warnings": [],
+      "checks": [
+        "YAML syntax/root structure",
+        "design_name and design_type",
+        "clock definition",
+        "reset definition",
+        "YAML port names/directions/widths",
+        "duplicate YAML ports",
+        "clock/reset signal validity",
+        "behavior field types and numeric ranges",
+        "request_struct definition when present",
+        "correctness criteria and behavior rules",
+        "invariants",
+        "implementation constraints",
+        "forbidden patterns",
+        "verification section",
+        "top module name vs YAML design_name",
+        "YAML clock exists in RTL",
+        "YAML reset exists in RTL",
+        "reset synchronous/asynchronous style for sequential state",
+        "combinational reset gating for stateless modules",
+        "reset active-high/active-low polarity",
+        "YAML ports exist in RTL",
+        "YAML port directions",
+        "YAML port widths when statically resolvable"
+      ]
+    }
+  },
+  "failure_details": [],
+  "warnings": [
+    "ddr4_request_queue: Port 'req_array' RTL width is parameterized or typedef-based, so Agent 1 could not statically compare its numeric width to YAML=204. VCS compilation still checks type legality.",
+    "ddr4_request_queue: Port 'req_valid' RTL width is parameterized or typedef-based, so Agent 1 could not statically compare its numeric width to YAML=4. VCS compilation still checks type legality.",
+    "ddr4_request_queue: Port 'sel_idx' RTL width is parameterized or typedef-based, so Agent 1 could not statically compare its numeric width to YAML=2. VCS compilation still checks type legality.",
+    "ddr4_scheduler_scheduler: Port 'sel_idx' RTL width is parameterized or typedef-based, so Agent 1 could not statically compare its numeric width to YAML=2. VCS compilation still checks type legality.",
+    "ddr4_controller_top.u_request_queue: width/type of port sel_idx deferred to compiler",
+    "ddr4_controller_top.u_scheduler: width/type of port sel_idx deferred to compiler",
+    "ddr4_controller_top.u_scheduler: width/type of port timing_ok deferred to compiler"
+  ],
+  "deferred_checks": [
+    "ddr4_controller_top.u_request_queue: width/type of port sel_idx deferred to compiler",
+    "ddr4_controller_top.u_scheduler: width/type of port sel_idx deferred to compiler",
+    "ddr4_controller_top.u_scheduler: width/type of port timing_ok deferred to compiler"
+  ],
+  "errors": [],
+  "compile_tool": "vcs",
+  "compile_passed": true,
+  "elaboration_passed": true,
+  "hierarchy_passed": true,
+  "integration_passed": true,
+  "is_valid": true,
+  "verification_readiness": "READY_FOR_SYSTEM_AGENT_2_AND_AGENT_3",
+  "configuration": {
+    "bank_count": 4,
+    "scheduler": "simple",
+    "page_policy": "open_page",
+    "refresh_enabled": true,
+    "tfaw_enabled": true,
+    "trrd_enabled": true,
+    "protocol": "DDR4",
+    "memory_speed": "3200"
+  },
+  "configuration_sources": [
+    "../microarch/gen_basic/ddr4_bank.yaml",
+    "../microarch/gen_basic/ddr4_refresh.yaml",
+    "../microarch/gen_basic/ddr4_request_queue.yaml",
+    "../microarch/gen_basic/ddr4_scheduler.yaml",
+    "../microarch/gen_basic/ddr4_tFAW.yaml",
+    "../microarch/gen_basic/ddr4_tRRD.yaml"
+  ],
+  "configuration_contract": "manifest.configuration (normalized system configuration)",
+  "primary_component_config": "../microarch/gen_basic/ddr4_bank.yaml",
+  "clock": {
+    "name": "clk",
+    "edge": "posedge",
+    "profile_frequency_mhz": 1600
+  },
+  "reset": {
+    "name": "rst_n",
+    "active_low": true,
+    "synchronous": true
+  },
+  "discovery_passed": true,
+  "external_modules": [],
+  "reachable_rtl_files": [
+    "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/740699/validation_runs/run_17f88d12d8344c55a5cc3b34ab472fcf/input/rtl/ddr4_bank_activate_fsm.sv",
+    "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/740699/validation_runs/run_17f88d12d8344c55a5cc3b34ab472fcf/input/rtl/ddr4_bank_bank_sequencer.sv",
+    "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/740699/validation_runs/run_17f88d12d8344c55a5cc3b34ab472fcf/input/rtl/ddr4_bank_precharge_fsm.sv",
+    "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/740699/validation_runs/run_17f88d12d8344c55a5cc3b34ab472fcf/input/rtl/ddr4_bank_tRAS_fsm.sv",
+    "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/740699/validation_runs/run_17f88d12d8344c55a5cc3b34ab472fcf/input/rtl/ddr4_bank_top.sv",
+    "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/740699/validation_runs/run_17f88d12d8344c55a5cc3b34ab472fcf/input/rtl/ddr4_controller_top.sv",
+    "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/740699/validation_runs/run_17f88d12d8344c55a5cc3b34ab472fcf/input/rtl/ddr4_refresh_refresh_controller.sv",
+    "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/740699/validation_runs/run_17f88d12d8344c55a5cc3b34ab472fcf/input/rtl/ddr4_request_queue.sv",
+    "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/740699/validation_runs/run_17f88d12d8344c55a5cc3b34ab472fcf/input/rtl/ddr4_scheduler_scheduler.sv",
+    "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/740699/validation_runs/run_17f88d12d8344c55a5cc3b34ab472fcf/input/rtl/ddr4_tFAW_tFAW_tracker.sv",
+    "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/740699/validation_runs/run_17f88d12d8344c55a5cc3b34ab472fcf/input/rtl/ddr4_tRRD_simple_tRRD.sv"
+  ],
+  "configuration_requirements": [
+    {
+      "feature": "basic_commands",
+      "module": "ddr4_bank_activate_fsm",
+      "reachable": true
+    },
+    {
+      "feature": "basic_commands",
+      "module": "ddr4_bank_tRAS_fsm",
+      "reachable": true
+    },
+    {
+      "feature": "basic_commands",
+      "module": "ddr4_bank_precharge_fsm",
+      "reachable": true
+    },
+    {
+      "feature": "basic_commands",
+      "module": "ddr4_bank_bank_sequencer",
+      "reachable": true
+    },
+    {
+      "feature": "refresh_controller",
+      "module": "ddr4_refresh_refresh_controller",
+      "reachable": true
+    },
+    {
+      "feature": "request_queue",
+      "module": "ddr4_request_queue",
+      "reachable": true
+    },
+    {
+      "feature": "scheduler",
+      "module": "ddr4_scheduler_scheduler",
+      "reachable": true
+    },
+    {
+      "feature": "tfaw_tracker",
+      "module": "ddr4_tFAW_tFAW_tracker",
+      "reachable": true
+    },
+    {
+      "feature": "trrd",
+      "module": "ddr4_tRRD_simple_tRRD",
+      "reachable": true
+    }
+  ],
+  "dut_spec": {
+    "top_module": "ddr4_controller_top",
+    "clock": {
+      "name": "clk",
+      "edge": "posedge",
+      "profile_frequency_mhz": 1600
+    },
+    "reset": {
+      "name": "rst_n",
+      "active_low": true,
+      "synchronous": true
+    },
+    "ports": [
+      {
+        "name": "clk",
+        "direction": "input",
+        "width_text": null,
+        "declaration_text": "input  logic clk",
+        "custom_type": null,
+        "width": 1
+      },
+      {
+        "name": "rst_n",
+        "direction": "input",
+        "width_text": null,
+        "declaration_text": "input  logic rst_n",
+        "custom_type": null,
+        "width": 1
+      },
+      {
+        "name": "txn_valid",
+        "direction": "input",
+        "width_text": null,
+        "declaration_text": "input  logic txn_valid",
+        "custom_type": null,
+        "width": 1
+      },
+      {
+        "name": "txn_is_write",
+        "direction": "input",
+        "width_text": null,
+        "declaration_text": "input  logic txn_is_write",
+        "custom_type": null,
+        "width": 1
+      },
+      {
+        "name": "txn_addr",
+        "direction": "input",
+        "width_text": "[3:0]",
+        "declaration_text": "input  logic [3:0] txn_addr",
+        "custom_type": null,
+        "width": 4
+      },
+      {
+        "name": "txn_wdata",
+        "direction": "input",
+        "width_text": "[31:0]",
+        "declaration_text": "input  logic [31:0] txn_wdata",
+        "custom_type": null,
+        "width": 32
+      },
+      {
+        "name": "txn_bank",
+        "direction": "input",
+        "width_text": "[1:0]",
+        "declaration_text": "input  logic [1:0] txn_bank",
+        "custom_type": null,
+        "width": 2
+      },
+      {
+        "name": "txn_ready",
+        "direction": "output",
+        "width_text": null,
+        "declaration_text": "output logic txn_ready",
+        "custom_type": null,
+        "width": 1
+      },
+      {
+        "name": "cmd_ready",
+        "direction": "output",
+        "width_text": null,
+        "declaration_text": "output logic cmd_ready",
+        "custom_type": null,
+        "width": 1
+      },
+      {
+        "name": "rsp_valid",
+        "direction": "output",
+        "width_text": null,
+        "declaration_text": "output logic rsp_valid",
+        "custom_type": null,
+        "width": 1
+      },
+      {
+        "name": "rsp_rdata",
+        "direction": "output",
+        "width_text": "[31:0]",
+        "declaration_text": "output logic [31:0] rsp_rdata",
+        "custom_type": null,
+        "width": 32
+      }
+    ],
+    "configuration": {
+      "bank_count": 4,
+      "scheduler": "simple",
+      "page_policy": "open_page",
+      "refresh_enabled": true,
+      "tfaw_enabled": true,
+      "trrd_enabled": true,
+      "protocol": "DDR4",
+      "memory_speed": "3200"
+    },
+    "rtl_files": [
+      "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/740699/validation_runs/run_17f88d12d8344c55a5cc3b34ab472fcf/input/rtl/ddr4_bank_activate_fsm.sv",
+      "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/740699/validation_runs/run_17f88d12d8344c55a5cc3b34ab472fcf/input/rtl/ddr4_bank_bank_sequencer.sv",
+      "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/740699/validation_runs/run_17f88d12d8344c55a5cc3b34ab472fcf/input/rtl/ddr4_bank_precharge_fsm.sv",
+      "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/740699/validation_runs/run_17f88d12d8344c55a5cc3b34ab472fcf/input/rtl/ddr4_bank_tRAS_fsm.sv",
+      "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/740699/validation_runs/run_17f88d12d8344c55a5cc3b34ab472fcf/input/rtl/ddr4_bank_top.sv",
+      "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/740699/validation_runs/run_17f88d12d8344c55a5cc3b34ab472fcf/input/rtl/ddr4_controller_top.sv",
+      "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/740699/validation_runs/run_17f88d12d8344c55a5cc3b34ab472fcf/input/rtl/ddr4_refresh_refresh_controller.sv",
+      "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/740699/validation_runs/run_17f88d12d8344c55a5cc3b34ab472fcf/input/rtl/ddr4_request_queue.sv",
+      "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/740699/validation_runs/run_17f88d12d8344c55a5cc3b34ab472fcf/input/rtl/ddr4_scheduler_scheduler.sv",
+      "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/740699/validation_runs/run_17f88d12d8344c55a5cc3b34ab472fcf/input/rtl/ddr4_tFAW_tFAW_tracker.sv",
+      "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/740699/validation_runs/run_17f88d12d8344c55a5cc3b34ab472fcf/input/rtl/ddr4_tRRD_simple_tRRD.sv"
+    ],
+    "verification_scope": "structural_integration_only"
+  },
+  "compile_log": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/740699/validation_runs/run_17f88d12d8344c55a5cc3b34ab472fcf/input/rtl/verification_reports/2026-11-08_16-23-58/agent1/work/compile/compile.log",
+  "compile_output": "Chronologic VCS (TM)\n      Version W-2024.09-SP2-4_Full64 -- Sun Nov  8 16:24:00 2026\n\n                    Copyright (c) 1991 - 2025 Synopsys, Inc.\n   This software and the associated documentation are proprietary to Synopsys,\n Inc. This software may only be used in accordance with the terms and conditions\n of a written license agreement with Synopsys, Inc. All other use, reproduction,\n   or distribution of this software is strictly prohibited.  Licensed Products\n     communicate with Synopsys servers for the purpose of providing software\n    updates, detecting software piracy and verifying that customers are using\n    Licensed Products in conformity with the applicable License Key for such\n  Licensed Products. Synopsys will use information gathered in connection with\n    this process to deliver software updates and pursue software pirates and\n                                   infringers.\n\n Inclusivity & Diversity - Visit SolvNetPlus to read the \"Synopsys Statement on\n            Inclusivity and Diversity\" (Refer to article 000036315 at\n                        https://solvnetplus.synopsys.com)\n\nParsing design file '/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/740699/validation_runs/run_17f88d12d8344c55a5cc3b34ab472fcf/input/rtl/ddr4_bank_activate_fsm.sv'\nParsing design file '/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/740699/validation_runs/run_17f88d12d8344c55a5cc3b34ab472fcf/input/rtl/ddr4_bank_bank_sequencer.sv'\nParsing design file '/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/740699/validation_runs/run_17f88d12d8344c55a5cc3b34ab472fcf/input/rtl/ddr4_bank_precharge_fsm.sv'\nParsing design file '/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/740699/validation_runs/run_17f88d12d8344c55a5cc3b34ab472fcf/input/rtl/ddr4_bank_tRAS_fsm.sv'\nParsing design file '/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/740699/validation_runs/run_17f88d12d8344c55a5cc3b34ab472fcf/input/rtl/ddr4_bank_top.sv'\nParsing design file '/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/740699/validation_runs/run_17f88d12d8344c55a5cc3b34ab472fcf/input/rtl/ddr4_controller_top.sv'\nParsing design file '/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/740699/validation_runs/run_17f88d12d8344c55a5cc3b34ab472fcf/input/rtl/ddr4_refresh_refresh_controller.sv'\nParsing design file '/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/740699/validation_runs/run_17f88d12d8344c55a5cc3b34ab472fcf/input/rtl/ddr4_request_queue.sv'\nParsing design file '/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/740699/validation_runs/run_17f88d12d8344c55a5cc3b34ab472fcf/input/rtl/ddr4_scheduler_scheduler.sv'\nParsing design file '/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/740699/validation_runs/run_17f88d12d8344c55a5cc3b34ab472fcf/input/rtl/ddr4_tFAW_tFAW_tracker.sv'\nParsing design file '/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/740699/validation_runs/run_17f88d12d8344c55a5cc3b34ab472fcf/input/rtl/ddr4_tRRD_simple_tRRD.sv'\nTop Level Modules:\n       ddr4_controller_top\nTimeScale is 1 ns / 1 ps\nStarting vcs inline pass...\n2 modules and 0 UDP read.\nrecompiling module ddr4_bank_top\nrecompiling module ddr4_controller_top\nBoth modules done.\nrm -f _cuarc*.so _csrc*.so pre_vcsobj_*.so share_vcsobj_*.so\nif [ -x /mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/740699/validation_runs/run_17f88d12d8344c55a5cc3b34ab472fcf/input/rtl/verification_reports/2026-11-08_16-23-58/agent1/work/compile/simv ]; then chmod a-x /mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/740699/validation_runs/run_17f88d12d8344c55a5cc3b34ab472fcf/input/rtl/verification_reports/2026-11-08_16-23-58/agent1/work/compile/simv; fi\ng++  -o /mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/740699/validation_runs/run_17f88d12d8344c55a5cc3b34ab472fcf/input/rtl/verification_reports/2026-11-08_16-23-58/agent1/work/compile/simv      -rdynamic  -Wl,-rpath='$ORIGIN'/simv.daidir -Wl,-rpath=./simv.daidir -Wl,-rpath=/opt/coe/synopsys/vcs/W-2024.09-SP2-4/linux64/lib -L/opt/coe/synopsys/vcs/W-2024.09-SP2-4/linux64/lib  -Wl,-rpath-link=./  /usr/lib64/libnuma.so.1   objs/amcQw_d.o   _451602_archive_1.so   SIM_l.o      rmapats_mop.o rmapats.o rmar.o rmar_nd.o  rmar_llvm_0_1.o rmar_llvm_0_0.o            -lvirsim -lerrorinf -lsnpsmalloc -lvfs    -lvcsnew -ldistsimclient -lsimprofile -luclinative /opt/coe/synopsys/vcs/W-2024.09-SP2-4/linux64/lib/vcs_tls.o   -Wl,-whole-archive  -lvcsucli    -Wl,-no-whole-archive          /opt/coe/synopsys/vcs/W-2024.09-SP2-4/linux64/lib/vcs_save_restore_new.o -ldl  -lc -lm -lpthread -ldl \n/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/740699/validation_runs/run_17f88d12d8344c55a5cc3b34ab472fcf/input/rtl/verification_reports/2026-11-08_16-23-58/agent1/work/compile/simv up to date\nCPU time: .284 seconds to compile + .244 seconds to elab + .137 seconds to link",
+  "compile_top": "ddr4_controller_top",
+  "compile_rtl_files": [
+    "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/740699/validation_runs/run_17f88d12d8344c55a5cc3b34ab472fcf/input/rtl/ddr4_bank_activate_fsm.sv",
+    "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/740699/validation_runs/run_17f88d12d8344c55a5cc3b34ab472fcf/input/rtl/ddr4_bank_bank_sequencer.sv",
+    "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/740699/validation_runs/run_17f88d12d8344c55a5cc3b34ab472fcf/input/rtl/ddr4_bank_precharge_fsm.sv",
+    "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/740699/validation_runs/run_17f88d12d8344c55a5cc3b34ab472fcf/input/rtl/ddr4_bank_tRAS_fsm.sv",
+    "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/740699/validation_runs/run_17f88d12d8344c55a5cc3b34ab472fcf/input/rtl/ddr4_bank_top.sv",
+    "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/740699/validation_runs/run_17f88d12d8344c55a5cc3b34ab472fcf/input/rtl/ddr4_controller_top.sv",
+    "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/740699/validation_runs/run_17f88d12d8344c55a5cc3b34ab472fcf/input/rtl/ddr4_refresh_refresh_controller.sv",
+    "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/740699/validation_runs/run_17f88d12d8344c55a5cc3b34ab472fcf/input/rtl/ddr4_request_queue.sv",
+    "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/740699/validation_runs/run_17f88d12d8344c55a5cc3b34ab472fcf/input/rtl/ddr4_scheduler_scheduler.sv",
+    "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/740699/validation_runs/run_17f88d12d8344c55a5cc3b34ab472fcf/input/rtl/ddr4_tFAW_tFAW_tracker.sv",
+    "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/740699/validation_runs/run_17f88d12d8344c55a5cc3b34ab472fcf/input/rtl/ddr4_tRRD_simple_tRRD.sv"
+  ],
+  "checks": {
+    "top_module": true,
+    "hierarchy": true,
+    "dependencies": true,
+    "interfaces": true,
+    "clock_reset": true,
+    "configuration": true
+  },
+  "failure_categories": []
+}

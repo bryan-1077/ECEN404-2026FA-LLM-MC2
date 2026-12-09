@@ -1,0 +1,72 @@
+[
+  {
+    "name": "clk",
+    "direction": "input",
+    "width": 1,
+    "connection": "clk",
+    "role": "behavioral_interface"
+  },
+  {
+    "name": "rst_n",
+    "direction": "input",
+    "width": 1,
+    "connection": "bus.rst_n",
+    "role": "behavioral_interface"
+  },
+  {
+    "name": "txn_valid",
+    "direction": "input",
+    "width": 1,
+    "connection": "bus.txn_valid",
+    "role": "behavioral_interface"
+  },
+  {
+    "name": "txn_is_write",
+    "direction": "input",
+    "width": 1,
+    "connection": "bus.txn_is_write",
+    "role": "behavioral_interface"
+  },
+  {
+    "name": "txn_addr",
+    "direction": "input",
+    "width": 4,
+    "connection": "bus.txn_addr",
+    "role": "behavioral_interface"
+  },
+  {
+    "name": "txn_wdata",
+    "direction": "input",
+    "width": 32,
+    "connection": "bus.txn_wdata",
+    "role": "behavioral_interface"
+  },
+  {
+    "name": "txn_ready",
+    "direction": "output",
+    "width": 1,
+    "connection": "bus.txn_ready",
+    "role": "behavioral_interface"
+  },
+  {
+    "name": "cmd_ready",
+    "direction": "output",
+    "width": 1,
+    "connection": "bus.dut_port_cmd_ready",
+    "role": "observed_output"
+  },
+  {
+    "name": "rsp_valid",
+    "direction": "output",
+    "width": 1,
+    "connection": "bus.rsp_valid",
+    "role": "behavioral_interface"
+  },
+  {
+    "name": "rsp_rdata",
+    "direction": "output",
+    "width": 32,
+    "connection": "bus.rsp_rdata",
+    "role": "behavioral_interface"
+  }
+]

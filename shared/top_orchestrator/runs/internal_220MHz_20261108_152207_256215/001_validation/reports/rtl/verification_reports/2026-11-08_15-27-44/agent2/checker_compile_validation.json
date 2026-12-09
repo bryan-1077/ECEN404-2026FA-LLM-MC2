@@ -1,0 +1,163 @@
+{
+  "checker_identity": "42a952282b029922218788780f9e33c609ec1808b57a13a8dfc82d33ce76c450",
+  "checker_compile_valid": true,
+  "compile_invoked": true,
+  "compile_result": "PASS",
+  "checker_reuse_eligible": true,
+  "generation": {
+    "mode": "LLM_GENERATED",
+    "reuse_eligible": true,
+    "model": "protected.Claude Sonnet 4.5",
+    "attempts": [
+      {
+        "prompt_hash": "64ddcc74b13566b1b8d0a1361b50f6ca03a8bd8b3978e616a5cac151a7ab6c52",
+        "input_hash": "ee93411faff6925a9363a816044fc1b1185226e8f1e683ca1407392fb697d7c1",
+        "raw_response": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/740353/validation_runs/run_147554f8466d4bf58147460449a82045/input/rtl/verification_reports/2026-11-08_15-27-44/agent2/work/build_auto/llm_raw_iter_0_system.txt",
+        "timestamp": "2026-11-08T21:28:20.093621+00:00",
+        "model": "protected.Claude Sonnet 4.5"
+      }
+    ],
+    "source_environment": null,
+    "vcs_invoked": true,
+    "repair_exhausted": false,
+    "timestamp": "2026-11-08T21:27:53.593908+00:00",
+    "rtl_hashes": {
+      "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/740353/validation_runs/run_147554f8466d4bf58147460449a82045/input/rtl/ddr4_bank_activate_fsm.sv": "2bbbab11b86983800ab2ce0354c5844d1f48adfee1399dbb25aa483af153542c",
+      "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/740353/validation_runs/run_147554f8466d4bf58147460449a82045/input/rtl/ddr4_bank_bank_sequencer.sv": "b7493d9c90808a8ffc06466993406924336953e80137fde258f7d758cc062214",
+      "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/740353/validation_runs/run_147554f8466d4bf58147460449a82045/input/rtl/ddr4_bank_precharge_fsm.sv": "fb5fa5528536a5958d4e28faed7a28e682602174a95e4ebfbd6756bfe65a4c6b",
+      "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/740353/validation_runs/run_147554f8466d4bf58147460449a82045/input/rtl/ddr4_bank_tRAS_fsm.sv": "fcd177779b63505fb58de87bdc58a37ec2d11dab0076341bed98136ac23e34d4",
+      "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/740353/validation_runs/run_147554f8466d4bf58147460449a82045/input/rtl/ddr4_bank_top.sv": "768d697e777fbef0e2cd996fa7f941d655f80d8c6b8ec371ff68a4e65ddf4617",
+      "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/740353/validation_runs/run_147554f8466d4bf58147460449a82045/input/rtl/ddr4_controller_top.sv": "c3935c06db28ad3bdbbb5c5be3b62e3c8d980ac9cfa9fa650f876002e35232a3",
+      "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/740353/validation_runs/run_147554f8466d4bf58147460449a82045/input/rtl/ddr4_refresh_refresh_controller.sv": "83883a382f160cab72c8887377f4e212fb20f5661ec1101915d0835c82851592",
+      "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/740353/validation_runs/run_147554f8466d4bf58147460449a82045/input/rtl/ddr4_request_queue.sv": "069f98595f45b3511db7121deccf775a70c71415eb617d85c6148d8a0525041a",
+      "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/740353/validation_runs/run_147554f8466d4bf58147460449a82045/input/rtl/ddr4_scheduler_scheduler.sv": "b7a5b3e0282c5a8edde15c3acc1ec612d0386522df36497ca9ba27adc3322f24",
+      "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/740353/validation_runs/run_147554f8466d4bf58147460449a82045/input/rtl/ddr4_tFAW_tFAW_tracker.sv": "a3e72e344655817bfd3009c0d1aca697f8d0a4ad08f77ce44d1f82d834f0d3df",
+      "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/740353/validation_runs/run_147554f8466d4bf58147460449a82045/input/rtl/ddr4_tRRD_simple_tRRD.sv": "5ad30e7ad09b6ab72c94e78448a3be7d2b8ce2232c0255c7a1b0b3da55359d5a"
+    },
+    "manifest_hash": "c3c8cff4310a27878ed9c7efcc50b64663f2b01647a34f352f804bc32736e4d2",
+    "configuration_hash": "1d4e1cf1d16cda68b29b896ad2dbd160fdae15d7786cf871c99ea69c57a54d91",
+    "contract_hash": "3306b6ee50d26ba21e054928f2275dd5805058a5e283a2ceed976b2999b9fbe8",
+    "requirement_hash": "5d0ec7334597b2edf35f353975a707bf1f8e0c4a73251d4bdf1508549f9891b0",
+    "audit": {
+      "passed": true,
+      "policy": "trusted_semantics_and_uvm_structure_v2",
+      "checks": {
+        "required_classes": "PASS",
+        "trusted_checker": "PASS",
+        "topology": "PASS",
+        "lifecycle": "PASS",
+        "interface_contract": "PASS"
+      },
+      "failures": {
+        "required_classes": [],
+        "trusted_checker": [],
+        "topology": [],
+        "lifecycle": [],
+        "interface_contract": []
+      },
+      "classes_detected": [
+        "dut_item",
+        "dut_sample",
+        "dut_driver",
+        "dut_monitor",
+        "dut_scoreboard",
+        "dut_sequence",
+        "dut_sequencer",
+        "dut_agent",
+        "dut_env",
+        "dut_test"
+      ],
+      "trusted_scaffolding_hash": "7067a0aabb1557a83c01565073dda28c6371ea435586c5a5420d0ddb3dae550e",
+      "components": [
+        "dut_item",
+        "dut_sequence",
+        "dut_sequencer",
+        "dut_driver",
+        "dut_monitor",
+        "dut_agent",
+        "dut_scoreboard",
+        "dut_env",
+        "dut_test"
+      ]
+    },
+    "compile_valid": true,
+    "integrity_audit_passed": true,
+    "input_hash": "ee93411faff6925a9363a816044fc1b1185226e8f1e683ca1407392fb697d7c1",
+    "iteration_history": [
+      {
+        "prompt_hash": "64ddcc74b13566b1b8d0a1361b50f6ca03a8bd8b3978e616a5cac151a7ab6c52",
+        "input_hash": "ee93411faff6925a9363a816044fc1b1185226e8f1e683ca1407392fb697d7c1",
+        "raw_response": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/740353/validation_runs/run_147554f8466d4bf58147460449a82045/input/rtl/verification_reports/2026-11-08_15-27-44/agent2/work/build_auto/llm_raw_iter_0_system.txt",
+        "timestamp": "2026-11-08T21:28:20.093621+00:00",
+        "model": "protected.Claude Sonnet 4.5",
+        "attempt": 1,
+        "action": "INITIAL_GENERATION",
+        "generated_files": [
+          "dut_if.sv",
+          "dut_pkg.sv",
+          "dut_tb_top.sv"
+        ],
+        "integrity_checks": {
+          "required_classes": "PASS",
+          "trusted_checker": "PASS",
+          "topology": "PASS",
+          "lifecycle": "PASS",
+          "interface_contract": "PASS"
+        },
+        "integrity_audit": {
+          "passed": true,
+          "policy": "trusted_semantics_and_uvm_structure_v2",
+          "checks": {
+            "required_classes": "PASS",
+            "trusted_checker": "PASS",
+            "topology": "PASS",
+            "lifecycle": "PASS",
+            "interface_contract": "PASS"
+          },
+          "failures": {
+            "required_classes": [],
+            "trusted_checker": [],
+            "topology": [],
+            "lifecycle": [],
+            "interface_contract": []
+          },
+          "classes_detected": [
+            "dut_item",
+            "dut_sample",
+            "dut_driver",
+            "dut_monitor",
+            "dut_scoreboard",
+            "dut_sequence",
+            "dut_sequencer",
+            "dut_agent",
+            "dut_env",
+            "dut_test"
+          ],
+          "trusted_scaffolding_hash": "7067a0aabb1557a83c01565073dda28c6371ea435586c5a5420d0ddb3dae550e",
+          "components": [
+            "dut_item",
+            "dut_sequence",
+            "dut_sequencer",
+            "dut_driver",
+            "dut_monitor",
+            "dut_agent",
+            "dut_scoreboard",
+            "dut_env",
+            "dut_test"
+          ]
+        },
+        "exact_failures": [],
+        "diagnostic": "",
+        "vcs_invoked": true,
+        "vcs_result": "PASS",
+        "repair_decision": "ACCEPTED"
+      }
+    ],
+    "final_vcs_invoked": true
+  },
+  "source_hashes": {
+    "dut_if.sv": "ee9dde33839440cf774c0aef8e3445e3e3d68d82e9e2e3e7c84b23e3dc66f2b1",
+    "dut_pkg.sv": "6b5649d36cdce49a981276564346ae53e6ac4fbcf976d5a2f8129d4e51e58552",
+    "dut_tb_top.sv": "9dc4ac467f442452fe6056924db1629e5b09ce6737b2e94eeb9da2f56c982af3"
+  }
+}

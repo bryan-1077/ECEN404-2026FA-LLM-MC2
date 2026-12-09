@@ -1,0 +1,115 @@
+{
+  "config": {
+    "entry": "generate",
+    "input_yaml": "/home/antgamez1203/CAPSTONE/shared/top_orchestrator/runs/internal_230MHz_20261109_190659_173923/approved_specs.yaml",
+    "failure_dir": null,
+    "cache": false,
+    "repair": false,
+    "offline": false,
+    "max_attempts": 3,
+    "max_repair_cycles": 2,
+    "failure": null,
+    "recheck_only": false,
+    "target_mhz": 230.0,
+    "target_mhz_source": "command line",
+    "mailbox": "/home/antgamez1203/CAPSTONE/shared/mailbox/internal_230MHz_20261109_190659_173923/revision_001",
+    "allow_unvalidated": false,
+    "backend_python": null,
+    "remote_config": null,
+    "ask_password": false,
+    "skip_verification": false,
+    "no_backend": false,
+    "no_bist": false,
+    "validation_result": "/home/antgamez1203/CAPSTONE/shared/top_orchestrator/runs/internal_230MHz_20261109_190659_173923/001_validation/validation_result.json",
+    "backend_result": "/home/antgamez1203/CAPSTONE/shared/top_orchestrator/runs/internal_230MHz_20261109_190659_173923/002_backend/backend_result.json",
+    "frontend_flow": "expand-spec",
+    "intake": "/home/antgamez1203/CAPSTONE/shared/top_orchestrator/runs/internal_230MHz_20261109_190659_173923/intake.json",
+    "spec_approval": null,
+    "resume_build": null,
+    "module_probe": null,
+    "preflight_only": false,
+    "module_probe_parent": null,
+    "scope_plan": null,
+    "backend_resume_state": null,
+    "shared_allocation": true,
+    "shared_allocation_cpus": 6,
+    "shared_allocation_hours": 4,
+    "shared_allocation_queue_hours": 4,
+    "skip_lec": true
+  },
+  "results": [
+    {
+      "stage": "generate",
+      "status": "passed",
+      "message": "Generation and BIST completed; validation is still required.",
+      "artifacts": {
+        "log": "/home/antgamez1203/CAPSTONE/shared/top_orchestrator/runs/internal_230MHz_20261109_190659_173923/generate.log",
+        "rtl_dir": "/home/antgamez1203/CAPSTONE/local/frontend/rtl_output",
+        "manifest": "/home/antgamez1203/CAPSTONE/local/frontend/rtl_output/manifest.json",
+        "bist_log": "/home/antgamez1203/CAPSTONE/shared/top_orchestrator/runs/internal_230MHz_20261109_190659_173923/bist.log",
+        "manifest_refresh_log": "/home/antgamez1203/CAPSTONE/shared/top_orchestrator/runs/internal_230MHz_20261109_190659_173923/manifest_refresh.log",
+        "elapsed_seconds": "126.74171426600014",
+        "mailbox": "/home/antgamez1203/CAPSTONE/shared/mailbox/internal_230MHz_20261109_190659_173923/revision_001",
+        "frontend_result": "/home/antgamez1203/CAPSTONE/shared/top_orchestrator/runs/internal_230MHz_20261109_190659_173923/frontend_result.json"
+      },
+      "returncode": 0,
+      "failure": null
+    },
+    {
+      "stage": "validation",
+      "status": "passed",
+      "message": "Controller system verification reports Readiness: READY_FOR_BACKEND for the published RTL snapshot. Backend was not run.",
+      "artifacts": {
+        "log": "/home/antgamez1203/CAPSTONE/shared/top_orchestrator/runs/internal_230MHz_20261109_190659_173923/001_validation/validation.log",
+        "result": "/home/antgamez1203/CAPSTONE/shared/top_orchestrator/runs/internal_230MHz_20261109_190659_173923/001_validation/validation_result.json",
+        "mailbox": "/home/antgamez1203/CAPSTONE/shared/mailbox/internal_230MHz_20261109_190659_173923/revision_001",
+        "transfer_archive": "/home/antgamez1203/CAPSTONE/shared/top_orchestrator/runs/internal_230MHz_20261109_190659_173923/001_validation/validation_transfer.zip",
+        "reports": "/home/antgamez1203/CAPSTONE/shared/top_orchestrator/runs/internal_230MHz_20261109_190659_173923/001_validation/reports",
+        "summary": "/home/antgamez1203/CAPSTONE/shared/top_orchestrator/runs/internal_230MHz_20261109_190659_173923/001_validation/reports/rtl/verification_reports/2026-11-09_19-09-32/summary.json",
+        "final_system_report": "/home/antgamez1203/CAPSTONE/shared/top_orchestrator/runs/internal_230MHz_20261109_190659_173923/001_validation/reports/rtl/verification_reports/2026-11-09_19-09-32/final_system_report.json",
+        "elapsed_seconds": "595.0817267399998"
+      },
+      "returncode": 0,
+      "failure": null
+    },
+    {
+      "stage": "backend",
+      "status": "passed",
+      "message": "Backend completed on the verified snapshot. Agent 4 LEC skipped (not_run).",
+      "artifacts": {
+        "log": "/home/antgamez1203/CAPSTONE/shared/top_orchestrator/runs/internal_230MHz_20261109_190659_173923/002_backend/backend.log",
+        "reports": "/home/antgamez1203/CAPSTONE/shared/top_orchestrator/runs/internal_230MHz_20261109_190659_173923/002_backend/backend_reports",
+        "mailbox": "/home/antgamez1203/CAPSTONE/shared/mailbox/internal_230MHz_20261109_190659_173923/revision_001",
+        "validation": "passed",
+        "validation_result": "/home/antgamez1203/CAPSTONE/shared/top_orchestrator/runs/internal_230MHz_20261109_190659_173923/001_validation/validation_result.json",
+        "result": "/home/antgamez1203/CAPSTONE/shared/top_orchestrator/runs/internal_230MHz_20261109_190659_173923/002_backend/backend_result.json",
+        "lec": "not_run",
+        "physical_design_seconds": "1557.403748796",
+        "elapsed_seconds": "1561.8749274159995"
+      },
+      "returncode": 0,
+      "failure": null
+    },
+    {
+      "stage": "gdsii-validation",
+      "status": "passed",
+      "message": "GDSII validation passed with gaps; limitations are recorded in the saved report.",
+      "artifacts": {
+        "log": "/home/antgamez1203/CAPSTONE/shared/top_orchestrator/runs/internal_230MHz_20261109_190659_173923/003_gdsii-validation/gdsii_validation.log",
+        "result": "/home/antgamez1203/CAPSTONE/shared/top_orchestrator/runs/internal_230MHz_20261109_190659_173923/003_gdsii-validation/gdsii_validation_result.json",
+        "request": "/home/antgamez1203/CAPSTONE/shared/top_orchestrator/runs/internal_230MHz_20261109_190659_173923/003_gdsii-validation/gdsii_validation_request.json",
+        "remote_result": "/home/antgamez1203/CAPSTONE/shared/top_orchestrator/runs/internal_230MHz_20261109_190659_173923/003_gdsii-validation/remote_gdsii_validation_result.json",
+        "archive": "/home/antgamez1203/CAPSTONE/shared/top_orchestrator/runs/internal_230MHz_20261109_190659_173923/003_gdsii-validation/reports.zip",
+        "reports": "/home/antgamez1203/CAPSTONE/shared/top_orchestrator/runs/internal_230MHz_20261109_190659_173923/003_gdsii-validation/reports",
+        "gds_file": "/home/antgamez1203/CAPSTONE/shared/top_orchestrator/runs/internal_230MHz_20261109_190659_173923/003_gdsii-validation/ddr4_controller_top.gds",
+        "validation_status": "PASS_WITH_GAPS",
+        "elapsed_seconds": "9.059454309000103"
+      },
+      "returncode": 0,
+      "failure": null
+    }
+  ],
+  "current_stage": null,
+  "status": "complete",
+  "repair_cycles": 0
+}

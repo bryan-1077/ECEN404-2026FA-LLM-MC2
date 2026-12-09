@@ -1,0 +1,4 @@
+    Hinst Name        Module Name                     Inst Count           Total Area
+----------------------------------------------------------------------------------
+ddr4_controller_top                                         7046            84582.371
+  u_refresh_controller ddr4_refresh_refresh_controller         60              633.107

@@ -1,0 +1,38 @@
+{
+  "worker_id": "gui_c8fef2b656ad42ed8d2369e1c0e4e200",
+  "identity": {
+    "pid": 49905,
+    "start_ticks": "724905",
+    "boot_id": "b26f5957-3257-41e9-b003-2d31465241d6"
+  },
+  "socket_path": "/tmp/capstone-gui-nclvge4z/input.sock",
+  "run_dir": "/home/antgamez1203/CAPSTONE/shared/top_orchestrator/runs/gui_c8fef2b656ad42ed8d2369e1c0e4e200",
+  "started": 1794377851.5283592,
+  "lifecycle": "complete",
+  "returncode": 0,
+  "finished": 1794380088.694112,
+  "local_cleanup": {
+    "status": "terminated",
+    "remaining": []
+  },
+  "remote_cleanup": {
+    "status": "terminated",
+    "allocation": {
+      "job_id": "745845",
+      "cpus": 6,
+      "host": "olympus.ece.tamu.edu",
+      "username": "antgamez1203",
+      "port": 22
+    },
+    "job_name": "capstone-shared-ec926470b1204316b3f2782d034b32d6",
+    "release_status": "released",
+    "queue_confirmation": {
+      "ok": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "command": "bash -lc 'squeue --noheader --name capstone-shared-ec926470b1204316b3f2782d034b32d6 --format=%i'"
+    },
+    "reason": "Queue disappearance is confirmed only when cleanup_status is terminated."
+  }
+}

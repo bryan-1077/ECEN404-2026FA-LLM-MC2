@@ -1,0 +1,18 @@
+[2026-11-06 12:42:32 CST] [INFO] Loading...
+[2026-11-06 12:42:32 CST] [TPM] Configuration/protected.gpt-5.4-nano: reserving 3,202; rolling reservations 6,404/80,000 tokens (estimated)
+
+[2026-11-06 12:42:33 CST] [INTERPRETED CONFIG]
+[2026-11-06 12:42:33 CST] [SUMMARY]
+[2026-11-06 12:42:33 CST] Protocol : DDR4
+[2026-11-06 12:42:33 CST] Speed    : 3200
+[2026-11-06 12:42:33 CST] Banks    : 2
+[2026-11-06 12:42:33 CST] Scheduler: simple
+[2026-11-06 12:42:33 CST] PagePol  : open_page
+[2026-11-06 12:42:33 CST] Refresh  : enabled
+[2026-11-06 12:42:33 CST] tFAW     : enabled
+[2026-11-06 12:42:33 CST] tRRD     : disabled
+[2026-11-06 12:42:33 CST] [ASSUMPTIONS]
+[2026-11-06 12:42:33 CST] - Interpreted 'medium' as the medium preset (balanced/default-like performance).
+
+[2026-11-06 12:42:33 CST] Trying to interpret your request, is this something you're happy with?
+[2026-11-06 12:42:33 CST] Write this configuration to /home/antgamez1203/CAPSTONE/shared/top_orchestrator/runs/internal_210MHz_20261106_124232_784297/approved_specs.yaml? (y/n): [CONFIG] Wrote /home/antgamez1203/CAPSTONE/shared/top_orchestrator/runs/internal_210MHz_20261106_124232_784297/approved_specs.yaml

@@ -1,0 +1,27 @@
+Describe the DDR4 controller you want.
+
+Supported options:
+- Speed: 2400 or 3200
+- Banks: 1, 2, or 4
+- Scheduler: simple or round_robin
+- Page policy: open_page or close_page
+- Optional features: refresh, tFAW, tRRD
+
+Press Enter when done.
+> [INFO] Loading...
+
+[INTERPRETED CONFIG]
+[SUMMARY]
+Protocol : DDR4
+Speed    : 3200
+Banks    : 4
+Scheduler: simple
+PagePol  : open_page
+Refresh  : enabled
+tFAW     : enabled
+tRRD     : enabled
+[ASSUMPTIONS]
+- Interpreted 'fast' as a request for maximum performance, using the fastest preset.
+
+Trying to interpret your request, is this something you're happy with?
+Write this configuration to /home/bryan/Desktop/code/CAPSTONE/shared/top_orchestrator/runs/20261013T215401Z_2782d77a/approved_specs.yaml? (y/n): [CONFIG] Wrote /home/bryan/Desktop/code/CAPSTONE/shared/top_orchestrator/runs/20261013T215401Z_2782d77a/approved_specs.yaml

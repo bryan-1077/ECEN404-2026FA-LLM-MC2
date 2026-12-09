@@ -1,0 +1,4 @@
+{
+  "summary": "Eligible attempts (0 DRC/antenna) are 1, 2, and 3. All three fail hold at 4.1667ns (hold_wns<0), so selection is based on best chance of recovery: attempt 3 has the least-negative hold slack (hold_wns \u2248 -0.014ns) versus attempt 2 (\u2248 -0.067ns) and attempt 1 (\u2248 -0.034ns). Setup is also better in attempt 2 (setup_wns \u2248 +0.074ns) than attempt 1 (\u2248 -0.015ns) and attempt 3 (\u2248 +0.028ns), but since hold recovery is required to reach final success, attempt 3 is preferred due to its much smaller negative hold margin. Area/power are within limits for all and do not change the ranking materially (all are comfortably below max).",
+  "selected_attempt": 3
+}

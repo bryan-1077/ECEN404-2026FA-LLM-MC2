@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "run_id": "2026-10-13_16-58-14",
+  "created_at": "2026-10-13T21:58:14.499051+00:00",
+  "created_at_local": "2026-10-13T16:58:14.499051-05:00",
+  "input_directory": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/validation_runs/run_8cb172aa41a84f4eae58f6461eac19ad/input/rtl",
+  "inputs": [
+    "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/validation_runs/run_8cb172aa41a84f4eae58f6461eac19ad/input/rtl/manifest.json"
+  ],
+  "requested_stages": [
+    "agent1",
+    "agent2",
+    "agent3"
+  ],
+  "mode": "system",
+  "top_module": "ddr4_controller_top",
+  "verification_scope": "controller_functional_and_protocol_timing_simulation",
+  "ready_for_backend": true,
+  "manifest_path": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/validation_runs/run_8cb172aa41a84f4eae58f6461eac19ad/input/rtl/manifest.json",
+  "verification_readiness": "READY_FOR_BACKEND",
+  "ready_for_agent3": true,
+  "failure_classification": null,
+  "disposition": null,
+  "frontend_feedback": null,
+  "frontend_feedback_artifact": null,
+  "final_system_report": "final_system_report.json"
+}

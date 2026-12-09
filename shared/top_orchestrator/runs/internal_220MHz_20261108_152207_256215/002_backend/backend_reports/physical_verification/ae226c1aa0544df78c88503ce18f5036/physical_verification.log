@@ -1,0 +1,24 @@
+Physical verification: build_GDSII_sa740353_220MHz_01: DRC=2, antenna=0.
+[2026-11-08 15:50:55 CST] build_GDSII_sa740353_220MHz_01: DRC=2, antenna=0.
+Physical verification AI: requesting responses
+Physical verification AI: requesting chat_completions
+[2026-11-08 15:50:57 CST] gdsii generate attempt 1
+[2026-11-08 15:53:09 CST] gdsii generate attempt 1 completed
+[2026-11-08 15:53:12 CST] gdsii review passed
+Physical verification: Repair regressed timing or exceeded area/power limits; source checkpoint retained.
+[2026-11-08 15:53:14 CST] Repair regressed timing or exceeded area/power limits; source checkpoint retained.
+Physical verification: build_GDSII_sa740353_220MHz_01: DRC=2, antenna=0.
+[2026-11-08 15:53:14 CST] build_GDSII_sa740353_220MHz_01: DRC=2, antenna=0.
+Physical verification AI: requesting responses
+Physical verification AI: requesting chat_completions
+[2026-11-08 15:53:16 CST] gdsii generate attempt 1
+[2026-11-08 15:55:24 CST] gdsii generate attempt 1 completed
+[2026-11-08 15:55:32 CST] gdsii review passed
+Physical verification: Repair regressed timing or exceeded area/power limits; source checkpoint retained.
+[2026-11-08 15:55:34 CST] Repair regressed timing or exceeded area/power limits; source checkpoint retained.
+Physical verification: build_GDSII_sa740353_220MHz_01: DRC=2, antenna=0.
+[2026-11-08 15:55:34 CST] build_GDSII_sa740353_220MHz_01: DRC=2, antenna=0.
+Physical verification AI: requesting responses
+Physical verification AI: requesting chat_completions
+Physical verification: Physical repair agent stopped: Current layout DRC issues are spacing violations between net n_720 and li1 filler blockages FILL_T_0_9092/FILL_T_0_9093, but previous reroute/refill_and_reroute attempts already cleared DRC/antenna in physical verification while the overall flow has setup timing failing. Available bounded repair recipes (reroute/refill_and_reroute) operate only on this flow’s FILL fillers and reroute targeted ECO paths; given the recent timing regression history, the most conservative choice is to apply no further physical repair that could worsen setup, and leave setup closure to the timing agent.
+[2026-11-08 15:55:36 CST] Physical repair agent stopped: Current layout DRC issues are spacing violations between net n_720 and li1 filler blockages FILL_T_0_9092/FILL_T_0_9093, but previous reroute/refill_and_reroute attempts already cleared DRC/antenna in physical verification while the overall flow has setup timing failing. Available bounded repair recipes (reroute/refill_and_reroute) operate only on this flow’s FILL fillers and reroute targeted ECO paths; given the recent timing regression history, the most conservative choice is to apply no further physical repair that could worsen setup, and leave setup closure to the timing agent.

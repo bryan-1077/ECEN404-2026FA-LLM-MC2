@@ -1,0 +1,10 @@
+{
+  "suggested_mhz": 200.0,
+  "suggestion_source": "configured default",
+  "clock_requirements": [],
+  "conversation": [],
+  "status": "selected",
+  "target_mhz": 230.0,
+  "selection_source": "command line",
+  "warnings": []
+}

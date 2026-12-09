@@ -1,0 +1,43 @@
+<think>I need to review the current candidate and identify what needs to be replaced in the SYSTEM UVM INFRASTRUCTURE region. Looking at the code, I can see:
+
+1. The BEGIN/END markers clearly delineate the infrastructure region
+2. The current infrastructure includes:
+   - dut_sequencer
+   - dut_agent (with driver, sequencer, monitor)
+   - dut_env (with agent and scoreboard)
+   - dut_test (with env, vif, build_phase, run_phase)
+
+The task is to generate/adapt this infrastructure. Looking at the current code, it appears well-formed and follows the requirements:
+
+- Uses factory registration (`uvm_component_utils`)
+- Has proper constructors
+- Uses type_id::create in build_phase
+- Has connect_phase for connecting ports
+- VIF propagation happens through uvm_config_db
+- Objection lifecycle: raise before sequence start, drop after finalize
+- Proper phase methods
+- No new runtime hooks, overrides, etc.
+- Follows the class hierarchy
+
+The current code looks correct. Let me verify against the requirements:
+
+1. ✓ dut_sequencer extends uvm_sequencer#(dut_item)
+2. ✓ dut_agent extends uvm_agent, creates driver/sequencer/monitor, connects driver to sequencer
+3. ✓ dut_env extends uvm_env, creates agent/scoreboard, connects monitor to scoreboard
+4. ✓ dut_test extends uvm_test, creates env, gets vif, raises objection, starts sequence, finalizes scoreboard, checks fail_count, drops objection
+5. ✓ Uses uvm_pkg and factory-compatible constructors
+6. ✓ Explicit virtual dut_if
+7. ✓ No new runtime hooks, overrides, configuration, etc.
+
+The code preserves create-before-vif-before-start, raise-before-start, finalize-before-fatal-before-drop order.
+The current implementation is already correct and complete, so I'll return it as-is between the markers.</think>```json
+{
+  "edits": [
+    {
+      "file": "dut_pkg.sv",
+      "old": "    // BEGIN SYSTEM UVM INFRASTRUCTURE\n    // The LLM generates/adapts this topology; the runtime checker above and\n    // the test lifecycle below are protected by the system integrity audit.\n    class dut_sequencer extends uvm_sequencer#(dut_item);\n        `uvm_component_utils(dut_sequencer)\n        function new(string name,uvm_component parent);super.new(name,parent);endfunction\n    endclass\n    class dut_agent extends uvm_agent;\n        `uvm_component_utils(dut_agent)\n        dut_driver driver;\n        dut_sequencer sequencer;\n        dut_monitor monitor;\n        function new(string name,uvm_component parent);super.new(name,parent);endfunction\n        function void build_phase(uvm_phase phase);\n            super.build_phase(phase);\n            driver=dut_driver::type_id::create(\"driver\",this);\n            sequencer=dut_sequencer::type_id::create(\"sequencer\",this);\n            monitor=dut_monitor::type_id::create(\"monitor\",this);\n        endfunction\n        function void connect_phase(uvm_phase phase);\n            driver.seq_item_port.connect(sequencer.seq_item_export);\n        endfunction\n    endclass\n    class dut_env extends uvm_env;\n        `uvm_component_utils(dut_env)\n        dut_agent agent;\n        dut_scoreboard scoreboard;\n        function new(string name,uvm_component parent);super.new(name,parent);endfunction\n        function void build_phase(uvm_phase phase);\n            super.build_phase(phase);\n            agent=dut_agent::type_id::create(\"agent\",this);\n            scoreboard=dut_scoreboard::type_id::create(\"scoreboard\",this);\n        endfunction\n        function void connect_phase(uvm_phase phase);\n            agent.monitor.ap.connect(scoreboard.analysis_export);\n        endfunction\n    endclass\n    class dut_test extends uvm_test;\n        `uvm_component_utils(dut_test)\n        dut_env env;\n        virtual dut_if vif;\n        function new(string name,uvm_component parent);super.new(name,parent);endfunction\n        function void build_phase(uvm_phase phase);\n            super.build_phase(phase);env=dut_env::type_id::create(\"env\",this);\n            if (!uvm_config_db#(virtual dut_if)::get(this,\"\",\"vif\",vif))\n                `uvm_fatal(\"SYSTEM_VIF\",\"Missing test interface\")\n        endfunction\n        task run_phase(uvm_phase phase);\n            dut_sequence sequence_instance=dut_sequence::type_id::create(\"system_sequence\");\n            phase.raise_objection(this); sequence_instance.vif=vif; sequence_instance.start(env.agent.sequencer);\n            env.scoreboard.finalize();\n            if (env.scoreboard.fail_count>0) `uvm_fatal(\"SYSTEM_FAILED\",\"Controller comparisons failed; checker is unchanged\")\n            phase.drop_objection(this);\n        endtask\n    endclass\n    // END SYSTEM UVM INFRASTRUCTURE",
+      "new": "    // BEGIN SYSTEM UVM INFRASTRUCTURE\n    // The LLM generates/adapts this topology; the runtime checker above and\n    // the test lifecycle below are protected by the system integrity audit.\n    class dut_sequencer extends uvm_sequencer#(dut_item);\n        `uvm_component_utils(dut_sequencer)\n        function new(string name,uvm_component parent);super.new(name,parent);endfunction\n    endclass\n    class dut_agent extends uvm_agent;\n        `uvm_component_utils(dut_agent)\n        dut_driver driver;\n        dut_sequencer sequencer;\n        dut_monitor monitor;\n        function new(string name,uvm_component parent);super.new(name,parent);endfunction\n        function void build_phase(uvm_phase phase);\n            super.build_phase(phase);\n            driver=dut_driver::type_id::create(\"driver\",this);\n            sequencer=dut_sequencer::type_id::create(\"sequencer\",this);\n            monitor=dut_monitor::type_id::create(\"monitor\",this);\n        endfunction\n        function void connect_phase(uvm_phase phase);\n            driver.seq_item_port.connect(sequencer.seq_item_export);\n        endfunction\n    endclass\n    class dut_env extends uvm_env;\n        `uvm_component_utils(dut_env)\n        dut_agent agent;\n        dut_scoreboard scoreboard;\n        function new(string name,uvm_component parent);super.new(name,parent);endfunction\n        function void build_phase(uvm_phase phase);\n            super.build_phase(phase);\n            agent=dut_agent::type_id::create(\"agent\",this);\n            scoreboard=dut_scoreboard::type_id::create(\"scoreboard\",this);\n        endfunction\n        function void connect_phase(uvm_phase phase);\n            agent.monitor.ap.connect(scoreboard.analysis_export);\n        endfunction\n    endclass\n    class dut_test extends uvm_test;\n        `uvm_component_utils(dut_test)\n        dut_env env;\n        virtual dut_if vif;\n        function new(string name,uvm_component parent);super.new(name,parent);endfunction\n        function void build_phase(uvm_phase phase);\n            super.build_phase(phase);env=dut_env::type_id::create(\"env\",this);\n            if (!uvm_config_db#(virtual dut_if)::get(this,\"\",\"vif\",vif))\n                `uvm_fatal(\"SYSTEM_VIF\",\"Missing test interface\")\n        endfunction\n        task run_phase(uvm_phase phase);\n            dut_sequence sequence_instance=dut_sequence::type_id::create(\"system_sequence\");\n            phase.raise_objection(this); sequence_instance.vif=vif; sequence_instance.start(env.agent.sequencer);\n            env.scoreboard.finalize();\n            if (env.scoreboard.fail_count>0) `uvm_fatal(\"SYSTEM_FAILED\",\"Controller comparisons failed; checker is unchanged\")\n            phase.drop_objection(this);\n        endtask\n    endclass\n    // END SYSTEM UVM INFRASTRUCTURE"
+    }
+  ]
+}
+```

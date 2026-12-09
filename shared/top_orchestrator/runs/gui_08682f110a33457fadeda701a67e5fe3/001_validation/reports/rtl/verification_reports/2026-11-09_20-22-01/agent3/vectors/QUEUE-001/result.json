@@ -1,0 +1,3570 @@
+{
+  "vector_id": "QUEUE-001",
+  "seed": null,
+  "status": "PASS",
+  "functional_status": "PASS",
+  "simulation_completed": true,
+  "sequence_completed": true,
+  "planned_transactions": 6,
+  "issued_transactions": 6,
+  "stimulus_payloads_verified": true,
+  "traffic": {
+    "accepted": 6,
+    "dispatched": 6,
+    "completed": 6,
+    "cancelled_by_reset": 0,
+    "outstanding": 0,
+    "pending_read_responses": 0,
+    "lost": 0,
+    "duplicated": 0,
+    "accounting_proven": true,
+    "responses_checked": 3,
+    "data_mismatches": 0,
+    "presented": 6
+  },
+  "simulation": {
+    "uvm_error": 0,
+    "uvm_fatal": 0,
+    "scoreboard_pass": 131,
+    "scoreboard_fail": 0
+  },
+  "coverage": {
+    "expected": "queue_boundary",
+    "observed": true,
+    "status": "PASS",
+    "sample_count": 16,
+    "trusted_coverage": {
+      "consecutive_accepts": 4,
+      "backpressure_cycles": 0,
+      "saturation_cycles": 0,
+      "max_outstanding": 3,
+      "max_queued": 2,
+      "completion_and_accept": 1,
+      "row_hits": 3,
+      "row_misses": 0,
+      "row_closed": 3,
+      "refresh_traffic": 0,
+      "trrd_boundary_hits": 2,
+      "tfaw_window_stress": 2
+    },
+    "gap": null
+  },
+  "timing": {
+    "tCCD_L": {
+      "rule": "tCCD_L",
+      "required_cycles": null,
+      "classification": "NOT_APPLICABLE",
+      "scope": null,
+      "kind": null,
+      "mandatory": false,
+      "observers": [],
+      "configured_source": "manifest.timing.module_parameters",
+      "metadata_sources": [],
+      "module_parameters": {
+        "ddr4_tFAW_tFAW_tracker": {
+          "TFAW_CYCLES": 40,
+          "TFAW_LIMIT": 4
+        },
+        "ddr4_tRRD_simple_tRRD": {
+          "TRRD_CYCLES": 6
+        }
+      },
+      "reason": "No implemented timing rule/observation contract found.",
+      "requirement_catalog_entries": [],
+      "agent1_modules": [],
+      "inventory_hash": "ae00a44337040af4090d60cebb751b664e30942b79634ab03d3a6445cf987367",
+      "comparisons": 0,
+      "minimum_observed": null,
+      "maximum_observed": null,
+      "boundary_hits": 0,
+      "early_attempts": 0,
+      "violations": 0,
+      "evidence": [],
+      "result": "NOT_APPLICABLE"
+    },
+    "tCCD_S": {
+      "rule": "tCCD_S",
+      "required_cycles": null,
+      "classification": "NOT_APPLICABLE",
+      "scope": null,
+      "kind": null,
+      "mandatory": false,
+      "observers": [],
+      "configured_source": "manifest.timing.module_parameters",
+      "metadata_sources": [],
+      "module_parameters": {
+        "ddr4_tFAW_tFAW_tracker": {
+          "TFAW_CYCLES": 40,
+          "TFAW_LIMIT": 4
+        },
+        "ddr4_tRRD_simple_tRRD": {
+          "TRRD_CYCLES": 6
+        }
+      },
+      "reason": "No implemented timing rule/observation contract found.",
+      "requirement_catalog_entries": [],
+      "agent1_modules": [],
+      "inventory_hash": "604c9a41287f5ec297cf51b00830a5ffaf1a96190f84fe2b42b6d6ddd9c33b8a",
+      "comparisons": 0,
+      "minimum_observed": null,
+      "maximum_observed": null,
+      "boundary_hits": 0,
+      "early_attempts": 0,
+      "violations": 0,
+      "evidence": [],
+      "result": "NOT_APPLICABLE"
+    },
+    "tCL": {
+      "rule": "tCL",
+      "required_cycles": null,
+      "classification": "NOT_OBSERVABLE",
+      "scope": null,
+      "kind": null,
+      "mandatory": false,
+      "observers": [],
+      "configured_source": "manifest.timing.module_parameters",
+      "metadata_sources": [],
+      "module_parameters": {
+        "ddr4_tFAW_tFAW_tracker": {
+          "TFAW_CYCLES": 40,
+          "TFAW_LIMIT": 4
+        },
+        "ddr4_tRRD_simple_tRRD": {
+          "TRRD_CYCLES": 6
+        }
+      },
+      "reason": "CAS options are profile metadata, not a fixed host response-latency contract.",
+      "requirement_catalog_entries": [],
+      "agent1_modules": [],
+      "inventory_hash": "233ee281a15c6d63b25ad98e938e27ce781d16b7bd3017f5dc54ad43578ddc39",
+      "comparisons": 0,
+      "minimum_observed": null,
+      "maximum_observed": null,
+      "boundary_hits": 0,
+      "early_attempts": 0,
+      "violations": 0,
+      "evidence": [],
+      "result": "NOT_OBSERVABLE"
+    },
+    "tFAW": {
+      "rule": "tFAW",
+      "required_cycles": 40,
+      "classification": "APPLICABLE",
+      "scope": "logical_ACT_admission",
+      "kind": "window",
+      "mandatory": true,
+      "observers": [
+        {
+          "signal": "dut_tb_top.bus.mon.act",
+          "event": "act"
+        }
+      ],
+      "configured_source": "manifest.timing.profile.timing_cycles.tFAW",
+      "metadata_sources": [
+        "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/742859/validation_runs/run_73628e910c7c438897a56a81fd758b45/input/microarch/gen_exp/ddr4_tFAW_tFAW_tracker.yaml",
+        "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/742859/validation_runs/run_73628e910c7c438897a56a81fd758b45/input/microarch/ir/ddr4_tFAW_tFAW_tracker_ir.json"
+      ],
+      "module_parameters": {
+        "ddr4_tFAW_tFAW_tracker": {
+          "TFAW_CYCLES": 40,
+          "TFAW_LIMIT": 4
+        },
+        "ddr4_tRRD_simple_tRRD": {
+          "TRRD_CYCLES": 6
+        }
+      },
+      "reason": null,
+      "requirement_catalog_entries": [
+        {
+          "id": "SYS-REQ-014",
+          "category": "tfaw",
+          "source": "manifest.configuration + controller RTL + component YAML/IR + frontend TB semantics",
+          "text": "ACT count in each configured rolling tFAW window does not exceed its limit.",
+          "verification_method": "simulation",
+          "static_result": {
+            "status": "NOT_TESTED",
+            "method": "static",
+            "evidence": "Requires executable full-controller verification."
+          },
+          "contract_version": 1
+        }
+      ],
+      "agent1_modules": [
+        "ddr4_tFAW_tFAW_tracker"
+      ],
+      "activation_limit": 4,
+      "inventory_hash": "2a59868512475cfaee5f2dde4adecd7277751bf5689de99e1ab777beb76e07e4",
+      "comparisons": 0,
+      "minimum_observed": null,
+      "maximum_observed": null,
+      "boundary_hits": 0,
+      "early_attempts": 0,
+      "violations": 0,
+      "evidence": [],
+      "result": "NOT_TESTED",
+      "unknown_samples": 0
+    },
+    "tRAS": {
+      "rule": "tRAS",
+      "required_cycles": 52,
+      "classification": "APPLICABLE",
+      "scope": "bank_FSM_start_to_done_minimum",
+      "kind": "delay",
+      "mandatory": true,
+      "observers": [
+        {
+          "start": "dut_tb_top.dut.u_bank3.u_tRAS_fsm.start",
+          "end": "dut_tb_top.dut.u_bank3.u_tRAS_fsm.tRAS_done",
+          "bank": 3,
+          "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/742859/validation_runs/run_73628e910c7c438897a56a81fd758b45/input/rtl/ddr4_bank_tRAS_fsm.sv",
+          "rtl_literal_threshold": 52,
+          "channel": 0
+        },
+        {
+          "start": "dut_tb_top.dut.u_bank2.u_tRAS_fsm.start",
+          "end": "dut_tb_top.dut.u_bank2.u_tRAS_fsm.tRAS_done",
+          "bank": 2,
+          "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/742859/validation_runs/run_73628e910c7c438897a56a81fd758b45/input/rtl/ddr4_bank_tRAS_fsm.sv",
+          "rtl_literal_threshold": 52,
+          "channel": 1
+        },
+        {
+          "start": "dut_tb_top.dut.u_bank1.u_tRAS_fsm.start",
+          "end": "dut_tb_top.dut.u_bank1.u_tRAS_fsm.tRAS_done",
+          "bank": 1,
+          "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/742859/validation_runs/run_73628e910c7c438897a56a81fd758b45/input/rtl/ddr4_bank_tRAS_fsm.sv",
+          "rtl_literal_threshold": 52,
+          "channel": 2
+        },
+        {
+          "start": "dut_tb_top.dut.u_bank0.u_tRAS_fsm.start",
+          "end": "dut_tb_top.dut.u_bank0.u_tRAS_fsm.tRAS_done",
+          "bank": 0,
+          "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/742859/validation_runs/run_73628e910c7c438897a56a81fd758b45/input/rtl/ddr4_bank_tRAS_fsm.sv",
+          "rtl_literal_threshold": 52,
+          "channel": 3
+        }
+      ],
+      "configured_source": "manifest.timing.profile.timing_cycles.tRAS",
+      "metadata_sources": [
+        "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/742859/validation_runs/run_73628e910c7c438897a56a81fd758b45/input/microarch/gen_exp/ddr4_bank_tRAS_fsm.yaml",
+        "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/742859/validation_runs/run_73628e910c7c438897a56a81fd758b45/input/microarch/ir/ddr4_bank_tRAS_fsm_ir.json"
+      ],
+      "module_parameters": {
+        "ddr4_tFAW_tFAW_tracker": {
+          "TFAW_CYCLES": 40,
+          "TFAW_LIMIT": 4
+        },
+        "ddr4_tRRD_simple_tRRD": {
+          "TRRD_CYCLES": 6
+        }
+      },
+      "reason": null,
+      "requirement_catalog_entries": [],
+      "agent1_modules": [
+        "ddr4_bank_tRAS_fsm",
+        "ddr4_bank_tRAS_fsm",
+        "ddr4_bank_tRAS_fsm",
+        "ddr4_bank_tRAS_fsm"
+      ],
+      "unverified_scope": "No physical ACT/column/PRE command pair is exposed; this checks the implemented bank timer only.",
+      "inventory_hash": "ed2d86797413e621a463695209c879eb8383f65a8202bf403373235cf8017a32",
+      "comparisons": 3,
+      "minimum_observed": 54,
+      "maximum_observed": 54,
+      "boundary_hits": 0,
+      "early_attempts": 0,
+      "violations": 0,
+      "evidence": [
+        {
+          "event": "end",
+          "rule": "tRAS",
+          "channel": 3,
+          "bank": 0,
+          "cycle": 90,
+          "vector": "QUEUE-001",
+          "epoch": 1,
+          "line_number": 226,
+          "timing_rule": "tRAS",
+          "required_cycles": 52,
+          "previous_cycle": 36,
+          "measured_cycles": 54,
+          "result": "PASS"
+        },
+        {
+          "event": "end",
+          "rule": "tRAS",
+          "channel": 2,
+          "bank": 1,
+          "cycle": 96,
+          "vector": "QUEUE-001",
+          "epoch": 1,
+          "line_number": 228,
+          "timing_rule": "tRAS",
+          "required_cycles": 52,
+          "previous_cycle": 42,
+          "measured_cycles": 54,
+          "result": "PASS"
+        },
+        {
+          "event": "end",
+          "rule": "tRAS",
+          "channel": 1,
+          "bank": 2,
+          "cycle": 102,
+          "vector": "QUEUE-001",
+          "epoch": 1,
+          "line_number": 230,
+          "timing_rule": "tRAS",
+          "required_cycles": 52,
+          "previous_cycle": 48,
+          "measured_cycles": 54,
+          "result": "PASS"
+        }
+      ],
+      "result": "NOT_TESTED",
+      "unknown_samples": 0,
+      "missing_observer_channels": [
+        0
+      ]
+    },
+    "tRC": {
+      "rule": "tRC",
+      "required_cycles": 74,
+      "classification": "NOT_OBSERVABLE",
+      "scope": null,
+      "kind": null,
+      "mandatory": false,
+      "observers": [],
+      "configured_source": "manifest.timing.profile.timing_cycles.tRC",
+      "metadata_sources": [],
+      "module_parameters": {
+        "ddr4_tFAW_tFAW_tracker": {
+          "TFAW_CYCLES": 40,
+          "TFAW_LIMIT": 4
+        },
+        "ddr4_tRRD_simple_tRRD": {
+          "TRRD_CYCLES": 6
+        }
+      },
+      "reason": "Profile value exists but no reviewed command/event pair implements this requirement. Fixed host response latency is not assumed.",
+      "requirement_catalog_entries": [],
+      "agent1_modules": [],
+      "inventory_hash": "8336c228deec73d0a147def6e744a02a3861589b53deaed1ececcb675be82381",
+      "comparisons": 0,
+      "minimum_observed": null,
+      "maximum_observed": null,
+      "boundary_hits": 0,
+      "early_attempts": 0,
+      "violations": 0,
+      "evidence": [],
+      "result": "NOT_OBSERVABLE"
+    },
+    "tRCD": {
+      "rule": "tRCD",
+      "required_cycles": 22,
+      "classification": "APPLICABLE",
+      "scope": "bank_FSM_start_to_done_minimum",
+      "kind": "delay",
+      "mandatory": true,
+      "observers": [
+        {
+          "start": "dut_tb_top.dut.u_bank3.u_activate_fsm.start",
+          "end": "dut_tb_top.dut.u_bank3.u_activate_fsm.tRCD_done",
+          "bank": 3,
+          "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/742859/validation_runs/run_73628e910c7c438897a56a81fd758b45/input/rtl/ddr4_bank_activate_fsm.sv",
+          "rtl_literal_threshold": 22,
+          "channel": 4
+        },
+        {
+          "start": "dut_tb_top.dut.u_bank2.u_activate_fsm.start",
+          "end": "dut_tb_top.dut.u_bank2.u_activate_fsm.tRCD_done",
+          "bank": 2,
+          "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/742859/validation_runs/run_73628e910c7c438897a56a81fd758b45/input/rtl/ddr4_bank_activate_fsm.sv",
+          "rtl_literal_threshold": 22,
+          "channel": 5
+        },
+        {
+          "start": "dut_tb_top.dut.u_bank1.u_activate_fsm.start",
+          "end": "dut_tb_top.dut.u_bank1.u_activate_fsm.tRCD_done",
+          "bank": 1,
+          "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/742859/validation_runs/run_73628e910c7c438897a56a81fd758b45/input/rtl/ddr4_bank_activate_fsm.sv",
+          "rtl_literal_threshold": 22,
+          "channel": 6
+        },
+        {
+          "start": "dut_tb_top.dut.u_bank0.u_activate_fsm.start",
+          "end": "dut_tb_top.dut.u_bank0.u_activate_fsm.tRCD_done",
+          "bank": 0,
+          "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/742859/validation_runs/run_73628e910c7c438897a56a81fd758b45/input/rtl/ddr4_bank_activate_fsm.sv",
+          "rtl_literal_threshold": 22,
+          "channel": 7
+        }
+      ],
+      "configured_source": "manifest.timing.profile.timing_cycles.tRCD",
+      "metadata_sources": [],
+      "module_parameters": {
+        "ddr4_tFAW_tFAW_tracker": {
+          "TFAW_CYCLES": 40,
+          "TFAW_LIMIT": 4
+        },
+        "ddr4_tRRD_simple_tRRD": {
+          "TRRD_CYCLES": 6
+        }
+      },
+      "reason": null,
+      "requirement_catalog_entries": [],
+      "agent1_modules": [],
+      "unverified_scope": "No physical ACT/column/PRE command pair is exposed; this checks the implemented bank timer only.",
+      "inventory_hash": "124cef354271c94790d0a5cbbecfd68421f9b73b8d3c13cad803f0d76c579aba",
+      "comparisons": 3,
+      "minimum_observed": 24,
+      "maximum_observed": 24,
+      "boundary_hits": 0,
+      "early_attempts": 0,
+      "violations": 0,
+      "evidence": [
+        {
+          "event": "end",
+          "rule": "tRCD",
+          "channel": 7,
+          "bank": 0,
+          "cycle": 35,
+          "vector": "QUEUE-001",
+          "epoch": 1,
+          "line_number": 220,
+          "timing_rule": "tRCD",
+          "required_cycles": 22,
+          "previous_cycle": 11,
+          "measured_cycles": 24,
+          "result": "PASS"
+        },
+        {
+          "event": "end",
+          "rule": "tRCD",
+          "channel": 6,
+          "bank": 1,
+          "cycle": 41,
+          "vector": "QUEUE-001",
+          "epoch": 1,
+          "line_number": 222,
+          "timing_rule": "tRCD",
+          "required_cycles": 22,
+          "previous_cycle": 17,
+          "measured_cycles": 24,
+          "result": "PASS"
+        },
+        {
+          "event": "end",
+          "rule": "tRCD",
+          "channel": 5,
+          "bank": 2,
+          "cycle": 47,
+          "vector": "QUEUE-001",
+          "epoch": 1,
+          "line_number": 224,
+          "timing_rule": "tRCD",
+          "required_cycles": 22,
+          "previous_cycle": 23,
+          "measured_cycles": 24,
+          "result": "PASS"
+        }
+      ],
+      "result": "NOT_TESTED",
+      "unknown_samples": 0,
+      "missing_observer_channels": [
+        4
+      ]
+    },
+    "tREFI": {
+      "rule": "tREFI",
+      "required_cycles": 12480,
+      "classification": "NOT_OBSERVABLE",
+      "scope": null,
+      "kind": null,
+      "mandatory": false,
+      "observers": [],
+      "configured_source": "manifest.timing.profile.timing_cycles.tREFI",
+      "metadata_sources": [],
+      "module_parameters": {
+        "ddr4_tFAW_tFAW_tracker": {
+          "TFAW_CYCLES": 40,
+          "TFAW_LIMIT": 4
+        },
+        "ddr4_tRRD_simple_tRRD": {
+          "TRRD_CYCLES": 6
+        }
+      },
+      "reason": "Profile value exists but no reviewed command/event pair implements this requirement. Fixed host response latency is not assumed.",
+      "requirement_catalog_entries": [],
+      "agent1_modules": [],
+      "inventory_hash": "dde7d5fb62c3cd350ebee79f14ab0357bdd59aa78bed5cde56b337cc9fd10555",
+      "comparisons": 0,
+      "minimum_observed": null,
+      "maximum_observed": null,
+      "boundary_hits": 0,
+      "early_attempts": 0,
+      "violations": 0,
+      "evidence": [],
+      "result": "NOT_OBSERVABLE"
+    },
+    "tRFC1": {
+      "rule": "tRFC1",
+      "required_cycles": 560,
+      "classification": "NOT_OBSERVABLE",
+      "scope": null,
+      "kind": null,
+      "mandatory": false,
+      "observers": [],
+      "configured_source": "manifest.timing.profile.timing_cycles.tRFC1",
+      "metadata_sources": [],
+      "module_parameters": {
+        "ddr4_tFAW_tFAW_tracker": {
+          "TFAW_CYCLES": 40,
+          "TFAW_LIMIT": 4
+        },
+        "ddr4_tRRD_simple_tRRD": {
+          "TRRD_CYCLES": 6
+        }
+      },
+      "reason": "Profile value exists but no reviewed command/event pair implements this requirement. Fixed host response latency is not assumed.",
+      "requirement_catalog_entries": [],
+      "agent1_modules": [],
+      "inventory_hash": "5b1d94f3a2956a5e541729e4f74fb0973d53ec88df935eecd733643b629ab043",
+      "comparisons": 0,
+      "minimum_observed": null,
+      "maximum_observed": null,
+      "boundary_hits": 0,
+      "early_attempts": 0,
+      "violations": 0,
+      "evidence": [],
+      "result": "NOT_OBSERVABLE"
+    },
+    "tRP": {
+      "rule": "tRP",
+      "required_cycles": 22,
+      "classification": "APPLICABLE",
+      "scope": "bank_FSM_start_to_done_minimum",
+      "kind": "delay",
+      "mandatory": true,
+      "observers": [
+        {
+          "start": "dut_tb_top.dut.u_bank3.u_precharge_fsm.start",
+          "end": "dut_tb_top.dut.u_bank3.u_precharge_fsm.tRP_done",
+          "bank": 3,
+          "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/742859/validation_runs/run_73628e910c7c438897a56a81fd758b45/input/rtl/ddr4_bank_precharge_fsm.sv",
+          "rtl_literal_threshold": 22,
+          "channel": 8
+        },
+        {
+          "start": "dut_tb_top.dut.u_bank2.u_precharge_fsm.start",
+          "end": "dut_tb_top.dut.u_bank2.u_precharge_fsm.tRP_done",
+          "bank": 2,
+          "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/742859/validation_runs/run_73628e910c7c438897a56a81fd758b45/input/rtl/ddr4_bank_precharge_fsm.sv",
+          "rtl_literal_threshold": 22,
+          "channel": 9
+        },
+        {
+          "start": "dut_tb_top.dut.u_bank1.u_precharge_fsm.start",
+          "end": "dut_tb_top.dut.u_bank1.u_precharge_fsm.tRP_done",
+          "bank": 1,
+          "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/742859/validation_runs/run_73628e910c7c438897a56a81fd758b45/input/rtl/ddr4_bank_precharge_fsm.sv",
+          "rtl_literal_threshold": 22,
+          "channel": 10
+        },
+        {
+          "start": "dut_tb_top.dut.u_bank0.u_precharge_fsm.start",
+          "end": "dut_tb_top.dut.u_bank0.u_precharge_fsm.tRP_done",
+          "bank": 0,
+          "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/742859/validation_runs/run_73628e910c7c438897a56a81fd758b45/input/rtl/ddr4_bank_precharge_fsm.sv",
+          "rtl_literal_threshold": 22,
+          "channel": 11
+        }
+      ],
+      "configured_source": "manifest.timing.profile.timing_cycles.tRP",
+      "metadata_sources": [],
+      "module_parameters": {
+        "ddr4_tFAW_tFAW_tracker": {
+          "TFAW_CYCLES": 40,
+          "TFAW_LIMIT": 4
+        },
+        "ddr4_tRRD_simple_tRRD": {
+          "TRRD_CYCLES": 6
+        }
+      },
+      "reason": null,
+      "requirement_catalog_entries": [],
+      "agent1_modules": [],
+      "unverified_scope": "No physical ACT/column/PRE command pair is exposed; this checks the implemented bank timer only.",
+      "inventory_hash": "22cdee8c517a09f0267c0b6a2be6be8582cd769479c362450c1f6bc17130ed61",
+      "comparisons": 3,
+      "minimum_observed": 24,
+      "maximum_observed": 24,
+      "boundary_hits": 0,
+      "early_attempts": 0,
+      "violations": 0,
+      "evidence": [
+        {
+          "event": "end",
+          "rule": "tRP",
+          "channel": 11,
+          "bank": 0,
+          "cycle": 115,
+          "vector": "QUEUE-001",
+          "epoch": 1,
+          "line_number": 232,
+          "timing_rule": "tRP",
+          "required_cycles": 22,
+          "previous_cycle": 91,
+          "measured_cycles": 24,
+          "result": "PASS"
+        },
+        {
+          "event": "end",
+          "rule": "tRP",
+          "channel": 10,
+          "bank": 1,
+          "cycle": 121,
+          "vector": "QUEUE-001",
+          "epoch": 1,
+          "line_number": 233,
+          "timing_rule": "tRP",
+          "required_cycles": 22,
+          "previous_cycle": 97,
+          "measured_cycles": 24,
+          "result": "PASS"
+        },
+        {
+          "event": "end",
+          "rule": "tRP",
+          "channel": 9,
+          "bank": 2,
+          "cycle": 127,
+          "vector": "QUEUE-001",
+          "epoch": 1,
+          "line_number": 234,
+          "timing_rule": "tRP",
+          "required_cycles": 22,
+          "previous_cycle": 103,
+          "measured_cycles": 24,
+          "result": "PASS"
+        }
+      ],
+      "result": "NOT_TESTED",
+      "unknown_samples": 0,
+      "missing_observer_channels": [
+        8
+      ]
+    },
+    "tRRD": {
+      "rule": "tRRD",
+      "required_cycles": 6,
+      "classification": "APPLICABLE",
+      "scope": "logical_ACT_admission",
+      "kind": "spacing",
+      "mandatory": true,
+      "observers": [
+        {
+          "signal": "dut_tb_top.bus.mon.act",
+          "event": "act"
+        }
+      ],
+      "configured_source": "manifest.timing.profile.timing_cycles.tRRD",
+      "metadata_sources": [
+        "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/742859/validation_runs/run_73628e910c7c438897a56a81fd758b45/input/microarch/gen_exp/ddr4_tRRD_simple_tRRD.yaml",
+        "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/742859/validation_runs/run_73628e910c7c438897a56a81fd758b45/input/microarch/ir/ddr4_tRRD_simple_tRRD_ir.json"
+      ],
+      "module_parameters": {
+        "ddr4_tFAW_tFAW_tracker": {
+          "TFAW_CYCLES": 40,
+          "TFAW_LIMIT": 4
+        },
+        "ddr4_tRRD_simple_tRRD": {
+          "TRRD_CYCLES": 6
+        }
+      },
+      "reason": null,
+      "requirement_catalog_entries": [
+        {
+          "id": "SYS-REQ-013",
+          "category": "trrd",
+          "source": "manifest.configuration + controller RTL + component YAML/IR + frontend TB semantics",
+          "text": "ACT spacing satisfies the configured tRRD cycle restriction.",
+          "verification_method": "simulation",
+          "static_result": {
+            "status": "NOT_TESTED",
+            "method": "static",
+            "evidence": "Requires executable full-controller verification."
+          },
+          "contract_version": 1
+        }
+      ],
+      "agent1_modules": [
+        "ddr4_tRRD_simple_tRRD"
+      ],
+      "activation_limit": 4,
+      "inventory_hash": "f040c42f185fce7b4d6d9aa29405e2eb188d5d1ef35a16cdb18ea7c4746a1267",
+      "comparisons": 2,
+      "minimum_observed": 6,
+      "maximum_observed": 6,
+      "boundary_hits": 2,
+      "early_attempts": 2,
+      "violations": 0,
+      "evidence": [
+        {
+          "event": "act",
+          "bank": 1,
+          "cycle": 16,
+          "vector": "QUEUE-001",
+          "epoch": 1,
+          "line_number": 94,
+          "timing_rule": "tRRD",
+          "required_cycles": 6,
+          "previous_cycle": 10,
+          "measured_cycles": 6,
+          "result": "PASS"
+        },
+        {
+          "event": "act",
+          "bank": 2,
+          "cycle": 22,
+          "vector": "QUEUE-001",
+          "epoch": 1,
+          "line_number": 122,
+          "timing_rule": "tRRD",
+          "required_cycles": 6,
+          "previous_cycle": 16,
+          "measured_cycles": 6,
+          "result": "PASS"
+        }
+      ],
+      "result": "PASS",
+      "unknown_samples": 0
+    },
+    "tWR": {
+      "rule": "tWR",
+      "required_cycles": null,
+      "classification": "NOT_APPLICABLE",
+      "scope": null,
+      "kind": null,
+      "mandatory": false,
+      "observers": [],
+      "configured_source": "manifest.timing.module_parameters",
+      "metadata_sources": [],
+      "module_parameters": {
+        "ddr4_tFAW_tFAW_tracker": {
+          "TFAW_CYCLES": 40,
+          "TFAW_LIMIT": 4
+        },
+        "ddr4_tRRD_simple_tRRD": {
+          "TRRD_CYCLES": 6
+        }
+      },
+      "reason": "No implemented timing rule/observation contract found.",
+      "requirement_catalog_entries": [],
+      "agent1_modules": [],
+      "inventory_hash": "634412e160b353d5f19c76c0e4687652726f46067a5fb15a79021c1ef7e37d4e",
+      "comparisons": 0,
+      "minimum_observed": null,
+      "maximum_observed": null,
+      "boundary_hits": 0,
+      "early_attempts": 0,
+      "violations": 0,
+      "evidence": [],
+      "result": "NOT_APPLICABLE"
+    },
+    "refresh_blocking": {
+      "rule": "refresh_blocking",
+      "required_cycles": 0,
+      "classification": "APPLICABLE",
+      "scope": "controller_dispatch_exclusion",
+      "kind": "exclusion",
+      "mandatory": true,
+      "observers": [
+        {
+          "signal": "dut_tb_top.bus.mon.refresh",
+          "event": "refresh"
+        },
+        {
+          "signal": "dut_tb_top.bus.mon.dispatch",
+          "event": "dispatch"
+        }
+      ],
+      "configured_source": "controller contract / SYS-REQ-012",
+      "metadata_sources": [
+        "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/742859/validation_runs/run_73628e910c7c438897a56a81fd758b45/input/microarch/gen_exp/ddr4_bank_activate_fsm.yaml",
+        "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/742859/validation_runs/run_73628e910c7c438897a56a81fd758b45/input/microarch/gen_exp/ddr4_bank_bank_sequencer.yaml",
+        "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/742859/validation_runs/run_73628e910c7c438897a56a81fd758b45/input/microarch/gen_exp/ddr4_bank_precharge_fsm.yaml",
+        "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/742859/validation_runs/run_73628e910c7c438897a56a81fd758b45/input/microarch/gen_exp/ddr4_bank_tRAS_fsm.yaml",
+        "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/742859/validation_runs/run_73628e910c7c438897a56a81fd758b45/input/microarch/gen_exp/ddr4_refresh_refresh_controller.yaml",
+        "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/742859/validation_runs/run_73628e910c7c438897a56a81fd758b45/input/microarch/gen_exp/ddr4_request_queue_request_queue.yaml",
+        "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/742859/validation_runs/run_73628e910c7c438897a56a81fd758b45/input/microarch/gen_exp/ddr4_scheduler_scheduler.yaml",
+        "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/742859/validation_runs/run_73628e910c7c438897a56a81fd758b45/input/microarch/gen_exp/ddr4_tFAW_tFAW_tracker.yaml",
+        "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/742859/validation_runs/run_73628e910c7c438897a56a81fd758b45/input/microarch/gen_exp/ddr4_tRRD_simple_tRRD.yaml"
+      ],
+      "reason": null,
+      "inventory_hash": "11a43401f1eeee96a734ce397222a1515cb66ef6c2c3a23e11fd161740b765f9",
+      "comparisons": 0,
+      "minimum_observed": null,
+      "maximum_observed": null,
+      "boundary_hits": 0,
+      "early_attempts": 0,
+      "violations": 0,
+      "evidence": [],
+      "result": "NOT_TESTED",
+      "unknown_samples": 0
+    }
+  },
+  "failure_classification": null,
+  "failure_evidence": [],
+  "outstanding_transactions": [],
+  "pending_read_response_transactions": [],
+  "events": [
+    {
+      "event": "reset",
+      "cycle": 1,
+      "scenario": "startup_reset"
+    },
+    {
+      "event": "presented",
+      "cycle": 9,
+      "scenario": "QUEUE-001",
+      "id": 1,
+      "bank": 0,
+      "address": 0,
+      "write": 1,
+      "data": 4207620,
+      "ready": 1,
+      "valid": 1
+    },
+    {
+      "event": "accepted",
+      "cycle": 9,
+      "scenario": "QUEUE-001",
+      "id": 1,
+      "bank": 0,
+      "address": 0,
+      "write": 1,
+      "data": 4207620,
+      "ready": 1,
+      "valid": 1
+    },
+    {
+      "event": "dispatched",
+      "cycle": 10,
+      "scenario": "QUEUE-001",
+      "id": 1,
+      "bank": 0,
+      "address": 0,
+      "write": 1,
+      "data": 4207620,
+      "ready": 1,
+      "valid": 1
+    },
+    {
+      "event": "presented",
+      "cycle": 10,
+      "scenario": "QUEUE-001",
+      "id": 2,
+      "bank": 1,
+      "address": 1,
+      "write": 1,
+      "data": 4207877,
+      "ready": 1,
+      "valid": 1
+    },
+    {
+      "event": "accepted",
+      "cycle": 10,
+      "scenario": "QUEUE-001",
+      "id": 2,
+      "bank": 1,
+      "address": 1,
+      "write": 1,
+      "data": 4207877,
+      "ready": 1,
+      "valid": 1
+    },
+    {
+      "event": "presented",
+      "cycle": 11,
+      "scenario": "QUEUE-001",
+      "id": 3,
+      "bank": 2,
+      "address": 2,
+      "write": 1,
+      "data": 4208134,
+      "ready": 1,
+      "valid": 1
+    },
+    {
+      "event": "accepted",
+      "cycle": 11,
+      "scenario": "QUEUE-001",
+      "id": 3,
+      "bank": 2,
+      "address": 2,
+      "write": 1,
+      "data": 4208134,
+      "ready": 1,
+      "valid": 1
+    },
+    {
+      "event": "completed",
+      "cycle": 13,
+      "scenario": "QUEUE-001",
+      "id": 1,
+      "bank": 0,
+      "address": 0,
+      "write": 1,
+      "data": 4207620,
+      "ready": 1,
+      "valid": 1
+    },
+    {
+      "event": "dispatched",
+      "cycle": 16,
+      "scenario": "QUEUE-001",
+      "id": 2,
+      "bank": 1,
+      "address": 1,
+      "write": 1,
+      "data": 4207877,
+      "ready": 1,
+      "valid": 1
+    },
+    {
+      "event": "completed",
+      "cycle": 19,
+      "scenario": "QUEUE-001",
+      "id": 2,
+      "bank": 1,
+      "address": 1,
+      "write": 1,
+      "data": 4207877,
+      "ready": 1,
+      "valid": 1
+    },
+    {
+      "event": "dispatched",
+      "cycle": 22,
+      "scenario": "QUEUE-001",
+      "id": 3,
+      "bank": 2,
+      "address": 2,
+      "write": 1,
+      "data": 4208134,
+      "ready": 1,
+      "valid": 1
+    },
+    {
+      "event": "completed",
+      "cycle": 25,
+      "scenario": "QUEUE-001",
+      "id": 3,
+      "bank": 2,
+      "address": 2,
+      "write": 1,
+      "data": 4208134,
+      "ready": 1,
+      "valid": 1
+    },
+    {
+      "event": "presented",
+      "cycle": 27,
+      "scenario": "QUEUE-001",
+      "id": 4,
+      "bank": 0,
+      "address": 0,
+      "write": 0,
+      "data": 0,
+      "ready": 1,
+      "valid": 1
+    },
+    {
+      "event": "accepted",
+      "cycle": 27,
+      "scenario": "QUEUE-001",
+      "id": 4,
+      "bank": 0,
+      "address": 0,
+      "write": 0,
+      "data": 0,
+      "ready": 1,
+      "valid": 1
+    },
+    {
+      "event": "dispatched",
+      "cycle": 28,
+      "scenario": "QUEUE-001",
+      "id": 4,
+      "bank": 0,
+      "address": 0,
+      "write": 0,
+      "data": 0,
+      "ready": 1,
+      "valid": 1
+    },
+    {
+      "event": "presented",
+      "cycle": 28,
+      "scenario": "QUEUE-001",
+      "id": 5,
+      "bank": 1,
+      "address": 1,
+      "write": 0,
+      "data": 0,
+      "ready": 1,
+      "valid": 1
+    },
+    {
+      "event": "accepted",
+      "cycle": 28,
+      "scenario": "QUEUE-001",
+      "id": 5,
+      "bank": 1,
+      "address": 1,
+      "write": 0,
+      "data": 0,
+      "ready": 1,
+      "valid": 1
+    },
+    {
+      "event": "completed",
+      "cycle": 29,
+      "scenario": "QUEUE-001",
+      "id": 4,
+      "bank": 0,
+      "address": 0,
+      "write": 0,
+      "data": 0,
+      "ready": 1,
+      "valid": 1
+    },
+    {
+      "event": "presented",
+      "cycle": 29,
+      "scenario": "QUEUE-001",
+      "id": 6,
+      "bank": 2,
+      "address": 2,
+      "write": 0,
+      "data": 0,
+      "ready": 1,
+      "valid": 1
+    },
+    {
+      "event": "accepted",
+      "cycle": 29,
+      "scenario": "QUEUE-001",
+      "id": 6,
+      "bank": 2,
+      "address": 2,
+      "write": 0,
+      "data": 0,
+      "ready": 1,
+      "valid": 1
+    },
+    {
+      "event": "response",
+      "cycle": 30,
+      "scenario": "QUEUE-001",
+      "id": 4,
+      "bank": 0,
+      "address": 0,
+      "write": 0,
+      "data": 4207620,
+      "ready": 1,
+      "valid": 1
+    },
+    {
+      "event": "dispatched",
+      "cycle": 30,
+      "scenario": "QUEUE-001",
+      "id": 5,
+      "bank": 1,
+      "address": 1,
+      "write": 0,
+      "data": 0,
+      "ready": 1,
+      "valid": 1
+    },
+    {
+      "event": "completed",
+      "cycle": 31,
+      "scenario": "QUEUE-001",
+      "id": 5,
+      "bank": 1,
+      "address": 1,
+      "write": 0,
+      "data": 0,
+      "ready": 1,
+      "valid": 1
+    },
+    {
+      "event": "response",
+      "cycle": 32,
+      "scenario": "QUEUE-001",
+      "id": 5,
+      "bank": 1,
+      "address": 1,
+      "write": 0,
+      "data": 4207877,
+      "ready": 1,
+      "valid": 1
+    },
+    {
+      "event": "dispatched",
+      "cycle": 32,
+      "scenario": "QUEUE-001",
+      "id": 6,
+      "bank": 2,
+      "address": 2,
+      "write": 0,
+      "data": 0,
+      "ready": 1,
+      "valid": 1
+    },
+    {
+      "event": "completed",
+      "cycle": 33,
+      "scenario": "QUEUE-001",
+      "id": 6,
+      "bank": 2,
+      "address": 2,
+      "write": 0,
+      "data": 0,
+      "ready": 1,
+      "valid": 1
+    },
+    {
+      "event": "response",
+      "cycle": 34,
+      "scenario": "QUEUE-001",
+      "id": 6,
+      "bank": 2,
+      "address": 2,
+      "write": 0,
+      "data": 4208134,
+      "ready": 1,
+      "valid": 1
+    }
+  ],
+  "timing_events": [
+    {
+      "event": "reset",
+      "cycle": 1,
+      "vector": "startup_reset",
+      "epoch": 1,
+      "line_number": 34
+    },
+    {
+      "event": "act",
+      "bank": 0,
+      "cycle": 10,
+      "vector": "QUEUE-001",
+      "epoch": 1,
+      "line_number": 60
+    },
+    {
+      "event": "start",
+      "rule": "tRCD",
+      "channel": 7,
+      "bank": 0,
+      "cycle": 11,
+      "vector": "QUEUE-001",
+      "epoch": 1,
+      "line_number": 70
+    },
+    {
+      "event": "act",
+      "bank": 1,
+      "cycle": 16,
+      "vector": "QUEUE-001",
+      "epoch": 1,
+      "line_number": 94
+    },
+    {
+      "event": "start",
+      "rule": "tRCD",
+      "channel": 6,
+      "bank": 1,
+      "cycle": 17,
+      "vector": "QUEUE-001",
+      "epoch": 1,
+      "line_number": 98
+    },
+    {
+      "event": "act",
+      "bank": 2,
+      "cycle": 22,
+      "vector": "QUEUE-001",
+      "epoch": 1,
+      "line_number": 122
+    },
+    {
+      "event": "start",
+      "rule": "tRCD",
+      "channel": 5,
+      "bank": 2,
+      "cycle": 23,
+      "vector": "QUEUE-001",
+      "epoch": 1,
+      "line_number": 126
+    },
+    {
+      "event": "end",
+      "rule": "tRCD",
+      "channel": 7,
+      "bank": 0,
+      "cycle": 35,
+      "vector": "QUEUE-001",
+      "epoch": 1,
+      "line_number": 220
+    },
+    {
+      "event": "start",
+      "rule": "tRAS",
+      "channel": 3,
+      "bank": 0,
+      "cycle": 36,
+      "vector": "QUEUE-001",
+      "epoch": 1,
+      "line_number": 221
+    },
+    {
+      "event": "end",
+      "rule": "tRCD",
+      "channel": 6,
+      "bank": 1,
+      "cycle": 41,
+      "vector": "QUEUE-001",
+      "epoch": 1,
+      "line_number": 222
+    },
+    {
+      "event": "start",
+      "rule": "tRAS",
+      "channel": 2,
+      "bank": 1,
+      "cycle": 42,
+      "vector": "QUEUE-001",
+      "epoch": 1,
+      "line_number": 223
+    },
+    {
+      "event": "end",
+      "rule": "tRCD",
+      "channel": 5,
+      "bank": 2,
+      "cycle": 47,
+      "vector": "QUEUE-001",
+      "epoch": 1,
+      "line_number": 224
+    },
+    {
+      "event": "start",
+      "rule": "tRAS",
+      "channel": 1,
+      "bank": 2,
+      "cycle": 48,
+      "vector": "QUEUE-001",
+      "epoch": 1,
+      "line_number": 225
+    },
+    {
+      "event": "end",
+      "rule": "tRAS",
+      "channel": 3,
+      "bank": 0,
+      "cycle": 90,
+      "vector": "QUEUE-001",
+      "epoch": 1,
+      "line_number": 226
+    },
+    {
+      "event": "start",
+      "rule": "tRP",
+      "channel": 11,
+      "bank": 0,
+      "cycle": 91,
+      "vector": "QUEUE-001",
+      "epoch": 1,
+      "line_number": 227
+    },
+    {
+      "event": "end",
+      "rule": "tRAS",
+      "channel": 2,
+      "bank": 1,
+      "cycle": 96,
+      "vector": "QUEUE-001",
+      "epoch": 1,
+      "line_number": 228
+    },
+    {
+      "event": "start",
+      "rule": "tRP",
+      "channel": 10,
+      "bank": 1,
+      "cycle": 97,
+      "vector": "QUEUE-001",
+      "epoch": 1,
+      "line_number": 229
+    },
+    {
+      "event": "end",
+      "rule": "tRAS",
+      "channel": 1,
+      "bank": 2,
+      "cycle": 102,
+      "vector": "QUEUE-001",
+      "epoch": 1,
+      "line_number": 230
+    },
+    {
+      "event": "start",
+      "rule": "tRP",
+      "channel": 9,
+      "bank": 2,
+      "cycle": 103,
+      "vector": "QUEUE-001",
+      "epoch": 1,
+      "line_number": 231
+    },
+    {
+      "event": "end",
+      "rule": "tRP",
+      "channel": 11,
+      "bank": 0,
+      "cycle": 115,
+      "vector": "QUEUE-001",
+      "epoch": 1,
+      "line_number": 232
+    },
+    {
+      "event": "end",
+      "rule": "tRP",
+      "channel": 10,
+      "bank": 1,
+      "cycle": 121,
+      "vector": "QUEUE-001",
+      "epoch": 1,
+      "line_number": 233
+    },
+    {
+      "event": "end",
+      "rule": "tRP",
+      "channel": 9,
+      "bank": 2,
+      "cycle": 127,
+      "vector": "QUEUE-001",
+      "epoch": 1,
+      "line_number": 234
+    }
+  ],
+  "issue_events": [
+    {
+      "vector": "QUEUE-001",
+      "step": "2",
+      "cycle": 8,
+      "bank": 0,
+      "address": "0",
+      "write": 1,
+      "data": "00403404",
+      "epoch": 1,
+      "line_number": 39
+    },
+    {
+      "vector": "QUEUE-001",
+      "step": "3",
+      "cycle": 9,
+      "bank": 1,
+      "address": "1",
+      "write": 1,
+      "data": "00403505",
+      "epoch": 1,
+      "line_number": 47
+    },
+    {
+      "vector": "QUEUE-001",
+      "step": "4",
+      "cycle": 10,
+      "bank": 2,
+      "address": "2",
+      "write": 1,
+      "data": "00403606",
+      "epoch": 1,
+      "line_number": 62
+    },
+    {
+      "vector": "QUEUE-001",
+      "step": "6",
+      "cycle": 26,
+      "bank": 0,
+      "address": "0",
+      "write": 0,
+      "data": "00000000",
+      "epoch": 1,
+      "line_number": 136
+    },
+    {
+      "vector": "QUEUE-001",
+      "step": "7",
+      "cycle": 27,
+      "bank": 1,
+      "address": "1",
+      "write": 0,
+      "data": "00000000",
+      "epoch": 1,
+      "line_number": 144
+    },
+    {
+      "vector": "QUEUE-001",
+      "step": "8",
+      "cycle": 28,
+      "bank": 2,
+      "address": "2",
+      "write": 0,
+      "data": "00000000",
+      "epoch": 1,
+      "line_number": 158
+    }
+  ],
+  "host_attempt_events": [
+    {
+      "event": "presented",
+      "cycle": 9,
+      "scenario": "QUEUE-001",
+      "id": "1",
+      "bank": 0,
+      "address": "0",
+      "write": 1,
+      "data": "00403404",
+      "ready": 1,
+      "valid": 1,
+      "epoch": 1,
+      "line_number": 41
+    },
+    {
+      "event": "presented",
+      "cycle": 10,
+      "scenario": "QUEUE-001",
+      "id": "2",
+      "bank": 1,
+      "address": "1",
+      "write": 1,
+      "data": "00403505",
+      "ready": 1,
+      "valid": 1,
+      "epoch": 1,
+      "line_number": 55
+    },
+    {
+      "event": "presented",
+      "cycle": 11,
+      "scenario": "QUEUE-001",
+      "id": "3",
+      "bank": 2,
+      "address": "2",
+      "write": 1,
+      "data": "00403606",
+      "ready": 1,
+      "valid": 1,
+      "epoch": 1,
+      "line_number": 64
+    },
+    {
+      "event": "presented",
+      "cycle": 27,
+      "scenario": "QUEUE-001",
+      "id": "4",
+      "bank": 0,
+      "address": "0",
+      "write": 0,
+      "data": "00000000",
+      "ready": 1,
+      "valid": 1,
+      "epoch": 1,
+      "line_number": 138
+    },
+    {
+      "event": "presented",
+      "cycle": 28,
+      "scenario": "QUEUE-001",
+      "id": "5",
+      "bank": 1,
+      "address": "1",
+      "write": 0,
+      "data": "00000000",
+      "ready": 1,
+      "valid": 1,
+      "epoch": 1,
+      "line_number": 152
+    },
+    {
+      "event": "presented",
+      "cycle": 29,
+      "scenario": "QUEUE-001",
+      "id": "6",
+      "bank": 2,
+      "address": "2",
+      "write": 0,
+      "data": "00000000",
+      "ready": 1,
+      "valid": 1,
+      "epoch": 1,
+      "line_number": 164
+    }
+  ],
+  "requirements": {
+    "overall_status": "PASS_WITH_GAPS",
+    "total_requirements": 15,
+    "startup_reset": {
+      "required": false,
+      "status": "NOT_REQUIRED"
+    },
+    "failure_stage": null,
+    "failure_reason": null,
+    "tested_requirements": 12,
+    "passed_requirements": 12,
+    "failed_requirements": 0,
+    "not_tested_requirements": 3,
+    "requirements": [
+      {
+        "id": "SYS-REQ-001",
+        "category": "reset",
+        "source": "manifest.configuration + controller RTL + component YAML/IR + frontend TB semantics",
+        "requirement": "Reset clears memory/queue/service and cancels outstanding requests.",
+        "status": "PASS",
+        "evidence": "executable controller comparisons; zero checks means unexercised",
+        "checks": 4,
+        "failures": 0,
+        "verification_method": "simulation",
+        "requires_static_support": false,
+        "verification_label": "UVM simulation",
+        "static": {
+          "status": "NOT_TESTED",
+          "method": "static",
+          "evidence": "Requires executable full-controller verification."
+        },
+        "simulation": {
+          "status": "PASS",
+          "evidence": "executable controller comparisons; zero checks means unexercised",
+          "checks": 4,
+          "failures": 0,
+          "comparison_evidence": [
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=2",
+              "expected": "expected=reset idle, no response/acceptance, empty queue",
+              "observed": "observed=rsp=0 ready=0 pending=0 empty=1"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=3",
+              "expected": "expected=reset idle, no response/acceptance, empty queue",
+              "observed": "observed=rsp=0 ready=0 pending=0 empty=1"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=4",
+              "expected": "expected=reset idle, no response/acceptance, empty queue",
+              "observed": "observed=rsp=0 ready=0 pending=0 empty=1"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=5",
+              "expected": "expected=reset idle, no response/acceptance, empty queue",
+              "observed": "observed=rsp=0 ready=0 pending=0 empty=1"
+            }
+          ]
+        },
+        "gap_kind": "",
+        "comparison_evidence": [
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=2",
+            "expected": "expected=reset idle, no response/acceptance, empty queue",
+            "observed": "observed=rsp=0 ready=0 pending=0 empty=1"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=3",
+            "expected": "expected=reset idle, no response/acceptance, empty queue",
+            "observed": "observed=rsp=0 ready=0 pending=0 empty=1"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=4",
+            "expected": "expected=reset idle, no response/acceptance, empty queue",
+            "observed": "observed=rsp=0 ready=0 pending=0 empty=1"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=5",
+            "expected": "expected=reset idle, no response/acceptance, empty queue",
+            "observed": "observed=rsp=0 ready=0 pending=0 empty=1"
+          }
+        ],
+        "evidence_gap": ""
+      },
+      {
+        "id": "SYS-REQ-002",
+        "category": "acceptance",
+        "source": "manifest.configuration + controller RTL + component YAML/IR + frontend TB semantics",
+        "requirement": "Host requests are accepted only by the ready/valid handshake.",
+        "status": "PASS",
+        "evidence": "executable controller comparisons; zero checks means unexercised",
+        "checks": 6,
+        "failures": 0,
+        "verification_method": "simulation",
+        "requires_static_support": false,
+        "verification_label": "UVM simulation",
+        "static": {
+          "status": "NOT_TESTED",
+          "method": "static",
+          "evidence": "Requires executable full-controller verification."
+        },
+        "simulation": {
+          "status": "PASS",
+          "evidence": "executable controller comparisons; zero checks means unexercised",
+          "checks": 6,
+          "failures": 0,
+          "comparison_evidence": [
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=9",
+              "expected": "expected=ready/valid handshake with valid bank",
+              "observed": "observed=valid=1 ready=1 bank=0"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=10",
+              "expected": "expected=ready/valid handshake with valid bank",
+              "observed": "observed=valid=1 ready=1 bank=1"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=11",
+              "expected": "expected=ready/valid handshake with valid bank",
+              "observed": "observed=valid=1 ready=1 bank=2"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=27",
+              "expected": "expected=ready/valid handshake with valid bank",
+              "observed": "observed=valid=1 ready=1 bank=0"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=28",
+              "expected": "expected=ready/valid handshake with valid bank",
+              "observed": "observed=valid=1 ready=1 bank=1"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=29",
+              "expected": "expected=ready/valid handshake with valid bank",
+              "observed": "observed=valid=1 ready=1 bank=2"
+            }
+          ]
+        },
+        "gap_kind": "",
+        "comparison_evidence": [
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=9",
+            "expected": "expected=ready/valid handshake with valid bank",
+            "observed": "observed=valid=1 ready=1 bank=0"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=10",
+            "expected": "expected=ready/valid handshake with valid bank",
+            "observed": "observed=valid=1 ready=1 bank=1"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=11",
+            "expected": "expected=ready/valid handshake with valid bank",
+            "observed": "observed=valid=1 ready=1 bank=2"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=27",
+            "expected": "expected=ready/valid handshake with valid bank",
+            "observed": "observed=valid=1 ready=1 bank=0"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=28",
+            "expected": "expected=ready/valid handshake with valid bank",
+            "observed": "observed=valid=1 ready=1 bank=1"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=29",
+            "expected": "expected=ready/valid handshake with valid bank",
+            "observed": "observed=valid=1 ready=1 bank=2"
+          }
+        ],
+        "evidence_gap": ""
+      },
+      {
+        "id": "SYS-REQ-003",
+        "category": "backpressure",
+        "source": "manifest.configuration + controller RTL + component YAML/IR + frontend TB semantics",
+        "requirement": "Held requests remain stable under backpressure and are not lost.",
+        "status": "NOT_TESTED",
+        "evidence": "executable controller comparisons; zero checks means unexercised",
+        "checks": 0,
+        "failures": 0,
+        "verification_method": "simulation",
+        "requires_static_support": false,
+        "verification_label": "UVM simulation",
+        "static": {
+          "status": "NOT_TESTED",
+          "method": "static",
+          "evidence": "Requires executable full-controller verification."
+        },
+        "simulation": {
+          "status": "NOT_TESTED",
+          "evidence": "executable controller comparisons; zero checks means unexercised",
+          "checks": 0,
+          "failures": 0,
+          "comparison_evidence": []
+        },
+        "gap_kind": "simulation_check",
+        "comparison_evidence": [],
+        "evidence_gap": ""
+      },
+      {
+        "id": "SYS-REQ-004",
+        "category": "preservation",
+        "source": "manifest.configuration + controller RTL + component YAML/IR + frontend TB semantics",
+        "requirement": "Every dispatch/completion maps to an independently accepted request.",
+        "status": "PASS",
+        "evidence": "executable controller comparisons; zero checks means unexercised",
+        "checks": 62,
+        "failures": 0,
+        "verification_method": "simulation",
+        "requires_static_support": false,
+        "verification_label": "UVM simulation",
+        "static": {
+          "status": "NOT_TESTED",
+          "method": "static",
+          "evidence": "Requires executable full-controller verification."
+        },
+        "simulation": {
+          "status": "PASS",
+          "evidence": "executable controller comparisons; zero checks means unexercised",
+          "checks": 62,
+          "failures": 0,
+          "comparison_evidence": [
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=9",
+              "expected": "expected=service pending=0 queue empty=1 full=0",
+              "observed": "observed=pending=0 empty=1 full=0"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=9",
+              "expected": "expected=free or simultaneously dequeued queue slot",
+              "observed": "observed=slot=0"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=9",
+              "expected": "expected=accepted=1",
+              "observed": "observed=completed=0 cancelled=0 outstanding=1"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=10",
+              "expected": "expected=service pending=0 queue empty=0 full=0",
+              "observed": "observed=pending=0 empty=0 full=0"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=10",
+              "expected": "expected=dispatch from an accepted queue slot with idle service",
+              "observed": "observed=slot=0 present=1 active=0"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=10",
+              "expected": "expected=free or simultaneously dequeued queue slot",
+              "observed": "observed=slot=1"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=10",
+              "expected": "expected=accepted=2",
+              "observed": "observed=completed=0 cancelled=0 outstanding=2"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=11",
+              "expected": "expected=service pending=1 queue empty=0 full=0",
+              "observed": "observed=pending=1 empty=0 full=0"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=11",
+              "expected": "expected=free or simultaneously dequeued queue slot",
+              "observed": "observed=slot=0"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=11",
+              "expected": "expected=accepted=3",
+              "observed": "observed=completed=0 cancelled=0 outstanding=3"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=12",
+              "expected": "expected=service pending=1 queue empty=0 full=0",
+              "observed": "observed=pending=1 empty=0 full=0"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=12",
+              "expected": "expected=accepted=3",
+              "observed": "observed=completed=0 cancelled=0 outstanding=3"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=13",
+              "expected": "expected=service pending=1 queue empty=0 full=0",
+              "observed": "observed=pending=1 empty=0 full=0"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=13",
+              "expected": "expected=accepted=3",
+              "observed": "observed=completed=1 cancelled=0 outstanding=2"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=14",
+              "expected": "expected=service pending=0 queue empty=0 full=0",
+              "observed": "observed=pending=0 empty=0 full=0"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=14",
+              "expected": "expected=accepted=3",
+              "observed": "observed=completed=1 cancelled=0 outstanding=2"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=15",
+              "expected": "expected=service pending=0 queue empty=0 full=0",
+              "observed": "observed=pending=0 empty=0 full=0"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=15",
+              "expected": "expected=accepted=3",
+              "observed": "observed=completed=1 cancelled=0 outstanding=2"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=16",
+              "expected": "expected=service pending=0 queue empty=0 full=0",
+              "observed": "observed=pending=0 empty=0 full=0"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=16",
+              "expected": "expected=dispatch from an accepted queue slot with idle service",
+              "observed": "observed=slot=1 present=1 active=0"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=16",
+              "expected": "expected=accepted=3",
+              "observed": "observed=completed=1 cancelled=0 outstanding=2"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=17",
+              "expected": "expected=service pending=1 queue empty=0 full=0",
+              "observed": "observed=pending=1 empty=0 full=0"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=17",
+              "expected": "expected=accepted=3",
+              "observed": "observed=completed=1 cancelled=0 outstanding=2"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=18",
+              "expected": "expected=service pending=1 queue empty=0 full=0",
+              "observed": "observed=pending=1 empty=0 full=0"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=18",
+              "expected": "expected=accepted=3",
+              "observed": "observed=completed=1 cancelled=0 outstanding=2"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=19",
+              "expected": "expected=service pending=1 queue empty=0 full=0",
+              "observed": "observed=pending=1 empty=0 full=0"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=19",
+              "expected": "expected=accepted=3",
+              "observed": "observed=completed=2 cancelled=0 outstanding=1"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=20",
+              "expected": "expected=service pending=0 queue empty=0 full=0",
+              "observed": "observed=pending=0 empty=0 full=0"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=20",
+              "expected": "expected=accepted=3",
+              "observed": "observed=completed=2 cancelled=0 outstanding=1"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=21",
+              "expected": "expected=service pending=0 queue empty=0 full=0",
+              "observed": "observed=pending=0 empty=0 full=0"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=21",
+              "expected": "expected=accepted=3",
+              "observed": "observed=completed=2 cancelled=0 outstanding=1"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=22",
+              "expected": "expected=service pending=0 queue empty=0 full=0",
+              "observed": "observed=pending=0 empty=0 full=0"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=22",
+              "expected": "expected=dispatch from an accepted queue slot with idle service",
+              "observed": "observed=slot=0 present=1 active=0"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=22",
+              "expected": "expected=accepted=3",
+              "observed": "observed=completed=2 cancelled=0 outstanding=1"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=23",
+              "expected": "expected=service pending=1 queue empty=1 full=0",
+              "observed": "observed=pending=1 empty=1 full=0"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=23",
+              "expected": "expected=accepted=3",
+              "observed": "observed=completed=2 cancelled=0 outstanding=1"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=24",
+              "expected": "expected=service pending=1 queue empty=1 full=0",
+              "observed": "observed=pending=1 empty=1 full=0"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=24",
+              "expected": "expected=accepted=3",
+              "observed": "observed=completed=2 cancelled=0 outstanding=1"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=25",
+              "expected": "expected=service pending=1 queue empty=1 full=0",
+              "observed": "observed=pending=1 empty=1 full=0"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=25",
+              "expected": "expected=accepted=3",
+              "observed": "observed=completed=3 cancelled=0 outstanding=0"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=27",
+              "expected": "expected=service pending=0 queue empty=1 full=0",
+              "observed": "observed=pending=0 empty=1 full=0"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=27",
+              "expected": "expected=free or simultaneously dequeued queue slot",
+              "observed": "observed=slot=0"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=27",
+              "expected": "expected=accepted=4",
+              "observed": "observed=completed=3 cancelled=0 outstanding=1"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=28",
+              "expected": "expected=service pending=0 queue empty=0 full=0",
+              "observed": "observed=pending=0 empty=0 full=0"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=28",
+              "expected": "expected=dispatch from an accepted queue slot with idle service",
+              "observed": "observed=slot=0 present=1 active=0"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=28",
+              "expected": "expected=free or simultaneously dequeued queue slot",
+              "observed": "observed=slot=1"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=28",
+              "expected": "expected=accepted=5",
+              "observed": "observed=completed=3 cancelled=0 outstanding=2"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=29",
+              "expected": "expected=service pending=1 queue empty=0 full=0",
+              "observed": "observed=pending=1 empty=0 full=0"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=29",
+              "expected": "expected=free or simultaneously dequeued queue slot",
+              "observed": "observed=slot=0"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=29",
+              "expected": "expected=accepted=6",
+              "observed": "observed=completed=3 cancelled=0 outstanding=3"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=30",
+              "expected": "expected=service pending=0 queue empty=0 full=0",
+              "observed": "observed=pending=0 empty=0 full=0"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=30",
+              "expected": "expected=dispatch from an accepted queue slot with idle service",
+              "observed": "observed=slot=1 present=1 active=0"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=30",
+              "expected": "expected=accepted=6",
+              "observed": "observed=completed=4 cancelled=0 outstanding=2"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=31",
+              "expected": "expected=service pending=1 queue empty=0 full=0",
+              "observed": "observed=pending=1 empty=0 full=0"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=31",
+              "expected": "expected=accepted=6",
+              "observed": "observed=completed=4 cancelled=0 outstanding=2"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=32",
+              "expected": "expected=service pending=0 queue empty=0 full=0",
+              "observed": "observed=pending=0 empty=0 full=0"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=32",
+              "expected": "expected=dispatch from an accepted queue slot with idle service",
+              "observed": "observed=slot=0 present=1 active=0"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=32",
+              "expected": "expected=accepted=6",
+              "observed": "observed=completed=5 cancelled=0 outstanding=1"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=33",
+              "expected": "expected=service pending=1 queue empty=1 full=0",
+              "observed": "observed=pending=1 empty=1 full=0"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=33",
+              "expected": "expected=accepted=6",
+              "observed": "observed=completed=5 cancelled=0 outstanding=1"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=34",
+              "expected": "expected=service pending=0 queue empty=1 full=0",
+              "observed": "observed=pending=0 empty=1 full=0"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=34",
+              "expected": "expected=accepted=6",
+              "observed": "observed=completed=6 cancelled=0 outstanding=0"
+            }
+          ]
+        },
+        "gap_kind": "",
+        "comparison_evidence": [
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=9",
+            "expected": "expected=service pending=0 queue empty=1 full=0",
+            "observed": "observed=pending=0 empty=1 full=0"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=9",
+            "expected": "expected=free or simultaneously dequeued queue slot",
+            "observed": "observed=slot=0"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=9",
+            "expected": "expected=accepted=1",
+            "observed": "observed=completed=0 cancelled=0 outstanding=1"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=10",
+            "expected": "expected=service pending=0 queue empty=0 full=0",
+            "observed": "observed=pending=0 empty=0 full=0"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=10",
+            "expected": "expected=dispatch from an accepted queue slot with idle service",
+            "observed": "observed=slot=0 present=1 active=0"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=10",
+            "expected": "expected=free or simultaneously dequeued queue slot",
+            "observed": "observed=slot=1"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=10",
+            "expected": "expected=accepted=2",
+            "observed": "observed=completed=0 cancelled=0 outstanding=2"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=11",
+            "expected": "expected=service pending=1 queue empty=0 full=0",
+            "observed": "observed=pending=1 empty=0 full=0"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=11",
+            "expected": "expected=free or simultaneously dequeued queue slot",
+            "observed": "observed=slot=0"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=11",
+            "expected": "expected=accepted=3",
+            "observed": "observed=completed=0 cancelled=0 outstanding=3"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=12",
+            "expected": "expected=service pending=1 queue empty=0 full=0",
+            "observed": "observed=pending=1 empty=0 full=0"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=12",
+            "expected": "expected=accepted=3",
+            "observed": "observed=completed=0 cancelled=0 outstanding=3"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=13",
+            "expected": "expected=service pending=1 queue empty=0 full=0",
+            "observed": "observed=pending=1 empty=0 full=0"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=13",
+            "expected": "expected=accepted=3",
+            "observed": "observed=completed=1 cancelled=0 outstanding=2"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=14",
+            "expected": "expected=service pending=0 queue empty=0 full=0",
+            "observed": "observed=pending=0 empty=0 full=0"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=14",
+            "expected": "expected=accepted=3",
+            "observed": "observed=completed=1 cancelled=0 outstanding=2"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=15",
+            "expected": "expected=service pending=0 queue empty=0 full=0",
+            "observed": "observed=pending=0 empty=0 full=0"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=15",
+            "expected": "expected=accepted=3",
+            "observed": "observed=completed=1 cancelled=0 outstanding=2"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=16",
+            "expected": "expected=service pending=0 queue empty=0 full=0",
+            "observed": "observed=pending=0 empty=0 full=0"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=16",
+            "expected": "expected=dispatch from an accepted queue slot with idle service",
+            "observed": "observed=slot=1 present=1 active=0"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=16",
+            "expected": "expected=accepted=3",
+            "observed": "observed=completed=1 cancelled=0 outstanding=2"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=17",
+            "expected": "expected=service pending=1 queue empty=0 full=0",
+            "observed": "observed=pending=1 empty=0 full=0"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=17",
+            "expected": "expected=accepted=3",
+            "observed": "observed=completed=1 cancelled=0 outstanding=2"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=18",
+            "expected": "expected=service pending=1 queue empty=0 full=0",
+            "observed": "observed=pending=1 empty=0 full=0"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=18",
+            "expected": "expected=accepted=3",
+            "observed": "observed=completed=1 cancelled=0 outstanding=2"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=19",
+            "expected": "expected=service pending=1 queue empty=0 full=0",
+            "observed": "observed=pending=1 empty=0 full=0"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=19",
+            "expected": "expected=accepted=3",
+            "observed": "observed=completed=2 cancelled=0 outstanding=1"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=20",
+            "expected": "expected=service pending=0 queue empty=0 full=0",
+            "observed": "observed=pending=0 empty=0 full=0"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=20",
+            "expected": "expected=accepted=3",
+            "observed": "observed=completed=2 cancelled=0 outstanding=1"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=21",
+            "expected": "expected=service pending=0 queue empty=0 full=0",
+            "observed": "observed=pending=0 empty=0 full=0"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=21",
+            "expected": "expected=accepted=3",
+            "observed": "observed=completed=2 cancelled=0 outstanding=1"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=22",
+            "expected": "expected=service pending=0 queue empty=0 full=0",
+            "observed": "observed=pending=0 empty=0 full=0"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=22",
+            "expected": "expected=dispatch from an accepted queue slot with idle service",
+            "observed": "observed=slot=0 present=1 active=0"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=22",
+            "expected": "expected=accepted=3",
+            "observed": "observed=completed=2 cancelled=0 outstanding=1"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=23",
+            "expected": "expected=service pending=1 queue empty=1 full=0",
+            "observed": "observed=pending=1 empty=1 full=0"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=23",
+            "expected": "expected=accepted=3",
+            "observed": "observed=completed=2 cancelled=0 outstanding=1"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=24",
+            "expected": "expected=service pending=1 queue empty=1 full=0",
+            "observed": "observed=pending=1 empty=1 full=0"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=24",
+            "expected": "expected=accepted=3",
+            "observed": "observed=completed=2 cancelled=0 outstanding=1"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=25",
+            "expected": "expected=service pending=1 queue empty=1 full=0",
+            "observed": "observed=pending=1 empty=1 full=0"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=25",
+            "expected": "expected=accepted=3",
+            "observed": "observed=completed=3 cancelled=0 outstanding=0"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=27",
+            "expected": "expected=service pending=0 queue empty=1 full=0",
+            "observed": "observed=pending=0 empty=1 full=0"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=27",
+            "expected": "expected=free or simultaneously dequeued queue slot",
+            "observed": "observed=slot=0"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=27",
+            "expected": "expected=accepted=4",
+            "observed": "observed=completed=3 cancelled=0 outstanding=1"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=28",
+            "expected": "expected=service pending=0 queue empty=0 full=0",
+            "observed": "observed=pending=0 empty=0 full=0"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=28",
+            "expected": "expected=dispatch from an accepted queue slot with idle service",
+            "observed": "observed=slot=0 present=1 active=0"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=28",
+            "expected": "expected=free or simultaneously dequeued queue slot",
+            "observed": "observed=slot=1"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=28",
+            "expected": "expected=accepted=5",
+            "observed": "observed=completed=3 cancelled=0 outstanding=2"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=29",
+            "expected": "expected=service pending=1 queue empty=0 full=0",
+            "observed": "observed=pending=1 empty=0 full=0"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=29",
+            "expected": "expected=free or simultaneously dequeued queue slot",
+            "observed": "observed=slot=0"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=29",
+            "expected": "expected=accepted=6",
+            "observed": "observed=completed=3 cancelled=0 outstanding=3"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=30",
+            "expected": "expected=service pending=0 queue empty=0 full=0",
+            "observed": "observed=pending=0 empty=0 full=0"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=30",
+            "expected": "expected=dispatch from an accepted queue slot with idle service",
+            "observed": "observed=slot=1 present=1 active=0"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=30",
+            "expected": "expected=accepted=6",
+            "observed": "observed=completed=4 cancelled=0 outstanding=2"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=31",
+            "expected": "expected=service pending=1 queue empty=0 full=0",
+            "observed": "observed=pending=1 empty=0 full=0"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=31",
+            "expected": "expected=accepted=6",
+            "observed": "observed=completed=4 cancelled=0 outstanding=2"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=32",
+            "expected": "expected=service pending=0 queue empty=0 full=0",
+            "observed": "observed=pending=0 empty=0 full=0"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=32",
+            "expected": "expected=dispatch from an accepted queue slot with idle service",
+            "observed": "observed=slot=0 present=1 active=0"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=32",
+            "expected": "expected=accepted=6",
+            "observed": "observed=completed=5 cancelled=0 outstanding=1"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=33",
+            "expected": "expected=service pending=1 queue empty=1 full=0",
+            "observed": "observed=pending=1 empty=1 full=0"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=33",
+            "expected": "expected=accepted=6",
+            "observed": "observed=completed=5 cancelled=0 outstanding=1"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=34",
+            "expected": "expected=service pending=0 queue empty=1 full=0",
+            "observed": "observed=pending=0 empty=1 full=0"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=34",
+            "expected": "expected=accepted=6",
+            "observed": "observed=completed=6 cancelled=0 outstanding=0"
+          }
+        ],
+        "evidence_gap": ""
+      },
+      {
+        "id": "SYS-REQ-005",
+        "category": "no_duplication",
+        "source": "manifest.configuration + controller RTL + component YAML/IR + frontend TB semantics",
+        "requirement": "No accepted request dispatches, completes or responds more than once.",
+        "status": "PASS",
+        "evidence": "executable controller comparisons; zero checks means unexercised",
+        "checks": 18,
+        "failures": 0,
+        "verification_method": "simulation",
+        "requires_static_support": false,
+        "verification_label": "UVM simulation",
+        "static": {
+          "status": "NOT_TESTED",
+          "method": "static",
+          "evidence": "Requires executable full-controller verification."
+        },
+        "simulation": {
+          "status": "PASS",
+          "evidence": "executable controller comparisons; zero checks means unexercised",
+          "checks": 18,
+          "failures": 0,
+          "comparison_evidence": [
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=10",
+              "expected": "expected=unique accepted dispatch",
+              "observed": "observed=slot=0"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=13",
+              "expected": "expected=one independently dispatched active service",
+              "observed": "observed=active=1"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=16",
+              "expected": "expected=unique accepted dispatch",
+              "observed": "observed=slot=1"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=19",
+              "expected": "expected=one independently dispatched active service",
+              "observed": "observed=active=1"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=22",
+              "expected": "expected=unique accepted dispatch",
+              "observed": "observed=slot=0"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=25",
+              "expected": "expected=one independently dispatched active service",
+              "observed": "observed=active=1"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=28",
+              "expected": "expected=unique accepted dispatch",
+              "observed": "observed=slot=0"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=29",
+              "expected": "expected=one independently dispatched active service",
+              "observed": "observed=active=1"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=29",
+              "expected": "expected=empty response association slot",
+              "observed": "observed=pending=0"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=30",
+              "expected": "expected=one pending dispatched read response",
+              "observed": "observed=pending=1"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=30",
+              "expected": "expected=unique accepted dispatch",
+              "observed": "observed=slot=1"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=31",
+              "expected": "expected=one independently dispatched active service",
+              "observed": "observed=active=1"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=31",
+              "expected": "expected=empty response association slot",
+              "observed": "observed=pending=0"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=32",
+              "expected": "expected=one pending dispatched read response",
+              "observed": "observed=pending=1"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=32",
+              "expected": "expected=unique accepted dispatch",
+              "observed": "observed=slot=0"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=33",
+              "expected": "expected=one independently dispatched active service",
+              "observed": "observed=active=1"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=33",
+              "expected": "expected=empty response association slot",
+              "observed": "observed=pending=0"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=34",
+              "expected": "expected=one pending dispatched read response",
+              "observed": "observed=pending=1"
+            }
+          ]
+        },
+        "gap_kind": "",
+        "comparison_evidence": [
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=10",
+            "expected": "expected=unique accepted dispatch",
+            "observed": "observed=slot=0"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=13",
+            "expected": "expected=one independently dispatched active service",
+            "observed": "observed=active=1"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=16",
+            "expected": "expected=unique accepted dispatch",
+            "observed": "observed=slot=1"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=19",
+            "expected": "expected=one independently dispatched active service",
+            "observed": "observed=active=1"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=22",
+            "expected": "expected=unique accepted dispatch",
+            "observed": "observed=slot=0"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=25",
+            "expected": "expected=one independently dispatched active service",
+            "observed": "observed=active=1"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=28",
+            "expected": "expected=unique accepted dispatch",
+            "observed": "observed=slot=0"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=29",
+            "expected": "expected=one independently dispatched active service",
+            "observed": "observed=active=1"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=29",
+            "expected": "expected=empty response association slot",
+            "observed": "observed=pending=0"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=30",
+            "expected": "expected=one pending dispatched read response",
+            "observed": "observed=pending=1"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=30",
+            "expected": "expected=unique accepted dispatch",
+            "observed": "observed=slot=1"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=31",
+            "expected": "expected=one independently dispatched active service",
+            "observed": "observed=active=1"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=31",
+            "expected": "expected=empty response association slot",
+            "observed": "observed=pending=0"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=32",
+            "expected": "expected=one pending dispatched read response",
+            "observed": "observed=pending=1"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=32",
+            "expected": "expected=unique accepted dispatch",
+            "observed": "observed=slot=0"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=33",
+            "expected": "expected=one independently dispatched active service",
+            "observed": "observed=active=1"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=33",
+            "expected": "expected=empty response association slot",
+            "observed": "observed=pending=0"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=34",
+            "expected": "expected=one pending dispatched read response",
+            "observed": "observed=pending=1"
+          }
+        ],
+        "evidence_gap": ""
+      },
+      {
+        "id": "SYS-REQ-006",
+        "category": "readback",
+        "source": "manifest.configuration + controller RTL + component YAML/IR + frontend TB semantics",
+        "requirement": "Read response data equals stimulus-derived memory after completed writes.",
+        "status": "PASS",
+        "evidence": "executable controller comparisons; zero checks means unexercised",
+        "checks": 3,
+        "failures": 0,
+        "verification_method": "simulation",
+        "requires_static_support": false,
+        "verification_label": "UVM simulation",
+        "static": {
+          "status": "NOT_TESTED",
+          "method": "static",
+          "evidence": "Requires executable full-controller verification."
+        },
+        "simulation": {
+          "status": "PASS",
+          "evidence": "executable controller comparisons; zero checks means unexercised",
+          "checks": 3,
+          "failures": 0,
+          "comparison_evidence": [
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=30",
+              "expected": "expected=id=4 bank=0 address=0 data=00403404",
+              "observed": "observed=data=00403404"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=32",
+              "expected": "expected=id=5 bank=1 address=1 data=00403505",
+              "observed": "observed=data=00403505"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=34",
+              "expected": "expected=id=6 bank=2 address=2 data=00403606",
+              "observed": "observed=data=00403606"
+            }
+          ]
+        },
+        "gap_kind": "",
+        "comparison_evidence": [
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=30",
+            "expected": "expected=id=4 bank=0 address=0 data=00403404",
+            "observed": "observed=data=00403404"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=32",
+            "expected": "expected=id=5 bank=1 address=1 data=00403505",
+            "observed": "observed=data=00403505"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=34",
+            "expected": "expected=id=6 bank=2 address=2 data=00403606",
+            "observed": "observed=data=00403606"
+          }
+        ],
+        "evidence_gap": ""
+      },
+      {
+        "id": "SYS-REQ-007",
+        "category": "bank_routing",
+        "source": "manifest.configuration + controller RTL + component YAML/IR + frontend TB semantics",
+        "requirement": "Dispatch/service preserve the accepted bank, address, operation and data.",
+        "status": "PASS",
+        "evidence": "executable controller comparisons; zero checks means unexercised",
+        "checks": 18,
+        "failures": 0,
+        "verification_method": "simulation",
+        "requires_static_support": false,
+        "verification_label": "UVM simulation",
+        "static": {
+          "status": "NOT_TESTED",
+          "method": "static",
+          "evidence": "Requires executable full-controller verification."
+        },
+        "simulation": {
+          "status": "PASS",
+          "evidence": "executable controller comparisons; zero checks means unexercised",
+          "checks": 18,
+          "failures": 0,
+          "comparison_evidence": [
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=10",
+              "expected": "expected=id=1 bank=0 address=0 write=1 data=00403404",
+              "observed": "observed=bank=0 address=0 write=1 data=00403404"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=10",
+              "expected": "expected=bank command routing=0001",
+              "observed": "observed=actual=0001"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=13",
+              "expected": "expected=id=1 bank=0 address=0 write=1 data=00403404",
+              "observed": "observed=bank=0 address=0 write=1 data=00403404"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=16",
+              "expected": "expected=id=2 bank=1 address=1 write=1 data=00403505",
+              "observed": "observed=bank=1 address=1 write=1 data=00403505"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=16",
+              "expected": "expected=bank command routing=0010",
+              "observed": "observed=actual=0010"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=19",
+              "expected": "expected=id=2 bank=1 address=1 write=1 data=00403505",
+              "observed": "observed=bank=1 address=1 write=1 data=00403505"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=22",
+              "expected": "expected=id=3 bank=2 address=2 write=1 data=00403606",
+              "observed": "observed=bank=2 address=2 write=1 data=00403606"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=22",
+              "expected": "expected=bank command routing=0100",
+              "observed": "observed=actual=0100"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=25",
+              "expected": "expected=id=3 bank=2 address=2 write=1 data=00403606",
+              "observed": "observed=bank=2 address=2 write=1 data=00403606"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=28",
+              "expected": "expected=id=4 bank=0 address=0 write=0 data=00000000",
+              "observed": "observed=bank=0 address=0 write=0 data=00000000"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=28",
+              "expected": "expected=bank command routing=0000",
+              "observed": "observed=actual=0000"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=29",
+              "expected": "expected=id=4 bank=0 address=0 write=0 data=00000000",
+              "observed": "observed=bank=0 address=0 write=0 data=00000000"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=30",
+              "expected": "expected=id=5 bank=1 address=1 write=0 data=00000000",
+              "observed": "observed=bank=1 address=1 write=0 data=00000000"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=30",
+              "expected": "expected=bank command routing=0000",
+              "observed": "observed=actual=0000"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=31",
+              "expected": "expected=id=5 bank=1 address=1 write=0 data=00000000",
+              "observed": "observed=bank=1 address=1 write=0 data=00000000"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=32",
+              "expected": "expected=id=6 bank=2 address=2 write=0 data=00000000",
+              "observed": "observed=bank=2 address=2 write=0 data=00000000"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=32",
+              "expected": "expected=bank command routing=0000",
+              "observed": "observed=actual=0000"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=33",
+              "expected": "expected=id=6 bank=2 address=2 write=0 data=00000000",
+              "observed": "observed=bank=2 address=2 write=0 data=00000000"
+            }
+          ]
+        },
+        "gap_kind": "",
+        "comparison_evidence": [
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=10",
+            "expected": "expected=id=1 bank=0 address=0 write=1 data=00403404",
+            "observed": "observed=bank=0 address=0 write=1 data=00403404"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=10",
+            "expected": "expected=bank command routing=0001",
+            "observed": "observed=actual=0001"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=13",
+            "expected": "expected=id=1 bank=0 address=0 write=1 data=00403404",
+            "observed": "observed=bank=0 address=0 write=1 data=00403404"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=16",
+            "expected": "expected=id=2 bank=1 address=1 write=1 data=00403505",
+            "observed": "observed=bank=1 address=1 write=1 data=00403505"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=16",
+            "expected": "expected=bank command routing=0010",
+            "observed": "observed=actual=0010"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=19",
+            "expected": "expected=id=2 bank=1 address=1 write=1 data=00403505",
+            "observed": "observed=bank=1 address=1 write=1 data=00403505"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=22",
+            "expected": "expected=id=3 bank=2 address=2 write=1 data=00403606",
+            "observed": "observed=bank=2 address=2 write=1 data=00403606"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=22",
+            "expected": "expected=bank command routing=0100",
+            "observed": "observed=actual=0100"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=25",
+            "expected": "expected=id=3 bank=2 address=2 write=1 data=00403606",
+            "observed": "observed=bank=2 address=2 write=1 data=00403606"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=28",
+            "expected": "expected=id=4 bank=0 address=0 write=0 data=00000000",
+            "observed": "observed=bank=0 address=0 write=0 data=00000000"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=28",
+            "expected": "expected=bank command routing=0000",
+            "observed": "observed=actual=0000"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=29",
+            "expected": "expected=id=4 bank=0 address=0 write=0 data=00000000",
+            "observed": "observed=bank=0 address=0 write=0 data=00000000"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=30",
+            "expected": "expected=id=5 bank=1 address=1 write=0 data=00000000",
+            "observed": "observed=bank=1 address=1 write=0 data=00000000"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=30",
+            "expected": "expected=bank command routing=0000",
+            "observed": "observed=actual=0000"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=31",
+            "expected": "expected=id=5 bank=1 address=1 write=0 data=00000000",
+            "observed": "observed=bank=1 address=1 write=0 data=00000000"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=32",
+            "expected": "expected=id=6 bank=2 address=2 write=0 data=00000000",
+            "observed": "observed=bank=2 address=2 write=0 data=00000000"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=32",
+            "expected": "expected=bank command routing=0000",
+            "observed": "observed=actual=0000"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=33",
+            "expected": "expected=id=6 bank=2 address=2 write=0 data=00000000",
+            "observed": "observed=bank=2 address=2 write=0 data=00000000"
+          }
+        ],
+        "evidence_gap": ""
+      },
+      {
+        "id": "SYS-REQ-008",
+        "category": "bank_isolation",
+        "source": "manifest.configuration + controller RTL + component YAML/IR + frontend TB semantics",
+        "requirement": "Distinct banks retain independent reference contents at the same addresses.",
+        "status": "PASS",
+        "evidence": "executable controller comparisons; zero checks means unexercised",
+        "checks": 3,
+        "failures": 0,
+        "verification_method": "simulation",
+        "requires_static_support": false,
+        "verification_label": "UVM simulation",
+        "static": {
+          "status": "NOT_TESTED",
+          "method": "static",
+          "evidence": "Requires executable full-controller verification."
+        },
+        "simulation": {
+          "status": "PASS",
+          "evidence": "executable controller comparisons; zero checks means unexercised",
+          "checks": 3,
+          "failures": 0,
+          "comparison_evidence": [
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=30",
+              "expected": "expected=independent bank=0 memory=00403404",
+              "observed": "observed=response=00403404"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=32",
+              "expected": "expected=independent bank=1 memory=00403505",
+              "observed": "observed=response=00403505"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=34",
+              "expected": "expected=independent bank=2 memory=00403606",
+              "observed": "observed=response=00403606"
+            }
+          ]
+        },
+        "gap_kind": "",
+        "comparison_evidence": [
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=30",
+            "expected": "expected=independent bank=0 memory=00403404",
+            "observed": "observed=response=00403404"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=32",
+            "expected": "expected=independent bank=1 memory=00403505",
+            "observed": "observed=response=00403505"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=34",
+            "expected": "expected=independent bank=2 memory=00403606",
+            "observed": "observed=response=00403606"
+          }
+        ],
+        "evidence_gap": ""
+      },
+      {
+        "id": "SYS-REQ-009",
+        "category": "row_hit",
+        "source": "manifest.configuration + controller RTL + component YAML/IR + frontend TB semantics",
+        "requirement": "Open-page same-row dispatches follow the independently predicted hit path.",
+        "status": "PASS",
+        "evidence": "executable controller comparisons; zero checks means unexercised",
+        "checks": 3,
+        "failures": 0,
+        "verification_method": "simulation",
+        "requires_static_support": false,
+        "verification_label": "UVM simulation",
+        "static": {
+          "status": "NOT_TESTED",
+          "method": "static",
+          "evidence": "Requires executable full-controller verification."
+        },
+        "simulation": {
+          "status": "PASS",
+          "evidence": "executable controller comparisons; zero checks means unexercised",
+          "checks": 3,
+          "failures": 0,
+          "comparison_evidence": [
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=28",
+              "expected": "expected=same-row hit without ACT",
+              "observed": "observed=hit=1 act=0"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=30",
+              "expected": "expected=same-row hit without ACT",
+              "observed": "observed=hit=1 act=0"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=32",
+              "expected": "expected=same-row hit without ACT",
+              "observed": "observed=hit=1 act=0"
+            }
+          ]
+        },
+        "gap_kind": "",
+        "comparison_evidence": [
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=28",
+            "expected": "expected=same-row hit without ACT",
+            "observed": "observed=hit=1 act=0"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=30",
+            "expected": "expected=same-row hit without ACT",
+            "observed": "observed=hit=1 act=0"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=32",
+            "expected": "expected=same-row hit without ACT",
+            "observed": "observed=hit=1 act=0"
+          }
+        ],
+        "evidence_gap": ""
+      },
+      {
+        "id": "SYS-REQ-010",
+        "category": "row_miss",
+        "source": "manifest.configuration + controller RTL + component YAML/IR + frontend TB semantics",
+        "requirement": "Open-page different-row dispatches follow the predicted replacement path.",
+        "status": "NOT_TESTED",
+        "evidence": "executable controller comparisons; zero checks means unexercised",
+        "checks": 0,
+        "failures": 0,
+        "verification_method": "simulation",
+        "requires_static_support": false,
+        "verification_label": "UVM simulation",
+        "static": {
+          "status": "NOT_TESTED",
+          "method": "static",
+          "evidence": "Requires executable full-controller verification."
+        },
+        "simulation": {
+          "status": "NOT_TESTED",
+          "evidence": "executable controller comparisons; zero checks means unexercised",
+          "checks": 0,
+          "failures": 0,
+          "comparison_evidence": []
+        },
+        "gap_kind": "simulation_check",
+        "comparison_evidence": [],
+        "evidence_gap": ""
+      },
+      {
+        "id": "SYS-REQ-011",
+        "category": "page_policy",
+        "source": "manifest.configuration + controller RTL + component YAML/IR + frontend TB semantics",
+        "requirement": "Completed service updates row state according to the selected page policy.",
+        "status": "PASS",
+        "evidence": "executable controller comparisons; zero checks means unexercised",
+        "checks": 9,
+        "failures": 0,
+        "verification_method": "simulation",
+        "requires_static_support": false,
+        "verification_label": "UVM simulation",
+        "static": {
+          "status": "NOT_TESTED",
+          "method": "static",
+          "evidence": "Requires executable full-controller verification."
+        },
+        "simulation": {
+          "status": "PASS",
+          "evidence": "executable controller comparisons; zero checks means unexercised",
+          "checks": 9,
+          "failures": 0,
+          "comparison_evidence": [
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=10",
+              "expected": "expected=closed-row access",
+              "observed": "observed=closed=1"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=14",
+              "expected": "expected=bank=0 open=1 row=0",
+              "observed": "observed=open=1 row=0"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=16",
+              "expected": "expected=closed-row access",
+              "observed": "observed=closed=1"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=20",
+              "expected": "expected=bank=1 open=1 row=0",
+              "observed": "observed=open=1 row=0"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=22",
+              "expected": "expected=closed-row access",
+              "observed": "observed=closed=1"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=26",
+              "expected": "expected=bank=2 open=1 row=0",
+              "observed": "observed=open=1 row=0"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=30",
+              "expected": "expected=bank=0 open=1 row=0",
+              "observed": "observed=open=1 row=0"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=32",
+              "expected": "expected=bank=1 open=1 row=0",
+              "observed": "observed=open=1 row=0"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=34",
+              "expected": "expected=bank=2 open=1 row=0",
+              "observed": "observed=open=1 row=0"
+            }
+          ]
+        },
+        "gap_kind": "",
+        "comparison_evidence": [
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=10",
+            "expected": "expected=closed-row access",
+            "observed": "observed=closed=1"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=14",
+            "expected": "expected=bank=0 open=1 row=0",
+            "observed": "observed=open=1 row=0"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=16",
+            "expected": "expected=closed-row access",
+            "observed": "observed=closed=1"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=20",
+            "expected": "expected=bank=1 open=1 row=0",
+            "observed": "observed=open=1 row=0"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=22",
+            "expected": "expected=closed-row access",
+            "observed": "observed=closed=1"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=26",
+            "expected": "expected=bank=2 open=1 row=0",
+            "observed": "observed=open=1 row=0"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=30",
+            "expected": "expected=bank=0 open=1 row=0",
+            "observed": "observed=open=1 row=0"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=32",
+            "expected": "expected=bank=1 open=1 row=0",
+            "observed": "observed=open=1 row=0"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=34",
+            "expected": "expected=bank=2 open=1 row=0",
+            "observed": "observed=open=1 row=0"
+          }
+        ],
+        "evidence_gap": ""
+      },
+      {
+        "id": "SYS-REQ-012",
+        "category": "refresh",
+        "source": "manifest.configuration + controller RTL + component YAML/IR + frontend TB semantics",
+        "requirement": "Traffic outstanding during refresh resumes and remains accounted for.",
+        "status": "NOT_TESTED",
+        "evidence": "executable controller comparisons; zero checks means unexercised",
+        "checks": 0,
+        "failures": 0,
+        "verification_method": "simulation",
+        "requires_static_support": false,
+        "verification_label": "UVM simulation",
+        "static": {
+          "status": "NOT_TESTED",
+          "method": "static",
+          "evidence": "Requires executable full-controller verification."
+        },
+        "simulation": {
+          "status": "NOT_TESTED",
+          "evidence": "executable controller comparisons; zero checks means unexercised",
+          "checks": 0,
+          "failures": 0,
+          "comparison_evidence": []
+        },
+        "gap_kind": "simulation_check",
+        "comparison_evidence": [],
+        "evidence_gap": ""
+      },
+      {
+        "id": "SYS-REQ-013",
+        "category": "trrd",
+        "source": "manifest.configuration + controller RTL + component YAML/IR + frontend TB semantics",
+        "requirement": "ACT spacing satisfies the configured tRRD cycle restriction.",
+        "status": "PASS",
+        "evidence": "executable controller comparisons; zero checks means unexercised",
+        "checks": 2,
+        "failures": 0,
+        "verification_method": "simulation",
+        "requires_static_support": false,
+        "verification_label": "UVM simulation",
+        "static": {
+          "status": "NOT_TESTED",
+          "method": "static",
+          "evidence": "Requires executable full-controller verification."
+        },
+        "simulation": {
+          "status": "PASS",
+          "evidence": "executable controller comparisons; zero checks means unexercised",
+          "checks": 2,
+          "failures": 0,
+          "comparison_evidence": [
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=16",
+              "expected": "expected=ACT spacing >=6",
+              "observed": "observed=spacing=6"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=22",
+              "expected": "expected=ACT spacing >=6",
+              "observed": "observed=spacing=6"
+            }
+          ]
+        },
+        "gap_kind": "",
+        "comparison_evidence": [
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=16",
+            "expected": "expected=ACT spacing >=6",
+            "observed": "observed=spacing=6"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=22",
+            "expected": "expected=ACT spacing >=6",
+            "observed": "observed=spacing=6"
+          }
+        ],
+        "evidence_gap": ""
+      },
+      {
+        "id": "SYS-REQ-014",
+        "category": "tfaw",
+        "source": "manifest.configuration + controller RTL + component YAML/IR + frontend TB semantics",
+        "requirement": "ACT count in each configured rolling tFAW window does not exceed its limit.",
+        "status": "PASS",
+        "evidence": "executable controller comparisons; zero checks means unexercised",
+        "checks": 2,
+        "failures": 0,
+        "verification_method": "simulation",
+        "requires_static_support": false,
+        "verification_label": "UVM simulation",
+        "static": {
+          "status": "NOT_TESTED",
+          "method": "static",
+          "evidence": "Requires executable full-controller verification."
+        },
+        "simulation": {
+          "status": "PASS",
+          "evidence": "executable controller comparisons; zero checks means unexercised",
+          "checks": 2,
+          "failures": 0,
+          "comparison_evidence": [
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=16",
+              "expected": "expected=ACTs in 40-cycle window <=4",
+              "observed": "observed=ACTs=2"
+            },
+            {
+              "scenario": "QUEUE-001",
+              "cycle_or_time": "cycle=22",
+              "expected": "expected=ACTs in 40-cycle window <=4",
+              "observed": "observed=ACTs=3"
+            }
+          ]
+        },
+        "gap_kind": "",
+        "comparison_evidence": [
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=16",
+            "expected": "expected=ACTs in 40-cycle window <=4",
+            "observed": "observed=ACTs=2"
+          },
+          {
+            "scenario": "QUEUE-001",
+            "cycle_or_time": "cycle=22",
+            "expected": "expected=ACTs in 40-cycle window <=4",
+            "observed": "observed=ACTs=3"
+          }
+        ],
+        "evidence_gap": ""
+      },
+      {
+        "id": "SYS-REQ-015",
+        "category": "completion",
+        "source": "manifest.configuration + controller RTL + component YAML/IR + frontend TB semantics",
+        "requirement": "At final drain all non-cancelled accepted requests and read responses are accounted for.",
+        "status": "PASS",
+        "evidence": "executable controller comparisons; zero checks means unexercised",
+        "checks": 1,
+        "failures": 0,
+        "verification_method": "simulation",
+        "requires_static_support": false,
+        "verification_label": "UVM simulation",
+        "static": {
+          "status": "NOT_TESTED",
+          "method": "static",
+          "evidence": "Requires executable full-controller verification."
+        },
+        "simulation": {
+          "status": "PASS",
+          "evidence": "executable controller comparisons; zero checks means unexercised",
+          "checks": 1,
+          "failures": 0,
+          "comparison_evidence": [
+            {
+              "scenario": "final_drain",
+              "cycle_or_time": "cycle=177",
+              "expected": "expected=accepted=6 completed+cancelled=6 outstanding=0",
+              "observed": "observed=accepted=6 completed=6 cancelled=0 outstanding=0 held=0 pending=0 empty=1 rsp=0"
+            }
+          ]
+        },
+        "gap_kind": "",
+        "comparison_evidence": [
+          {
+            "scenario": "final_drain",
+            "cycle_or_time": "cycle=177",
+            "expected": "expected=accepted=6 completed+cancelled=6 outstanding=0",
+            "observed": "observed=accepted=6 completed=6 cancelled=0 outstanding=0 held=0 pending=0 empty=1 rsp=0"
+          }
+        ],
+        "evidence_gap": ""
+      }
+    ],
+    "simulation_passed_requirements": 12,
+    "structural_passed_requirements": 0,
+    "simulation_gaps": 3,
+    "structural_gaps": 0,
+    "simulation_completed": true,
+    "scoreboard_passed_checks": 131,
+    "scoreboard_failed_checks": 0,
+    "uvm_errors": 0,
+    "uvm_fatals": 0,
+    "simulation_errors": []
+  },
+  "paths": {
+    "simulation_log": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/742859/validation_runs/run_73628e910c7c438897a56a81fd758b45/input/rtl/verification_reports/2026-11-09_20-22-01/agent3/vectors/QUEUE-001/simulation.log",
+    "transactions": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/742859/validation_runs/run_73628e910c7c438897a56a81fd758b45/input/rtl/verification_reports/2026-11-09_20-22-01/agent3/vectors/QUEUE-001/monitor_events.json",
+    "timing": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/742859/validation_runs/run_73628e910c7c438897a56a81fd758b45/input/rtl/verification_reports/2026-11-09_20-22-01/agent3/vectors/QUEUE-001/timing_evidence.json",
+    "requirements": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/742859/validation_runs/run_73628e910c7c438897a56a81fd758b45/input/rtl/verification_reports/2026-11-09_20-22-01/agent3/vectors/QUEUE-001/requirement_traceability.json",
+    "vectors": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/742859/validation_runs/run_73628e910c7c438897a56a81fd758b45/input/rtl/verification_reports/2026-11-09_20-22-01/agent3/vectors/QUEUE-001/vectors.txt",
+    "waveform": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/742859/validation_runs/run_73628e910c7c438897a56a81fd758b45/input/rtl/verification_reports/2026-11-09_20-22-01/agent3/vectors/QUEUE-001/controller.vcd"
+  }
+}

@@ -1,0 +1,1139 @@
+
+================================================================================
+================================================================================
+                            SWITCHING TO USER SPECS                             
+================================================================================
+================================================================================
+
+Interpreting design description…
+[TPM] Configuration/protected.gpt-5.4-nano: reserving 3,201; rolling reservations 3,201/80,000 tokens (estimated)
+Suggested backend target: 200 MHz (configured default).
+DDR speed 2400 is not the controller-clock target.
+
+================================================================================
+================================================================================
+                          SWITCHING TO RTL GENERATION                           
+================================================================================
+================================================================================
+
+Running generate; artifacts: /home/bryan/Desktop/code/CAPSTONE/shared/top_orchestrator/runs/gui_ad560f389ee24f708927e8fad26f16ad
+[2026-11-09 16:54:24 CST] [CONFIG] Detected user config
+[2026-11-09 16:54:24 CST] [CONFIG] Generating internal input YAMLs...
+[2026-11-09 16:54:24 CST] [CONFIG] Generated: microarch/gen_basic/ddr4_bank.yaml
+[2026-11-09 16:54:24 CST] [CONFIG] Generated: microarch/gen_basic/ddr4_request_queue.yaml
+[2026-11-09 16:54:24 CST] [CONFIG] Generated: microarch/gen_basic/ddr4_scheduler.yaml
+[2026-11-09 16:54:24 CST] [CONFIG] Generated: microarch/gen_basic/ddr4_refresh.yaml
+[2026-11-09 16:54:24 CST] [FLOW] Running expand_spec...
+[2026-11-09 16:54:24 CST] [expand_spec] Loading: /home/bryan/Desktop/code/CAPSTONE/local/frontend/microarch/gen_basic/ddr4_bank.yaml
+[2026-11-09 16:54:24 CST] [expand_spec] Design:  ddr4_bank
+[2026-11-09 16:54:24 CST] [expand_spec] Profile: DDR4-2400
+[2026-11-09 16:54:24 CST] [expand_spec] Features: basic_commands
+[2026-11-09 16:54:24 CST] [expand_spec] Loading JEDEC dictionary: /home/bryan/Desktop/code/CAPSTONE/local/frontend/microarch/jedec/jedec_dictionary.yaml
+[2026-11-09 16:54:24 CST] [expand_spec] Verifying cycle counts for DDR4-2400 (1200 MHz)...
+[2026-11-09 16:54:24 CST] [expand_spec]   tRCD = 13.75 ns -> 17 cycles  OK
+[2026-11-09 16:54:24 CST] [expand_spec]   tRP = 13.75 ns -> 17 cycles  OK
+[2026-11-09 16:54:24 CST] [expand_spec]   tRAS = 32.0 ns -> 39 cycles  OK
+[2026-11-09 16:54:24 CST] [expand_spec]   tRC = 45.75 ns -> 55 cycles  OK
+[2026-11-09 16:54:24 CST] [expand_spec]   tRRD = 3.333 ns -> 4 cycles  OK
+[2026-11-09 16:54:24 CST] [expand_spec]   tFAW = 25.0 ns -> 30 cycles  OK
+[2026-11-09 16:54:24 CST] [expand_spec]   tRFC1 = 350.0 ns -> 420 cycles  OK
+[2026-11-09 16:54:24 CST] [expand_spec]   tREFI = 7800.0 ns -> 9360 cycles  OK
+[2026-11-09 16:54:24 CST] [expand_spec] Loading feature templates: /home/bryan/Desktop/code/CAPSTONE/local/frontend/microarch/jedec/feature_templates.yaml
+[2026-11-09 16:54:24 CST] [expand_spec] Output directory: /home/bryan/Desktop/code/CAPSTONE/local/frontend/microarch/gen_exp
+[2026-11-09 16:54:24 CST] [expand_spec] Processing feature: basic_commands
+[2026-11-09 16:54:24 CST] [expand_spec] Substitution map:
+[2026-11-09 16:54:24 CST] [expand_spec]   {tRCD_cycles} -> 17
+[2026-11-09 16:54:24 CST] [expand_spec]   {tRAS_cycles} -> 39
+[2026-11-09 16:54:24 CST] [expand_spec]   {tRP_cycles} -> 17
+[2026-11-09 16:54:24 CST] [expand_spec] Expanding submodule: activate_fsm
+[2026-11-09 16:54:24 CST] [expand_spec]   Written: /home/bryan/Desktop/code/CAPSTONE/local/frontend/microarch/gen_exp/ddr4_bank_activate_fsm.yaml
+[2026-11-09 16:54:24 CST] [expand_spec] Expanding submodule: tRAS_fsm
+[2026-11-09 16:54:24 CST] [expand_spec]   Written: /home/bryan/Desktop/code/CAPSTONE/local/frontend/microarch/gen_exp/ddr4_bank_tRAS_fsm.yaml
+[2026-11-09 16:54:24 CST] [expand_spec] Expanding submodule: precharge_fsm
+[2026-11-09 16:54:24 CST] [expand_spec]   Written: /home/bryan/Desktop/code/CAPSTONE/local/frontend/microarch/gen_exp/ddr4_bank_precharge_fsm.yaml
+[2026-11-09 16:54:24 CST] [expand_spec] Expanding submodule: bank_sequencer
+[2026-11-09 16:54:24 CST] [expand_spec]   Written: /home/bryan/Desktop/code/CAPSTONE/local/frontend/microarch/gen_exp/ddr4_bank_bank_sequencer.yaml
+[2026-11-09 16:54:24 CST] [expand_spec] Master YAML written: /home/bryan/Desktop/code/CAPSTONE/local/frontend/microarch/gen_exp/ddr4_bank_master.yaml
+
+[2026-11-09 16:54:24 CST] ============================================================
+[2026-11-09 16:54:24 CST] Expansion complete: ddr4_bank -> 4 submodules
+[2026-11-09 16:54:24 CST] Profile:  DDR4-2400  (1200 MHz)
+[2026-11-09 16:54:24 CST] Feature:  basic_commands
+
+[2026-11-09 16:54:24 CST] Generated files:
+[2026-11-09 16:54:24 CST]   /home/bryan/Desktop/code/CAPSTONE/local/frontend/microarch/gen_exp/ddr4_bank_activate_fsm.yaml
+[2026-11-09 16:54:24 CST]   /home/bryan/Desktop/code/CAPSTONE/local/frontend/microarch/gen_exp/ddr4_bank_tRAS_fsm.yaml
+[2026-11-09 16:54:24 CST]   /home/bryan/Desktop/code/CAPSTONE/local/frontend/microarch/gen_exp/ddr4_bank_precharge_fsm.yaml
+[2026-11-09 16:54:24 CST]   /home/bryan/Desktop/code/CAPSTONE/local/frontend/microarch/gen_exp/ddr4_bank_bank_sequencer.yaml
+[2026-11-09 16:54:24 CST]   /home/bryan/Desktop/code/CAPSTONE/local/frontend/microarch/gen_exp/ddr4_bank_master.yaml
+[2026-11-09 16:54:24 CST] ============================================================
+[2026-11-09 16:54:24 CST] [FLOW] Running expand_spec...
+[2026-11-09 16:54:24 CST] [expand_spec] Loading: /home/bryan/Desktop/code/CAPSTONE/local/frontend/microarch/gen_basic/ddr4_refresh.yaml
+[2026-11-09 16:54:24 CST] [expand_spec] Design:  ddr4_refresh
+[2026-11-09 16:54:24 CST] [expand_spec] Profile: DDR4-2400
+[2026-11-09 16:54:24 CST] [expand_spec] Features: refresh_controller
+[2026-11-09 16:54:24 CST] [expand_spec] Loading JEDEC dictionary: /home/bryan/Desktop/code/CAPSTONE/local/frontend/microarch/jedec/jedec_dictionary.yaml
+[2026-11-09 16:54:24 CST] [expand_spec] Verifying cycle counts for DDR4-2400 (1200 MHz)...
+[2026-11-09 16:54:24 CST] [expand_spec]   tRCD = 13.75 ns -> 17 cycles  OK
+[2026-11-09 16:54:24 CST] [expand_spec]   tRP = 13.75 ns -> 17 cycles  OK
+[2026-11-09 16:54:24 CST] [expand_spec]   tRAS = 32.0 ns -> 39 cycles  OK
+[2026-11-09 16:54:24 CST] [expand_spec]   tRC = 45.75 ns -> 55 cycles  OK
+[2026-11-09 16:54:24 CST] [expand_spec]   tRRD = 3.333 ns -> 4 cycles  OK
+[2026-11-09 16:54:24 CST] [expand_spec]   tFAW = 25.0 ns -> 30 cycles  OK
+[2026-11-09 16:54:24 CST] [expand_spec]   tRFC1 = 350.0 ns -> 420 cycles  OK
+[2026-11-09 16:54:24 CST] [expand_spec]   tREFI = 7800.0 ns -> 9360 cycles  OK
+[2026-11-09 16:54:24 CST] [expand_spec] Loading feature templates: /home/bryan/Desktop/code/CAPSTONE/local/frontend/microarch/jedec/feature_templates.yaml
+[2026-11-09 16:54:24 CST] [expand_spec] Output directory: /home/bryan/Desktop/code/CAPSTONE/local/frontend/microarch/gen_exp
+[2026-11-09 16:54:24 CST] [expand_spec] Processing feature: refresh_controller
+[2026-11-09 16:54:24 CST] [expand_spec] Substitution map:
+[2026-11-09 16:54:24 CST] [expand_spec]   {tREFI_cycles} -> 9360
+[2026-11-09 16:54:24 CST] [expand_spec] Expanding submodule: refresh_controller
+[2026-11-09 16:54:24 CST] [expand_spec]   Written: /home/bryan/Desktop/code/CAPSTONE/local/frontend/microarch/gen_exp/ddr4_refresh_refresh_controller.yaml
+
+[2026-11-09 16:54:24 CST] ============================================================
+[2026-11-09 16:54:24 CST] Expansion complete: ddr4_refresh -> 1 submodules
+[2026-11-09 16:54:24 CST] Profile:  DDR4-2400  (1200 MHz)
+[2026-11-09 16:54:24 CST] Feature:  refresh_controller
+
+[2026-11-09 16:54:24 CST] Generated files:
+[2026-11-09 16:54:24 CST]   /home/bryan/Desktop/code/CAPSTONE/local/frontend/microarch/gen_exp/ddr4_refresh_refresh_controller.yaml
+[2026-11-09 16:54:24 CST] ============================================================
+[2026-11-09 16:54:24 CST] [FLOW] Running expand_spec...
+[2026-11-09 16:54:24 CST] [expand_spec] Loading: /home/bryan/Desktop/code/CAPSTONE/local/frontend/microarch/gen_basic/ddr4_request_queue.yaml
+[2026-11-09 16:54:24 CST] [expand_spec] Design:  ddr4_request_queue
+[2026-11-09 16:54:24 CST] [expand_spec] Profile: DDR4-2400
+[2026-11-09 16:54:24 CST] [expand_spec] Features: request_queue
+[2026-11-09 16:54:24 CST] [expand_spec] Loading JEDEC dictionary: /home/bryan/Desktop/code/CAPSTONE/local/frontend/microarch/jedec/jedec_dictionary.yaml
+[2026-11-09 16:54:24 CST] [expand_spec] Verifying cycle counts for DDR4-2400 (1200 MHz)...
+[2026-11-09 16:54:24 CST] [expand_spec]   tRCD = 13.75 ns -> 17 cycles  OK
+[2026-11-09 16:54:24 CST] [expand_spec]   tRP = 13.75 ns -> 17 cycles  OK
+[2026-11-09 16:54:24 CST] [expand_spec]   tRAS = 32.0 ns -> 39 cycles  OK
+[2026-11-09 16:54:24 CST] [expand_spec]   tRC = 45.75 ns -> 55 cycles  OK
+[2026-11-09 16:54:24 CST] [expand_spec]   tRRD = 3.333 ns -> 4 cycles  OK
+[2026-11-09 16:54:24 CST] [expand_spec]   tFAW = 25.0 ns -> 30 cycles  OK
+[2026-11-09 16:54:24 CST] [expand_spec]   tRFC1 = 350.0 ns -> 420 cycles  OK
+[2026-11-09 16:54:24 CST] [expand_spec]   tREFI = 7800.0 ns -> 9360 cycles  OK
+[2026-11-09 16:54:24 CST] [expand_spec] Loading feature templates: /home/bryan/Desktop/code/CAPSTONE/local/frontend/microarch/jedec/feature_templates.yaml
+[2026-11-09 16:54:24 CST] [expand_spec] Output directory: /home/bryan/Desktop/code/CAPSTONE/local/frontend/microarch/gen_exp
+[2026-11-09 16:54:24 CST] [expand_spec] Processing feature: request_queue
+[2026-11-09 16:54:24 CST] [expand_spec] Substitution map:
+[2026-11-09 16:54:24 CST] [expand_spec] Expanding submodule: request_queue
+[2026-11-09 16:54:24 CST] [expand_spec]   Written: /home/bryan/Desktop/code/CAPSTONE/local/frontend/microarch/gen_exp/ddr4_request_queue_request_queue.yaml
+
+[2026-11-09 16:54:24 CST] ============================================================
+[2026-11-09 16:54:24 CST] Expansion complete: ddr4_request_queue -> 1 submodules
+[2026-11-09 16:54:24 CST] Profile:  DDR4-2400  (1200 MHz)
+[2026-11-09 16:54:24 CST] Feature:  request_queue
+
+[2026-11-09 16:54:24 CST] Generated files:
+[2026-11-09 16:54:24 CST]   /home/bryan/Desktop/code/CAPSTONE/local/frontend/microarch/gen_exp/ddr4_request_queue_request_queue.yaml
+[2026-11-09 16:54:24 CST] ============================================================
+[2026-11-09 16:54:24 CST] [FLOW] Running expand_spec...
+[2026-11-09 16:54:24 CST] [expand_spec] Loading: /home/bryan/Desktop/code/CAPSTONE/local/frontend/microarch/gen_basic/ddr4_scheduler.yaml
+[2026-11-09 16:54:24 CST] [expand_spec] Design:  ddr4_scheduler
+[2026-11-09 16:54:24 CST] [expand_spec] Profile: DDR4-2400
+[2026-11-09 16:54:24 CST] [expand_spec] Features: scheduler
+[2026-11-09 16:54:24 CST] [expand_spec] Loading JEDEC dictionary: /home/bryan/Desktop/code/CAPSTONE/local/frontend/microarch/jedec/jedec_dictionary.yaml
+[2026-11-09 16:54:24 CST] [expand_spec] Verifying cycle counts for DDR4-2400 (1200 MHz)...
+[2026-11-09 16:54:24 CST] [expand_spec]   tRCD = 13.75 ns -> 17 cycles  OK
+[2026-11-09 16:54:24 CST] [expand_spec]   tRP = 13.75 ns -> 17 cycles  OK
+[2026-11-09 16:54:24 CST] [expand_spec]   tRAS = 32.0 ns -> 39 cycles  OK
+[2026-11-09 16:54:24 CST] [expand_spec]   tRC = 45.75 ns -> 55 cycles  OK
+[2026-11-09 16:54:24 CST] [expand_spec]   tRRD = 3.333 ns -> 4 cycles  OK
+[2026-11-09 16:54:24 CST] [expand_spec]   tFAW = 25.0 ns -> 30 cycles  OK
+[2026-11-09 16:54:24 CST] [expand_spec]   tRFC1 = 350.0 ns -> 420 cycles  OK
+[2026-11-09 16:54:24 CST] [expand_spec]   tREFI = 7800.0 ns -> 9360 cycles  OK
+[2026-11-09 16:54:24 CST] [expand_spec] Loading feature templates: /home/bryan/Desktop/code/CAPSTONE/local/frontend/microarch/jedec/feature_templates.yaml
+[2026-11-09 16:54:24 CST] [expand_spec] Output directory: /home/bryan/Desktop/code/CAPSTONE/local/frontend/microarch/gen_exp
+[2026-11-09 16:54:24 CST] [expand_spec] Processing feature: scheduler
+[2026-11-09 16:54:24 CST] [expand_spec] Substitution map:
+[2026-11-09 16:54:24 CST] [expand_spec] Expanding submodule: scheduler
+[2026-11-09 16:54:24 CST] [expand_spec]   Written: /home/bryan/Desktop/code/CAPSTONE/local/frontend/microarch/gen_exp/ddr4_scheduler_scheduler.yaml
+
+[2026-11-09 16:54:24 CST] ============================================================
+[2026-11-09 16:54:24 CST] Expansion complete: ddr4_scheduler -> 1 submodules
+[2026-11-09 16:54:24 CST] Profile:  DDR4-2400  (1200 MHz)
+[2026-11-09 16:54:24 CST] Feature:  scheduler
+
+[2026-11-09 16:54:24 CST] Generated files:
+[2026-11-09 16:54:24 CST]   /home/bryan/Desktop/code/CAPSTONE/local/frontend/microarch/gen_exp/ddr4_scheduler_scheduler.yaml
+[2026-11-09 16:54:24 CST] ============================================================
+[2026-11-09 16:54:24 CST] [FLOW] Generating: microarch/gen_exp/ddr4_bank_activate_fsm.yaml
+[2026-11-09 16:54:24 CST] Validating YAML: /home/bryan/Desktop/code/CAPSTONE/local/frontend/microarch/gen_exp/ddr4_bank_activate_fsm.yaml ...
+[2026-11-09 16:54:24 CST] [INFO] IR saved to /home/bryan/Desktop/code/CAPSTONE/local/frontend/microarch/ir/ddr4_bank_activate_fsm_ir.json
+[2026-11-09 16:54:24 CST] ================================================================================
+[2026-11-09 16:54:24 CST] --- CREATING --- ddr4_bank_activate_fsm.sv file ------ FSM GENERATOR
+
+[2026-11-09 16:54:24 CST] [FLOW] Using FSM GENERATOR for ddr4_bank_activate_fsm
+
+[2026-11-09 16:54:24 CST] [TOKENS] Module ddr4_bank_activate_fsm completed: input=0 output=0 total=0 calls=0
+[2026-11-09 16:54:24 CST] [COST] Module ddr4_bank_activate_fsm completed: estimated USD cost=$0.000000
+[2026-11-09 16:54:24 CST] --- FINISHED --- ddr4_bank_activate_fsm.sv file ------- SUCCESS
+[2026-11-09 16:54:24 CST] ================================================================================
+
+
+[2026-11-09 16:54:24 CST] [FLOW] Generating: microarch/gen_exp/ddr4_bank_bank_sequencer.yaml
+[2026-11-09 16:54:24 CST] Validating YAML: /home/bryan/Desktop/code/CAPSTONE/local/frontend/microarch/gen_exp/ddr4_bank_bank_sequencer.yaml ...
+[2026-11-09 16:54:24 CST] [INFO] IR saved to /home/bryan/Desktop/code/CAPSTONE/local/frontend/microarch/ir/ddr4_bank_bank_sequencer_ir.json
+[2026-11-09 16:54:24 CST] ================================================================================
+[2026-11-09 16:54:24 CST] --- CREATING --- ddr4_bank_bank_sequencer.sv file ------ FSM GENERATOR
+
+[2026-11-09 16:54:24 CST] [FLOW] Using FSM GENERATOR for ddr4_bank_bank_sequencer
+
+[2026-11-09 16:54:24 CST] [TOKENS] Module ddr4_bank_bank_sequencer completed: input=0 output=0 total=0 calls=0
+[2026-11-09 16:54:24 CST] [COST] Module ddr4_bank_bank_sequencer completed: estimated USD cost=$0.000000
+[2026-11-09 16:54:24 CST] --- FINISHED --- ddr4_bank_bank_sequencer.sv file ------- SUCCESS
+[2026-11-09 16:54:24 CST] ================================================================================
+
+
+[2026-11-09 16:54:24 CST] [FLOW] Generating: microarch/gen_exp/ddr4_bank_precharge_fsm.yaml
+[2026-11-09 16:54:24 CST] Validating YAML: /home/bryan/Desktop/code/CAPSTONE/local/frontend/microarch/gen_exp/ddr4_bank_precharge_fsm.yaml ...
+[2026-11-09 16:54:24 CST] [INFO] IR saved to /home/bryan/Desktop/code/CAPSTONE/local/frontend/microarch/ir/ddr4_bank_precharge_fsm_ir.json
+[2026-11-09 16:54:24 CST] ================================================================================
+[2026-11-09 16:54:24 CST] --- CREATING --- ddr4_bank_precharge_fsm.sv file ------ FSM GENERATOR
+
+[2026-11-09 16:54:24 CST] [FLOW] Using FSM GENERATOR for ddr4_bank_precharge_fsm
+
+[2026-11-09 16:54:24 CST] [TOKENS] Module ddr4_bank_precharge_fsm completed: input=0 output=0 total=0 calls=0
+[2026-11-09 16:54:24 CST] [COST] Module ddr4_bank_precharge_fsm completed: estimated USD cost=$0.000000
+[2026-11-09 16:54:24 CST] --- FINISHED --- ddr4_bank_precharge_fsm.sv file ------- SUCCESS
+[2026-11-09 16:54:24 CST] ================================================================================
+
+
+[2026-11-09 16:54:25 CST] [FLOW] Generating: microarch/gen_exp/ddr4_bank_tRAS_fsm.yaml
+[2026-11-09 16:54:25 CST] Validating YAML: /home/bryan/Desktop/code/CAPSTONE/local/frontend/microarch/gen_exp/ddr4_bank_tRAS_fsm.yaml ...
+[2026-11-09 16:54:25 CST] [INFO] IR saved to /home/bryan/Desktop/code/CAPSTONE/local/frontend/microarch/ir/ddr4_bank_tRAS_fsm_ir.json
+[2026-11-09 16:54:25 CST] ================================================================================
+[2026-11-09 16:54:25 CST] --- CREATING --- ddr4_bank_tRAS_fsm.sv file ------ FSM GENERATOR
+
+[2026-11-09 16:54:25 CST] [FLOW] Using FSM GENERATOR for ddr4_bank_tRAS_fsm
+
+[2026-11-09 16:54:25 CST] [TOKENS] Module ddr4_bank_tRAS_fsm completed: input=0 output=0 total=0 calls=0
+[2026-11-09 16:54:25 CST] [COST] Module ddr4_bank_tRAS_fsm completed: estimated USD cost=$0.000000
+[2026-11-09 16:54:25 CST] --- FINISHED --- ddr4_bank_tRAS_fsm.sv file ------- SUCCESS
+[2026-11-09 16:54:25 CST] ================================================================================
+
+
+[2026-11-09 16:54:25 CST] [FLOW] Generating: microarch/gen_exp/ddr4_refresh_refresh_controller.yaml
+[2026-11-09 16:54:25 CST] Validating YAML: /home/bryan/Desktop/code/CAPSTONE/local/frontend/microarch/gen_exp/ddr4_refresh_refresh_controller.yaml ...
+[2026-11-09 16:54:25 CST] [INFO] IR saved to /home/bryan/Desktop/code/CAPSTONE/local/frontend/microarch/ir/ddr4_refresh_refresh_controller_ir.json
+[2026-11-09 16:54:25 CST] ================================================================================
+[2026-11-09 16:54:25 CST] --- CREATING --- ddr4_refresh_refresh_controller.sv file ------ FSM GENERATOR
+
+[2026-11-09 16:54:25 CST] [FLOW] Using FSM GENERATOR for ddr4_refresh_refresh_controller
+
+[2026-11-09 16:54:25 CST] [TOKENS] Module ddr4_refresh_refresh_controller completed: input=0 output=0 total=0 calls=0
+[2026-11-09 16:54:25 CST] [COST] Module ddr4_refresh_refresh_controller completed: estimated USD cost=$0.000000
+[2026-11-09 16:54:25 CST] --- FINISHED --- ddr4_refresh_refresh_controller.sv file ------- SUCCESS
+[2026-11-09 16:54:25 CST] ================================================================================
+
+
+[2026-11-09 16:54:25 CST] [FLOW] Generating: microarch/gen_exp/ddr4_request_queue_request_queue.yaml
+[2026-11-09 16:54:25 CST] Validating YAML: /home/bryan/Desktop/code/CAPSTONE/local/frontend/microarch/gen_exp/ddr4_request_queue_request_queue.yaml ...
+[2026-11-09 16:54:25 CST] [INFO] IR saved to /home/bryan/Desktop/code/CAPSTONE/local/frontend/microarch/ir/ddr4_request_queue_ir.json
+[2026-11-09 16:54:25 CST] ================================================================================
+[2026-11-09 16:54:25 CST] --- CREATING --- ddr4_request_queue.sv file ------ DUAL LLM BASED
+
+[2026-11-09 16:54:25 CST] [FLOW] Using DUAL LLM generator for ddr4_request_queue
+[2026-11-09 16:54:25 CST] [dual_llm] Starting dual-LLM loop | max_rounds=3 | LLM1=protected.Claude-Opus-5 | LLM2=protected.gpt-5.6-terra | lint=on
+
+[2026-11-09 16:54:25 CST] [dual_llm] ── Round 1/3 ──────────────────────────────
+[2026-11-09 16:54:25 CST] [dual_llm] Step 1: LLM #1 generating...
+[2026-11-09 16:54:25 CST] [dual_llm] LLM1-Generate: request_characters=14272 (system + user text; not tokens)
+[2026-11-09 16:54:25 CST] [dual_llm] LLM1-Generate: client_timeout_seconds=180
+[2026-11-09 16:54:25 CST] [TPM] LLM1-Generate/protected.Claude-Opus-5: reserving 24,117; rolling reservations 27,318/80,000 tokens (estimated)
+[2026-11-09 16:54:25 CST] [dual_llm] LLM1-Generate: model=protected.Claude-Opus-5 finish_reason=stop completion_tokens=3411 max_tokens=16384
+[2026-11-09 16:54:25 CST] [dual_llm] Step 2: Single-file lint OK.
+[2026-11-09 16:54:25 CST] [dual_llm] Step 3: LLM #2 reviewing...
+[2026-11-09 16:54:25 CST] [dual_llm] LLM2-Review: request_characters=17590 (system + user text; not tokens)
+[2026-11-09 16:54:25 CST] [dual_llm] LLM2-Review: client_timeout_seconds=180
+[2026-11-09 16:54:25 CST] [TPM] LLM2-Review/protected.gpt-5.6-terra: reserving 17,639; rolling reservations 44,957/80,000 tokens (estimated)
+[2026-11-09 16:54:26 CST] [dual_llm] LLM2-Review: model=protected.gpt-5.6-terra finish_reason=stop completion_tokens=415 max_tokens=8192
+[2026-11-09 16:54:26 CST] [dual_llm] Step 3: Reviewer status = VALID
+[2026-11-09 16:54:26 CST] [dual_llm] Step 4: Skipped (reviewer clean). Accepting output.
+[2026-11-09 16:54:26 CST] [dual_llm] ---GOOD---: Converged at round 1.
+[2026-11-09 16:54:26 CST] [dual_llm] Cached reviewed RTL: .llm_cache/ddr4_request_queue.sv
+[2026-11-09 16:54:26 CST] [dual_llm] Round report: /home/bryan/Desktop/code/CAPSTONE/local/frontend/microarch/usage/20261109T225424Z_077eda703f8a/modules/0d87408edaf8439db0d8f890f2589fa2/rtl_review.json
+
+[2026-11-09 16:54:26 CST] [TOKENS] Module ddr4_request_queue completed: input=9,593 output=3,826 total=13,419 calls=2
+[2026-11-09 16:54:26 CST] [COST] Module ddr4_request_queue completed: estimated USD cost=$0.125839
+[2026-11-09 16:54:26 CST] --- FINISHED --- ddr4_request_queue.sv file ------- SUCCESS
+[2026-11-09 16:54:26 CST] ================================================================================
+
+
+[2026-11-09 16:54:26 CST] [FLOW] Generating: microarch/gen_exp/ddr4_scheduler_scheduler.yaml
+[2026-11-09 16:54:26 CST] Validating YAML: /home/bryan/Desktop/code/CAPSTONE/local/frontend/microarch/gen_exp/ddr4_scheduler_scheduler.yaml ...
+[2026-11-09 16:54:26 CST] [INFO] IR saved to /home/bryan/Desktop/code/CAPSTONE/local/frontend/microarch/ir/ddr4_scheduler_scheduler_ir.json
+[2026-11-09 16:54:26 CST] ================================================================================
+[2026-11-09 16:54:26 CST] --- CREATING --- ddr4_scheduler_scheduler.sv file ------ DUAL LLM BASED
+
+[2026-11-09 16:54:26 CST] [FLOW] Using DUAL LLM generator for ddr4_scheduler_scheduler
+[2026-11-09 16:54:26 CST] [dual_llm] Starting dual-LLM loop | max_rounds=3 | LLM1=protected.Claude-Opus-5 | LLM2=protected.gpt-5.6-terra | lint=on
+
+[2026-11-09 16:54:26 CST] [dual_llm] ── Round 1/3 ──────────────────────────────
+[2026-11-09 16:54:26 CST] [dual_llm] Step 1: LLM #1 generating...
+[2026-11-09 16:54:26 CST] [dual_llm] LLM1-Generate: request_characters=16661 (system + user text; not tokens)
+[2026-11-09 16:54:26 CST] [dual_llm] LLM1-Generate: client_timeout_seconds=180
+[2026-11-09 16:54:26 CST] [TPM] LLM1-Generate/protected.Claude-Opus-5: reserving 25,362; rolling reservations 70,319/80,000 tokens (estimated)
+[2026-11-09 16:54:26 CST] [dual_llm] LLM1-Generate: model=protected.Claude-Opus-5 finish_reason=stop completion_tokens=5577 max_tokens=16384
+[2026-11-09 16:54:26 CST] [dual_llm] Step 2: Single-file lint OK.
+[2026-11-09 16:54:26 CST] [dual_llm] Step 3: LLM #2 reviewing...
+[2026-11-09 16:54:26 CST] [dual_llm] LLM2-Review: request_characters=23287 (system + user text; not tokens)
+[2026-11-09 16:54:26 CST] [dual_llm] LLM2-Review: client_timeout_seconds=180
+[2026-11-09 16:54:26 CST] [TPM] LLM2-Review/protected.gpt-5.6-terra: waiting 30.0s; 70,319 reserved, next request needs 20,568, limit 80,000
+[2026-11-09 16:54:56 CST] [TPM] LLM2-Review/protected.gpt-5.6-terra: waiting 15.8s; 70,319 reserved, next request needs 20,568, limit 80,000
+[2026-11-09 16:55:12 CST] [TPM] LLM2-Review/protected.gpt-5.6-terra: waiting 12.6s; 67,118 reserved, next request needs 20,568, limit 80,000
+[2026-11-09 16:55:25 CST] [TPM] LLM2-Review/protected.gpt-5.6-terra: reserving 20,568; rolling reservations 63,569/80,000 tokens (estimated)
+[2026-11-09 16:55:25 CST] [dual_llm] LLM2-Review: model=protected.gpt-5.6-terra finish_reason=stop completion_tokens=708 max_tokens=8192
+[2026-11-09 16:55:25 CST] [dual_llm] Step 3: Reviewer status = INVALID
+[2026-11-09 16:55:25 CST] [dual_llm]   Issues: [SPEC_VIOLATION] candidate_success and candidate_blocked are computed from sel_valid rather than candidate_valid, violating their required candidate-based definitions when a lock is active.
+[2026-11-09 16:55:25 CST] [dual_llm] Step 4: LLM #1 merging both versions...
+[2026-11-09 16:55:25 CST] [dual_llm] LLM1-Merge: request_characters=24025 (system + user text; not tokens)
+[2026-11-09 16:55:25 CST] [dual_llm] LLM1-Merge: client_timeout_seconds=180
+[2026-11-09 16:55:25 CST] [TPM] LLM1-Merge/protected.Claude-Opus-5: waiting 0.1s; 63,569 reserved, next request needs 29,136, limit 80,000
+[2026-11-09 16:55:25 CST] [TPM] LLM1-Merge/protected.Claude-Opus-5: reserving 29,136; rolling reservations 75,066/80,000 tokens (estimated)
+[2026-11-09 16:55:26 CST] [dual_llm] LLM1-Merge: model=protected.Claude-Opus-5 finish_reason=stop completion_tokens=2924 max_tokens=16384
+[2026-11-09 16:55:26 CST] [dual_llm] Step 4: Merged output passes local lint; reusing it for reviewer validation next round.
+
+[2026-11-09 16:55:26 CST] [dual_llm] ── Round 2/3 ──────────────────────────────
+[2026-11-09 16:55:26 CST] [dual_llm] Step 1: Reusing lint-clean merged RTL for reviewer validation.
+[2026-11-09 16:55:26 CST] [dual_llm] Step 2: Single-file lint OK.
+[2026-11-09 16:55:26 CST] [dual_llm] Step 3: LLM #2 reviewing...
+[2026-11-09 16:55:26 CST] [dual_llm] LLM2-Review: request_characters=24276 (system + user text; not tokens)
+[2026-11-09 16:55:26 CST] [dual_llm] LLM2-Review: client_timeout_seconds=180
+[2026-11-09 16:55:26 CST] [TPM] LLM2-Review/protected.gpt-5.6-terra: waiting 0.1s; 75,066 reserved, next request needs 21,075, limit 80,000
+[2026-11-09 16:55:26 CST] [TPM] LLM2-Review/protected.gpt-5.6-terra: reserving 21,075; rolling reservations 70,779/80,000 tokens (estimated)
+[2026-11-09 16:55:26 CST] [dual_llm] LLM2-Review: model=protected.gpt-5.6-terra finish_reason=stop completion_tokens=11 max_tokens=8192
+[2026-11-09 16:55:26 CST] [dual_llm] Step 3: Reviewer status = VALID
+[2026-11-09 16:55:26 CST] [dual_llm] Step 4: Skipped (reviewer clean). Accepting output.
+[2026-11-09 16:55:26 CST] [dual_llm] ---GOOD---: Converged at round 2.
+[2026-11-09 16:55:26 CST] [dual_llm] Cached reviewed RTL: .llm_cache/ddr4_scheduler_scheduler.sv
+[2026-11-09 16:55:26 CST] [dual_llm] Round report: /home/bryan/Desktop/code/CAPSTONE/local/frontend/microarch/usage/20261109T225424Z_077eda703f8a/modules/7615174c10f74a36aeb324d398c717de/rtl_review.json
+
+[2026-11-09 16:55:26 CST] [TOKENS] Module ddr4_scheduler_scheduler completed: input=25,227 output=9,220 total=34,447 calls=4
+[2026-11-09 16:55:26 CST] [COST] Module ddr4_scheduler_scheduler completed: estimated USD cost=$0.316907
+[2026-11-09 16:55:26 CST] --- FINISHED --- ddr4_scheduler_scheduler.sv file ------- SUCCESS
+[2026-11-09 16:55:26 CST] ================================================================================
+
+
+[2026-11-09 16:55:26 CST] [FLOW] Generating wrapper...
+[2026-11-09 16:55:26 CST] [check_interfaces] Running interface validation...
+[2026-11-09 16:55:26 CST] [check_interfaces] PASS
+[2026-11-09 16:55:26 CST] [INFO] Wrote bank_top RTL to /home/bryan/Desktop/code/CAPSTONE/local/frontend/rtl_output/ddr4_bank_top.sv
+[2026-11-09 16:55:26 CST] [INFO] Wrote wrapper RTL to /home/bryan/Desktop/code/CAPSTONE/local/frontend/rtl_output/ddr4_controller_top.sv
+[2026-11-09 16:55:26 CST] [INFO] Wrote filelist to /home/bryan/Desktop/code/CAPSTONE/local/frontend/rtl_output/filelist.f
+[2026-11-09 16:55:26 CST] [INFO] Wrote manifest to /home/bryan/Desktop/code/CAPSTONE/local/frontend/rtl_output/manifest.json
+[2026-11-09 16:55:26 CST] [INFO] Wrote README to /home/bryan/Desktop/code/CAPSTONE/local/frontend/rtl_output/README.md
+[2026-11-09 16:55:26 CST] [generate_wrapper] Wrapper generation complete.
+[2026-11-09 16:55:26 CST] [TB] Generated: tb/tb_ddr4_controller_top.sv
+[2026-11-09 16:55:26 CST] [FLOW] Enforcing timescale directives...
+[2026-11-09 16:55:26 CST] [FLOW] Running full-system RTL lint...
+[2026-11-09 16:55:27 CST] [FLOW] Full-system RTL lint: 0 error(s), 0 warning(s), 0 blocking finding(s).
+[2026-11-09 16:55:27 CST] [FLOW] Full-system RTL lint OK.
+[2026-11-09 16:55:27 CST] [FLOW] COMPLETE
+[2026-11-09 16:55:27 CST] [SUMMARY]
+[2026-11-09 16:55:27 CST] Protocol : DDR4
+[2026-11-09 16:55:27 CST] Speed    : 2400
+[2026-11-09 16:55:27 CST] Banks    : 1
+[2026-11-09 16:55:27 CST] Scheduler: simple
+[2026-11-09 16:55:27 CST] PagePol  : close_page
+[2026-11-09 16:55:27 CST] Refresh  : enabled
+[2026-11-09 16:55:27 CST] tFAW     : disabled
+[2026-11-09 16:55:27 CST] tRRD     : disabled
+[2026-11-09 16:55:27 CST] [FLOW] Completed in 62.79 seconds
+[2026-11-09 16:55:27 CST] [TOKENS] Flow completed: input=34,820 output=13,046 total=47,866 calls=6
+[2026-11-09 16:55:27 CST] [COST] Flow completed: estimated USD cost=$0.442746
+[2026-11-09 16:55:27 CST] [TOKENS] Report: /home/bryan/Desktop/code/CAPSTONE/local/frontend/microarch/usage/20261109T225424Z_077eda703f8a/usage.json
+
+================================================================================
+================================================================================
+                               SWITCHING TO BIST                                
+================================================================================
+================================================================================
+
+[2026-11-09 16:55:27 CST] [SIM] Collecting RTL files...
+[2026-11-09 16:55:27 CST] [SIM] Compiling with Verilator...
+[2026-11-09 16:55:27 CST] make: Entering directory '/home/bryan/Desktop/code/CAPSTONE/local/frontend/obj_dir'
+[2026-11-09 16:55:27 CST] g++ -Os  -I. -Wall -Wextra -Wfloat-conversion -Wlogical-op -Werror -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=1 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=1 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -DVL_TIME_CONTEXT   -fcoroutines -c -o verilated.o /usr/share/verilator/include/verilated.cpp
+[2026-11-09 16:55:30 CST] g++ -Os  -I. -Wall -Wextra -Wfloat-conversion -Wlogical-op -Werror -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=1 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=1 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -DVL_TIME_CONTEXT   -fcoroutines -c -o verilated_vcd_c.o /usr/share/verilator/include/verilated_vcd_c.cpp
+[2026-11-09 16:55:31 CST] g++ -Os  -I. -Wall -Wextra -Wfloat-conversion -Wlogical-op -Werror -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=1 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=1 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -DVL_TIME_CONTEXT   -fcoroutines -c -o verilated_timing.o /usr/share/verilator/include/verilated_timing.cpp
+[2026-11-09 16:55:32 CST] g++ -Os  -I. -Wall -Wextra -Wfloat-conversion -Wlogical-op -Werror -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=1 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=1 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -DVL_TIME_CONTEXT   -fcoroutines -c -o verilated_threads.o /usr/share/verilator/include/verilated_threads.cpp
+[2026-11-09 16:55:33 CST] g++ -Os  -I. -Wall -Wextra -Wfloat-conversion -Wlogical-op -Werror -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=1 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=1 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -DVL_TIME_CONTEXT   -fcoroutines -x c++-header Vtb_ddr4_controller_top__pch.h -o Vtb_ddr4_controller_top__pch.h.fast.gch
+[2026-11-09 16:55:35 CST] g++ -Os  -I. -Wall -Wextra -Wfloat-conversion -Wlogical-op -Werror -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=1 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=1 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -DVL_TIME_CONTEXT   -fcoroutines -include Vtb_ddr4_controller_top__pch.h.fast -c -o Vtb_ddr4_controller_top.o Vtb_ddr4_controller_top.cpp
+[2026-11-09 16:55:36 CST] g++ -Os  -I. -Wall -Wextra -Wfloat-conversion -Wlogical-op -Werror -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=1 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=1 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -DVL_TIME_CONTEXT   -fcoroutines -include Vtb_ddr4_controller_top__pch.h.fast -c -o Vtb_ddr4_controller_top___024root__0.o Vtb_ddr4_controller_top___024root__0.cpp
+[2026-11-09 16:55:39 CST] g++ -Os  -I. -Wall -Wextra -Wfloat-conversion -Wlogical-op -Werror -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=1 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=1 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -DVL_TIME_CONTEXT   -fcoroutines -include Vtb_ddr4_controller_top__pch.h.fast -c -o Vtb_ddr4_controller_top___024root__1.o Vtb_ddr4_controller_top___024root__1.cpp
+[2026-11-09 16:55:39 CST] g++ -Os  -I. -Wall -Wextra -Wfloat-conversion -Wlogical-op -Werror -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=1 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=1 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -DVL_TIME_CONTEXT   -fcoroutines -include Vtb_ddr4_controller_top__pch.h.fast -c -o Vtb_ddr4_controller_top__main.o Vtb_ddr4_controller_top__main.cpp
+[2026-11-09 16:55:39 CST] g++ -Os  -I. -Wall -Wextra -Wfloat-conversion -Wlogical-op -Werror -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=1 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=1 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -DVL_TIME_CONTEXT   -fcoroutines -include Vtb_ddr4_controller_top__pch.h.fast -c -o Vtb_ddr4_controller_top__Trace__0.o Vtb_ddr4_controller_top__Trace__0.cpp
+[2026-11-09 16:55:40 CST] g++   -I. -Wall -Wextra -Wfloat-conversion -Wlogical-op -Werror -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=1 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=1 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -DVL_TIME_CONTEXT   -fcoroutines -x c++-header Vtb_ddr4_controller_top__pch.h -o Vtb_ddr4_controller_top__pch.h.slow.gch
+[2026-11-09 16:55:42 CST] g++   -I. -Wall -Wextra -Wfloat-conversion -Wlogical-op -Werror -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=1 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=1 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -DVL_TIME_CONTEXT   -fcoroutines -include Vtb_ddr4_controller_top__pch.h.slow -c -o Vtb_ddr4_controller_top__ConstPool__0__Slow.o Vtb_ddr4_controller_top__ConstPool__0__Slow.cpp
+[2026-11-09 16:55:42 CST] g++   -I. -Wall -Wextra -Wfloat-conversion -Wlogical-op -Werror -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=1 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=1 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -DVL_TIME_CONTEXT   -fcoroutines -include Vtb_ddr4_controller_top__pch.h.slow -c -o Vtb_ddr4_controller_top___024root__Slow.o Vtb_ddr4_controller_top___024root__Slow.cpp
+[2026-11-09 16:55:42 CST] g++   -I. -Wall -Wextra -Wfloat-conversion -Wlogical-op -Werror -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=1 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=1 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -DVL_TIME_CONTEXT   -fcoroutines -include Vtb_ddr4_controller_top__pch.h.slow -c -o Vtb_ddr4_controller_top___024root__0__Slow.o Vtb_ddr4_controller_top___024root__0__Slow.cpp
+[2026-11-09 16:55:43 CST] g++   -I. -Wall -Wextra -Wfloat-conversion -Wlogical-op -Werror -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=1 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=1 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -DVL_TIME_CONTEXT   -fcoroutines -include Vtb_ddr4_controller_top__pch.h.slow -c -o Vtb_ddr4_controller_top__Syms__Slow.o Vtb_ddr4_controller_top__Syms__Slow.cpp
+[2026-11-09 16:55:43 CST] g++   -I. -Wall -Wextra -Wfloat-conversion -Wlogical-op -Werror -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=1 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=1 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -DVL_TIME_CONTEXT   -fcoroutines -include Vtb_ddr4_controller_top__pch.h.slow -c -o Vtb_ddr4_controller_top__Trace__0__Slow.o Vtb_ddr4_controller_top__Trace__0__Slow.cpp
+[2026-11-09 16:55:43 CST] g++   -I. -Wall -Wextra -Wfloat-conversion -Wlogical-op -Werror -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=1 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=1 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -DVL_TIME_CONTEXT   -fcoroutines -include Vtb_ddr4_controller_top__pch.h.slow -c -o Vtb_ddr4_controller_top__TraceDecls__0__Slow.o Vtb_ddr4_controller_top__TraceDecls__0__Slow.cpp
+[2026-11-09 16:55:44 CST] g++    verilated.o verilated_vcd_c.o verilated_timing.o verilated_threads.o Vtb_ddr4_controller_top__ALL.a    -pthread -lpthread -latomic   -o Vtb_ddr4_controller_top
+[2026-11-09 16:55:44 CST] rm Vtb_ddr4_controller_top__ALL.verilator_deplist.tmp
+[2026-11-09 16:55:44 CST] make: Leaving directory '/home/bryan/Desktop/code/CAPSTONE/local/frontend/obj_dir'
+[2026-11-09 16:55:44 CST] - V e r i l a t i o n   R e p o r t: Verilator 5.046 2026-02-28 rev fedora-5.046
+[2026-11-09 16:55:44 CST] - Verilator: Built from 0.394 MB sources in 11 modules, into 1.128 MB in 11 C++ files needing 0.004 MB
+[2026-11-09 16:55:44 CST] - Verilator: Walltime 17.046 s (elab=0.006, cvt=0.045, bld=16.969); cpu 0.075 s on 1 threads; allocated 39.328 MB
+[2026-11-09 16:55:44 CST] [SIM] Running simulation...
+[2026-11-09 16:55:44 CST] ===== DDR4 MEMORY SYSTEM DEMO START =====
+[2026-11-09 16:55:44 CST] === PHASE: RESET ===
+[2026-11-09 16:55:44 CST] [INFO] tb_ddr4_controller_top | time=0 | Reset phase
+[2026-11-09 16:55:44 CST] [INFO] tb_ddr4_controller_top | time=55000 | Scheduler policy checks: simple
+[2026-11-09 16:55:44 CST] [INFO] tb_ddr4_controller_top | time=76000 | Scheduler case 1: only refresh issues refresh
+[2026-11-09 16:55:44 CST] [INFO] tb_ddr4_controller_top | time=96000 | Scheduler case 2: only transaction issues transaction
+[2026-11-09 16:55:44 CST] [INFO] tb_ddr4_controller_top | time=116000 | Scheduler case 3: contention with cmd_ready low issues nothing
+[2026-11-09 16:55:44 CST] [INFO] tb_ddr4_controller_top | time=126000 | Scheduler case 4: contention grants refresh
+[2026-11-09 16:55:44 CST] [INFO] tb_ddr4_controller_top | time=146000 | Scheduler case 5: uncontested transaction still issues transaction
+[2026-11-09 16:55:44 CST] [INFO] tb_ddr4_controller_top | time=166000 | Scheduler case 6: later contention still grants refresh
+[2026-11-09 16:55:44 CST] [INFO] tb_ddr4_controller_top | time=196000 | Scheduler row-hit priority: req[1] beats non-hit req[0]
+[2026-11-09 16:55:44 CST] [INFO] tb_ddr4_controller_top | time=216000 | Scheduler fallback: no row hits selects first valid
+[2026-11-09 16:55:44 CST] [INFO] tb_ddr4_controller_top | time=236000 | Scheduler lock behavior: req[0] selected while blocked
+[2026-11-09 16:55:44 CST] [INFO] tb_ddr4_controller_top | time=246000 | Scheduler lock behavior: later row hit does not reselect
+[2026-11-09 16:55:44 CST] === PHASE: ROW BUFFER ===
+[2026-11-09 16:55:44 CST] [INFO] tb_ddr4_controller_top | time=266000 | Row-buffer phase
+[2026-11-09 16:55:44 CST] [TXN ][id=1][cycle=24] WRITE bank=0 addr=5 data=0x11110001
+[2026-11-09 16:55:44 CST] [ACPT][id=1][cycle=26] accepted (row_closed)
+[2026-11-09 16:55:44 CST] [ROW ][id=1][cycle=26] CLOSED -> OPEN bank=0 row=1
+[2026-11-09 16:55:44 CST] [WHY ][id=1][cycle=26] bank=0 addr=5 row=1 col=1 open_before=closed => ROW_CLOSED
+[2026-11-09 16:55:44 CST] [WRITE][id=1][cycle=26] bank=0 addr=5 <= 0x11110001
+[2026-11-09 16:55:44 CST] [COMP ][id=1][cycle=29] latency=3
+[2026-11-09 16:55:44 CST] [INFO] tb_ddr4_controller_top | time=316000 | First access to bank 0 opens row 1 only for the current service
+[2026-11-09 16:55:44 CST] [INFO] tb_ddr4_controller_top | time=317000 | Close-page clears bank 0 after the first access
+[2026-11-09 16:55:44 CST] [TXN ][id=2][cycle=29]  READ bank=0 addr=5 data=0x00000000
+[2026-11-09 16:55:44 CST] [ACPT][id=2][cycle=31] accepted (row_closed)
+[2026-11-09 16:55:44 CST] [ROW ][id=2][cycle=31] CLOSED -> OPEN bank=0 row=1
+[2026-11-09 16:55:44 CST] [WHY ][id=2][cycle=31] bank=0 addr=5 row=1 col=1 open_before=closed => ROW_CLOSED
+[2026-11-09 16:55:44 CST] [READ ][id=2][cycle=31] bank=0 addr=5
+[2026-11-09 16:55:44 CST] [INFO] tb_ddr4_controller_top | time=366000 | Second access to bank 0 row 1 reopens the row instead of hitting
+[2026-11-09 16:55:44 CST] [RSP  ][id=2][cycle=34] data=0x11110001
+[2026-11-09 16:55:44 CST] [COMP ][id=2][cycle=34] latency=3
+[2026-11-09 16:55:44 CST] [INFO] tb_ddr4_controller_top | time=377000 | Repeated row access also leaves bank 0 closed
+[2026-11-09 16:55:44 CST] [TXN ][id=3][cycle=35] WRITE bank=0 addr=8 data=0x22220002
+[2026-11-09 16:55:44 CST] [ACPT][id=3][cycle=37] accepted (row_closed)
+[2026-11-09 16:55:44 CST] [ROW ][id=3][cycle=37] CLOSED -> OPEN bank=0 row=2
+[2026-11-09 16:55:44 CST] [WHY ][id=3][cycle=37] bank=0 addr=8 row=2 col=0 open_before=closed => ROW_CLOSED
+[2026-11-09 16:55:44 CST] [WRITE][id=3][cycle=37] bank=0 addr=8 <= 0x22220002
+[2026-11-09 16:55:44 CST] [COMP ][id=3][cycle=40] latency=3
+[2026-11-09 16:55:44 CST] [INFO] tb_ddr4_controller_top | time=426000 | Accessing bank 0 row 2 remains a closed-row non-hit under close-page
+[2026-11-09 16:55:44 CST] [INFO] tb_ddr4_controller_top | time=427000 | Bank 0 closes again after the row-2 access
+[2026-11-09 16:55:44 CST] [TXN ][id=4][cycle=40]  READ bank=0 addr=8 data=0x00000000
+[2026-11-09 16:55:44 CST] [ACPT][id=4][cycle=42] accepted (row_closed)
+[2026-11-09 16:55:44 CST] [ROW ][id=4][cycle=42] CLOSED -> OPEN bank=0 row=2
+[2026-11-09 16:55:44 CST] [WHY ][id=4][cycle=42] bank=0 addr=8 row=2 col=0 open_before=closed => ROW_CLOSED
+[2026-11-09 16:55:44 CST] [READ ][id=4][cycle=42] bank=0 addr=8
+[2026-11-09 16:55:44 CST] [INFO] tb_ddr4_controller_top | time=476000 | Reading bank 0 row 2 still reopens from the closed state
+[2026-11-09 16:55:44 CST] [RSP  ][id=4][cycle=45] data=0x22220002
+[2026-11-09 16:55:44 CST] [COMP ][id=4][cycle=45] latency=3
+[2026-11-09 16:55:44 CST] [TXN ][id=5][cycle=46]  READ bank=0 addr=5 data=0x00000000
+[2026-11-09 16:55:44 CST] [ACPT][id=5][cycle=48] accepted (row_closed)
+[2026-11-09 16:55:44 CST] [ROW ][id=5][cycle=48] CLOSED -> OPEN bank=0 row=1
+[2026-11-09 16:55:44 CST] [WHY ][id=5][cycle=48] bank=0 addr=5 row=1 col=1 open_before=closed => ROW_CLOSED
+[2026-11-09 16:55:44 CST] [READ ][id=5][cycle=48] bank=0 addr=5
+[2026-11-09 16:55:44 CST] [INFO] tb_ddr4_controller_top | time=536000 | Returning to bank 0 row 1 preserves data but not row residency
+[2026-11-09 16:55:44 CST] [RSP  ][id=5][cycle=51] data=0x11110001
+[2026-11-09 16:55:44 CST] [COMP ][id=5][cycle=51] latency=3
+[2026-11-09 16:55:44 CST] [INFO] tb_ddr4_controller_top | time=547000 | Bank 0 remains closed after reading row 1 back
+[2026-11-09 16:55:44 CST] === PHASE: ACCESS PATTERNS ===
+[2026-11-09 16:55:44 CST] [INFO] tb_ddr4_controller_top | time=547000 | Pattern comparison phase
+[2026-11-09 16:55:44 CST] [INFO] tb_ddr4_controller_top | time=548000 | Pattern comparison begins with bank 0 closed under close-page
+[2026-11-09 16:55:44 CST] === TEST PATTERN: HIGH LOCALITY ===
+[2026-11-09 16:55:44 CST] Pattern Detail Logging : first 6 accepted transactions
+[2026-11-09 16:55:44 CST] [TXN ][id=6][cycle=52] WRITE bank=0 addr=4 data=0xaaaa1000
+[2026-11-09 16:55:44 CST] [ACPT][id=6][cycle=54] accepted (row_closed)
+[2026-11-09 16:55:44 CST] [ROW ][id=6][cycle=54] CLOSED -> OPEN bank=0 row=1
+[2026-11-09 16:55:44 CST] [WHY ][id=6][cycle=54] bank=0 addr=4 row=1 col=0 open_before=closed => ROW_CLOSED
+[2026-11-09 16:55:44 CST] [WRITE][id=6][cycle=54] bank=0 addr=4 <= 0xaaaa1000
+[2026-11-09 16:55:44 CST] [COMP ][id=6][cycle=57] latency=3
+[2026-11-09 16:55:44 CST] [INFO] tb_ddr4_controller_top | time=596000 | High locality: close-page keeps same-row traffic on the non-hit path
+[2026-11-09 16:55:44 CST] [TXN ][id=7][cycle=57]  READ bank=0 addr=4 data=0x00000000
+[2026-11-09 16:55:44 CST] [ACPT][id=7][cycle=59] accepted (row_closed)
+[2026-11-09 16:55:44 CST] [ROW ][id=7][cycle=59] CLOSED -> OPEN bank=0 row=1
+[2026-11-09 16:55:44 CST] [WHY ][id=7][cycle=59] bank=0 addr=4 row=1 col=0 open_before=closed => ROW_CLOSED
+[2026-11-09 16:55:44 CST] [READ ][id=7][cycle=59] bank=0 addr=4
+[2026-11-09 16:55:44 CST] [INFO] tb_ddr4_controller_top | time=646000 | High locality: close-page reopens row 1 instead of reusing it
+[2026-11-09 16:55:44 CST] [RSP  ][id=7][cycle=62] data=0xaaaa1000
+[2026-11-09 16:55:44 CST] [COMP ][id=7][cycle=62] latency=3
+[2026-11-09 16:55:44 CST] [TXN ][id=8][cycle=63] WRITE bank=0 addr=5 data=0xaaaa1011
+[2026-11-09 16:55:44 CST] [ACPT][id=8][cycle=65] accepted (row_closed)
+[2026-11-09 16:55:44 CST] [ROW ][id=8][cycle=65] CLOSED -> OPEN bank=0 row=1
+[2026-11-09 16:55:44 CST] [WHY ][id=8][cycle=65] bank=0 addr=5 row=1 col=1 open_before=closed => ROW_CLOSED
+[2026-11-09 16:55:44 CST] [WRITE][id=8][cycle=65] bank=0 addr=5 <= 0xaaaa1011
+[2026-11-09 16:55:44 CST] [COMP ][id=8][cycle=68] latency=3
+[2026-11-09 16:55:44 CST] [INFO] tb_ddr4_controller_top | time=706000 | High locality: close-page keeps same-row traffic on the non-hit path
+[2026-11-09 16:55:44 CST] [TXN ][id=9][cycle=68]  READ bank=0 addr=5 data=0x00000000
+[2026-11-09 16:55:44 CST] [ACPT][id=9][cycle=70] accepted (row_closed)
+[2026-11-09 16:55:44 CST] [ROW ][id=9][cycle=70] CLOSED -> OPEN bank=0 row=1
+[2026-11-09 16:55:44 CST] [WHY ][id=9][cycle=70] bank=0 addr=5 row=1 col=1 open_before=closed => ROW_CLOSED
+[2026-11-09 16:55:44 CST] [READ ][id=9][cycle=70] bank=0 addr=5
+[2026-11-09 16:55:44 CST] [INFO] tb_ddr4_controller_top | time=756000 | High locality: close-page reopens row 1 instead of reusing it
+[2026-11-09 16:55:44 CST] [RSP  ][id=9][cycle=73] data=0xaaaa1011
+[2026-11-09 16:55:44 CST] [COMP ][id=9][cycle=73] latency=3
+[2026-11-09 16:55:44 CST] [TXN ][id=10][cycle=74] WRITE bank=0 addr=6 data=0xaaaa1022
+[2026-11-09 16:55:44 CST] [ACPT][id=10][cycle=76] accepted (row_closed)
+[2026-11-09 16:55:44 CST] [ROW ][id=10][cycle=76] CLOSED -> OPEN bank=0 row=1
+[2026-11-09 16:55:44 CST] [WHY ][id=10][cycle=76] bank=0 addr=6 row=1 col=2 open_before=closed => ROW_CLOSED
+[2026-11-09 16:55:44 CST] [WRITE][id=10][cycle=76] bank=0 addr=6 <= 0xaaaa1022
+[2026-11-09 16:55:44 CST] [COMP ][id=10][cycle=79] latency=3
+[2026-11-09 16:55:44 CST] [INFO] tb_ddr4_controller_top | time=816000 | High locality: close-page keeps same-row traffic on the non-hit path
+[2026-11-09 16:55:44 CST] [TXN ][id=11][cycle=79]  READ bank=0 addr=6 data=0x00000000
+[2026-11-09 16:55:44 CST] [ACPT][id=11][cycle=81] accepted (row_closed)
+[2026-11-09 16:55:44 CST] [ROW ][id=11][cycle=81] CLOSED -> OPEN bank=0 row=1
+[2026-11-09 16:55:44 CST] [WHY ][id=11][cycle=81] bank=0 addr=6 row=1 col=2 open_before=closed => ROW_CLOSED
+[2026-11-09 16:55:44 CST] [READ ][id=11][cycle=81] bank=0 addr=6
+[2026-11-09 16:55:44 CST] [INFO] tb_ddr4_controller_top | time=836000 | Suppressing additional per-access logs for HIGH LOCALITY after 6 accepted transactions
+[2026-11-09 16:55:44 CST] [INFO] tb_ddr4_controller_top | time=866000 | High locality: close-page reopens row 1 instead of reusing it
+[2026-11-09 16:55:44 CST] [RSP  ][id=11][cycle=84] data=0xaaaa1022
+[2026-11-09 16:55:44 CST] [COMP ][id=11][cycle=84] latency=3
+[2026-11-09 16:55:44 CST] ----- PATTERN SUMMARY: HIGH LOCALITY -----
+[2026-11-09 16:55:44 CST] Page Policy           : close_page
+[2026-11-09 16:55:44 CST] Accepted Transactions : 32
+[2026-11-09 16:55:44 CST] Row Hits              : 0
+[2026-11-09 16:55:44 CST] Non-Hits              : 32
+[2026-11-09 16:55:44 CST] Stall Cycles          : 0
+[2026-11-09 16:55:44 CST] Row Hit Ratio         : 0.00%
+[2026-11-09 16:55:44 CST] Non-Hit Ratio         : 100.00%
+[2026-11-09 16:55:44 CST] Stall / Accepted Txn  : 0.00 cycles
+[2026-11-09 16:55:44 CST] Average Hit Latency     : n/a
+[2026-11-09 16:55:44 CST] Average Non-Hit Latency : 3.00 cycles
+[2026-11-09 16:55:44 CST] Policy Observation    : Close-page removed row reuse, reducing hit rate under HIGH LOCALITY.
+[2026-11-09 16:55:44 CST] Pattern Explanation   : bank 0 stayed on row 1, but close-page cleared the row after every completed access.
+[2026-11-09 16:55:44 CST] [INFO] tb_ddr4_controller_top | time=2307000 | High locality pattern leaves bank 0 closed under close-page
+[2026-11-09 16:55:44 CST] === TEST PATTERN: LOW LOCALITY ===
+[2026-11-09 16:55:44 CST] Pattern Detail Logging : first 6 accepted transactions
+[2026-11-09 16:55:44 CST] [TXN ][id=38][cycle=228] WRITE bank=0 addr=8 data=0xbbbb2000
+[2026-11-09 16:55:44 CST] [ACPT][id=38][cycle=230] accepted (row_closed)
+[2026-11-09 16:55:44 CST] [ROW ][id=38][cycle=230] CLOSED -> OPEN bank=0 row=2
+[2026-11-09 16:55:44 CST] [WHY ][id=38][cycle=230] bank=0 addr=8 row=2 col=0 open_before=closed => ROW_CLOSED
+[2026-11-09 16:55:44 CST] [WRITE][id=38][cycle=230] bank=0 addr=8 <= 0xbbbb2000
+[2026-11-09 16:55:44 CST] [COMP ][id=38][cycle=233] latency=3
+[2026-11-09 16:55:44 CST] [INFO] tb_ddr4_controller_top | time=2356000 | Low locality: close-page still treats alternating-row traffic as closed-row access
+[2026-11-09 16:55:44 CST] [TXN ][id=39][cycle=233]  READ bank=0 addr=4 data=0x00000000
+[2026-11-09 16:55:44 CST] [ACPT][id=39][cycle=235] accepted (row_closed)
+[2026-11-09 16:55:44 CST] [ROW ][id=39][cycle=235] CLOSED -> OPEN bank=0 row=1
+[2026-11-09 16:55:44 CST] [WHY ][id=39][cycle=235] bank=0 addr=4 row=1 col=0 open_before=closed => ROW_CLOSED
+[2026-11-09 16:55:44 CST] [READ ][id=39][cycle=235] bank=0 addr=4
+[2026-11-09 16:55:44 CST] [INFO] tb_ddr4_controller_top | time=2406000 | Low locality: switching back to row 1 still reopens from closed
+[2026-11-09 16:55:44 CST] [RSP  ][id=39][cycle=238] data=0xaaaa10c0
+[2026-11-09 16:55:44 CST] [COMP ][id=39][cycle=238] latency=3
+[2026-11-09 16:55:44 CST] [TXN ][id=40][cycle=239] WRITE bank=0 addr=9 data=0xbbbb2011
+[2026-11-09 16:55:44 CST] [ACPT][id=40][cycle=241] accepted (row_closed)
+[2026-11-09 16:55:44 CST] [ROW ][id=40][cycle=241] CLOSED -> OPEN bank=0 row=2
+[2026-11-09 16:55:44 CST] [WHY ][id=40][cycle=241] bank=0 addr=9 row=2 col=1 open_before=closed => ROW_CLOSED
+[2026-11-09 16:55:44 CST] [WRITE][id=40][cycle=241] bank=0 addr=9 <= 0xbbbb2011
+[2026-11-09 16:55:44 CST] [COMP ][id=40][cycle=244] latency=3
+[2026-11-09 16:55:44 CST] [INFO] tb_ddr4_controller_top | time=2466000 | Low locality: close-page still treats alternating-row traffic as closed-row access
+[2026-11-09 16:55:44 CST] [TXN ][id=41][cycle=244]  READ bank=0 addr=5 data=0x00000000
+[2026-11-09 16:55:44 CST] [ACPT][id=41][cycle=246] accepted (row_closed)
+[2026-11-09 16:55:44 CST] [ROW ][id=41][cycle=246] CLOSED -> OPEN bank=0 row=1
+[2026-11-09 16:55:44 CST] [WHY ][id=41][cycle=246] bank=0 addr=5 row=1 col=1 open_before=closed => ROW_CLOSED
+[2026-11-09 16:55:44 CST] [READ ][id=41][cycle=246] bank=0 addr=5
+[2026-11-09 16:55:44 CST] [INFO] tb_ddr4_controller_top | time=2516000 | Low locality: switching back to row 1 still reopens from closed
+[2026-11-09 16:55:44 CST] [RSP  ][id=41][cycle=249] data=0xaaaa10d1
+[2026-11-09 16:55:44 CST] [COMP ][id=41][cycle=249] latency=3
+[2026-11-09 16:55:44 CST] [TXN ][id=42][cycle=250] WRITE bank=0 addr=10 data=0xbbbb2022
+[2026-11-09 16:55:44 CST] [ACPT][id=42][cycle=252] accepted (row_closed)
+[2026-11-09 16:55:44 CST] [ROW ][id=42][cycle=252] CLOSED -> OPEN bank=0 row=2
+[2026-11-09 16:55:44 CST] [WHY ][id=42][cycle=252] bank=0 addr=10 row=2 col=2 open_before=closed => ROW_CLOSED
+[2026-11-09 16:55:44 CST] [WRITE][id=42][cycle=252] bank=0 addr=10 <= 0xbbbb2022
+[2026-11-09 16:55:44 CST] [COMP ][id=42][cycle=255] latency=3
+[2026-11-09 16:55:44 CST] [INFO] tb_ddr4_controller_top | time=2576000 | Low locality: close-page still treats alternating-row traffic as closed-row access
+[2026-11-09 16:55:44 CST] [TXN ][id=43][cycle=255]  READ bank=0 addr=6 data=0x00000000
+[2026-11-09 16:55:44 CST] [ACPT][id=43][cycle=257] accepted (row_closed)
+[2026-11-09 16:55:44 CST] [ROW ][id=43][cycle=257] CLOSED -> OPEN bank=0 row=1
+[2026-11-09 16:55:44 CST] [WHY ][id=43][cycle=257] bank=0 addr=6 row=1 col=2 open_before=closed => ROW_CLOSED
+[2026-11-09 16:55:44 CST] [READ ][id=43][cycle=257] bank=0 addr=6
+[2026-11-09 16:55:44 CST] [INFO] tb_ddr4_controller_top | time=2596000 | Suppressing additional per-access logs for LOW LOCALITY after 6 accepted transactions
+[2026-11-09 16:55:44 CST] [INFO] tb_ddr4_controller_top | time=2626000 | Low locality: switching back to row 1 still reopens from closed
+[2026-11-09 16:55:44 CST] [RSP  ][id=43][cycle=260] data=0xaaaa10e2
+[2026-11-09 16:55:44 CST] [COMP ][id=43][cycle=260] latency=3
+[2026-11-09 16:55:44 CST] ----- PATTERN SUMMARY: LOW LOCALITY -----
+[2026-11-09 16:55:44 CST] Page Policy           : close_page
+[2026-11-09 16:55:44 CST] Accepted Transactions : 32
+[2026-11-09 16:55:44 CST] Row Hits              : 0
+[2026-11-09 16:55:44 CST] Non-Hits              : 32
+[2026-11-09 16:55:44 CST] Stall Cycles          : 0
+[2026-11-09 16:55:44 CST] Row Hit Ratio         : 0.00%
+[2026-11-09 16:55:44 CST] Non-Hit Ratio         : 100.00%
+[2026-11-09 16:55:44 CST] Stall / Accepted Txn  : 0.00 cycles
+[2026-11-09 16:55:44 CST] Average Hit Latency     : n/a
+[2026-11-09 16:55:44 CST] Average Non-Hit Latency : 3.00 cycles
+[2026-11-09 16:55:44 CST] Policy Observation    : Close-page keeps both locality patterns on the non-hit path, so LOW LOCALITY changes less than open-page.
+[2026-11-09 16:55:44 CST] Pattern Explanation   : close-page cleared bank 0 after every access, so alternating rows looked similar to repeated-row traffic.
+[2026-11-09 16:55:44 CST] [INFO] tb_ddr4_controller_top | time=4067000 | Low locality pattern also leaves bank 0 closed under close-page
+[2026-11-09 16:55:44 CST] === TEST PATTERN: TIMING STRESS ===
+[2026-11-09 16:55:44 CST] Pattern Detail Logging : first 6 accepted transactions
+[2026-11-09 16:55:44 CST] [TXN ][id=70][cycle=404] WRITE bank=0 addr=8 data=0xcc000008
+[2026-11-09 16:55:44 CST] [ACPT][id=70][cycle=406] accepted (row_closed)
+[2026-11-09 16:55:44 CST] [ROW ][id=70][cycle=406] CLOSED -> OPEN bank=0 row=2
+[2026-11-09 16:55:44 CST] [WHY ][id=70][cycle=406] bank=0 addr=8 row=2 col=0 open_before=closed => ROW_CLOSED
+[2026-11-09 16:55:44 CST] [WRITE][id=70][cycle=406] bank=0 addr=8 <= 0xcc000008
+[2026-11-09 16:55:44 CST] [COMP ][id=70][cycle=409] latency=3
+[2026-11-09 16:55:44 CST] [INFO] tb_ddr4_controller_top | time=4116000 | Timing stress: close-page keeps each ACT-heavy access on the closed-row path
+[2026-11-09 16:55:44 CST] [TXN ][id=71][cycle=409] WRITE bank=0 addr=5 data=0xcc000045
+[2026-11-09 16:55:44 CST] [ACPT][id=71][cycle=411] accepted (row_closed)
+[2026-11-09 16:55:44 CST] [ROW ][id=71][cycle=411] CLOSED -> OPEN bank=0 row=1
+[2026-11-09 16:55:44 CST] [WHY ][id=71][cycle=411] bank=0 addr=5 row=1 col=1 open_before=closed => ROW_CLOSED
+[2026-11-09 16:55:44 CST] [WRITE][id=71][cycle=411] bank=0 addr=5 <= 0xcc000045
+[2026-11-09 16:55:44 CST] [COMP ][id=71][cycle=414] latency=3
+[2026-11-09 16:55:44 CST] [INFO] tb_ddr4_controller_top | time=4166000 | Timing stress: close-page keeps each ACT-heavy access on the closed-row path
+[2026-11-09 16:55:44 CST] [TXN ][id=72][cycle=414] WRITE bank=0 addr=10 data=0xcc00008a
+[2026-11-09 16:55:44 CST] [ACPT][id=72][cycle=416] accepted (row_closed)
+[2026-11-09 16:55:44 CST] [ROW ][id=72][cycle=416] CLOSED -> OPEN bank=0 row=2
+[2026-11-09 16:55:44 CST] [WHY ][id=72][cycle=416] bank=0 addr=10 row=2 col=2 open_before=closed => ROW_CLOSED
+[2026-11-09 16:55:44 CST] [WRITE][id=72][cycle=416] bank=0 addr=10 <= 0xcc00008a
+[2026-11-09 16:55:44 CST] [COMP ][id=72][cycle=419] latency=3
+[2026-11-09 16:55:44 CST] [INFO] tb_ddr4_controller_top | time=4216000 | Timing stress: close-page keeps each ACT-heavy access on the closed-row path
+[2026-11-09 16:55:44 CST] [TXN ][id=73][cycle=419] WRITE bank=0 addr=7 data=0xcc0000c7
+[2026-11-09 16:55:44 CST] [ACPT][id=73][cycle=421] accepted (row_closed)
+[2026-11-09 16:55:44 CST] [ROW ][id=73][cycle=421] CLOSED -> OPEN bank=0 row=1
+[2026-11-09 16:55:44 CST] [WHY ][id=73][cycle=421] bank=0 addr=7 row=1 col=3 open_before=closed => ROW_CLOSED
+[2026-11-09 16:55:44 CST] [WRITE][id=73][cycle=421] bank=0 addr=7 <= 0xcc0000c7
+[2026-11-09 16:55:44 CST] [COMP ][id=73][cycle=424] latency=3
+[2026-11-09 16:55:44 CST] [INFO] tb_ddr4_controller_top | time=4266000 | Timing stress: close-page keeps each ACT-heavy access on the closed-row path
+[2026-11-09 16:55:44 CST] [TXN ][id=74][cycle=424] WRITE bank=0 addr=8 data=0xcc000108
+[2026-11-09 16:55:44 CST] [ACPT][id=74][cycle=426] accepted (row_closed)
+[2026-11-09 16:55:44 CST] [ROW ][id=74][cycle=426] CLOSED -> OPEN bank=0 row=2
+[2026-11-09 16:55:44 CST] [WHY ][id=74][cycle=426] bank=0 addr=8 row=2 col=0 open_before=closed => ROW_CLOSED
+[2026-11-09 16:55:44 CST] [WRITE][id=74][cycle=426] bank=0 addr=8 <= 0xcc000108
+[2026-11-09 16:55:44 CST] [COMP ][id=74][cycle=429] latency=3
+[2026-11-09 16:55:44 CST] [INFO] tb_ddr4_controller_top | time=4316000 | Timing stress: close-page keeps each ACT-heavy access on the closed-row path
+[2026-11-09 16:55:44 CST] [TXN ][id=75][cycle=429] WRITE bank=0 addr=5 data=0xcc000145
+[2026-11-09 16:55:44 CST] [ACPT][id=75][cycle=431] accepted (row_closed)
+[2026-11-09 16:55:44 CST] [ROW ][id=75][cycle=431] CLOSED -> OPEN bank=0 row=1
+[2026-11-09 16:55:44 CST] [WHY ][id=75][cycle=431] bank=0 addr=5 row=1 col=1 open_before=closed => ROW_CLOSED
+[2026-11-09 16:55:44 CST] [WRITE][id=75][cycle=431] bank=0 addr=5 <= 0xcc000145
+[2026-11-09 16:55:44 CST] [INFO] tb_ddr4_controller_top | time=4336000 | Suppressing additional per-access logs for TIMING STRESS after 6 accepted transactions
+[2026-11-09 16:55:44 CST] [COMP ][id=75][cycle=434] latency=3
+[2026-11-09 16:55:44 CST] [INFO] tb_ddr4_controller_top | time=4366000 | Timing stress: close-page keeps each ACT-heavy access on the closed-row path
+[2026-11-09 16:55:44 CST] ----- PATTERN SUMMARY: TIMING STRESS -----
+[2026-11-09 16:55:44 CST] Page Policy           : close_page
+[2026-11-09 16:55:44 CST] Accepted Transactions : 32
+[2026-11-09 16:55:44 CST] Row Hits              : 0
+[2026-11-09 16:55:44 CST] Non-Hits              : 32
+[2026-11-09 16:55:44 CST] Stall Cycles          : 0
+[2026-11-09 16:55:44 CST] Row Hit Ratio         : 0.00%
+[2026-11-09 16:55:44 CST] Non-Hit Ratio         : 100.00%
+[2026-11-09 16:55:44 CST] Stall / Accepted Txn  : 0.00 cycles
+[2026-11-09 16:55:44 CST] Average Hit Latency     : n/a
+[2026-11-09 16:55:44 CST] Average Non-Hit Latency : 3.00 cycles
+[2026-11-09 16:55:44 CST] Policy Observation    : Close-page kept the timing-stress sequence on the non-hit path, so ACT pressure stayed consistently high.
+[2026-11-09 16:55:44 CST] ----- TIMING STRESS SUMMARY -----
+[2026-11-09 16:55:44 CST] Accepted Transactions   : 32
+[2026-11-09 16:55:44 CST] Busy Stall Cycles        : 0
+[2026-11-09 16:55:44 CST] tRRD Stall Cycles        : 0
+[2026-11-09 16:55:44 CST] Refresh Stall Cycles     : 0
+[2026-11-09 16:55:44 CST] Other Stall Cycles       : 0
+[2026-11-09 16:55:44 CST] Stall / Accepted Txn     : 0.00 cycles
+[2026-11-09 16:55:44 CST] Timing Observation      : tRRD/tFAW throttling is disabled; timing stress still exercises repeated non-hit service.
+[2026-11-09 16:55:44 CST] Pattern Explanation     : consecutive non-hit accesses keep the slow path active without expecting feature-disabled timing stalls.
+[2026-11-09 16:55:44 CST] === PHASE: CORNER CASES ===
+[2026-11-09 16:55:44 CST] [INFO] tb_ddr4_controller_top | time=5666000 | Corner cases
+[2026-11-09 16:55:44 CST] [INFO] tb_ddr4_controller_top | time=5666000 | No timing backpressure expected for this feature set
+[2026-11-09 16:55:44 CST] [INFO] tb_ddr4_controller_top | time=93645000 | === TEST END ===
+[2026-11-09 16:55:44 CST] ===== TEST COMPLETE =====
+[2026-11-09 16:55:44 CST] ===== PERFORMANCE SUMMARY =====
+[2026-11-09 16:55:44 CST] Page Policy           : close_page
+[2026-11-09 16:55:44 CST] Accepted Transactions : 101
+[2026-11-09 16:55:44 CST] Host Accepted         : 101
+[2026-11-09 16:55:44 CST] Requests Dispatched   : 101
+[2026-11-09 16:55:44 CST] Requests Completed    : 101
+[2026-11-09 16:55:44 CST] Row Hits              : 0
+[2026-11-09 16:55:44 CST] Row Misses            : 0
+[2026-11-09 16:55:44 CST] Row Closed            : 101
+[2026-11-09 16:55:44 CST] Non-Hits              : 101
+[2026-11-09 16:55:44 CST] Stall Cycles          : 0
+[2026-11-09 16:55:44 CST] Row Hit Ratio         : 0.00%
+[2026-11-09 16:55:44 CST] Non-Hit Ratio         : 100.00%
+[2026-11-09 16:55:44 CST] Policy Observation    : Close-page removed row reuse, so repeated-row traffic stayed on the non-hit path.
+[2026-11-09 16:55:44 CST] ===== STALL BREAKDOWN =====
+[2026-11-09 16:55:44 CST] Busy Stall Cycles     : 0
+[2026-11-09 16:55:44 CST] tRRD Stall Cycles     : 0
+[2026-11-09 16:55:44 CST] Refresh Stall Cycles  : 0
+[2026-11-09 16:55:44 CST] Other Stall Cycles    : 0
+[2026-11-09 16:55:44 CST] ===== PER-BANK SUMMARY =====
+[2026-11-09 16:55:44 CST] Bank 0 : accepted=101 hit=0 miss=0 closed=101
+[2026-11-09 16:55:44 CST] ===== LATENCY BREAKDOWN =====
+[2026-11-09 16:55:44 CST] Average Hit Latency     : n/a
+[2026-11-09 16:55:44 CST] Average Non-Hit Latency : 3.00 cycles
+[2026-11-09 16:55:44 CST] =================================
+[2026-11-09 16:55:44 CST] =========== TEST PASS ===========
+[2026-11-09 16:55:44 CST] =================================
+[2026-11-09 16:55:44 CST] - /home/bryan/Desktop/code/CAPSTONE/local/frontend/tb/tb_ddr4_controller_top.sv:1274: Verilog $finish
+[2026-11-09 16:55:44 CST] - S i m u l a t i o n   R e p o r t: Verilator 5.046 2026-02-28
+[2026-11-09 16:55:44 CST] - Verilator: $finish at 200us; walltime 0.019 s; speed 10.344 ms/s
+[2026-11-09 16:55:44 CST] - Verilator: cpu 0.019 s on 1 threads; allocated 7 MB
+[2026-11-09 16:55:44 CST] [SIM] Waveform generated: tb_ddr4_controller_top.vcd
+[2026-11-09 16:55:44 CST] [SIM] Done.
+[2026-11-09 16:55:44 CST] [generate_wrapper] Refreshed controller manifest v2: /home/bryan/Desktop/code/CAPSTONE/local/frontend/rtl_output/manifest.json
+generate: passed — Generation and BIST completed; validation is still required.
+
+================================================================================
+================================================================================
+                           SWITCHING TO VERIFICATION                            
+================================================================================
+================================================================================
+
+Running validation; artifacts: /home/bryan/Desktop/code/CAPSTONE/shared/top_orchestrator/runs/gui_ad560f389ee24f708927e8fad26f16ad
+[2026-11-09 16:55:45 CST] [SHARED] Requesting 6 CPUs once for 4 hours; queue allowance 4 hours.
+[2026-11-09 16:55:46 CST] salloc: Pending job allocation 742593
+[2026-11-09 16:55:46 CST] salloc: job 742593 queued and waiting for resources
+[2026-11-09 16:55:47 CST] salloc: job 742593 has been allocated resources
+[2026-11-09 16:55:47 CST] salloc: Granted job allocation 742593
+[2026-11-09 16:55:47 CST] salloc: Nodes n02-hera are ready for job
+[2026-11-09 16:55:47 CST] [SHARED] Allocation 742593 granted; remote stages will reuse it.
+[2026-11-09 16:55:48 CST] CAPSTONE_WORKSPACE_a8425703845044b78890831632ec254a:/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/742593/validation_runs/run_a8425703845044b78890831632ec254a
+[2026-11-09 16:55:57 CST] [TRANSFER] Streaming 46 files (52489 archive bytes) to compute allocation 742593; deadline=300s.
+[2026-11-09 16:55:58 CST] [TRANSFER] Receiving archive on n02-hera.olympus.ece.tamu.edu (job 742593)
+[2026-11-09 16:56:01 CST] [TRANSFER] Verified 46 files on n02-hera.olympus.ece.tamu.edu
+[2026-11-09 16:56:01 CST] CAPSTONE_TRANSFER_RESULT:{"host": "n02-hera.olympus.ece.tamu.edu", "job_id": "742593", "verified_files": 46, "bytes": 184226}
+[2026-11-09 16:56:01 CST] [VALIDATION] Launching server verification pipeline.
+[2026-11-09 16:56:01 CST] [PYTHON] {"username": "bryanf", "hostname": "n02-hera.olympus.ece.tamu.edu", "executable": "/usr/bin/python3", "version": "3.6.8 (default, Oct 15 2026, 01:28:52) \n[GCC 8.5.0 20210514 (Red Hat 8.5.0-29)]", "cwd": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/742593/validation_runs/run_a8425703845044b78890831632ec254a/work", "sys_path": ["/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/server/validation", "/usr/lib64/python36.zip", "/usr/lib64/python3.6", "/usr/lib64/python3.6/lib-dynload", "/home/ugrads/b/bryanf/.local/lib/python3.6/site-packages", "/usr/local/lib64/python3.6/site-packages", "/usr/local/lib/python3.6/site-packages", "/usr/lib64/python3.6/site-packages", "/usr/lib/python3.6/site-packages"], "user_site": "/home/ugrads/b/bryanf/.local/lib/python3.6/site-packages", "user_site_enabled": true, "environment": {"PYTHONHOME": null, "PYTHONPATH": null, "PYTHONNOUSERSITE": null, "PYTHONUSERBASE": null}, "dependencies": {"yaml": {"available": true, "file": "/usr/lib64/python3.6/site-packages/yaml/__init__.py"}, "requests": {"available": true, "file": "/usr/lib/python3.6/site-packages/requests/__init__.py"}, "dotenv": {"available": true, "file": "/home/ugrads/b/bryanf/.local/lib/python3.6/site-packages/dotenv/__init__.py"}}}
+[2026-11-09 16:56:01 CST] ============================================================
+[2026-11-09 16:56:01 CST] SYSTEM DISCOVERY
+[2026-11-09 16:56:01 CST] ============================================================
+[2026-11-09 16:56:01 CST] Mode               : SYSTEM
+[2026-11-09 16:56:01 CST] Top module         : ddr4_controller_top
+[2026-11-09 16:56:01 CST] RTL files          : 9
+[2026-11-09 16:56:01 CST] Module definitions : 9
+[2026-11-09 16:56:01 CST] Primary component config: ../microarch/gen_basic/ddr4_bank.yaml
+[2026-11-09 16:56:01 CST] System configuration: manifest.configuration + configuration_sources
+[2026-11-09 16:56:01 CST] Module specs       : 7
+[2026-11-09 16:56:01 CST] System testbench   : ../tb/tb_ddr4_controller_top.sv
+
+[2026-11-09 16:56:01 CST] Configuration:
+[2026-11-09 16:56:01 CST]   DDR rate         : 2400
+[2026-11-09 16:56:01 CST]   Banks            : 1
+[2026-11-09 16:56:01 CST]   Scheduler        : simple
+[2026-11-09 16:56:01 CST]   Page policy      : close_page
+[2026-11-09 16:56:01 CST]   Refresh          : enabled
+[2026-11-09 16:56:01 CST]   tRRD             : disabled
+[2026-11-09 16:56:01 CST]   tFAW             : disabled
+
+[2026-11-09 16:56:01 CST] Discovery result   : PASS
+[2026-11-09 16:56:01 CST] Scope              : input discovery only; no structural or functional RTL result
+[2026-11-09 16:56:01 CST] Hierarchy analysis : deferred to Agent 1
+[2026-11-09 16:56:01 CST] ============================================================
+[2026-11-09 16:56:02 CST] [REPORTS] /mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/742593/validation_runs/run_a8425703845044b78890831632ec254a/input/rtl/verification_reports/2026-11-09_16-56-02/summary.json
+[2026-11-09 16:56:03 CST] [REPORTS] /mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/742593/validation_runs/run_a8425703845044b78890831632ec254a/input/rtl/verification_reports/2026-11-09_16-56-02/agent1/report.json
+
+[2026-11-09 16:56:12 CST] ============================================================
+[2026-11-09 16:56:12 CST] AGENT 1 — FULL SYSTEM RTL VALIDATION
+[2026-11-09 16:56:12 CST] ============================================================
+[2026-11-09 16:56:12 CST] Mode                   : SYSTEM
+[2026-11-09 16:56:12 CST] Top module             : ddr4_controller_top
+[2026-11-09 16:56:12 CST] RTL files discovered   : 9
+[2026-11-09 16:56:12 CST] Module definitions     : 9
+
+[2026-11-09 16:56:12 CST] Hierarchy:
+[2026-11-09 16:56:12 CST]   Reachable modules    : 9
+[2026-11-09 16:56:12 CST]   Unused modules       : 0
+[2026-11-09 16:56:12 CST]   Missing modules      : 0
+[2026-11-09 16:56:12 CST]   Duplicate modules    : 0
+
+[2026-11-09 16:56:12 CST] Configuration (normalized manifest.configuration):
+[2026-11-09 16:56:12 CST]   DDR rate             : 2400
+[2026-11-09 16:56:12 CST]   Banks                : 1
+[2026-11-09 16:56:12 CST]   Scheduler            : simple
+[2026-11-09 16:56:12 CST]   Page policy          : close_page
+[2026-11-09 16:56:12 CST]   Refresh              : enabled
+[2026-11-09 16:56:12 CST]   tRRD                 : disabled
+[2026-11-09 16:56:12 CST]   tFAW                 : disabled
+
+[2026-11-09 16:56:12 CST] Specifications:
+[2026-11-09 16:56:12 CST]   Specs found          : 7
+[2026-11-09 16:56:12 CST]   Specs valid          : 7
+[2026-11-09 16:56:12 CST]   ddr4_bank_activate_fsm: PASS
+[2026-11-09 16:56:12 CST]   ddr4_bank_bank_sequencer: PASS
+[2026-11-09 16:56:12 CST]   ddr4_bank_precharge_fsm: PASS
+[2026-11-09 16:56:12 CST]   ddr4_bank_tRAS_fsm: PASS
+[2026-11-09 16:56:12 CST]   ddr4_bank_top: NO_MODULE_SPEC
+[2026-11-09 16:56:12 CST]   ddr4_controller_top: NO_MODULE_SPEC
+[2026-11-09 16:56:12 CST]   ddr4_refresh_refresh_controller: PASS
+[2026-11-09 16:56:12 CST]   ddr4_request_queue: PASS
+[2026-11-09 16:56:12 CST]   ddr4_scheduler_scheduler: PASS
+[2026-11-09 16:56:12 CST]   Wrapper specs        : not required in system mode
+
+[2026-11-09 16:56:12 CST] Integration:
+[2026-11-09 16:56:12 CST]   Top Module           : PASS
+[2026-11-09 16:56:12 CST]   Hierarchy            : PASS
+[2026-11-09 16:56:12 CST]   Dependencies         : PASS
+[2026-11-09 16:56:12 CST]   Interfaces           : PASS
+[2026-11-09 16:56:12 CST]   Clock Reset          : PASS
+[2026-11-09 16:56:12 CST]   Configuration        : PASS
+
+[2026-11-09 16:56:12 CST] Compilation:
+[2026-11-09 16:56:12 CST]   Tool                 : VCS
+[2026-11-09 16:56:12 CST]   Full hierarchy       : PASS
+[2026-11-09 16:56:12 CST]   Elaboration          : PASS
+[2026-11-09 16:56:12 CST]   Compile log          : /mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/742593/validation_runs/run_a8425703845044b78890831632ec254a/input/rtl/verification_reports/2026-11-09_16-56-02/agent1/work/compile/compile.log
+[2026-11-09 16:56:12 CST]   Deferred static checks: 3
+
+[2026-11-09 16:56:12 CST] AGENT 1 SYSTEM RESULT : PASS
+[2026-11-09 16:56:12 CST] Verification readiness: READY_FOR_SYSTEM_AGENT_2_AND_AGENT_3
+[2026-11-09 16:56:12 CST] Structural/integration validation only. No functional controller behavior has been proven.
+[2026-11-09 16:56:12 CST] ============================================================
+[2026-11-09 16:56:14 CST] [REPORTS] /mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/742593/validation_runs/run_a8425703845044b78890831632ec254a/input/rtl/verification_reports/2026-11-09_16-56-02/agent2/report.json
+
+[2026-11-09 16:57:29 CST] ============================================================
+[2026-11-09 16:57:29 CST] AGENT 2 UVM ATTEMPT 1/5
+[2026-11-09 16:57:29 CST] ============================================================
+[2026-11-09 16:57:29 CST] Action: INITIAL_GENERATION
+[2026-11-09 16:57:29 CST] [96m[UVM_TB_AGENT][0m System UVM generation attempt 1
+[2026-11-09 16:57:29 CST] [96m[UVM_TB_AGENT][0m LLM model='protected.Claude Sonnet 4.5', endpoint=https://chat-api.tamu.ai/openai/chat/completions, max_tokens=16384
+[2026-11-09 16:57:29 CST] [96m[VCS][0m Compiling 9 RTL file(s) + generated UVM TB...
+[2026-11-09 16:57:29 CST] LLM model: protected.Claude Sonnet 4.5
+[2026-11-09 16:57:29 CST] Generated:
+[2026-11-09 16:57:29 CST]   dut_item : FOUND
+[2026-11-09 16:57:29 CST]   dut_sequence : FOUND
+[2026-11-09 16:57:29 CST]   dut_sequencer : FOUND
+[2026-11-09 16:57:29 CST]   dut_driver : FOUND
+[2026-11-09 16:57:29 CST]   dut_monitor : FOUND
+[2026-11-09 16:57:29 CST]   dut_agent : FOUND
+[2026-11-09 16:57:29 CST]   dut_scoreboard : FOUND
+[2026-11-09 16:57:29 CST]   dut_env : FOUND
+[2026-11-09 16:57:29 CST]   dut_test : FOUND
+[2026-11-09 16:57:29 CST] Integrity audit: PASS
+[2026-11-09 16:57:29 CST]   Required Classes : PASS
+[2026-11-09 16:57:29 CST]   Trusted Checker : PASS
+[2026-11-09 16:57:29 CST]   Topology : PASS
+[2026-11-09 16:57:29 CST]   Lifecycle : PASS
+[2026-11-09 16:57:29 CST]   Interface Contract : PASS
+[2026-11-09 16:57:29 CST] VCS compile: PASS
+[2026-11-09 16:57:29 CST] Repair decision: ACCEPTED
+
+[2026-11-09 16:57:29 CST] ============================================================
+[2026-11-09 16:57:29 CST] AGENT 2 — FULL SYSTEM UVM VERIFICATION
+[2026-11-09 16:57:29 CST] ============================================================
+[2026-11-09 16:57:29 CST] DUT: ddr4_controller_top
+[2026-11-09 16:57:29 CST] RTL files: 9
+[2026-11-09 16:57:29 CST] UVM Environment:
+[2026-11-09 16:57:29 CST]   Generation mode: LLM_GENERATED
+[2026-11-09 16:57:29 CST]   dut_item
+[2026-11-09 16:57:29 CST]   dut_sequence
+[2026-11-09 16:57:29 CST]   dut_sequencer
+[2026-11-09 16:57:29 CST]   dut_driver
+[2026-11-09 16:57:29 CST]   dut_monitor
+[2026-11-09 16:57:29 CST]   dut_agent
+[2026-11-09 16:57:29 CST]   dut_scoreboard
+[2026-11-09 16:57:29 CST]   dut_env
+[2026-11-09 16:57:29 CST]   dut_test
+[2026-11-09 16:57:29 CST] Configuration: {"bank_count": 1, "memory_speed": "2400", "page_policy": "close_page", "protocol": "DDR4", "refresh_enabled": true, "scheduler": "simple", "tfaw_enabled": false, "trrd_enabled": false}
+[2026-11-09 16:57:29 CST] Acceptance: txn_valid && txn_ready at the consuming clock edge
+[2026-11-09 16:57:29 CST] Dispatch: dispatch_fire at the consuming edge removes selected_index from the request queue
+[2026-11-09 16:57:29 CST] Write completion: completion_fire for the active write commits stimulus data to bank/address memory
+[2026-11-09 16:57:29 CST] Read association: observed dispatch order through a single service slot; no acceptance-order assumption
+[2026-11-09 16:57:29 CST] Ordering: may reorder; no FIFO guarantee
+[2026-11-09 16:57:29 CST] Simulation:
+[2026-11-09 16:57:29 CST]   Integrity audit   : PASS
+[2026-11-09 16:57:29 CST]   VCS compile       : PASS
+[2026-11-09 16:57:29 CST]   VCS simulation    : PASS
+[2026-11-09 16:57:29 CST]   UVM_ERROR         : 0
+[2026-11-09 16:57:29 CST]   UVM_FATAL         : 0
+[2026-11-09 16:57:29 CST]   Scoreboard PASS   : 10923
+[2026-11-09 16:57:29 CST]   Scoreboard FAIL   : 0
+[2026-11-09 16:57:29 CST]   alternating_bank_row_replacement_timing: PASS
+[2026-11-09 16:57:29 CST]   backpressure: PASS
+[2026-11-09 16:57:29 CST]   bank_isolation_readback: PASS
+[2026-11-09 16:57:29 CST]   bank_isolation_same_row: PASS
+[2026-11-09 16:57:29 CST]   bank_readback_drain: PASS
+[2026-11-09 16:57:29 CST]   bank_write_barrier: PASS
+[2026-11-09 16:57:29 CST]   completion_and_new_acceptance: PASS
+[2026-11-09 16:57:29 CST]   consecutive_acceptance: PASS
+[2026-11-09 16:57:29 CST]   final_drain: PASS
+[2026-11-09 16:57:29 CST]   final_reference_readback: PASS
+[2026-11-09 16:57:29 CST]   long_mixed_traffic: PASS
+[2026-11-09 16:57:29 CST]   mixed_write_barrier: PASS
+[2026-11-09 16:57:29 CST]   multiple_outstanding: PASS
+[2026-11-09 16:57:29 CST]   post_reset_read_drain: PASS
+[2026-11-09 16:57:29 CST]   queue_saturation: PASS
+[2026-11-09 16:57:29 CST]   queue_saturation_repeated_writes: PASS
+[2026-11-09 16:57:29 CST]   readback_drain: PASS
+[2026-11-09 16:57:29 CST]   refresh_traffic_drain: PASS
+[2026-11-09 16:57:29 CST]   repeated_reads_drain: PASS
+[2026-11-09 16:57:29 CST]   repeated_reads_row_hit: PASS
+[2026-11-09 16:57:29 CST]   reset_cleared_memory: PASS
+[2026-11-09 16:57:29 CST]   reset_idle: PASS
+[2026-11-09 16:57:29 CST]   reset_outstanding: PASS
+[2026-11-09 16:57:29 CST]   reset_outstanding_setup: PASS
+[2026-11-09 16:57:29 CST]   single_write: PASS
+[2026-11-09 16:57:29 CST]   single_write_drain: PASS
+[2026-11-09 16:57:29 CST]   startup_reset: NOT_TESTED
+[2026-11-09 16:57:29 CST]   timing_drain: PASS
+[2026-11-09 16:57:29 CST]   traffic_around_refresh: PASS
+[2026-11-09 16:57:29 CST]   write_burst_drain: PASS
+[2026-11-09 16:57:29 CST]   write_readback: PASS
+[2026-11-09 16:57:29 CST] Traffic accounting: {"accepted": 504, "accounting_proven": true, "cancelled_by_reset": 4, "completed": 500, "data_mismatches": 0, "dispatched": 500, "duplicated": 0, "lost": 0, "outstanding": 0, "pending_read_responses": 0, "presented": 504, "responses_checked": 170}
+[2026-11-09 16:57:29 CST] Requirements: {"failed": 0, "not_tested": 0, "passed": 10}
+[2026-11-09 16:57:29 CST] AGENT 2 SYSTEM RESULT : PASS
+[2026-11-09 16:57:29 CST] Verification readiness: READY_FOR_SYSTEM_AGENT_3
+[2026-11-09 16:57:29 CST] Phase 3 stops before Agent 3. Backend readiness has not been established.
+[2026-11-09 16:57:29 CST] ============================================================
+[2026-11-09 16:57:33 CST] [REPORTS] /mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/742593/validation_runs/run_a8425703845044b78890831632ec254a/input/rtl/verification_reports/2026-11-09_16-56-02/agent3/report.json
+[2026-11-09 16:58:23 CST] [AGENT3] Running QUEUE-001 (6 transactions)
+[2026-11-09 16:58:35 CST] [AGENT3] Running QUEUE-002 (8 transactions)
+[2026-11-09 16:58:46 CST] [AGENT3] Running QUEUE-003 (9 transactions)
+[2026-11-09 16:58:56 CST] [AGENT3] Running QUEUE-004 (56 transactions)
+[2026-11-09 16:59:08 CST] [AGENT3] Running QUEUE-005 (196 transactions)
+[2026-11-09 16:59:19 CST] [AGENT3] Running QUEUE-006 (132 transactions)
+[2026-11-09 16:59:30 CST] [AGENT3] Running CONSECUTIVE-001 (68 transactions)
+[2026-11-09 16:59:41 CST] [AGENT3] Running OUTSTANDING-001 (68 transactions)
+[2026-11-09 16:59:52 CST] [AGENT3] Running SIMULTANEOUS-001 (132 transactions)
+[2026-11-09 17:00:03 CST] [AGENT3] Running BANK-001 (132 transactions)
+[2026-11-09 17:00:13 CST] [AGENT3] Running BANK-003 (12 transactions)
+[2026-11-09 17:00:24 CST] [AGENT3] Running WRITE-001 (132 transactions)
+[2026-11-09 17:00:35 CST] [AGENT3] Running READ-001 (132 transactions)
+[2026-11-09 17:00:45 CST] [AGENT3] Running MIXED-001 (324 transactions)
+[2026-11-09 17:00:57 CST] [AGENT3] Running ADDRESS-001 (129 transactions)
+[2026-11-09 17:01:08 CST] [AGENT3] Running RESET-001 (41 transactions)
+[2026-11-09 17:01:18 CST] [AGENT3] Running RESET-002 (3 transactions)
+[2026-11-09 17:01:29 CST] [AGENT3] Running RESET-003 (3 transactions)
+[2026-11-09 17:01:40 CST] [AGENT3] Running REFRESH-001 (388 transactions)
+[2026-11-09 17:01:52 CST] [AGENT3] Running TRAS-001 (164 transactions)
+[2026-11-09 17:02:03 CST] [AGENT3] Running TRCD-001 (164 transactions)
+[2026-11-09 17:02:15 CST] [AGENT3] Running TRP-001 (164 transactions)
+[2026-11-09 17:02:26 CST] [AGENT3] Running LONG-001 (2052 transactions)
+[2026-11-09 17:02:43 CST] [AGENT3] Running RANDOM-001 (2064 transactions)
+
+[2026-11-09 17:03:16 CST] AGENT 3 — FULL SYSTEM DIRECTED / RANDOM / TIMING STRESS
+[2026-11-09 17:03:16 CST] Vectors: 28
+[2026-11-09 17:03:16 CST] VCS compile: PASS
+[2026-11-09 17:03:16 CST] VCS simulation: PASS
+[2026-11-09 17:03:16 CST] QUEUE-001 queue_boundary: PASS
+[2026-11-09 17:03:16 CST] QUEUE-002 queue_boundary: PASS
+[2026-11-09 17:03:16 CST] QUEUE-003 queue_boundary: PASS
+[2026-11-09 17:03:16 CST] QUEUE-004 repeated_fill_drain: PASS
+[2026-11-09 17:03:16 CST] QUEUE-005 long_saturation: PASS
+[2026-11-09 17:03:16 CST] QUEUE-006 full_at_completion: PASS
+[2026-11-09 17:03:16 CST] CONSECUTIVE-001 consecutive: PASS
+[2026-11-09 17:03:16 CST] OUTSTANDING-001 outstanding: PASS
+[2026-11-09 17:03:16 CST] SIMULTANEOUS-001 simultaneous: PASS
+[2026-11-09 17:03:16 CST] BANK-001 same_bank: PASS
+[2026-11-09 17:03:16 CST] BANK-002 cross_bank: NOT_APPLICABLE
+[2026-11-09 17:03:16 CST] BANK-003 bank_isolation: PASS
+[2026-11-09 17:03:16 CST] ROW-001 row_hit: NOT_APPLICABLE
+[2026-11-09 17:03:16 CST] ROW-002 row_replacement: NOT_APPLICABLE
+[2026-11-09 17:03:16 CST] ROW-003 closed_page: NOT_APPLICABLE
+[2026-11-09 17:03:16 CST] WRITE-001 back_to_back_writes: PASS
+[2026-11-09 17:03:16 CST] READ-001 back_to_back_reads: PASS
+[2026-11-09 17:03:16 CST] MIXED-001 mixed: PASS
+[2026-11-09 17:03:16 CST] ADDRESS-001 same_address: PASS
+[2026-11-09 17:03:16 CST] RESET-001 reset_outstanding: PASS
+[2026-11-09 17:03:16 CST] RESET-002 reset_pending_response: PASS
+[2026-11-09 17:03:16 CST] RESET-003 reset_active_service: PASS
+[2026-11-09 17:03:16 CST] REFRESH-001 refresh: PASS
+[2026-11-09 17:03:16 CST] TRAS-001 timing: PASS
+[2026-11-09 17:03:16 CST] TRCD-001 timing: PASS
+[2026-11-09 17:03:16 CST] TRP-001 timing: PASS
+[2026-11-09 17:03:16 CST] LONG-001 long: PASS
+[2026-11-09 17:03:16 CST] RANDOM-001 random: PASS
+[2026-11-09 17:03:16 CST] UVM_ERROR: 0
+[2026-11-09 17:03:16 CST] UVM_FATAL: 0
+[2026-11-09 17:03:16 CST] Scoreboard PASS: 145273
+[2026-11-09 17:03:16 CST] Scoreboard FAIL: 0
+[2026-11-09 17:03:16 CST] Traffic: {"accepted": 6579, "accounting_proven": true, "cancelled_by_reset": 6, "completed": 6573, "data_mismatches": 0, "dispatched": 6575, "duplicated": 0, "lost": 0, "outstanding": 0, "presented": 6579, "responses_checked": 2560}
+[2026-11-09 17:03:16 CST] tCCD_L: NOT_APPLICABLE scope=None required=None comparisons=0 min=None max=None boundary_hits=0 early_host_attempts=0 violations=0
+[2026-11-09 17:03:16 CST] tCCD_S: NOT_APPLICABLE scope=None required=None comparisons=0 min=None max=None boundary_hits=0 early_host_attempts=0 violations=0
+[2026-11-09 17:03:16 CST] tCL: NOT_OBSERVABLE scope=None required=None comparisons=0 min=None max=None boundary_hits=0 early_host_attempts=0 violations=0
+[2026-11-09 17:03:16 CST] tFAW: NOT_APPLICABLE scope=None required=30 comparisons=0 min=None max=None boundary_hits=0 early_host_attempts=0 violations=0
+[2026-11-09 17:03:16 CST] tRAS: PASS scope=bank_FSM_start_to_done_minimum required=39 comparisons=334 min=41 max=41 boundary_hits=0 early_host_attempts=0 violations=0
+[2026-11-09 17:03:16 CST] tRC: NOT_OBSERVABLE scope=None required=55 comparisons=0 min=None max=None boundary_hits=0 early_host_attempts=0 violations=0
+[2026-11-09 17:03:16 CST] tRCD: PASS scope=bank_FSM_start_to_done_minimum required=17 comparisons=334 min=19 max=19 boundary_hits=0 early_host_attempts=0 violations=0
+[2026-11-09 17:03:16 CST] tREFI: NOT_OBSERVABLE scope=None required=9360 comparisons=0 min=None max=None boundary_hits=0 early_host_attempts=0 violations=0
+[2026-11-09 17:03:16 CST] tRFC1: NOT_OBSERVABLE scope=None required=420 comparisons=0 min=None max=None boundary_hits=0 early_host_attempts=0 violations=0
+[2026-11-09 17:03:16 CST] tRP: PASS scope=bank_FSM_start_to_done_minimum required=17 comparisons=334 min=19 max=19 boundary_hits=0 early_host_attempts=0 violations=0
+[2026-11-09 17:03:16 CST] tRRD: NOT_APPLICABLE scope=None required=4 comparisons=0 min=None max=None boundary_hits=0 early_host_attempts=0 violations=0
+[2026-11-09 17:03:16 CST] tWR: NOT_APPLICABLE scope=None required=None comparisons=0 min=None max=None boundary_hits=0 early_host_attempts=0 violations=0
+[2026-11-09 17:03:16 CST] refresh_blocking: PASS scope=controller_dispatch_exclusion required=0 comparisons=7 min=0 max=0 boundary_hits=7 early_host_attempts=0 violations=0
+[2026-11-09 17:03:16 CST] AGENT 3 SYSTEM RESULT : PASS_WITH_GAPS
+[2026-11-09 17:03:16 CST] Readiness: READY_FOR_BACKEND
+
+[2026-11-09 17:03:21 CST] FINAL SYSTEM VALIDATION
+[2026-11-09 17:03:21 CST] agent1: PASS
+[2026-11-09 17:03:21 CST] agent2: PASS
+[2026-11-09 17:03:21 CST] agent3: PASS_WITH_GAPS
+[2026-11-09 17:03:21 CST] Functional RTL: PASS
+[2026-11-09 17:03:21 CST] Protocol timing: PASS_WITH_GAPS
+[2026-11-09 17:03:21 CST] SYSTEM RTL RESULT : PASS_WITH_GAPS
+[2026-11-09 17:03:21 CST] Readiness: READY_FOR_BACKEND
+[2026-11-09 17:03:21 CST] Report: /mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/742593/validation_runs/run_a8425703845044b78890831632ec254a/input/rtl/verification_reports/2026-11-09_16-56-02/final_system_report.json
+[2026-11-09 17:03:21 CST] Agent 4: AGENT4_INPUT_NOT_AVAILABLE (backend LEC handoff not selected).
+validation: passed — Controller system verification reports Readiness: READY_FOR_BACKEND for the published RTL snapshot. Backend was not run.
+
+================================================================================
+================================================================================
+                          SWITCHING TO PHYSICAL DESIGN                          
+================================================================================
+================================================================================
+
+Running backend; artifacts: /home/bryan/Desktop/code/CAPSTONE/shared/top_orchestrator/runs/gui_ad560f389ee24f708927e8fad26f16ad
+[MAILBOX] Attempt 1/3: staging 11 files to /mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/server/backend/mailbox_inputs/9f366e3c97d395cf_3943a7bc6ce64ba59db0450bbde68a6f
+[TRANSFER] Streaming 11 files (12475 archive bytes) to compute allocation 742593; deadline=300s.
+[TRANSFER] Receiving archive on n02-hera.olympus.ece.tamu.edu (job 742593)
+[TRANSFER] Verified 11 files on n02-hera.olympus.ece.tamu.edu
+CAPSTONE_TRANSFER_RESULT:{"host": "n02-hera.olympus.ece.tamu.edu", "job_id": "742593", "verified_files": 11, "bytes": 50576}
+[MAILBOX] Attempt 1/3 complete in 3.04s
+Reserved build: build_prep_sa742593_230MHz_01
+[2026-11-09 17:03:47 CST] Entering rtl_prep stage (attempt 1/1)
+[2026-11-09 17:03:47 CST] rtl_prep generate attempt 1
+[2026-11-09 17:03:48 CST] rtl_prep generate attempt 1 completed
+[2026-11-09 17:03:54 CST] rtl_prep review passed
+[2026-11-09 17:03:54 CST] Entering netlist stage (attempt 1/1)
+[2026-11-09 17:03:54 CST] netlist generate attempt 1
+[2026-11-09 17:04:46 CST] netlist generate attempt 1 completed
+[2026-11-09 17:04:51 CST] netlist review passed
+[2026-11-09 17:04:51 CST] Entering mapped_netlist stage (attempt 1/1)
+[2026-11-09 17:04:51 CST] mapped generate attempt 1
+[2026-11-09 17:05:32 CST] mapped generate attempt 1 completed
+[2026-11-09 17:05:37 CST] mapped review passed
+[2026-11-09 17:05:37 CST] Entering gdsii stage (attempt 1/1)
+[2026-11-09 17:05:37 CST] Timing closure enabled: fresh routed setup report required for success
+[2026-11-09 17:05:37 CST] Preparing backend setup closure: target_230MHz.
+[2026-11-09 17:05:40 CST] Timing closure mapped inputs isolated: build_mapped_sa742593_230MHz_01 -> build_mapped_snapshot_sa742593_230MHz_01
+[2026-11-09 17:05:41 CST] Timing closure preset attempt 1: target 4.348 ns, output build_GDSII_sa742593_230MHz_01
+[2026-11-09 17:05:41 CST] gdsii generate attempt 1
+[2026-11-09 17:10:30 CST] gdsii generate attempt 1 completed
+[2026-11-09 17:10:34 CST] gdsii review passed
+Physical verification: build_GDSII_sa742593_230MHz_01: DRC=0, antenna=0.
+[2026-11-09 17:10:36 CST] build_GDSII_sa742593_230MHz_01: DRC=0, antenna=0.
+Physical verification: Physical reports are clean but final timing or area/power checks failed.
+[2026-11-09 17:10:36 CST] Physical reports are clean but final timing or area/power checks failed.
+[2026-11-09 17:10:36 CST] Timing attempt 1 has a measured hold violation; evaluating for AI recovery.
+[2026-11-09 17:10:37 CST] Recovery candidate rejected: hold slack -0.035 ns.
+[2026-11-09 17:10:38 CST] Timing closure preset attempt 2: target 4.348 ns, output build_GDSII_sa742593_230MHz_02
+[2026-11-09 17:10:38 CST] gdsii generate attempt 1
+[2026-11-09 17:15:20 CST] gdsii generate attempt 1 completed
+[2026-11-09 17:15:24 CST] gdsii review passed
+Physical verification: build_GDSII_sa742593_230MHz_02: DRC=0, antenna=0.
+[2026-11-09 17:15:25 CST] build_GDSII_sa742593_230MHz_02: DRC=0, antenna=0.
+Physical verification: Physical reports are clean but final timing or area/power checks failed.
+[2026-11-09 17:15:25 CST] Physical reports are clean but final timing or area/power checks failed.
+[2026-11-09 17:15:25 CST] Timing attempt 2 has a measured hold violation; evaluating for AI recovery.
+[2026-11-09 17:15:26 CST] Recovery candidate rejected: hold slack -0.042 ns.
+[2026-11-09 17:15:27 CST] Timing closure preset attempt 3: target 4.348 ns, output build_GDSII_sa742593_230MHz_03
+[2026-11-09 17:15:27 CST] gdsii generate attempt 1
+[2026-11-09 17:20:19 CST] gdsii generate attempt 1 completed
+[2026-11-09 17:20:23 CST] gdsii review passed
+Physical verification: build_GDSII_sa742593_230MHz_03: DRC=0, antenna=0.
+[2026-11-09 17:20:25 CST] build_GDSII_sa742593_230MHz_03: DRC=0, antenna=0.
+Physical verification: Physical reports are clean but final timing or area/power checks failed.
+[2026-11-09 17:20:25 CST] Physical reports are clean but final timing or area/power checks failed.
+[2026-11-09 17:20:25 CST] Timing attempt 3 has a measured hold violation; evaluating for AI recovery.
+[2026-11-09 17:20:26 CST] Recovery candidate rejected: hold slack -0.002 ns.
+[2026-11-09 17:20:29 CST] Physical verification AI: comparing preset geometry, hold, and post-route setup reports before resizing.
+Physical verification AI: requesting responses
+Physical verification AI: requesting chat_completions
+[2026-11-09 17:20:32 CST] Physical agent selected preset 2 for resizing: Selected preset 2. It has the best (highest) setup slack among the eligible attempts: setup WNS=+0.162 ns (vs +0.112 ns for attempt 1 and +0.034 ns for attempt 3). All attempts have DRC=0 and antenna violations=0, but hold is violated for all. Attempt 2’s hold is slightly worse than attempt 1 in worst slack (hold WNS=-0.042 ns vs -0.035 ns) yet it provides substantially more setup margin, making it a better starting checkpoint for recovery work. Attempt 3 has relatively near-zero hold slack (hold WNS=-0.002 ns) but its setup WNS is much lower (+0.034 ns), so it is less preferable because the priority is passing setup rather than optimizing hold only. Area/power remain within limits for all.
+[2026-11-09 17:20:34 CST] AI recovery 1/3: inspect best attempt 2 with WNS 0.162 ns.
+AI timing recovery: requesting responses
+AI timing recovery: Responses unavailable or empty; trying Chat Completions
+AI timing recovery: requesting chat_completions
+AI timing recovery diagnostics: /home/bryan/Desktop/code/CAPSTONE/shared/top_orchestrator/runs/gui_ad560f389ee24f708927e8fad26f16ad/002_backend/backend_reports/timing_closure/target_230MHz/ai_response_620664499d0a49f983a1c28f166aa16e_4.json
+[2026-11-09 17:20:40 CST] Timing agent selected buffer insertion for attempt 2 (build_GDSII_sa742593_230MHz_02): Selected repair build: attempt 2 (build_GDSII_sa742593_230MHz_02).
+
+Measured status at this checkpoint: setup passes with WNS = +0.162 ns at the critical setup paths to service_wdata_q_reg[*] (e.g., service_wdata_q_reg[25] D slack +0.162 ns). Geometry check shows 0 DRC violations. Power and die area are far below hard limits at this point (die_area 0.0582446 mm^2, total power 0.01248075 W).
+
+Measured hold failure at this checkpoint: hold WNS = -0.042 ns (violated). The worst hold paths are all extremely local: for multiple u_request_queue_entries_reg[0][wdata][*]/D pins, the data launched by txn_wdata[*] arrives about 0.100 ns while the required time is 0.142 ns, giving ~-0.042 ns slack. In the shown path decomposition for the worst offenders (e.g., wdata[10], wdata[13]), there is exactly one combinational gate stage contributing ~0.100 ns (cell g76112__5115, g76117__6161, all with cell type sky130_fd_sc_hd__a22o_1) and then immediately the destination D pin (u_request_queue_entries_reg[0][wdata][*]/D is sky130_fd_sc_hd__dfxtp_1). This indicates the hold problem is dominated by insufficient intrinsic/arc delay in these a22o_1 instances feeding the u_request_queue_entries_reg D pins.
+
+Repair strategy chosen (small/evidence-based): insert additional non-inverting delay at the sequential data sinks (u_request_queue_entries_reg D pins) using legal buffer insertions on eligible pins listed in buffer_choices, without touching clock/reset. This targets hold by increasing the early arrival time at the destination D while typically preserving setup margins (setup slack is currently positive across the top reported setup paths).
+
+Because buffer_choices are only provided for u_request_queue_entries_reg[0][*]/D pins where the from_cell is sky130_fd_sc_hd__dfxtp_1, I will start with one sink pin corresponding to a worst hold path (wdata[10]) to verify hold improvement with minimal disruption (single-pin experiment).
+[2026-11-09 17:20:40 CST] AI timing action selected: insert_buffer at u_request_queue_entries_reg[0][wdata][10]/D using sky130_fd_sc_hd__buf_2; reason: Hold WNS is -0.042 ns; worst hold path is u_request_queue_entries_reg[0][wdata][10]/D with txn_wdata[10] arrival ~0.100 ns vs required 0.142 ns (slack -0.042). Insert a non-inverting buffer at the destination D pin to add delay to the early-data path, aiming to bring hold slack non-negative while keeping setup slack passing (current setup WNS +0.162 ns). No clock/reset buffering.
+[2026-11-09 17:20:41 CST] Timing closure ai_resize attempt 4: target 4.348 ns, output build_GDSII_sa742593_230MHz_ai_62066449_01
+[2026-11-09 17:20:41 CST] gdsii generate attempt 1
+[2026-11-09 17:23:22 CST] gdsii generate attempt 1 completed
+[2026-11-09 17:23:26 CST] gdsii review passed
+Physical verification: build_GDSII_sa742593_230MHz_ai_62066449_01: DRC=0, antenna=0.
+[2026-11-09 17:23:27 CST] build_GDSII_sa742593_230MHz_ai_62066449_01: DRC=0, antenna=0.
+Physical verification: Physical reports are clean but final timing or area/power checks failed.
+[2026-11-09 17:23:27 CST] Physical reports are clean but final timing or area/power checks failed.
+[2026-11-09 17:23:27 CST] Timing attempt 4 has a measured hold violation; evaluating for AI recovery.
+[2026-11-09 17:23:28 CST] Recovery candidate rejected: hold slack -0.000 ns.
+[2026-11-09 17:23:31 CST] AI recovery 2/3: inspect best attempt 4 with WNS 0.155 ns.
+AI timing recovery: requesting responses
+AI timing recovery: Responses unavailable or empty; trying Chat Completions
+AI timing recovery: requesting chat_completions
+AI timing recovery: plan rejected (Unverified buffer target u_request_queue_entries_reg[0][wdata][10]/D: absent from current source buffer_choices.); requesting correction 1/2
+AI timing recovery: requesting chat_completions
+AI timing recovery diagnostics: /home/bryan/Desktop/code/CAPSTONE/shared/top_orchestrator/runs/gui_ad560f389ee24f708927e8fad26f16ad/002_backend/backend_reports/timing_closure/target_230MHz/ai_response_620664499d0a49f983a1c28f166aa16e_5.json
+[2026-11-09 17:23:42 CST] Timing agent selected buffer insertion for attempt 4 (build_GDSII_sa742593_230MHz_ai_62066449_01): Selected repair attempt/build: attempt 4 (build_GDSII_sa742593_230MHz_ai_62066449_01) as the only available source checkpoint. Geometry evidence: ddr4_controller_top.geom.rpt reports 0 DRC violations.
+
+Measured timing at the current source checkpoint: setup passes with large positive slack on the critical service_wdata_q_reg[*] paths (e.g., +0.155 ns on service_wdata_q_reg[25]/D, +0.262 ns on service_wdata_q_reg[4]/D), so we should preserve this margin.
+
+Measured hold failure: hold WNS is -0.0 ns (a failure), with a violated hold path where the slack is -0.000 ns. The worst/explicitly violated endpoint in hold_postroute.rpt is u_request_queue_entries_reg[0][wdata][15]/D (txn_wdata[15] -> D): required time 0.104 ns, arrival time 0.104 ns, slack -0.000 ns. Several other near-critical hold endpoints are around -0.002 to +0.005 ns.
+
+Corrective approach: insert a small non-inverting delay element at an eligible sequential sink D pin corresponding to the violated hold endpoint, using only pins/cells available in the current buffer_choices. This directly increases early arrival at the D without modifying clock/reset and without changing Boolean function.
+
+Correction to the previous (rejected) plan: u_request_queue_entries_reg[0][wdata][10]/D is not present in the current buffer_choices, so it cannot be used. Instead, the action targets u_request_queue_entries_reg[0][wdata][15]/D, which is explicitly listed as eligible and matches the violated hold endpoint in hold_postroute.rpt.
+[2026-11-09 17:23:42 CST] AI timing action selected: insert_buffer at u_request_queue_entries_reg[0][wdata][15]/D using sky130_fd_sc_hd__buf_2; reason: Hold is violated at this source checkpoint: hold_postroute.rpt shows u_request_queue_entries_reg[0][wdata][15]/D has slack -0.000 ns (required 0.104 ns, arrival 0.104 ns) driven by txn_wdata[15]. Insert a non-inverting buffer at the destination D pin (pin is eligible per buffer_choices) to add small sink delay and bring hold slack to non-negative, while preserving passing setup slack (+0.155 ns and other positive examples shown). Do not buffer clock/reset.
+[2026-11-09 17:23:42 CST] Timing closure ai_resize attempt 5: target 4.348 ns, output build_GDSII_sa742593_230MHz_ai_62066449_02
+[2026-11-09 17:23:42 CST] gdsii generate attempt 1
+[2026-11-09 17:26:13 CST] gdsii generate attempt 1 completed
+[2026-11-09 17:26:17 CST] gdsii review passed
+Physical verification: DRC=0, antenna=0; setup WNS 0.155 ns, hold WNS 0.003 ns.
+[2026-11-09 17:26:18 CST] DRC=0, antenna=0; setup WNS 0.155 ns, hold WNS 0.003 ns.
+[2026-11-09 17:26:19 CST] Setup timing passed: WNS 0.155 ns at 4.348 ns.
+[2026-11-09 17:26:19 CST] Flow completed
+Parsed session log written to: /home/bryan/Desktop/code/CAPSTONE/shared/top_orchestrator/runs/gui_ad560f389ee24f708927e8fad26f16ad/002_backend/backend_reports
+- prep_logs: 9 files
+- netlist_logs: 9 files
+- mapped_logs: 9 files
+- GDSII_logs: 9 files
+backend: passed — Backend completed on the verified snapshot. Agent 4 LEC skipped (not_run).
+
+================================================================================
+================================================================================
+                         SWITCHING TO GDSII VALIDATION                          
+================================================================================
+================================================================================
+
+Running gdsii-validation; artifacts: /home/bryan/Desktop/code/CAPSTONE/shared/top_orchestrator/runs/gui_ad560f389ee24f708927e8fad26f16ad
+[2026-11-09 17:26:22 CST] [GDSII] Inspecting /mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/server/backend/build_GDSII_sa742593_230MHz_ai_62066449_02/results/ddr4_controller_top.gds with netlist /mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/server/backend/build_GDSII_sa742593_230MHz_ai_62066449_02/results/ddr4_controller_top_postroute.v
+[2026-11-09 17:26:22 CST] /mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/server/validation/GDSII_Validation_Agent.py:206: UserWarning: [GDSPY] GDSII elements of type BOX are imported as polygons.
+[2026-11-09 17:26:22 CST]   lib.read_gds(self.gds_file)
+[2026-11-09 17:26:25 CST] [GDSII] Result: PASS_WITH_GAPS
+gdsii-validation: passed — GDSII validation passed with gaps; limitations are recorded in the saved report.
+
+SYSTEM RUN COMPLETE — GDSII VALIDATION PASSED WITH GAPS
+
+Specifications used for RTL generation:
+  design_name: ddr4_controller
+  profile:
+    type: basic
+  memory:
+    protocol: DDR4
+    speed: '2400'
+  topology:
+    banks: 1
+  features:
+    scheduler: simple
+    page_policy: close_page
+    refresh: true
+    tFAW: false
+    tRRD: false
+  Specification source: /home/bryan/Desktop/code/CAPSTONE/shared/mailbox/gui_ad560f389ee24f708927e8fad26f16ad/revision_001/approved_specs.yaml
+
+Selected internal controller frequency:
+  Frequency: 230 MHz
+  Clock period: 4.35 ns
+  Selection source: command line
+  Selected clock target; achieved frequency requires timing-report evidence.
+
+Final stage results:
+  RTL lint:             PASSED
+  BIST simulation:      PASSED
+  Agents 1–3:           PASSED
+  GDSII generation:     PASSED
+  GDSII validation:     PASS_WITH_GAPS
+
+Runtime stats:
+  Frontend:      1m 21s (RTL generation + lint + BIST)
+  Verification:  8m 02s (Agents 1–3 + GDSII validation)
+  Backend:       22m 32s (total physical design runtime)
+  Total runtime: 31m 55s (Frontend + Verification + Backend)
+
+Run artifacts: /home/bryan/Desktop/code/CAPSTONE/shared/top_orchestrator/runs/gui_ad560f389ee24f708927e8fad26f16ad
+Final GDSII file: /home/bryan/Desktop/code/CAPSTONE/shared/top_orchestrator/runs/gui_ad560f389ee24f708927e8fad26f16ad/003_gdsii-validation/ddr4_controller_top.gds
+[2026-11-09 17:26:27 CST] [SHARED] Allocation released or already ended.

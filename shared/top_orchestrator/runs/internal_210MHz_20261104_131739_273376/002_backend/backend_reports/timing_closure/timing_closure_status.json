@@ -1,0 +1,275 @@
+{
+  "run_name": "target_210MHz",
+  "run_id": "a39716f6df5643a6a62099ed58ff4e55",
+  "status": "passed",
+  "message": "Setup timing passed: WNS 0.050 ns at 4.762 ns.",
+  "attempts": [
+    {
+      "attempt": 1,
+      "outdir": "build_GDSII_sa734463_210MHz_01",
+      "mapped_snapshot": "build_mapped_snapshot_sa734463_210MHz_01",
+      "target_period_ns": 4.761904761904762,
+      "settings": {
+        "innovus_utilization": 0.6,
+        "innovus_ccopt_target_skew": 0.25,
+        "innovus_ccopt_target_max_transition": 0.5
+      },
+      "status": "hold_violated",
+      "top_module": "ddr4_controller_top",
+      "kind": "preset",
+      "source_outdir": null,
+      "setup_status": "passed",
+      "wns_ns": 0.054,
+      "report": "/home/antgamez1203/CAPSTONE/shared/top_orchestrator/runs/internal_210MHz_20261104_131739_273376/002_backend/backend_reports/timing_closure/remote/a39716f6df5643a6a62099ed58ff4e55/build_GDSII_sa734463_210MHz_01__reports__timing_postroute.rpt",
+      "metrics_fetch": [
+        {
+          "ok": true,
+          "remote_path": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/server/backend/build_GDSII_sa734463_210MHz_01/reports/die_area.rpt",
+          "local_path": "/home/antgamez1203/CAPSTONE/shared/top_orchestrator/runs/internal_210MHz_20261104_131739_273376/002_backend/backend_reports/timing_closure/remote/a39716f6df5643a6a62099ed58ff4e55/build_GDSII_sa734463_210MHz_01__reports__die_area.rpt",
+          "error": null
+        },
+        {
+          "ok": true,
+          "remote_path": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/server/backend/build_GDSII_sa734463_210MHz_01/reports/power_postroute.rpt",
+          "local_path": "/home/antgamez1203/CAPSTONE/shared/top_orchestrator/runs/internal_210MHz_20261104_131739_273376/002_backend/backend_reports/timing_closure/remote/a39716f6df5643a6a62099ed58ff4e55/build_GDSII_sa734463_210MHz_01__reports__power_postroute.rpt",
+          "error": null
+        }
+      ],
+      "limits": {
+        "die_area_mm2": 0.1538719504,
+        "total_power_w": 0.03513296,
+        "max_die_area_mm2": 8.0,
+        "max_power_w": 2.0,
+        "within_limits": true,
+        "power_basis": "Innovus report_power; activity and analysis conditions inherited from the design"
+      },
+      "hold_wns_ns": -0.053
+    },
+    {
+      "attempt": 2,
+      "outdir": "build_GDSII_sa734463_210MHz_02",
+      "mapped_snapshot": "build_mapped_snapshot_sa734463_210MHz_01",
+      "target_period_ns": 4.761904761904762,
+      "settings": {
+        "innovus_utilization": 0.55,
+        "innovus_ccopt_target_skew": 0.18,
+        "innovus_ccopt_target_max_transition": 0.35
+      },
+      "status": "hold_violated",
+      "top_module": "ddr4_controller_top",
+      "kind": "preset",
+      "source_outdir": null,
+      "setup_status": "violated",
+      "wns_ns": -0.028,
+      "report": "/home/antgamez1203/CAPSTONE/shared/top_orchestrator/runs/internal_210MHz_20261104_131739_273376/002_backend/backend_reports/timing_closure/remote/a39716f6df5643a6a62099ed58ff4e55/build_GDSII_sa734463_210MHz_02__reports__timing_postroute.rpt",
+      "metrics_fetch": [
+        {
+          "ok": true,
+          "remote_path": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/server/backend/build_GDSII_sa734463_210MHz_02/reports/die_area.rpt",
+          "local_path": "/home/antgamez1203/CAPSTONE/shared/top_orchestrator/runs/internal_210MHz_20261104_131739_273376/002_backend/backend_reports/timing_closure/remote/a39716f6df5643a6a62099ed58ff4e55/build_GDSII_sa734463_210MHz_02__reports__die_area.rpt",
+          "error": null
+        },
+        {
+          "ok": true,
+          "remote_path": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/server/backend/build_GDSII_sa734463_210MHz_02/reports/power_postroute.rpt",
+          "local_path": "/home/antgamez1203/CAPSTONE/shared/top_orchestrator/runs/internal_210MHz_20261104_131739_273376/002_backend/backend_reports/timing_closure/remote/a39716f6df5643a6a62099ed58ff4e55/build_GDSII_sa734463_210MHz_02__reports__power_postroute.rpt",
+          "error": null
+        }
+      ],
+      "limits": {
+        "die_area_mm2": 0.1670395792,
+        "total_power_w": 0.03531334,
+        "max_die_area_mm2": 8.0,
+        "max_power_w": 2.0,
+        "within_limits": true,
+        "power_basis": "Innovus report_power; activity and analysis conditions inherited from the design"
+      },
+      "hold_wns_ns": -0.035
+    },
+    {
+      "attempt": 3,
+      "outdir": "build_GDSII_sa734463_210MHz_03",
+      "mapped_snapshot": "build_mapped_snapshot_sa734463_210MHz_01",
+      "target_period_ns": 4.761904761904762,
+      "settings": {
+        "innovus_utilization": 0.5,
+        "innovus_ccopt_target_skew": 0.12,
+        "innovus_ccopt_target_max_transition": 0.25
+      },
+      "status": "hold_violated",
+      "top_module": "ddr4_controller_top",
+      "kind": "preset",
+      "source_outdir": null,
+      "setup_status": "violated",
+      "wns_ns": -0.043,
+      "report": "/home/antgamez1203/CAPSTONE/shared/top_orchestrator/runs/internal_210MHz_20261104_131739_273376/002_backend/backend_reports/timing_closure/remote/a39716f6df5643a6a62099ed58ff4e55/build_GDSII_sa734463_210MHz_03__reports__timing_postroute.rpt",
+      "metrics_fetch": [
+        {
+          "ok": true,
+          "remote_path": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/server/backend/build_GDSII_sa734463_210MHz_03/reports/die_area.rpt",
+          "local_path": "/home/antgamez1203/CAPSTONE/shared/top_orchestrator/runs/internal_210MHz_20261104_131739_273376/002_backend/backend_reports/timing_closure/remote/a39716f6df5643a6a62099ed58ff4e55/build_GDSII_sa734463_210MHz_03__reports__die_area.rpt",
+          "error": null
+        },
+        {
+          "ok": true,
+          "remote_path": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/server/backend/build_GDSII_sa734463_210MHz_03/reports/power_postroute.rpt",
+          "local_path": "/home/antgamez1203/CAPSTONE/shared/top_orchestrator/runs/internal_210MHz_20261104_131739_273376/002_backend/backend_reports/timing_closure/remote/a39716f6df5643a6a62099ed58ff4e55/build_GDSII_sa734463_210MHz_03__reports__power_postroute.rpt",
+          "error": null
+        }
+      ],
+      "limits": {
+        "die_area_mm2": 0.183084968,
+        "total_power_w": 0.03574717,
+        "max_die_area_mm2": 8.0,
+        "max_power_w": 2.0,
+        "within_limits": true,
+        "power_basis": "Innovus report_power; activity and analysis conditions inherited from the design"
+      },
+      "hold_wns_ns": -0.041
+    },
+    {
+      "attempt": 4,
+      "outdir": "build_GDSII_sa734463_210MHz_ai_a39716f6_01",
+      "mapped_snapshot": "build_mapped_snapshot_sa734463_210MHz_01",
+      "target_period_ns": 4.761904761904762,
+      "settings": {
+        "innovus_utilization": 0.6,
+        "innovus_ccopt_target_skew": 0.25,
+        "innovus_ccopt_target_max_transition": 0.5
+      },
+      "status": "passed",
+      "top_module": "ddr4_controller_top",
+      "kind": "ai_resize",
+      "source_outdir": "build_GDSII_sa734463_210MHz_01",
+      "ai_plan": {
+        "summary": "Selected source build: build_GDSII_sa734463_210MHz_01 (attempt 1) since it is the only eligible checkpoint with measured setup passing (WNS +0.054 ns) and die area/power comfortably within limits (die_area_mm2=0.1539, total_power_w=0.0351).\n\nWhat\u2019s failing (post-route, measured):\nSetup (passed): e.g. Path 1 from u_request_queue_entry_q_reg[3][bank][1]/Q_N to service_wdata_q_reg[23]/D shows Arrival 5.087 ns vs Required 5.140 ns => Setup slack +0.054 ns (same as overall WNS).\nHold (violated): early paths from txn_wdata[*] to u_request_queue_entry_q_reg[*][wdata][*]/D have Arrival ~0.098\u20130.100 ns vs Required ~0.150\u20130.152 ns with Hold slack about -0.052 to -0.053 ns. The tightest shown cases are:\n- u_request_queue_entry_q_reg[2][wdata][28]/D: Required 0.152 ns, Arrival 0.099 ns => Hold slack -0.053 ns. The endpoint is driven immediately by g184506__1705 (sky130_fd_sc_hd__a22o_1) then the flop D pin.\n- Similar negative slack (-0.052 ns) appears for u_request_queue_entry_q_reg[2][wdata][1]/D (driven by g184479__5122) and u_request_queue_entry_q_reg[3][wdata][10]/D (driven by g184371__1881). \n\nGeometry evidence (source): geom.rpt reports no DRC violations were found, so we focus purely on timing fixes.\n\nChosen repair strategy: buffer insertion at the sequential data sink side of the failing hold paths (do not buffer clock/reset). Since the hold violations are ~50 ps, a small amount of extra non-inverting delay at the D input path to these flops is the most direct way to raise hold slack while typically preserving setup (additional delay at early-launch/near-flop affects hold primarily; setup will be re-optimized/measured by the executor).\n\nConcrete minimal experiment (legal action): insert a non-inverting buffer on the D pin network feeding the worst hold endpoints listed above. This targets the specific cells in the hold report that are right before the flops (sky130_fd_sc_hd__a22o_1 + D). Adding buffer delay at these sinks should reduce the likelihood of repeated hold violations across neighboring wdata bits because the structure is the same (txn_wdata[*] -> a22o -> flop D).\n\nArea/power expectation: power is very low in the source build (total_power_w=0.0351 W, far below 2 W) and die area is tiny (0.1539 mm\u00b2). A few buffer instances should remain within limits, but final area/power must be re-measured after execution.",
+        "actions": [
+          {
+            "operation": "insert_buffer",
+            "pin": "u_request_queue_entry_q_reg[2][wdata][28]/D",
+            "cell": "sky130_fd_sc_hd__buf_4",
+            "reason": "Hold violation on this sink (Required 0.152 ns, Arrival 0.099 ns => slack -0.053 ns). This endpoint is driven by g184506__1705 (sky130_fd_sc_hd__a22o_1) immediately into the flop D; inserting a non-inverting buffer at the D pin adds local delay to repair negative hold while avoiding clock/reset buffering."
+          },
+          {
+            "operation": "insert_buffer",
+            "pin": "u_request_queue_entry_q_reg[2][wdata][1]/D",
+            "cell": "sky130_fd_sc_hd__buf_4",
+            "reason": "Second tight hold violation case (Required 0.152 ns, Arrival 0.099 ns => slack -0.052 ns) with similar adjacency (txn_wdata[1] -> g184479__5122 sky130_fd_sc_hd__a22o_1 -> flop D). Buffering this D pin is a minimal, structure-consistent hold fix."
+          },
+          {
+            "operation": "insert_buffer",
+            "pin": "u_request_queue_entry_q_reg[3][wdata][10]/D",
+            "cell": "sky130_fd_sc_hd__buf_4",
+            "reason": "Third tight hold violation case (Required 0.152 ns, Arrival 0.099 ns => slack -0.052 ns). Buffer insertion at the flop D pin targets the same immediate driver pattern seen in the hold report."
+          }
+        ]
+      },
+      "generated_outdir": "build_GDSII_sa734463_210MHz_ai_a39716f6_01",
+      "physical_verification_report_dir": "/home/antgamez1203/CAPSTONE/shared/top_orchestrator/runs/internal_210MHz_20261104_131739_273376/002_backend/backend_reports/physical_verification/c53e3575e8344e51ad8034b4ad8558ad",
+      "setup_status": "passed",
+      "wns_ns": 0.05,
+      "report": "/home/antgamez1203/CAPSTONE/shared/top_orchestrator/runs/internal_210MHz_20261104_131739_273376/002_backend/backend_reports/timing_closure/remote/a39716f6df5643a6a62099ed58ff4e55/build_GDSII_sa734463_210MHz_ai_a39716f6_01__reports__timing_postroute.rpt",
+      "metrics_fetch": [
+        {
+          "ok": true,
+          "remote_path": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/server/backend/build_GDSII_sa734463_210MHz_ai_a39716f6_01/reports/die_area.rpt",
+          "local_path": "/home/antgamez1203/CAPSTONE/shared/top_orchestrator/runs/internal_210MHz_20261104_131739_273376/002_backend/backend_reports/timing_closure/remote/a39716f6df5643a6a62099ed58ff4e55/build_GDSII_sa734463_210MHz_ai_a39716f6_01__reports__die_area.rpt",
+          "error": null
+        },
+        {
+          "ok": true,
+          "remote_path": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/server/backend/build_GDSII_sa734463_210MHz_ai_a39716f6_01/reports/power_postroute.rpt",
+          "local_path": "/home/antgamez1203/CAPSTONE/shared/top_orchestrator/runs/internal_210MHz_20261104_131739_273376/002_backend/backend_reports/timing_closure/remote/a39716f6df5643a6a62099ed58ff4e55/build_GDSII_sa734463_210MHz_ai_a39716f6_01__reports__power_postroute.rpt",
+          "error": null
+        }
+      ],
+      "limits": {
+        "die_area_mm2": 0.1538719504,
+        "total_power_w": 0.03519731,
+        "max_die_area_mm2": 8.0,
+        "max_power_w": 2.0,
+        "within_limits": true,
+        "power_basis": "Innovus report_power; activity and analysis conditions inherited from the design"
+      },
+      "hold_wns_ns": 0.059
+    }
+  ],
+  "limits": {
+    "die_area_mm2": 0.1538719504,
+    "total_power_w": 0.03519731,
+    "max_die_area_mm2": 8.0,
+    "max_power_w": 2.0,
+    "within_limits": true,
+    "power_basis": "Innovus report_power; activity and analysis conditions inherited from the design"
+  },
+  "best_attempt": {
+    "attempt": 4,
+    "outdir": "build_GDSII_sa734463_210MHz_ai_a39716f6_01",
+    "mapped_snapshot": "build_mapped_snapshot_sa734463_210MHz_01",
+    "target_period_ns": 4.761904761904762,
+    "settings": {
+      "innovus_utilization": 0.6,
+      "innovus_ccopt_target_skew": 0.25,
+      "innovus_ccopt_target_max_transition": 0.5
+    },
+    "status": "passed",
+    "top_module": "ddr4_controller_top",
+    "kind": "ai_resize",
+    "source_outdir": "build_GDSII_sa734463_210MHz_01",
+    "ai_plan": {
+      "summary": "Selected source build: build_GDSII_sa734463_210MHz_01 (attempt 1) since it is the only eligible checkpoint with measured setup passing (WNS +0.054 ns) and die area/power comfortably within limits (die_area_mm2=0.1539, total_power_w=0.0351).\n\nWhat\u2019s failing (post-route, measured):\nSetup (passed): e.g. Path 1 from u_request_queue_entry_q_reg[3][bank][1]/Q_N to service_wdata_q_reg[23]/D shows Arrival 5.087 ns vs Required 5.140 ns => Setup slack +0.054 ns (same as overall WNS).\nHold (violated): early paths from txn_wdata[*] to u_request_queue_entry_q_reg[*][wdata][*]/D have Arrival ~0.098\u20130.100 ns vs Required ~0.150\u20130.152 ns with Hold slack about -0.052 to -0.053 ns. The tightest shown cases are:\n- u_request_queue_entry_q_reg[2][wdata][28]/D: Required 0.152 ns, Arrival 0.099 ns => Hold slack -0.053 ns. The endpoint is driven immediately by g184506__1705 (sky130_fd_sc_hd__a22o_1) then the flop D pin.\n- Similar negative slack (-0.052 ns) appears for u_request_queue_entry_q_reg[2][wdata][1]/D (driven by g184479__5122) and u_request_queue_entry_q_reg[3][wdata][10]/D (driven by g184371__1881). \n\nGeometry evidence (source): geom.rpt reports no DRC violations were found, so we focus purely on timing fixes.\n\nChosen repair strategy: buffer insertion at the sequential data sink side of the failing hold paths (do not buffer clock/reset). Since the hold violations are ~50 ps, a small amount of extra non-inverting delay at the D input path to these flops is the most direct way to raise hold slack while typically preserving setup (additional delay at early-launch/near-flop affects hold primarily; setup will be re-optimized/measured by the executor).\n\nConcrete minimal experiment (legal action): insert a non-inverting buffer on the D pin network feeding the worst hold endpoints listed above. This targets the specific cells in the hold report that are right before the flops (sky130_fd_sc_hd__a22o_1 + D). Adding buffer delay at these sinks should reduce the likelihood of repeated hold violations across neighboring wdata bits because the structure is the same (txn_wdata[*] -> a22o -> flop D).\n\nArea/power expectation: power is very low in the source build (total_power_w=0.0351 W, far below 2 W) and die area is tiny (0.1539 mm\u00b2). A few buffer instances should remain within limits, but final area/power must be re-measured after execution.",
+      "actions": [
+        {
+          "operation": "insert_buffer",
+          "pin": "u_request_queue_entry_q_reg[2][wdata][28]/D",
+          "cell": "sky130_fd_sc_hd__buf_4",
+          "reason": "Hold violation on this sink (Required 0.152 ns, Arrival 0.099 ns => slack -0.053 ns). This endpoint is driven by g184506__1705 (sky130_fd_sc_hd__a22o_1) immediately into the flop D; inserting a non-inverting buffer at the D pin adds local delay to repair negative hold while avoiding clock/reset buffering."
+        },
+        {
+          "operation": "insert_buffer",
+          "pin": "u_request_queue_entry_q_reg[2][wdata][1]/D",
+          "cell": "sky130_fd_sc_hd__buf_4",
+          "reason": "Second tight hold violation case (Required 0.152 ns, Arrival 0.099 ns => slack -0.052 ns) with similar adjacency (txn_wdata[1] -> g184479__5122 sky130_fd_sc_hd__a22o_1 -> flop D). Buffering this D pin is a minimal, structure-consistent hold fix."
+        },
+        {
+          "operation": "insert_buffer",
+          "pin": "u_request_queue_entry_q_reg[3][wdata][10]/D",
+          "cell": "sky130_fd_sc_hd__buf_4",
+          "reason": "Third tight hold violation case (Required 0.152 ns, Arrival 0.099 ns => slack -0.052 ns). Buffer insertion at the flop D pin targets the same immediate driver pattern seen in the hold report."
+        }
+      ]
+    },
+    "generated_outdir": "build_GDSII_sa734463_210MHz_ai_a39716f6_01",
+    "physical_verification_report_dir": "/home/antgamez1203/CAPSTONE/shared/top_orchestrator/runs/internal_210MHz_20261104_131739_273376/002_backend/backend_reports/physical_verification/c53e3575e8344e51ad8034b4ad8558ad",
+    "setup_status": "passed",
+    "wns_ns": 0.05,
+    "report": "/home/antgamez1203/CAPSTONE/shared/top_orchestrator/runs/internal_210MHz_20261104_131739_273376/002_backend/backend_reports/timing_closure/remote/a39716f6df5643a6a62099ed58ff4e55/build_GDSII_sa734463_210MHz_ai_a39716f6_01__reports__timing_postroute.rpt",
+    "metrics_fetch": [
+      {
+        "ok": true,
+        "remote_path": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/server/backend/build_GDSII_sa734463_210MHz_ai_a39716f6_01/reports/die_area.rpt",
+        "local_path": "/home/antgamez1203/CAPSTONE/shared/top_orchestrator/runs/internal_210MHz_20261104_131739_273376/002_backend/backend_reports/timing_closure/remote/a39716f6df5643a6a62099ed58ff4e55/build_GDSII_sa734463_210MHz_ai_a39716f6_01__reports__die_area.rpt",
+        "error": null
+      },
+      {
+        "ok": true,
+        "remote_path": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/server/backend/build_GDSII_sa734463_210MHz_ai_a39716f6_01/reports/power_postroute.rpt",
+        "local_path": "/home/antgamez1203/CAPSTONE/shared/top_orchestrator/runs/internal_210MHz_20261104_131739_273376/002_backend/backend_reports/timing_closure/remote/a39716f6df5643a6a62099ed58ff4e55/build_GDSII_sa734463_210MHz_ai_a39716f6_01__reports__power_postroute.rpt",
+        "error": null
+      }
+    ],
+    "limits": {
+      "die_area_mm2": 0.1538719504,
+      "total_power_w": 0.03519731,
+      "max_die_area_mm2": 8.0,
+      "max_power_w": 2.0,
+      "within_limits": true,
+      "power_basis": "Innovus report_power; activity and analysis conditions inherited from the design"
+    },
+    "hold_wns_ns": 0.059
+  },
+  "physical_source_selection": {
+    "summary": "All three eligible presets have zero DRC/antenna violations, but none achieve hold at the requested period (negative hold WNS: attempt1 -0.053ns, attempt2 -0.035ns, attempt3 -0.041ns). Setup also fails for attempt2 and attempt3 (negative setup WNS: attempt2 -0.028ns, attempt3 -0.043ns), while attempt1 has positive setup WNS (+0.054ns). Therefore, attempt 1 is the most recoverable: it is the only one with passing (positive) setup slack and has the smallest magnitude hold violation among the failing setups (though attempt2 has slightly better hold WNS, attempt2\u2019s setup is worse). Area/power are within limits for all, with attempt1 also offering the best setup headroom and comparable die-area/power headroom.",
+    "selected_attempt": 1
+  }
+}

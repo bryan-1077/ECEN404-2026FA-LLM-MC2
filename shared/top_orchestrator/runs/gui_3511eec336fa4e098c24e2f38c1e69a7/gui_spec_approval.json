@@ -1,0 +1,12 @@
+{
+  "description": "medium",
+  "assumptions": [
+    "Interpreted 'medium' as the medium preset (balanced/default-like performance)."
+  ],
+  "preset": "medium",
+  "digest": "183901aeb1db1434bc783930c3dd872b393d7b252c7870e3037826ac3a01f702",
+  "proposed_digest": "183901aeb1db1434bc783930c3dd872b393d7b252c7870e3037826ac3a01f702",
+  "edited": false,
+  "revision": 1,
+  "approved": true
+}

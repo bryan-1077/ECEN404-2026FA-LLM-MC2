@@ -1,0 +1,4 @@
+{
+  "summary": "Selected preset 2. Both eligible attempts have 0 DRC and 0 antenna issues, but neither has passed hold at the target period (negative hold WNS in both cases: attempt 2 hold WNS -0.051 ns; attempt 3 hold WNS -0.032 ns). Attempt 2 has passing setup slack (setup WNS +0.011 ns) while attempt 3 fails setup (setup WNS -0.075 ns). Given the priority to prefer passing setup over failing setup, attempt 2 is more recoverable: its setup is already close to meeting timing, while hold needs repair in both. Attempt 3 is worse because it has both setup violations and hold violations, so there\u2019s less timing headroom to trade during hold recovery. Area/power are within limits for both, with attempt 2 slightly lower than attempt 3, but the dominant differentiator is setup pass vs setup fail.",
+  "selected_attempt": 2
+}

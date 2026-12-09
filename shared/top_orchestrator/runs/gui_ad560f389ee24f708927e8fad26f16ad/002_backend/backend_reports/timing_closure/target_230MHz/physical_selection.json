@@ -1,0 +1,4 @@
+{
+  "summary": "Selected preset 2. It has the best (highest) setup slack among the eligible attempts: setup WNS=+0.162 ns (vs +0.112 ns for attempt 1 and +0.034 ns for attempt 3). All attempts have DRC=0 and antenna violations=0, but hold is violated for all. Attempt 2\u2019s hold is slightly worse than attempt 1 in worst slack (hold WNS=-0.042 ns vs -0.035 ns) yet it provides substantially more setup margin, making it a better starting checkpoint for recovery work. Attempt 3 has relatively near-zero hold slack (hold WNS=-0.002 ns) but its setup WNS is much lower (+0.034 ns), so it is less preferable because the priority is passing setup rather than optimizing hold only. Area/power remain within limits for all.",
+  "selected_attempt": 2
+}

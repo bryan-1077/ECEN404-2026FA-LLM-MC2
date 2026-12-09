@@ -1,0 +1,111 @@
+{
+  "mode": "system",
+  "top_module": "ddr4_controller_top",
+  "status": "PASS_WITH_GAPS",
+  "agents": {
+    "agent1": "PASS",
+    "agent2": "PASS",
+    "agent3": "PASS_WITH_GAPS"
+  },
+  "functional_rtl": "PASS",
+  "protocol_timing_compliance": "PASS_WITH_GAPS",
+  "traffic": {
+    "presented": 7080,
+    "accepted": 7080,
+    "dispatched": 7076,
+    "completed": 7074,
+    "cancelled_by_reset": 6,
+    "outstanding": 0,
+    "lost": 0,
+    "duplicated": 0,
+    "data_mismatches": 0,
+    "responses_checked": 2716,
+    "accounting_proven": true
+  },
+  "simulation": {
+    "uvm_error": 0,
+    "uvm_fatal": 0,
+    "scoreboard_pass": 282486,
+    "scoreboard_fail": 0,
+    "compile_passed": true,
+    "compile_invoked": true,
+    "simulation_invoked": true,
+    "simulation_passed": true
+  },
+  "requirements": {
+    "passed": 14,
+    "failed": 0,
+    "not_tested": 0
+  },
+  "vectors": {
+    "generated": 29,
+    "executed": 28,
+    "passed": 28,
+    "passed_with_gaps": 0,
+    "failed": 0,
+    "not_tested": 0,
+    "not_applicable": 1
+  },
+  "agent2_system_report": "agent2/system_report.json",
+  "agent3_system_report": "agent3/system_report.json",
+  "coverage_limitations": [
+    {
+      "timing_rule": "tCL",
+      "reason": "CAS options are profile metadata, not a fixed host response-latency contract."
+    },
+    {
+      "timing_rule": "tRC",
+      "reason": "Profile value exists but no reviewed command/event pair implements this requirement. Fixed host response latency is not assumed."
+    },
+    {
+      "timing_rule": "tREFI",
+      "reason": "Profile value exists but no reviewed command/event pair implements this requirement. Fixed host response latency is not assumed."
+    },
+    {
+      "timing_rule": "tRFC1",
+      "reason": "Profile value exists but no reviewed command/event pair implements this requirement. Fixed host response latency is not assumed."
+    },
+    {
+      "timing_rule": "tRAS",
+      "reason": "No physical ACT/column/PRE command pair is exposed; this checks the implemented bank timer only."
+    },
+    {
+      "timing_rule": "tRCD",
+      "reason": "No physical ACT/column/PRE command pair is exposed; this checks the implemented bank timer only."
+    },
+    {
+      "timing_rule": "tRP",
+      "reason": "No physical ACT/column/PRE command pair is exposed; this checks the implemented bank timer only."
+    },
+    {
+      "timing_rule": "tFAW",
+      "reason": "Exact legal boundary was not observed; no boundary coverage claimed."
+    },
+    {
+      "timing_rule": "tRAS",
+      "reason": "Exact legal boundary was not observed; no boundary coverage claimed."
+    },
+    {
+      "timing_rule": "tRCD",
+      "reason": "Exact legal boundary was not observed; no boundary coverage claimed."
+    },
+    {
+      "timing_rule": "tRP",
+      "reason": "Exact legal boundary was not observed; no boundary coverage claimed."
+    }
+  ],
+  "physical_STA_verified": false,
+  "backend_executed": false,
+  "ready_for_backend": true,
+  "verification_readiness": "READY_FOR_BACKEND",
+  "failure": {
+    "classification": null,
+    "disposition": null,
+    "frontend_feedback": null
+  },
+  "agent_reports": {
+    "agent1": "agent1/report.json",
+    "agent2": "agent2/report.json",
+    "agent3": "agent3/report.json"
+  }
+}

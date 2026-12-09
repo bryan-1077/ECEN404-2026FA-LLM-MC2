@@ -1,0 +1,73 @@
+{
+  "checker_identity": "82bbafd6c6c1f1db2976c70b60aa7a14fe448893dc9aaea53750bdf5aba87575",
+  "rtl_files": [
+    {
+      "path": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/734463/validation_runs/run_62561207807b451fac1e7c02146b5646/input/rtl/ddr4_bank_activate_fsm.sv",
+      "sha256": "2bbbab11b86983800ab2ce0354c5844d1f48adfee1399dbb25aa483af153542c"
+    },
+    {
+      "path": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/734463/validation_runs/run_62561207807b451fac1e7c02146b5646/input/rtl/ddr4_bank_bank_sequencer.sv",
+      "sha256": "b7493d9c90808a8ffc06466993406924336953e80137fde258f7d758cc062214"
+    },
+    {
+      "path": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/734463/validation_runs/run_62561207807b451fac1e7c02146b5646/input/rtl/ddr4_bank_precharge_fsm.sv",
+      "sha256": "fb5fa5528536a5958d4e28faed7a28e682602174a95e4ebfbd6756bfe65a4c6b"
+    },
+    {
+      "path": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/734463/validation_runs/run_62561207807b451fac1e7c02146b5646/input/rtl/ddr4_bank_tRAS_fsm.sv",
+      "sha256": "fcd177779b63505fb58de87bdc58a37ec2d11dab0076341bed98136ac23e34d4"
+    },
+    {
+      "path": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/734463/validation_runs/run_62561207807b451fac1e7c02146b5646/input/rtl/ddr4_bank_top.sv",
+      "sha256": "768d697e777fbef0e2cd996fa7f941d655f80d8c6b8ec371ff68a4e65ddf4617"
+    },
+    {
+      "path": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/734463/validation_runs/run_62561207807b451fac1e7c02146b5646/input/rtl/ddr4_controller_top.sv",
+      "sha256": "c3935c06db28ad3bdbbb5c5be3b62e3c8d980ac9cfa9fa650f876002e35232a3"
+    },
+    {
+      "path": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/734463/validation_runs/run_62561207807b451fac1e7c02146b5646/input/rtl/ddr4_refresh_refresh_controller.sv",
+      "sha256": "83883a382f160cab72c8887377f4e212fb20f5661ec1101915d0835c82851592"
+    },
+    {
+      "path": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/734463/validation_runs/run_62561207807b451fac1e7c02146b5646/input/rtl/ddr4_request_queue.sv",
+      "sha256": "0e0ddab6b7f1de7ee1be7a673c8ba4a772aa0e132a5940b80b9c6bde405957c0"
+    },
+    {
+      "path": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/734463/validation_runs/run_62561207807b451fac1e7c02146b5646/input/rtl/ddr4_scheduler_scheduler.sv",
+      "sha256": "245de2f6dee2e2fb0ce3f20c532670ebf51ac480e99d87db0c9207a1eb5ba93f"
+    },
+    {
+      "path": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/734463/validation_runs/run_62561207807b451fac1e7c02146b5646/input/rtl/ddr4_tFAW_tFAW_tracker.sv",
+      "sha256": "a3e72e344655817bfd3009c0d1aca697f8d0a4ad08f77ce44d1f82d834f0d3df"
+    },
+    {
+      "path": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/734463/validation_runs/run_62561207807b451fac1e7c02146b5646/input/rtl/ddr4_tRRD_simple_tRRD.sv",
+      "sha256": "5ad30e7ad09b6ab72c94e78448a3be7d2b8ce2232c0255c7a1b0b3da55359d5a"
+    }
+  ],
+  "testbench_files": [
+    {
+      "original_path": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/734463/validation_runs/run_62561207807b451fac1e7c02146b5646/input/rtl/verification_reports/2026-11-04_13-25-24/agent2/work/tb_auto/dut_if.sv",
+      "path": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/734463/validation_runs/run_62561207807b451fac1e7c02146b5646/input/rtl/verification_reports/2026-11-04_13-25-24/agent2/work/build_auto/uvm_runs/run_gwqoyd3g/tb_auto/dut_if.sv",
+      "sha256": "ee9dde33839440cf774c0aef8e3445e3e3d68d82e9e2e3e7c84b23e3dc66f2b1"
+    },
+    {
+      "original_path": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/734463/validation_runs/run_62561207807b451fac1e7c02146b5646/input/rtl/verification_reports/2026-11-04_13-25-24/agent2/work/tb_auto/dut_pkg.sv",
+      "path": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/734463/validation_runs/run_62561207807b451fac1e7c02146b5646/input/rtl/verification_reports/2026-11-04_13-25-24/agent2/work/build_auto/uvm_runs/run_gwqoyd3g/tb_auto/dut_pkg.sv",
+      "sha256": "3124d125af9513d2ddf1a855cc73be85a3f9bb865e707be1922964e8154a762b"
+    },
+    {
+      "original_path": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/734463/validation_runs/run_62561207807b451fac1e7c02146b5646/input/rtl/verification_reports/2026-11-04_13-25-24/agent2/work/tb_auto/dut_tb_top.sv",
+      "path": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/734463/validation_runs/run_62561207807b451fac1e7c02146b5646/input/rtl/verification_reports/2026-11-04_13-25-24/agent2/work/build_auto/uvm_runs/run_gwqoyd3g/tb_auto/dut_tb_top.sv",
+      "sha256": "c0deebb5d8ea3319af6d6c6c5e50d5ddfff7e4fe9680f00998ed9240277863f9"
+    }
+  ],
+  "manifest_sha256": "c3c8cff4310a27878ed9c7efcc50b64663f2b01647a34f352f804bc32736e4d2",
+  "configuration_hash": "1d4e1cf1d16cda68b29b896ad2dbd160fdae15d7786cf871c99ea69c57a54d91",
+  "contract_hash": "7f0a681580ee4dded809ffa596236acd58739f6fca261738e6aa594b0b5a5000",
+  "requirement_hash": "5d0ec7334597b2edf35f353975a707bf1f8e0c4a73251d4bdf1508549f9891b0",
+  "trusted_checker_hash": "a20c1900f4d4c5ab8d54accb17de1871d3a7162701506edae53765060264c448",
+  "agent2_result": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/734463/validation_runs/run_62561207807b451fac1e7c02146b5646/input/rtl/verification_reports/2026-11-04_13-25-24/agent2/system_report.json",
+  "environment": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/734463/validation_runs/run_62561207807b451fac1e7c02146b5646/input/rtl/verification_reports/2026-11-04_13-25-24/agent2/work/build_auto/uvm_runs/run_gwqoyd3g/uvm_environment.json"
+}

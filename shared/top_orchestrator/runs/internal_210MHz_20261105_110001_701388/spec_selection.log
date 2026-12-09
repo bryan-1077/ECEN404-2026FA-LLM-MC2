@@ -1,0 +1,18 @@
+[2026-11-05 11:00:02 CST] [INFO] Loading...
+[2026-11-05 11:00:02 CST] [TPM] Configuration/protected.gpt-5.4-nano: reserving 3,202; rolling reservations 3,202/80,000 tokens (estimated)
+
+[2026-11-05 11:00:07 CST] [INTERPRETED CONFIG]
+[2026-11-05 11:00:07 CST] [SUMMARY]
+[2026-11-05 11:00:07 CST] Protocol : DDR4
+[2026-11-05 11:00:07 CST] Speed    : 3200
+[2026-11-05 11:00:07 CST] Banks    : 4
+[2026-11-05 11:00:07 CST] Scheduler: simple
+[2026-11-05 11:00:07 CST] PagePol  : open_page
+[2026-11-05 11:00:07 CST] Refresh  : enabled
+[2026-11-05 11:00:07 CST] tFAW     : enabled
+[2026-11-05 11:00:07 CST] tRRD     : enabled
+[2026-11-05 11:00:07 CST] [ASSUMPTIONS]
+[2026-11-05 11:00:07 CST] - Preset inference: user requested 'Fastest', mapping to the fastest DDR4 controller preset.
+
+[2026-11-05 11:00:07 CST] Trying to interpret your request, is this something you're happy with?
+[2026-11-05 11:00:07 CST] Write this configuration to /home/antgamez1203/CAPSTONE/shared/top_orchestrator/runs/internal_210MHz_20261105_110001_701388/approved_specs.yaml? (y/n): [CONFIG] Wrote /home/antgamez1203/CAPSTONE/shared/top_orchestrator/runs/internal_210MHz_20261105_110001_701388/approved_specs.yaml

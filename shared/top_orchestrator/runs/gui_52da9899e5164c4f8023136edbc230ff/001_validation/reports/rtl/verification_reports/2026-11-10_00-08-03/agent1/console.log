@@ -1,0 +1,58 @@
+[REPORTS] /mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/743283/validation_runs/run_749376017d1e4319bc125c4148b8de0f/input/rtl/verification_reports/2026-11-10_00-08-03/agent1/report.json
+
+============================================================
+AGENT 1 — FULL SYSTEM RTL VALIDATION
+============================================================
+Mode                   : SYSTEM
+Top module             : ddr4_controller_top
+RTL files discovered   : 9
+Module definitions     : 9
+
+Hierarchy:
+  Reachable modules    : 9
+  Unused modules       : 0
+  Missing modules      : 0
+  Duplicate modules    : 0
+
+Configuration (normalized manifest.configuration):
+  DDR rate             : 2400
+  Banks                : 1
+  Scheduler            : simple
+  Page policy          : close_page
+  Refresh              : enabled
+  tRRD                 : disabled
+  tFAW                 : disabled
+
+Specifications:
+  Specs found          : 7
+  Specs valid          : 7
+  ddr4_bank_activate_fsm: PASS
+  ddr4_bank_bank_sequencer: PASS
+  ddr4_bank_precharge_fsm: PASS
+  ddr4_bank_tRAS_fsm: PASS
+  ddr4_bank_top: NO_MODULE_SPEC
+  ddr4_controller_top: NO_MODULE_SPEC
+  ddr4_refresh_refresh_controller: PASS
+  ddr4_request_queue: PASS
+  ddr4_scheduler_scheduler: PASS
+  Wrapper specs        : not required in system mode
+
+Integration:
+  Top Module           : PASS
+  Hierarchy            : PASS
+  Dependencies         : PASS
+  Interfaces           : PASS
+  Clock Reset          : PASS
+  Configuration        : PASS
+
+Compilation:
+  Tool                 : VCS
+  Full hierarchy       : PASS
+  Elaboration          : PASS
+  Compile log          : /mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/743283/validation_runs/run_749376017d1e4319bc125c4148b8de0f/input/rtl/verification_reports/2026-11-10_00-08-03/agent1/work/compile/compile.log
+  Deferred static checks: 3
+
+AGENT 1 SYSTEM RESULT : PASS
+Verification readiness: READY_FOR_SYSTEM_AGENT_2_AND_AGENT_3
+Structural/integration validation only. No functional controller behavior has been proven.
+============================================================

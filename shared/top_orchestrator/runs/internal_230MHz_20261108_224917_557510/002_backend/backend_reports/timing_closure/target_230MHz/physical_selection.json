@@ -1,0 +1,4 @@
+{
+  "summary": "Selected attempt 1. All three eligible presets have zero DRC/antenna violations but fail hold at the requested period (negative hold WNS: attempt1 -0.036 ns, attempt2 -0.038 ns, attempt3 -0.024 ns). Among them, attempt 1 has the best setup outcome (attempt1 setup WNS +0.053 ns vs attempt2 +0.011 ns and attempt3 -0.013 ns). Although attempt 3 has less negative hold slack magnitude, it is worse on setup (violated), so attempt 1 is the best starting checkpoint for hold recovery while maintaining the highest likelihood of passing setup. Area/power are within limits for all; attempt 1 also has slightly better area/power than attempt 3 and similar to attempt 2.",
+  "selected_attempt": 1
+}

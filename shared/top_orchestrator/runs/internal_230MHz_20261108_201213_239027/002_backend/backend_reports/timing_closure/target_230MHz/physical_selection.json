@@ -1,0 +1,4 @@
+{
+  "summary": "Selected attempt 2. Both eligible presets (2 and 3) have 0 DRC/0 antenna and meet the area/power limits, but neither has passed hold at the target period. Attempt 2 has small worst setup slack (WNS = -0.021 ns) and relatively less negative hold slack than attempt 3 (hold WNS -0.036 ns vs -0.052 ns). Attempt 3, while having positive setup WNS (0.010 ns), has worse hold negativity, making recovery less favorable. Attempt 1 is worse because it has antenna violations and fails both setup and hold.",
+  "selected_attempt": 2
+}

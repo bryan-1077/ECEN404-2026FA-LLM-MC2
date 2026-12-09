@@ -1,0 +1,242 @@
+{
+  "checker_identity": "50272fae50e5f160358bcef2742a0614827515b95bffa86e6001617d52821c0e",
+  "checker_compile_valid": true,
+  "compile_invoked": true,
+  "compile_result": "PASS",
+  "checker_reuse_eligible": true,
+  "generation": {
+    "mode": "LLM_REPAIRED",
+    "reuse_eligible": true,
+    "model": "protected.Claude Sonnet 4.5",
+    "attempts": [
+      {
+        "prompt_hash": "4acad56168d866102e6775e4e73da7114a36b2d551ced5802e14984628f255e0",
+        "input_hash": "db1fc2d8201dbf46bc56dc90870450fea3fa63d40a5bf640ecb0ed5078b73f5f",
+        "raw_response": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745351/validation_runs/run_0aed6358875241f2be262580989bbd9f/input/rtl/verification_reports/2026-11-10_17-47-31/agent2/work/build_auto/llm_raw_iter_0_system.txt",
+        "timestamp": "2026-11-10T23:48:03.180158+00:00",
+        "model": "protected.Claude Sonnet 4.5"
+      },
+      {
+        "prompt_hash": "fa9b30deddc35923fbf6b32e286de948b143861ee07584ea9f9e2a2d2b6c0c08",
+        "input_hash": "db1fc2d8201dbf46bc56dc90870450fea3fa63d40a5bf640ecb0ed5078b73f5f",
+        "raw_response": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745351/validation_runs/run_0aed6358875241f2be262580989bbd9f/input/rtl/verification_reports/2026-11-10_17-47-31/agent2/work/build_auto/llm_raw_iter_1_system.txt",
+        "timestamp": "2026-11-10T23:48:31.485150+00:00",
+        "model": "protected.Claude Sonnet 4.5"
+      }
+    ],
+    "source_environment": null,
+    "vcs_invoked": true,
+    "repair_exhausted": false,
+    "timestamp": "2026-11-10T23:47:45.602437+00:00",
+    "rtl_hashes": {
+      "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745351/validation_runs/run_0aed6358875241f2be262580989bbd9f/input/rtl/ddr4_bank_activate_fsm.sv": "2bbbab11b86983800ab2ce0354c5844d1f48adfee1399dbb25aa483af153542c",
+      "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745351/validation_runs/run_0aed6358875241f2be262580989bbd9f/input/rtl/ddr4_bank_bank_sequencer.sv": "b7493d9c90808a8ffc06466993406924336953e80137fde258f7d758cc062214",
+      "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745351/validation_runs/run_0aed6358875241f2be262580989bbd9f/input/rtl/ddr4_bank_precharge_fsm.sv": "fb5fa5528536a5958d4e28faed7a28e682602174a95e4ebfbd6756bfe65a4c6b",
+      "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745351/validation_runs/run_0aed6358875241f2be262580989bbd9f/input/rtl/ddr4_bank_tRAS_fsm.sv": "fcd177779b63505fb58de87bdc58a37ec2d11dab0076341bed98136ac23e34d4",
+      "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745351/validation_runs/run_0aed6358875241f2be262580989bbd9f/input/rtl/ddr4_bank_top.sv": "768d697e777fbef0e2cd996fa7f941d655f80d8c6b8ec371ff68a4e65ddf4617",
+      "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745351/validation_runs/run_0aed6358875241f2be262580989bbd9f/input/rtl/ddr4_controller_top.sv": "c3935c06db28ad3bdbbb5c5be3b62e3c8d980ac9cfa9fa650f876002e35232a3",
+      "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745351/validation_runs/run_0aed6358875241f2be262580989bbd9f/input/rtl/ddr4_refresh_refresh_controller.sv": "83883a382f160cab72c8887377f4e212fb20f5661ec1101915d0835c82851592",
+      "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745351/validation_runs/run_0aed6358875241f2be262580989bbd9f/input/rtl/ddr4_request_queue.sv": "4a4967c00511268edc41bec692aa281a320a782641b1d4ee50b6ea10a0da130a",
+      "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745351/validation_runs/run_0aed6358875241f2be262580989bbd9f/input/rtl/ddr4_scheduler_scheduler.sv": "6caaea1edf58ff0282364c0a1841686f34f459e412e0fe7efa0aaa7d6b463f97",
+      "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745351/validation_runs/run_0aed6358875241f2be262580989bbd9f/input/rtl/ddr4_tFAW_tFAW_tracker.sv": "a3e72e344655817bfd3009c0d1aca697f8d0a4ad08f77ce44d1f82d834f0d3df",
+      "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745351/validation_runs/run_0aed6358875241f2be262580989bbd9f/input/rtl/ddr4_tRRD_simple_tRRD.sv": "5ad30e7ad09b6ab72c94e78448a3be7d2b8ce2232c0255c7a1b0b3da55359d5a"
+    },
+    "manifest_hash": "c3c8cff4310a27878ed9c7efcc50b64663f2b01647a34f352f804bc32736e4d2",
+    "configuration_hash": "1d4e1cf1d16cda68b29b896ad2dbd160fdae15d7786cf871c99ea69c57a54d91",
+    "contract_hash": "cb46204756a5e7d407883f2eae98bacea53250fdd9aa1bfc9ec68272b3107a0f",
+    "requirement_hash": "5d0ec7334597b2edf35f353975a707bf1f8e0c4a73251d4bdf1508549f9891b0",
+    "audit": {
+      "passed": true,
+      "policy": "trusted_semantics_and_uvm_structure_v2",
+      "checks": {
+        "required_classes": "PASS",
+        "trusted_checker": "PASS",
+        "topology": "PASS",
+        "lifecycle": "PASS",
+        "interface_contract": "PASS"
+      },
+      "failures": {
+        "required_classes": [],
+        "trusted_checker": [],
+        "topology": [],
+        "lifecycle": [],
+        "interface_contract": []
+      },
+      "classes_detected": [
+        "dut_item",
+        "dut_sample",
+        "dut_driver",
+        "dut_monitor",
+        "dut_scoreboard",
+        "dut_sequence",
+        "dut_sequencer",
+        "dut_agent",
+        "dut_env",
+        "dut_test"
+      ],
+      "trusted_scaffolding_hash": "7067a0aabb1557a83c01565073dda28c6371ea435586c5a5420d0ddb3dae550e",
+      "components": [
+        "dut_item",
+        "dut_sequence",
+        "dut_sequencer",
+        "dut_driver",
+        "dut_monitor",
+        "dut_agent",
+        "dut_scoreboard",
+        "dut_env",
+        "dut_test"
+      ]
+    },
+    "compile_valid": true,
+    "integrity_audit_passed": true,
+    "input_hash": "db1fc2d8201dbf46bc56dc90870450fea3fa63d40a5bf640ecb0ed5078b73f5f",
+    "iteration_history": [
+      {
+        "prompt_hash": "4acad56168d866102e6775e4e73da7114a36b2d551ced5802e14984628f255e0",
+        "input_hash": "db1fc2d8201dbf46bc56dc90870450fea3fa63d40a5bf640ecb0ed5078b73f5f",
+        "raw_response": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745351/validation_runs/run_0aed6358875241f2be262580989bbd9f/input/rtl/verification_reports/2026-11-10_17-47-31/agent2/work/build_auto/llm_raw_iter_0_system.txt",
+        "timestamp": "2026-11-10T23:48:03.180158+00:00",
+        "model": "protected.Claude Sonnet 4.5",
+        "attempt": 1,
+        "action": "INITIAL_GENERATION",
+        "generated_files": [
+          "dut_if.sv",
+          "dut_pkg.sv",
+          "dut_tb_top.sv"
+        ],
+        "integrity_checks": {
+          "required_classes": "FAIL",
+          "trusted_checker": "PASS",
+          "topology": "PASS",
+          "lifecycle": "PASS",
+          "interface_contract": "PASS"
+        },
+        "integrity_audit": {
+          "passed": false,
+          "policy": "trusted_semantics_and_uvm_structure_v2",
+          "checks": {
+            "required_classes": "FAIL",
+            "trusted_checker": "PASS",
+            "topology": "PASS",
+            "lifecycle": "PASS",
+            "interface_contract": "PASS"
+          },
+          "failures": {
+            "required_classes": [
+              "GENERATION_RESPONSE: Audit repair needs 1 to 30 exact edits."
+            ],
+            "trusted_checker": [],
+            "topology": [],
+            "lifecycle": [],
+            "interface_contract": []
+          },
+          "classes_detected": [
+            "dut_item",
+            "dut_sample",
+            "dut_driver",
+            "dut_monitor",
+            "dut_scoreboard",
+            "dut_sequence",
+            "dut_sequencer",
+            "dut_agent",
+            "dut_env",
+            "dut_test"
+          ],
+          "trusted_scaffolding_hash": "7067a0aabb1557a83c01565073dda28c6371ea435586c5a5420d0ddb3dae550e",
+          "components": [
+            "dut_item",
+            "dut_sequence",
+            "dut_sequencer",
+            "dut_driver",
+            "dut_monitor",
+            "dut_agent",
+            "dut_scoreboard",
+            "dut_env",
+            "dut_test"
+          ]
+        },
+        "exact_failures": [
+          "GENERATION_RESPONSE: Audit repair needs 1 to 30 exact edits."
+        ],
+        "diagnostic": "required_classes: GENERATION_RESPONSE: Audit repair needs 1 to 30 exact edits.",
+        "vcs_invoked": false,
+        "vcs_result": null,
+        "repair_decision": "REPAIR_ALLOWED"
+      },
+      {
+        "prompt_hash": "fa9b30deddc35923fbf6b32e286de948b143861ee07584ea9f9e2a2d2b6c0c08",
+        "input_hash": "db1fc2d8201dbf46bc56dc90870450fea3fa63d40a5bf640ecb0ed5078b73f5f",
+        "raw_response": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745351/validation_runs/run_0aed6358875241f2be262580989bbd9f/input/rtl/verification_reports/2026-11-10_17-47-31/agent2/work/build_auto/llm_raw_iter_1_system.txt",
+        "timestamp": "2026-11-10T23:48:31.485150+00:00",
+        "model": "protected.Claude Sonnet 4.5",
+        "attempt": 2,
+        "action": "REPAIR",
+        "generated_files": [
+          "dut_if.sv",
+          "dut_pkg.sv",
+          "dut_tb_top.sv"
+        ],
+        "integrity_checks": {
+          "required_classes": "PASS",
+          "trusted_checker": "PASS",
+          "topology": "PASS",
+          "lifecycle": "PASS",
+          "interface_contract": "PASS"
+        },
+        "integrity_audit": {
+          "passed": true,
+          "policy": "trusted_semantics_and_uvm_structure_v2",
+          "checks": {
+            "required_classes": "PASS",
+            "trusted_checker": "PASS",
+            "topology": "PASS",
+            "lifecycle": "PASS",
+            "interface_contract": "PASS"
+          },
+          "failures": {
+            "required_classes": [],
+            "trusted_checker": [],
+            "topology": [],
+            "lifecycle": [],
+            "interface_contract": []
+          },
+          "classes_detected": [
+            "dut_item",
+            "dut_sample",
+            "dut_driver",
+            "dut_monitor",
+            "dut_scoreboard",
+            "dut_sequence",
+            "dut_sequencer",
+            "dut_agent",
+            "dut_env",
+            "dut_test"
+          ],
+          "trusted_scaffolding_hash": "7067a0aabb1557a83c01565073dda28c6371ea435586c5a5420d0ddb3dae550e",
+          "components": [
+            "dut_item",
+            "dut_sequence",
+            "dut_sequencer",
+            "dut_driver",
+            "dut_monitor",
+            "dut_agent",
+            "dut_scoreboard",
+            "dut_env",
+            "dut_test"
+          ]
+        },
+        "exact_failures": [],
+        "diagnostic": "",
+        "vcs_invoked": true,
+        "vcs_result": "PASS",
+        "repair_decision": "ACCEPTED"
+      }
+    ],
+    "final_vcs_invoked": true
+  },
+  "source_hashes": {
+    "dut_if.sv": "ee9dde33839440cf774c0aef8e3445e3e3d68d82e9e2e3e7c84b23e3dc66f2b1",
+    "dut_pkg.sv": "1fa11828da6b97fa6a913749c234380260bfd798a8d8160433c4298ef0cf754a",
+    "dut_tb_top.sv": "9dc4ac467f442452fe6056924db1629e5b09ce6737b2e94eeb9da2f56c982af3"
+  }
+}

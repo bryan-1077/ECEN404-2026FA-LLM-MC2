@@ -1,0 +1,41 @@
+{
+  "mode": "auto",
+  "method": "inline",
+  "display_mode": "xvfb",
+  "images": [
+    {
+      "stage": "floorplan",
+      "checkpoint": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/server/backend/build_GDSII_sa743283_240MHz_02/db/02_powerplan.enc",
+      "file": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/server/backend/build_GDSII_sa743283_240MHz_ai_6d93a4a8_02/results/screenshots/floorplan.png",
+      "log": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/server/backend/build_GDSII_sa743283_240MHz_ai_6d93a4a8_02/logs/screenshot_floorplan.log",
+      "status": "success",
+      "source_build": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/server/backend/build_GDSII_sa743283_240MHz_02",
+      "origin": "ancestor_build",
+      "width": 640,
+      "height": 480
+    },
+    {
+      "stage": "placement",
+      "checkpoint": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/server/backend/build_GDSII_sa743283_240MHz_02/db/03_place.enc",
+      "file": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/server/backend/build_GDSII_sa743283_240MHz_ai_6d93a4a8_02/results/screenshots/placement.png",
+      "log": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/server/backend/build_GDSII_sa743283_240MHz_ai_6d93a4a8_02/logs/screenshot_placement.log",
+      "status": "success",
+      "source_build": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/server/backend/build_GDSII_sa743283_240MHz_02",
+      "origin": "ancestor_build",
+      "width": 640,
+      "height": 480
+    },
+    {
+      "stage": "routing",
+      "checkpoint": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/server/backend/build_GDSII_sa743283_240MHz_ai_6d93a4a8_02/db/06_final.enc",
+      "file": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/server/backend/build_GDSII_sa743283_240MHz_ai_6d93a4a8_02/results/screenshots/routing.png",
+      "log": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/server/backend/build_GDSII_sa743283_240MHz_ai_6d93a4a8_02/logs/screenshot_routing.log",
+      "status": "success",
+      "source_build": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/server/backend/build_GDSII_sa743283_240MHz_ai_6d93a4a8_02",
+      "origin": "current_build",
+      "width": 640,
+      "height": 480
+    }
+  ],
+  "status": "success"
+}

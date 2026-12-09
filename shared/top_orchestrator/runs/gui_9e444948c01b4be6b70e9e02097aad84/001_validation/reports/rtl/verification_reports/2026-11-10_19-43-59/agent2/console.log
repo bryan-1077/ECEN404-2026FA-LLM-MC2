@@ -1,0 +1,96 @@
+[REPORTS] /mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745530/validation_runs/run_671bfb6d960d4f89be53217409d91e68/input/rtl/verification_reports/2026-11-10_19-43-59/agent2/report.json
+
+============================================================
+AGENT 2 UVM ATTEMPT 1/5
+============================================================
+Action: INITIAL_GENERATION
+[96m[UVM_TB_AGENT][0m System UVM generation attempt 1
+[96m[UVM_TB_AGENT][0m LLM model='protected.Claude Sonnet 4.5', endpoint=https://chat-api.tamu.ai/openai/chat/completions, max_tokens=16384
+[96m[VCS][0m Compiling 10 RTL file(s) + generated UVM TB...
+LLM model: protected.Claude Sonnet 4.5
+Generated:
+  dut_item : FOUND
+  dut_sequence : FOUND
+  dut_sequencer : FOUND
+  dut_driver : FOUND
+  dut_monitor : FOUND
+  dut_agent : FOUND
+  dut_scoreboard : FOUND
+  dut_env : FOUND
+  dut_test : FOUND
+Integrity audit: PASS
+  Required Classes : PASS
+  Trusted Checker : PASS
+  Topology : PASS
+  Lifecycle : PASS
+  Interface Contract : PASS
+VCS compile: PASS
+Repair decision: ACCEPTED
+
+============================================================
+AGENT 2 — FULL SYSTEM UVM VERIFICATION
+============================================================
+DUT: ddr4_controller_top
+RTL files: 10
+UVM Environment:
+  Generation mode: LLM_GENERATED
+  dut_item
+  dut_sequence
+  dut_sequencer
+  dut_driver
+  dut_monitor
+  dut_agent
+  dut_scoreboard
+  dut_env
+  dut_test
+Configuration: {"bank_count": 2, "memory_speed": "3200", "page_policy": "open_page", "protocol": "DDR4", "refresh_enabled": true, "scheduler": "simple", "tfaw_enabled": true, "trrd_enabled": false}
+Acceptance: txn_valid && txn_ready at the consuming clock edge
+Dispatch: dispatch_fire at the consuming edge removes selected_index from the request queue
+Write completion: completion_fire for the active write commits stimulus data to bank/address memory
+Read association: observed dispatch order through a single service slot; no acceptance-order assumption
+Ordering: may reorder; no FIFO guarantee
+Simulation:
+  Integrity audit   : PASS
+  VCS compile       : PASS
+  VCS simulation    : PASS
+  UVM_ERROR         : 0
+  UVM_FATAL         : 0
+  Scoreboard PASS   : 19038
+  Scoreboard FAIL   : 0
+  alternating_bank_row_replacement_timing: PASS
+  backpressure: PASS
+  bank_isolation_readback: PASS
+  bank_isolation_same_row: PASS
+  bank_readback_drain: PASS
+  bank_write_barrier: PASS
+  completion_and_new_acceptance: PASS
+  consecutive_acceptance: PASS
+  final_drain: PASS
+  final_reference_readback: PASS
+  long_mixed_traffic: PASS
+  mixed_write_barrier: PASS
+  multiple_outstanding: PASS
+  post_reset_read_drain: PASS
+  queue_saturation: PASS
+  queue_saturation_repeated_writes: PASS
+  readback_drain: PASS
+  refresh_traffic_drain: PASS
+  repeated_reads_drain: PASS
+  repeated_reads_row_hit: PASS
+  reset_cleared_memory: PASS
+  reset_idle: PASS
+  reset_outstanding: PASS
+  reset_outstanding_setup: PASS
+  single_write: PASS
+  single_write_drain: PASS
+  startup_reset: NOT_TESTED
+  timing_drain: PASS
+  traffic_around_refresh: PASS
+  write_burst_drain: PASS
+  write_readback: PASS
+Traffic accounting: {"accepted": 517, "accounting_proven": true, "cancelled_by_reset": 5, "completed": 512, "data_mismatches": 0, "dispatched": 513, "duplicated": 0, "lost": 0, "outstanding": 0, "pending_read_responses": 0, "presented": 517, "responses_checked": 179}
+Requirements: {"failed": 0, "not_tested": 0, "passed": 14}
+AGENT 2 SYSTEM RESULT : PASS
+Verification readiness: READY_FOR_SYSTEM_AGENT_3
+Phase 3 stops before Agent 3. Backend readiness has not been established.
+============================================================

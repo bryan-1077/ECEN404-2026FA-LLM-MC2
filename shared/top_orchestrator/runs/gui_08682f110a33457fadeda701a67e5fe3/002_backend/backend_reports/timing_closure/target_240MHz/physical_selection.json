@@ -1,0 +1,4 @@
+{
+  "summary": "Selected attempt 3. All three presets have 0 DRC/antenna violations but none pass hold at 4.1667ns (negative hold WNS: attempt1 -0.055ns, attempt2 -0.065ns, attempt3 -0.010ns). Attempt 3 has by far the best (closest-to-zero) hold slack among the eligible options, making it the most recoverable for fixing hold. It also has the best setup WNS among the three (attempt1 -0.085ns, attempt2 -0.019ns, attempt3 -0.004ns), so it is least likely to worsen setup while repairing hold. Area and power are within limits for all, with attempt 3 still comfortably under the max constraints and similar headroom to others, so no major tradeoff there.",
+  "selected_attempt": 3
+}

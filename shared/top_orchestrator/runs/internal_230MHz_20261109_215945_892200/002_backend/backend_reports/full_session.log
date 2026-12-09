@@ -1,0 +1,55 @@
+[MAILBOX] Attempt 1/3: staging 11 files to /mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/server/backend/mailbox_inputs/0ed18f69bad0614b_7b78c3c409fb4a388ca1707365d9e15e
+[TRANSFER] Streaming 11 files (12391 archive bytes) to compute allocation 743115; deadline=300s.
+[TRANSFER] Receiving archive on n01-zeus.olympus.ece.tamu.edu (job 743115)
+[TRANSFER] Verified 11 files on n01-zeus.olympus.ece.tamu.edu
+CAPSTONE_TRANSFER_RESULT:{"host": "n01-zeus.olympus.ece.tamu.edu", "job_id": "743115", "verified_files": 11, "bytes": 49957}
+[MAILBOX] Attempt 1/3 complete in 2.41s
+Reserved build: build_prep_sa743115_230MHz_01
+[2026-11-09 22:08:56 CST] Entering rtl_prep stage (attempt 1/1)
+[2026-11-09 22:08:56 CST] rtl_prep generate attempt 1
+[2026-11-09 22:08:58 CST] rtl_prep generate attempt 1 completed
+[2026-11-09 22:09:06 CST] rtl_prep review failed: 1 errors
+[2026-11-09 22:09:06 CST] rtl_prep fix attempt 1
+[2026-11-09 22:09:17 CST] rtl_prep fix applied 3 actions
+[2026-11-09 22:09:24 CST] rtl_prep review failed: 1 errors
+[2026-11-09 22:09:30 CST] rtl_prep review passed
+[2026-11-09 22:09:30 CST] Entering netlist stage (attempt 1/1)
+[2026-11-09 22:09:30 CST] netlist generate attempt 1
+[2026-11-09 22:10:20 CST] netlist generate attempt 1 completed
+[2026-11-09 22:10:23 CST] netlist review passed
+[2026-11-09 22:10:23 CST] Entering mapped_netlist stage (attempt 1/1)
+[2026-11-09 22:10:23 CST] mapped generate attempt 1
+[2026-11-09 22:11:10 CST] mapped generate attempt 1 completed
+[2026-11-09 22:11:12 CST] mapped review passed
+[2026-11-09 22:11:12 CST] Entering gdsii stage (attempt 1/1)
+[2026-11-09 22:11:12 CST] Timing closure enabled: fresh routed setup report required for success
+[2026-11-09 22:11:12 CST] Preparing backend setup closure: target_230MHz.
+[2026-11-09 22:11:14 CST] Timing closure mapped inputs isolated: build_mapped_sa743115_230MHz_01 -> build_mapped_snapshot_sa743115_230MHz_01
+[2026-11-09 22:11:14 CST] Timing closure preset attempt 1: target 4.348 ns, output build_GDSII_sa743115_230MHz_01
+[2026-11-09 22:11:14 CST] gdsii generate attempt 1
+[2026-11-09 22:15:29 CST] gdsii generate attempt 1 completed
+[2026-11-09 22:15:33 CST] gdsii review passed
+Physical verification: build_GDSII_sa743115_230MHz_01: DRC=0, antenna=0.
+[2026-11-09 22:15:34 CST] build_GDSII_sa743115_230MHz_01: DRC=0, antenna=0.
+Physical verification: Physical reports are clean but final timing or area/power checks failed.
+[2026-11-09 22:15:34 CST] Physical reports are clean but final timing or area/power checks failed.
+[2026-11-09 22:15:34 CST] Timing attempt 1 has a measured hold violation; evaluating for AI recovery.
+[2026-11-09 22:15:35 CST] Recovery candidate rejected: hold slack -0.018 ns.
+[2026-11-09 22:15:36 CST] Timing closure preset attempt 2: target 4.348 ns, output build_GDSII_sa743115_230MHz_02
+[2026-11-09 22:15:36 CST] gdsii generate attempt 1
+[2026-11-09 22:20:02 CST] gdsii generate attempt 1 completed
+[2026-11-09 22:20:06 CST] gdsii review passed
+Physical verification: build_GDSII_sa743115_230MHz_02: DRC=0, antenna=0.
+[2026-11-09 22:20:08 CST] build_GDSII_sa743115_230MHz_02: DRC=0, antenna=0.
+Physical verification: Physical reports are clean but final timing or area/power checks failed.
+[2026-11-09 22:20:08 CST] Physical reports are clean but final timing or area/power checks failed.
+[2026-11-09 22:20:08 CST] Timing attempt 2 has a measured hold violation; evaluating for AI recovery.
+[2026-11-09 22:20:09 CST] Recovery candidate rejected: hold slack -0.018 ns.
+[2026-11-09 22:20:09 CST] Timing closure preset attempt 3: target 4.348 ns, output build_GDSII_sa743115_230MHz_03
+[2026-11-09 22:20:09 CST] gdsii generate attempt 1
+[2026-11-09 22:24:29 CST] gdsii generate attempt 1 completed
+[2026-11-09 22:24:33 CST] gdsii review passed
+Physical verification: DRC=0, antenna=0; setup WNS 0.107 ns, hold WNS 0.001 ns.
+[2026-11-09 22:24:46 CST] DRC=0, antenna=0; setup WNS 0.107 ns, hold WNS 0.001 ns.
+[2026-11-09 22:25:06 CST] Setup timing passed: WNS 0.107 ns at 4.348 ns.
+[2026-11-09 22:25:06 CST] Flow completed

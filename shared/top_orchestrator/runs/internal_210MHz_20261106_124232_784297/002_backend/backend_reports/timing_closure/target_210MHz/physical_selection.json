@@ -1,0 +1,4 @@
+{
+  "summary": "All eligible presets have zero DRC/antenna violations, pass setup at 4.7619 ns (positive setup WNS around +0.057 to +0.066 ns), but all have negative hold WNS (hold violated). Since negative hold slack is eligible for recovery, select the checkpoint that offers the best balance: smallest worst/total negative hold slack and solid setup slack without running out of area/power headroom. Attempt 1 has hold WNS -0.058 ns (worst), attempt 2 has hold WNS -0.021 ns (least negative), and attempt 3 has hold WNS -0.026 ns. Therefore attempt 2 is the most recoverable despite hold violations. It also has good setup WNS (+0.066 ns) and within limits for area/power (die_area ~0.096 mm^2, power ~0.020 W), similar to others.",
+  "selected_attempt": 2
+}

@@ -1,0 +1,4 @@
+{
+  "summary": "All three eligible presets have zero DRC/antenna violations but none have valid hold at the 4.7619 ns period (negative hold WNS). Attempt 1 has the least negative setup slack (-0.005 ns vs -0.037 ns in attempt 2 and -0.075 ns in attempt 3), indicating it is closer on the setup side and is generally more recoverable via setup-path delay tuning. Attempt 2 shows worse setup slack than attempt 1, and attempt 3 is worst on setup. For hold, attempt 1\u2019s most negative paths are around -0.054 to -0.053 ns (hold WNS -0.054), compared to attempt 2 with hold WNS -0.061 and attempt 3 with hold WNS -0.034. However, because the eligibility rule requires a repair of negative hold before final success and the comparison is dominated by setup recoverability/headroom, attempt 1 remains the best starting checkpoint among the failing ones. Area/power are within limits for all attempts, so they do not change the ranking.",
+  "selected_attempt": 1
+}

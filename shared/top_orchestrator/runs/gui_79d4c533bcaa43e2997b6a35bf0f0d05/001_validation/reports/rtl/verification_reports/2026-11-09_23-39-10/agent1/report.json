@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "run_id": "2026-11-09_23-39-10",
+  "agent": "agent1",
+  "status": "PASS",
+  "reason": "",
+  "exit_code": 0,
+  "requirements": [],
+  "failed_requirements": [],
+  "untested_requirements": [],
+  "coverage_limitations": [],
+  "artifacts": {
+    "validation_result.json": "agent1/validation_result.json",
+    "compile.log": "agent1/compile.log",
+    "console.log": "agent1/console.log",
+    "system_inputs.json": "agent1/system_inputs.json"
+  },
+  "failure_stage": null,
+  "failure_detail": null,
+  "phase": "system_structural_validation",
+  "started_at": "2026-11-10T05:39:11.014140+00:00",
+  "updated_at": "2026-11-10T05:39:17.499309+00:00",
+  "verification_scope": "structural_integration_only",
+  "ready_for_backend": false,
+  "verification_status": "PASS",
+  "verification_readiness": "READY_FOR_SYSTEM_AGENT_2_AND_AGENT_3",
+  "failure_categories": [],
+  "checks": {
+    "top_module": true,
+    "hierarchy": true,
+    "dependencies": true,
+    "interfaces": true,
+    "clock_reset": true,
+    "configuration": true
+  },
+  "finished_at": "2026-11-10T05:39:16.769996+00:00"
+}

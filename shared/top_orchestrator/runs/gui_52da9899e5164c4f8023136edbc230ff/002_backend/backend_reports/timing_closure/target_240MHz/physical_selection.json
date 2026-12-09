@@ -1,0 +1,4 @@
+{
+  "summary": "Selected attempt 2. All three eligible presets have 0 DRC and 0 antenna violations and meet setup (all show positive setup WNS around 0.34\u20130.42 ns at 4.1667 ns period). However, all three have negative hold slack, meaning they require hold recovery. Attempt 2 is the best tradeoff because it has the highest setup WNS (0.423 ns) among the failing-hold options and the hold slack is the least negative (hold WNS -0.027 ns, vs -0.032 ns for attempt 1 and -0.009 ns for attempt 3). Attempt 3 has better hold slack (closer to 0), but it has noticeably worse setup slack (setup WNS 0.342 ns) and thus less headroom if hold recovery impacts setup. Attempts 1 and 3 are therefore worse overall in the preferred ordering (prefer passing setup / highest setup slack) while keeping hold recovery feasible and still within die area/power limits for all attempts.",
+  "selected_attempt": 2
+}

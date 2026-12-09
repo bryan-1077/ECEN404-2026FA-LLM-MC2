@@ -1,0 +1,4 @@
+{
+  "summary": "All three eligible presets have zero DRC and antenna violations and are within area/power limits, but none pass hold at the target period (hold WNS is negative in all cases). Attempt 3 is the best choice because it has the highest setup WNS among the three (setup WNS 0.083 ns vs 0.081 ns for attempt 2 and 0.061 ns for attempt 1) while also having the least-negative hold WNS (hold WNS -0.023 ns vs -0.030 ns for attempt 2 and -0.035 ns for attempt 1). Attempts 1 and 2 are worse due to either substantially weaker setup margin (attempt 1) and/or more negative hold slack (attempts 1 and 2). None are hold-recovered yet, but attempt 3 offers the smallest hold deficit and the best overall setup headroom, making it the most promising checkpoint for subsequent hold recovery.",
+  "selected_attempt": 3
+}

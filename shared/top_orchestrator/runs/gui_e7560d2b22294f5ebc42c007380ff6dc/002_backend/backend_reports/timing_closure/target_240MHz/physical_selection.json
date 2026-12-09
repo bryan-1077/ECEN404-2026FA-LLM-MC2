@@ -1,0 +1,4 @@
+{
+  "summary": "Selected attempt 1 because it is the best among the eligible presets: all three have 0 DRC and 0 antenna violations but all fail hold at the requested period. Attempt 1 has the least-negative hold slack (hold WNS -0.052 ns) compared to attempt 2 (-0.070 ns) and attempt 3 (-0.035 ns), and it also has passing setup slack (setup WNS +0.003 ns) while attempt 2 and 3 have setup violations (setup WNS -0.005 ns and -0.047 ns). Area/power are within limits for all; attempt 1 has slightly more favorable headroom than the others. Other presets are worse primarily due to failing setup (attempts 2 and 3) and/or more negative hold (attempt 2).",
+  "selected_attempt": 1
+}

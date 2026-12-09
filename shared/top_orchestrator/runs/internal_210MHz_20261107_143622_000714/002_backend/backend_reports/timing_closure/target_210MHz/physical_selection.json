@@ -1,0 +1,4 @@
+{
+  "summary": "Selected attempt 1: all eligible presets have zero DRC/antenna issues and pass setup at 4.7619 ns, but all are hold-violated. Attempt 1 has the worst hold slack among the three (hold WNS about -0.029 ns) yet it preserves the strongest setup slack (setup WNS about +0.971 ns), whereas attempt 2 has lower setup slack (+0.836 ns) with slightly less negative hold (-0.036 ns) and attempt 3 has the lowest setup slack (+0.701 ns) with much better hold (-0.011 ns). Considering the guidance to prefer passing/strong setup evidence first, attempt 1 provides the most favorable setup margin to recover hold afterward. Area and power are within limits for all attempts, with headroom comparable (die area rises from ~0.0519 to ~0.0614 mm\u00b2), so the main discriminator is the significantly better setup slack in attempt 1.",
+  "selected_attempt": 1
+}

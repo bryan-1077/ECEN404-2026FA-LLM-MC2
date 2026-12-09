@@ -1,0 +1,4 @@
+{
+  "summary": "Selected attempt 2 because it has the best (highest) setup slack among eligible checkpoints (setup WNS = +0.053 ns) while all eligible attempts still show hold violations (most negative hold slack: attempt 2 hold WNS = -0.050 ns vs attempt 1 = -0.056 ns and attempt 3 = -0.014 ns). However, attempt 3\u2019s setup slack is worse (+0.033 ns) than attempt 2, so attempt 2 is preferred since the decision criteria prioritize passing setup over failing setup and then maximize setup slack. All attempts have zero DRC/antenna violations and are within die-area/power limits.",
+  "selected_attempt": 2
+}

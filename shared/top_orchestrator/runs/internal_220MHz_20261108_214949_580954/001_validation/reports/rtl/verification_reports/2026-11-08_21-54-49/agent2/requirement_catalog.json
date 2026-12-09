@@ -1,0 +1,132 @@
+[
+  {
+    "id": "SYS-REQ-001",
+    "category": "reset",
+    "source": "manifest.configuration + controller RTL + component YAML/IR + frontend TB semantics",
+    "text": "Reset clears memory/queue/service and cancels outstanding requests.",
+    "verification_method": "simulation",
+    "static_result": {
+      "status": "NOT_TESTED",
+      "method": "static",
+      "evidence": "Requires executable full-controller verification."
+    },
+    "contract_version": 1
+  },
+  {
+    "id": "SYS-REQ-002",
+    "category": "acceptance",
+    "source": "manifest.configuration + controller RTL + component YAML/IR + frontend TB semantics",
+    "text": "Host requests are accepted only by the ready/valid handshake.",
+    "verification_method": "simulation",
+    "static_result": {
+      "status": "NOT_TESTED",
+      "method": "static",
+      "evidence": "Requires executable full-controller verification."
+    },
+    "contract_version": 1
+  },
+  {
+    "id": "SYS-REQ-003",
+    "category": "backpressure",
+    "source": "manifest.configuration + controller RTL + component YAML/IR + frontend TB semantics",
+    "text": "Held requests remain stable under backpressure and are not lost.",
+    "verification_method": "simulation",
+    "static_result": {
+      "status": "NOT_TESTED",
+      "method": "static",
+      "evidence": "Requires executable full-controller verification."
+    },
+    "contract_version": 1
+  },
+  {
+    "id": "SYS-REQ-004",
+    "category": "preservation",
+    "source": "manifest.configuration + controller RTL + component YAML/IR + frontend TB semantics",
+    "text": "Every dispatch/completion maps to an independently accepted request.",
+    "verification_method": "simulation",
+    "static_result": {
+      "status": "NOT_TESTED",
+      "method": "static",
+      "evidence": "Requires executable full-controller verification."
+    },
+    "contract_version": 1
+  },
+  {
+    "id": "SYS-REQ-005",
+    "category": "no_duplication",
+    "source": "manifest.configuration + controller RTL + component YAML/IR + frontend TB semantics",
+    "text": "No accepted request dispatches, completes or responds more than once.",
+    "verification_method": "simulation",
+    "static_result": {
+      "status": "NOT_TESTED",
+      "method": "static",
+      "evidence": "Requires executable full-controller verification."
+    },
+    "contract_version": 1
+  },
+  {
+    "id": "SYS-REQ-006",
+    "category": "readback",
+    "source": "manifest.configuration + controller RTL + component YAML/IR + frontend TB semantics",
+    "text": "Read response data equals stimulus-derived memory after completed writes.",
+    "verification_method": "simulation",
+    "static_result": {
+      "status": "NOT_TESTED",
+      "method": "static",
+      "evidence": "Requires executable full-controller verification."
+    },
+    "contract_version": 1
+  },
+  {
+    "id": "SYS-REQ-007",
+    "category": "bank_routing",
+    "source": "manifest.configuration + controller RTL + component YAML/IR + frontend TB semantics",
+    "text": "Dispatch/service preserve the accepted bank, address, operation and data.",
+    "verification_method": "simulation",
+    "static_result": {
+      "status": "NOT_TESTED",
+      "method": "static",
+      "evidence": "Requires executable full-controller verification."
+    },
+    "contract_version": 1
+  },
+  {
+    "id": "SYS-REQ-011",
+    "category": "page_policy",
+    "source": "manifest.configuration + controller RTL + component YAML/IR + frontend TB semantics",
+    "text": "Completed service updates row state according to the selected page policy.",
+    "verification_method": "simulation",
+    "static_result": {
+      "status": "NOT_TESTED",
+      "method": "static",
+      "evidence": "Requires executable full-controller verification."
+    },
+    "contract_version": 1
+  },
+  {
+    "id": "SYS-REQ-012",
+    "category": "refresh",
+    "source": "manifest.configuration + controller RTL + component YAML/IR + frontend TB semantics",
+    "text": "Traffic outstanding during refresh resumes and remains accounted for.",
+    "verification_method": "simulation",
+    "static_result": {
+      "status": "NOT_TESTED",
+      "method": "static",
+      "evidence": "Requires executable full-controller verification."
+    },
+    "contract_version": 1
+  },
+  {
+    "id": "SYS-REQ-015",
+    "category": "completion",
+    "source": "manifest.configuration + controller RTL + component YAML/IR + frontend TB semantics",
+    "text": "At final drain all non-cancelled accepted requests and read responses are accounted for.",
+    "verification_method": "simulation",
+    "static_result": {
+      "status": "NOT_TESTED",
+      "method": "static",
+      "evidence": "Requires executable full-controller verification."
+    },
+    "contract_version": 1
+  }
+]

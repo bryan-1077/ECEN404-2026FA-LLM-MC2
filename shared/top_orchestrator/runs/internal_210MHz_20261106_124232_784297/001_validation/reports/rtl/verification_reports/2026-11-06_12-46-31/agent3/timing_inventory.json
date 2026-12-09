@@ -1,0 +1,370 @@
+[
+  {
+    "rule": "tCCD_L",
+    "required_cycles": null,
+    "classification": "NOT_APPLICABLE",
+    "scope": null,
+    "kind": null,
+    "mandatory": false,
+    "observers": [],
+    "configured_source": "manifest.timing.module_parameters",
+    "metadata_sources": [],
+    "module_parameters": {
+      "ddr4_tFAW_tFAW_tracker": {
+        "TFAW_CYCLES": 40,
+        "TFAW_LIMIT": 4
+      }
+    },
+    "reason": "No implemented timing rule/observation contract found.",
+    "requirement_catalog_entries": [],
+    "agent1_modules": [],
+    "inventory_hash": "a25bb67dc62897e35b63e63fb7e9b83cd984c3d2f312f0f8e15997e562ecdb39"
+  },
+  {
+    "rule": "tCCD_S",
+    "required_cycles": null,
+    "classification": "NOT_APPLICABLE",
+    "scope": null,
+    "kind": null,
+    "mandatory": false,
+    "observers": [],
+    "configured_source": "manifest.timing.module_parameters",
+    "metadata_sources": [],
+    "module_parameters": {
+      "ddr4_tFAW_tFAW_tracker": {
+        "TFAW_CYCLES": 40,
+        "TFAW_LIMIT": 4
+      }
+    },
+    "reason": "No implemented timing rule/observation contract found.",
+    "requirement_catalog_entries": [],
+    "agent1_modules": [],
+    "inventory_hash": "7f4dcbbe166cd913545964410a35a82ea5b15842f46003f8e5bc0a845bb5615b"
+  },
+  {
+    "rule": "tCL",
+    "required_cycles": null,
+    "classification": "NOT_OBSERVABLE",
+    "scope": null,
+    "kind": null,
+    "mandatory": false,
+    "observers": [],
+    "configured_source": "manifest.timing.module_parameters",
+    "metadata_sources": [],
+    "module_parameters": {
+      "ddr4_tFAW_tFAW_tracker": {
+        "TFAW_CYCLES": 40,
+        "TFAW_LIMIT": 4
+      }
+    },
+    "reason": "CAS options are profile metadata, not a fixed host response-latency contract.",
+    "requirement_catalog_entries": [],
+    "agent1_modules": [],
+    "inventory_hash": "6827bec645dab2d093cba7d3107891639b61721a81c92634d12624e1ea337cc4"
+  },
+  {
+    "rule": "tFAW",
+    "required_cycles": 40,
+    "classification": "APPLICABLE",
+    "scope": "logical_ACT_admission",
+    "kind": "window",
+    "mandatory": true,
+    "observers": [
+      {
+        "signal": "dut_tb_top.bus.mon.act",
+        "event": "act"
+      }
+    ],
+    "configured_source": "manifest.timing.profile.timing_cycles.tFAW",
+    "metadata_sources": [
+      "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/738371/validation_runs/run_d3e69e46b73043108b72f202e35587b3/input/microarch/gen_exp/ddr4_tFAW_tFAW_tracker.yaml",
+      "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/738371/validation_runs/run_d3e69e46b73043108b72f202e35587b3/input/microarch/ir/ddr4_tFAW_tFAW_tracker_ir.json"
+    ],
+    "module_parameters": {
+      "ddr4_tFAW_tFAW_tracker": {
+        "TFAW_CYCLES": 40,
+        "TFAW_LIMIT": 4
+      }
+    },
+    "reason": null,
+    "requirement_catalog_entries": [
+      {
+        "id": "SYS-REQ-014",
+        "category": "tfaw",
+        "source": "manifest.configuration + controller RTL + component YAML/IR + frontend TB semantics",
+        "text": "ACT count in each configured rolling tFAW window does not exceed its limit.",
+        "verification_method": "simulation",
+        "static_result": {
+          "status": "NOT_TESTED",
+          "method": "static",
+          "evidence": "Requires executable full-controller verification."
+        },
+        "contract_version": 1
+      }
+    ],
+    "agent1_modules": [
+      "ddr4_tFAW_tFAW_tracker"
+    ],
+    "activation_limit": 4,
+    "inventory_hash": "7fcfa14245cef996ae0a033d8675ea4b31e71abd97699a65e5d52197fcb2e9fc"
+  },
+  {
+    "rule": "tRAS",
+    "required_cycles": 52,
+    "classification": "APPLICABLE",
+    "scope": "bank_FSM_start_to_done_minimum",
+    "kind": "delay",
+    "mandatory": true,
+    "observers": [
+      {
+        "start": "dut_tb_top.dut.u_bank1.u_tRAS_fsm.start",
+        "end": "dut_tb_top.dut.u_bank1.u_tRAS_fsm.tRAS_done",
+        "bank": 1,
+        "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/738371/validation_runs/run_d3e69e46b73043108b72f202e35587b3/input/rtl/ddr4_bank_tRAS_fsm.sv",
+        "rtl_literal_threshold": 52,
+        "channel": 0
+      },
+      {
+        "start": "dut_tb_top.dut.u_bank0.u_tRAS_fsm.start",
+        "end": "dut_tb_top.dut.u_bank0.u_tRAS_fsm.tRAS_done",
+        "bank": 0,
+        "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/738371/validation_runs/run_d3e69e46b73043108b72f202e35587b3/input/rtl/ddr4_bank_tRAS_fsm.sv",
+        "rtl_literal_threshold": 52,
+        "channel": 1
+      }
+    ],
+    "configured_source": "manifest.timing.profile.timing_cycles.tRAS",
+    "metadata_sources": [
+      "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/738371/validation_runs/run_d3e69e46b73043108b72f202e35587b3/input/microarch/gen_exp/ddr4_bank_tRAS_fsm.yaml",
+      "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/738371/validation_runs/run_d3e69e46b73043108b72f202e35587b3/input/microarch/ir/ddr4_bank_tRAS_fsm_ir.json"
+    ],
+    "module_parameters": {
+      "ddr4_tFAW_tFAW_tracker": {
+        "TFAW_CYCLES": 40,
+        "TFAW_LIMIT": 4
+      }
+    },
+    "reason": null,
+    "requirement_catalog_entries": [],
+    "agent1_modules": [
+      "ddr4_bank_tRAS_fsm",
+      "ddr4_bank_tRAS_fsm"
+    ],
+    "unverified_scope": "No physical ACT/column/PRE command pair is exposed; this checks the implemented bank timer only.",
+    "inventory_hash": "2ec7edd1ef86435f884a02d27d799b1576b38d22d35d4b29823cb5043a7e35ed"
+  },
+  {
+    "rule": "tRC",
+    "required_cycles": 74,
+    "classification": "NOT_OBSERVABLE",
+    "scope": null,
+    "kind": null,
+    "mandatory": false,
+    "observers": [],
+    "configured_source": "manifest.timing.profile.timing_cycles.tRC",
+    "metadata_sources": [],
+    "module_parameters": {
+      "ddr4_tFAW_tFAW_tracker": {
+        "TFAW_CYCLES": 40,
+        "TFAW_LIMIT": 4
+      }
+    },
+    "reason": "Profile value exists but no reviewed command/event pair implements this requirement. Fixed host response latency is not assumed.",
+    "requirement_catalog_entries": [],
+    "agent1_modules": [],
+    "inventory_hash": "190e1acc2382bb60e52b094526691418463be1a1b67de1ac495da826fc1b1af1"
+  },
+  {
+    "rule": "tRCD",
+    "required_cycles": 22,
+    "classification": "APPLICABLE",
+    "scope": "bank_FSM_start_to_done_minimum",
+    "kind": "delay",
+    "mandatory": true,
+    "observers": [
+      {
+        "start": "dut_tb_top.dut.u_bank1.u_activate_fsm.start",
+        "end": "dut_tb_top.dut.u_bank1.u_activate_fsm.tRCD_done",
+        "bank": 1,
+        "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/738371/validation_runs/run_d3e69e46b73043108b72f202e35587b3/input/rtl/ddr4_bank_activate_fsm.sv",
+        "rtl_literal_threshold": 22,
+        "channel": 2
+      },
+      {
+        "start": "dut_tb_top.dut.u_bank0.u_activate_fsm.start",
+        "end": "dut_tb_top.dut.u_bank0.u_activate_fsm.tRCD_done",
+        "bank": 0,
+        "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/738371/validation_runs/run_d3e69e46b73043108b72f202e35587b3/input/rtl/ddr4_bank_activate_fsm.sv",
+        "rtl_literal_threshold": 22,
+        "channel": 3
+      }
+    ],
+    "configured_source": "manifest.timing.profile.timing_cycles.tRCD",
+    "metadata_sources": [],
+    "module_parameters": {
+      "ddr4_tFAW_tFAW_tracker": {
+        "TFAW_CYCLES": 40,
+        "TFAW_LIMIT": 4
+      }
+    },
+    "reason": null,
+    "requirement_catalog_entries": [],
+    "agent1_modules": [],
+    "unverified_scope": "No physical ACT/column/PRE command pair is exposed; this checks the implemented bank timer only.",
+    "inventory_hash": "aba9a5df1ec8a896e575f84bfde183bb1fc74497dc26cb39849bfc4e2b2be5eb"
+  },
+  {
+    "rule": "tREFI",
+    "required_cycles": 12480,
+    "classification": "NOT_OBSERVABLE",
+    "scope": null,
+    "kind": null,
+    "mandatory": false,
+    "observers": [],
+    "configured_source": "manifest.timing.profile.timing_cycles.tREFI",
+    "metadata_sources": [],
+    "module_parameters": {
+      "ddr4_tFAW_tFAW_tracker": {
+        "TFAW_CYCLES": 40,
+        "TFAW_LIMIT": 4
+      }
+    },
+    "reason": "Profile value exists but no reviewed command/event pair implements this requirement. Fixed host response latency is not assumed.",
+    "requirement_catalog_entries": [],
+    "agent1_modules": [],
+    "inventory_hash": "74fc889bbeff9666b36c1c39a7f686a4eb3fa1a797f3b5fed0b15d4973a24cf8"
+  },
+  {
+    "rule": "tRFC1",
+    "required_cycles": 560,
+    "classification": "NOT_OBSERVABLE",
+    "scope": null,
+    "kind": null,
+    "mandatory": false,
+    "observers": [],
+    "configured_source": "manifest.timing.profile.timing_cycles.tRFC1",
+    "metadata_sources": [],
+    "module_parameters": {
+      "ddr4_tFAW_tFAW_tracker": {
+        "TFAW_CYCLES": 40,
+        "TFAW_LIMIT": 4
+      }
+    },
+    "reason": "Profile value exists but no reviewed command/event pair implements this requirement. Fixed host response latency is not assumed.",
+    "requirement_catalog_entries": [],
+    "agent1_modules": [],
+    "inventory_hash": "39898bec9459a840c1764e327f591b42f46cc44152e8d7099810e543fdc8b989"
+  },
+  {
+    "rule": "tRP",
+    "required_cycles": 22,
+    "classification": "APPLICABLE",
+    "scope": "bank_FSM_start_to_done_minimum",
+    "kind": "delay",
+    "mandatory": true,
+    "observers": [
+      {
+        "start": "dut_tb_top.dut.u_bank1.u_precharge_fsm.start",
+        "end": "dut_tb_top.dut.u_bank1.u_precharge_fsm.tRP_done",
+        "bank": 1,
+        "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/738371/validation_runs/run_d3e69e46b73043108b72f202e35587b3/input/rtl/ddr4_bank_precharge_fsm.sv",
+        "rtl_literal_threshold": 22,
+        "channel": 4
+      },
+      {
+        "start": "dut_tb_top.dut.u_bank0.u_precharge_fsm.start",
+        "end": "dut_tb_top.dut.u_bank0.u_precharge_fsm.tRP_done",
+        "bank": 0,
+        "source": "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/738371/validation_runs/run_d3e69e46b73043108b72f202e35587b3/input/rtl/ddr4_bank_precharge_fsm.sv",
+        "rtl_literal_threshold": 22,
+        "channel": 5
+      }
+    ],
+    "configured_source": "manifest.timing.profile.timing_cycles.tRP",
+    "metadata_sources": [],
+    "module_parameters": {
+      "ddr4_tFAW_tFAW_tracker": {
+        "TFAW_CYCLES": 40,
+        "TFAW_LIMIT": 4
+      }
+    },
+    "reason": null,
+    "requirement_catalog_entries": [],
+    "agent1_modules": [],
+    "unverified_scope": "No physical ACT/column/PRE command pair is exposed; this checks the implemented bank timer only.",
+    "inventory_hash": "a328543d1f1017a73533a55518ce1e7a3456e31cdf777a771e15e1a7b5a2b4ff"
+  },
+  {
+    "rule": "tRRD",
+    "required_cycles": 6,
+    "classification": "NOT_APPLICABLE",
+    "scope": null,
+    "kind": null,
+    "mandatory": false,
+    "observers": [],
+    "configured_source": "manifest.timing.profile.timing_cycles.tRRD",
+    "metadata_sources": [],
+    "module_parameters": {
+      "ddr4_tFAW_tFAW_tracker": {
+        "TFAW_CYCLES": 40,
+        "TFAW_LIMIT": 4
+      }
+    },
+    "reason": "Disabled by normalized controller configuration.",
+    "requirement_catalog_entries": [],
+    "agent1_modules": [],
+    "inventory_hash": "cd4bb37635ad4b56ca9c68efefc40d860c443b512a557f3e904609c59c9a1a54"
+  },
+  {
+    "rule": "tWR",
+    "required_cycles": null,
+    "classification": "NOT_APPLICABLE",
+    "scope": null,
+    "kind": null,
+    "mandatory": false,
+    "observers": [],
+    "configured_source": "manifest.timing.module_parameters",
+    "metadata_sources": [],
+    "module_parameters": {
+      "ddr4_tFAW_tFAW_tracker": {
+        "TFAW_CYCLES": 40,
+        "TFAW_LIMIT": 4
+      }
+    },
+    "reason": "No implemented timing rule/observation contract found.",
+    "requirement_catalog_entries": [],
+    "agent1_modules": [],
+    "inventory_hash": "2430334cbfa1bafd0144a95b31920cbaaa8fe2d73b28a89320077fddc8f7584d"
+  },
+  {
+    "rule": "refresh_blocking",
+    "required_cycles": 0,
+    "classification": "APPLICABLE",
+    "scope": "controller_dispatch_exclusion",
+    "kind": "exclusion",
+    "mandatory": true,
+    "observers": [
+      {
+        "signal": "dut_tb_top.bus.mon.refresh",
+        "event": "refresh"
+      },
+      {
+        "signal": "dut_tb_top.bus.mon.dispatch",
+        "event": "dispatch"
+      }
+    ],
+    "configured_source": "controller contract / SYS-REQ-012",
+    "metadata_sources": [
+      "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/738371/validation_runs/run_d3e69e46b73043108b72f202e35587b3/input/microarch/gen_exp/ddr4_bank_activate_fsm.yaml",
+      "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/738371/validation_runs/run_d3e69e46b73043108b72f202e35587b3/input/microarch/gen_exp/ddr4_bank_bank_sequencer.yaml",
+      "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/738371/validation_runs/run_d3e69e46b73043108b72f202e35587b3/input/microarch/gen_exp/ddr4_bank_precharge_fsm.yaml",
+      "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/738371/validation_runs/run_d3e69e46b73043108b72f202e35587b3/input/microarch/gen_exp/ddr4_bank_tRAS_fsm.yaml",
+      "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/738371/validation_runs/run_d3e69e46b73043108b72f202e35587b3/input/microarch/gen_exp/ddr4_refresh_refresh_controller.yaml",
+      "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/738371/validation_runs/run_d3e69e46b73043108b72f202e35587b3/input/microarch/gen_exp/ddr4_request_queue_request_queue.yaml",
+      "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/738371/validation_runs/run_d3e69e46b73043108b72f202e35587b3/input/microarch/gen_exp/ddr4_scheduler_scheduler.yaml",
+      "/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/738371/validation_runs/run_d3e69e46b73043108b72f202e35587b3/input/microarch/gen_exp/ddr4_tFAW_tFAW_tracker.yaml"
+    ],
+    "reason": null,
+    "inventory_hash": "c98c6c244a813aa2dabfed354c796c6019dfa0fa28757d42c7d08cd75235ad50"
+  }
+]

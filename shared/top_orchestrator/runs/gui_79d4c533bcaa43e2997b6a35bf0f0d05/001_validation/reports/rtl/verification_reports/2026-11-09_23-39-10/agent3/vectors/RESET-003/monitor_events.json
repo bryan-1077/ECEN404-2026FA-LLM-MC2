@@ -1,0 +1,168 @@
+[
+  {
+    "event": "reset",
+    "cycle": 1,
+    "scenario": "startup_reset"
+  },
+  {
+    "event": "presented",
+    "cycle": 9,
+    "scenario": "RESET-003",
+    "id": 1,
+    "bank": 0,
+    "address": 0,
+    "write": 1,
+    "data": 0,
+    "ready": 1,
+    "valid": 1
+  },
+  {
+    "event": "accepted",
+    "cycle": 9,
+    "scenario": "RESET-003",
+    "id": 1,
+    "bank": 0,
+    "address": 0,
+    "write": 1,
+    "data": 0,
+    "ready": 1,
+    "valid": 1
+  },
+  {
+    "event": "dispatched",
+    "cycle": 10,
+    "scenario": "RESET-003",
+    "id": 1,
+    "bank": 0,
+    "address": 0,
+    "write": 1,
+    "data": 0,
+    "ready": 1,
+    "valid": 1
+  },
+  {
+    "event": "reset",
+    "cycle": 11,
+    "scenario": "RESET-003"
+  },
+  {
+    "event": "presented",
+    "cycle": 18,
+    "scenario": "RESET-003",
+    "id": 2,
+    "bank": 0,
+    "address": 0,
+    "write": 0,
+    "data": 0,
+    "ready": 1,
+    "valid": 1
+  },
+  {
+    "event": "accepted",
+    "cycle": 18,
+    "scenario": "RESET-003",
+    "id": 2,
+    "bank": 0,
+    "address": 0,
+    "write": 0,
+    "data": 0,
+    "ready": 1,
+    "valid": 1
+  },
+  {
+    "event": "dispatched",
+    "cycle": 19,
+    "scenario": "RESET-003",
+    "id": 2,
+    "bank": 0,
+    "address": 0,
+    "write": 0,
+    "data": 0,
+    "ready": 1,
+    "valid": 1
+  },
+  {
+    "event": "completed",
+    "cycle": 22,
+    "scenario": "RESET-003",
+    "id": 2,
+    "bank": 0,
+    "address": 0,
+    "write": 0,
+    "data": 0,
+    "ready": 1,
+    "valid": 1
+  },
+  {
+    "event": "response",
+    "cycle": 23,
+    "scenario": "RESET-003",
+    "id": 2,
+    "bank": 0,
+    "address": 0,
+    "write": 0,
+    "data": 0,
+    "ready": 1,
+    "valid": 1
+  },
+  {
+    "event": "presented",
+    "cycle": 25,
+    "scenario": "RESET-003",
+    "id": 3,
+    "bank": 0,
+    "address": 0,
+    "write": 0,
+    "data": 0,
+    "ready": 1,
+    "valid": 1
+  },
+  {
+    "event": "accepted",
+    "cycle": 25,
+    "scenario": "RESET-003",
+    "id": 3,
+    "bank": 0,
+    "address": 0,
+    "write": 0,
+    "data": 0,
+    "ready": 1,
+    "valid": 1
+  },
+  {
+    "event": "dispatched",
+    "cycle": 26,
+    "scenario": "RESET-003",
+    "id": 3,
+    "bank": 0,
+    "address": 0,
+    "write": 0,
+    "data": 0,
+    "ready": 1,
+    "valid": 1
+  },
+  {
+    "event": "completed",
+    "cycle": 29,
+    "scenario": "RESET-003",
+    "id": 3,
+    "bank": 0,
+    "address": 0,
+    "write": 0,
+    "data": 0,
+    "ready": 1,
+    "valid": 1
+  },
+  {
+    "event": "response",
+    "cycle": 30,
+    "scenario": "RESET-003",
+    "id": 3,
+    "bank": 0,
+    "address": 0,
+    "write": 0,
+    "data": 0,
+    "ready": 1,
+    "valid": 1
+  }
+]

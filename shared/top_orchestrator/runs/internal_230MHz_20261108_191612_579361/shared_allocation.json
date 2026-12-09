@@ -1,0 +1,30 @@
+{
+  "status": "released",
+  "job_name": "capstone-shared-26cf3b8a544a4f33b428cd3e0ef4b918",
+  "cpus": 6,
+  "hours": 4,
+  "queue_hours": 4,
+  "host": "olympus.ece.tamu.edu",
+  "username": "antgamez1203",
+  "allocation_result": {
+    "ok": true,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "salloc: Pending job allocation 741271\nsalloc: job 741271 queued and waiting for resources\nsalloc: job 741271 has been allocated resources\nsalloc: Granted job allocation 741271\nsalloc: Nodes n03-poseidon are ready for job\n",
+    "command": "bash -lc 'salloc --no-shell --nodes=1 --ntasks=1 --cpus-per-task=6 --time=04:00:00 --partition=adademic --qos=olympus-academic --job-name=capstone-shared-26cf3b8a544a4f33b428cd3e0ef4b918'"
+  },
+  "lease": {
+    "job_id": "741271",
+    "cpus": 6,
+    "host": "olympus.ece.tamu.edu",
+    "username": "antgamez1203",
+    "port": 22
+  },
+  "release_result": {
+    "ok": true,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "",
+    "command": "bash -lc 'scancel 741271'"
+  }
+}

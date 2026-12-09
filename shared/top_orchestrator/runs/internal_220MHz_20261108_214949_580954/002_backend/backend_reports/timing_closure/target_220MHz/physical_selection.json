@@ -1,0 +1,4 @@
+{
+  "summary": "Selected attempt 2. All eligible presets (1\u20133) have zero DRC and antenna violations and are within die-area/power limits, but all show negative hold slack at the target period (attempt 1 hold WNS -0.035 ns; attempt 2 hold WNS -0.034 ns; attempt 3 hold WNS -0.009 ns). However, attempt 3 is also much worse on setup (setup WNS 0.139 ns vs. attempt 1: 0.239 ns; attempt 2: 0.850 ns). Since the rule prefers passing setup over failing setup (and then highest setup slack), attempt 2 is favored. Between attempts 1 and 2, setup is dramatically better for attempt 2 (0.850 ns vs 0.239 ns), while hold slack is essentially the same (both ~-0.034 ns), implying similar recovery difficulty, with attempt 2 also staying within area/power headroom.",
+  "selected_attempt": 2
+}

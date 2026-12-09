@@ -1,0 +1,4 @@
+{
+  "summary": "All three eligible presets have zero DRC/antenna violations, but none pass hold at the requested period (hold WNS is negative for all). Attempt 1 has the best setup timing (setup WNS +0.064 ns) and among the three has the least severe hold violation (hold WNS -0.044 ns vs -0.021 ns for attempt 2 and -0.027 ns for attempt 3 are actually *better*, but attempt 2/3 also have worse (or comparable) setup slack and smaller setup headroom). Given the need for hold recovery before final success, I still choose Attempt 1 because it offers the highest setup slack headroom (prefer passing setup / higher setup slack), while area/power are within limits for all attempts and are not a differentiator.",
+  "selected_attempt": 1
+}

@@ -1,0 +1,757 @@
+413      
+0 uvm_macros.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/uvm_macros.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/uvm_macros.svh
+0 macros/uvm_version_defines.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/macros/uvm_version_defines.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/macros/uvm_version_defines.svh
+0 macros/snps_macros.svp
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/macros/snps_macros.svp
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/macros/snps_macros.svp
+0 macros/uvm_message_defines.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/macros/uvm_message_defines.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/macros/uvm_message_defines.svh
+0 macros/uvm_phase_defines.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/macros/uvm_phase_defines.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/macros/uvm_phase_defines.svh
+0 macros/uvm_object_defines.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/macros/uvm_object_defines.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/macros/uvm_object_defines.svh
+0 macros/uvm_printer_defines.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/macros/uvm_printer_defines.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/macros/uvm_printer_defines.svh
+0 macros/uvm_tlm_defines.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/macros/uvm_tlm_defines.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/macros/uvm_tlm_defines.svh
+0 tlm1/uvm_tlm_imps.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/tlm1/uvm_tlm_imps.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/tlm1/uvm_tlm_imps.svh
+0 macros/uvm_sequence_defines.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/macros/uvm_sequence_defines.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/macros/uvm_sequence_defines.svh
+0 macros/uvm_callback_defines.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/macros/uvm_callback_defines.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/macros/uvm_callback_defines.svh
+0 macros/uvm_reg_defines.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/macros/uvm_reg_defines.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/macros/uvm_reg_defines.svh
+0 macros/uvm_deprecated_defines.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/macros/uvm_deprecated_defines.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/macros/uvm_deprecated_defines.svh
+0 directc/uvm_directc.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/directc/uvm_directc.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/directc/uvm_directc.svh
+0 directc/uvm_seed.vh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/directc/uvm_seed.vh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/directc/uvm_seed.vh
+0 dpi/uvm_dpi.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/dpi/uvm_dpi.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/dpi/uvm_dpi.svh
+0 dpi/uvm_hdl.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/dpi/uvm_hdl.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/dpi/uvm_hdl.svh
+0 dpi/uvm_svcmd_dpi.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/dpi/uvm_svcmd_dpi.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/dpi/uvm_svcmd_dpi.svh
+0 dpi/uvm_regex.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/dpi/uvm_regex.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/dpi/uvm_regex.svh
+0 base/uvm_base.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/base/uvm_base.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/base/uvm_base.svh
+0 base/uvm_version.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/base/uvm_version.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/base/uvm_version.svh
+0 base/uvm_object_globals.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/base/uvm_object_globals.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/base/uvm_object_globals.svh
+0 base/uvm_misc.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/base/uvm_misc.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/base/uvm_misc.svh
+0 base/uvm_object.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/base/uvm_object.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/base/uvm_object.svh
+0 base/uvm_pool.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/base/uvm_pool.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/base/uvm_pool.svh
+0 base/uvm_queue.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/base/uvm_queue.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/base/uvm_queue.svh
+0 base/uvm_factory.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/base/uvm_factory.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/base/uvm_factory.svh
+0 base/uvm_registry.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/base/uvm_registry.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/base/uvm_registry.svh
+0 base/uvm_spell_chkr.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/base/uvm_spell_chkr.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/base/uvm_spell_chkr.svh
+0 base/uvm_resource.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/base/uvm_resource.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/base/uvm_resource.svh
+0 deprecated/uvm_resource_converter.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/deprecated/uvm_resource_converter.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/deprecated/uvm_resource_converter.svh
+0 base/uvm_resource_specializations.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/base/uvm_resource_specializations.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/base/uvm_resource_specializations.svh
+0 base/uvm_resource_db.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/base/uvm_resource_db.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/base/uvm_resource_db.svh
+0 base/uvm_config_db.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/base/uvm_config_db.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/base/uvm_config_db.svh
+0 base/uvm_printer.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/base/uvm_printer.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/base/uvm_printer.svh
+0 base/uvm_comparer.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/base/uvm_comparer.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/base/uvm_comparer.svh
+0 base/uvm_packer.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/base/uvm_packer.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/base/uvm_packer.svh
+0 base/uvm_recorder.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/base/uvm_recorder.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/base/uvm_recorder.svh
+0 base/uvm_event_callback.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/base/uvm_event_callback.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/base/uvm_event_callback.svh
+0 base/uvm_event.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/base/uvm_event.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/base/uvm_event.svh
+0 base/uvm_barrier.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/base/uvm_barrier.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/base/uvm_barrier.svh
+0 base/uvm_callback.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/base/uvm_callback.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/base/uvm_callback.svh
+0 base/uvm_report_catcher.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/base/uvm_report_catcher.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/base/uvm_report_catcher.svh
+0 base/uvm_report_server.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/base/uvm_report_server.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/base/uvm_report_server.svh
+0 base/uvm_report_handler.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/base/uvm_report_handler.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/base/uvm_report_handler.svh
+0 base/uvm_report_object.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/base/uvm_report_object.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/base/uvm_report_object.svh
+0 base/uvm_transaction.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/base/uvm_transaction.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/base/uvm_transaction.svh
+0 base/uvm_phase.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/base/uvm_phase.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/base/uvm_phase.svh
+0 base/uvm_domain.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/base/uvm_domain.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/base/uvm_domain.svh
+0 base/uvm_bottomup_phase.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/base/uvm_bottomup_phase.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/base/uvm_bottomup_phase.svh
+0 base/uvm_topdown_phase.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/base/uvm_topdown_phase.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/base/uvm_topdown_phase.svh
+0 base/uvm_task_phase.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/base/uvm_task_phase.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/base/uvm_task_phase.svh
+0 base/uvm_common_phases.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/base/uvm_common_phases.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/base/uvm_common_phases.svh
+0 base/uvm_runtime_phases.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/base/uvm_runtime_phases.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/base/uvm_runtime_phases.svh
+0 base/uvm_component.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/base/uvm_component.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/base/uvm_component.svh
+0 base/uvm_root.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/base/uvm_root.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/base/uvm_root.svh
+0 base/uvm_objection.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/base/uvm_objection.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/base/uvm_objection.svh
+0 base/uvm_heartbeat.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/base/uvm_heartbeat.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/base/uvm_heartbeat.svh
+0 base/uvm_globals.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/base/uvm_globals.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/base/uvm_globals.svh
+0 base/uvm_cmdline_processor.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/base/uvm_cmdline_processor.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/base/uvm_cmdline_processor.svh
+0 tlm1/uvm_tlm.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/tlm1/uvm_tlm.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/tlm1/uvm_tlm.svh
+0 tlm1/uvm_tlm_ifs.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/tlm1/uvm_tlm_ifs.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/tlm1/uvm_tlm_ifs.svh
+0 tlm1/uvm_sqr_ifs.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/tlm1/uvm_sqr_ifs.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/tlm1/uvm_sqr_ifs.svh
+0 base/uvm_port_base.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/base/uvm_port_base.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/base/uvm_port_base.svh
+0 tlm1/uvm_imps.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/tlm1/uvm_imps.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/tlm1/uvm_imps.svh
+0 tlm1/uvm_ports.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/tlm1/uvm_ports.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/tlm1/uvm_ports.svh
+0 tlm1/uvm_exports.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/tlm1/uvm_exports.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/tlm1/uvm_exports.svh
+0 tlm1/uvm_analysis_port.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/tlm1/uvm_analysis_port.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/tlm1/uvm_analysis_port.svh
+0 tlm1/uvm_tlm_fifo_base.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/tlm1/uvm_tlm_fifo_base.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/tlm1/uvm_tlm_fifo_base.svh
+0 tlm1/uvm_tlm_fifos.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/tlm1/uvm_tlm_fifos.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/tlm1/uvm_tlm_fifos.svh
+0 tlm1/uvm_tlm_req_rsp.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/tlm1/uvm_tlm_req_rsp.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/tlm1/uvm_tlm_req_rsp.svh
+0 tlm1/uvm_sqr_connections.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/tlm1/uvm_sqr_connections.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/tlm1/uvm_sqr_connections.svh
+0 comps/uvm_comps.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/comps/uvm_comps.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/comps/uvm_comps.svh
+0 comps/uvm_pair.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/comps/uvm_pair.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/comps/uvm_pair.svh
+0 comps/uvm_policies.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/comps/uvm_policies.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/comps/uvm_policies.svh
+0 comps/uvm_in_order_comparator.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/comps/uvm_in_order_comparator.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/comps/uvm_in_order_comparator.svh
+0 comps/uvm_algorithmic_comparator.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/comps/uvm_algorithmic_comparator.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/comps/uvm_algorithmic_comparator.svh
+0 comps/uvm_random_stimulus.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/comps/uvm_random_stimulus.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/comps/uvm_random_stimulus.svh
+0 comps/uvm_subscriber.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/comps/uvm_subscriber.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/comps/uvm_subscriber.svh
+0 comps/uvm_monitor.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/comps/uvm_monitor.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/comps/uvm_monitor.svh
+0 comps/uvm_driver.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/comps/uvm_driver.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/comps/uvm_driver.svh
+0 comps/uvm_push_driver.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/comps/uvm_push_driver.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/comps/uvm_push_driver.svh
+0 comps/uvm_scoreboard.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/comps/uvm_scoreboard.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/comps/uvm_scoreboard.svh
+0 comps/uvm_agent.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/comps/uvm_agent.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/comps/uvm_agent.svh
+0 comps/uvm_env.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/comps/uvm_env.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/comps/uvm_env.svh
+0 comps/uvm_test.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/comps/uvm_test.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/comps/uvm_test.svh
+0 seq/uvm_seq.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/seq/uvm_seq.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/seq/uvm_seq.svh
+0 seq/uvm_sequence_item.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/seq/uvm_sequence_item.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/seq/uvm_sequence_item.svh
+0 seq/uvm_sequencer_base.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/seq/uvm_sequencer_base.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/seq/uvm_sequencer_base.svh
+0 seq/uvm_sequencer_analysis_fifo.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/seq/uvm_sequencer_analysis_fifo.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/seq/uvm_sequencer_analysis_fifo.svh
+0 seq/uvm_sequencer_param_base.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/seq/uvm_sequencer_param_base.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/seq/uvm_sequencer_param_base.svh
+0 seq/uvm_sequencer.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/seq/uvm_sequencer.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/seq/uvm_sequencer.svh
+0 seq/uvm_push_sequencer.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/seq/uvm_push_sequencer.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/seq/uvm_push_sequencer.svh
+0 seq/uvm_sequence_base.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/seq/uvm_sequence_base.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/seq/uvm_sequence_base.svh
+0 seq/uvm_sequence.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/seq/uvm_sequence.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/seq/uvm_sequence.svh
+0 seq/uvm_sequence_library.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/seq/uvm_sequence_library.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/seq/uvm_sequence_library.svh
+0 seq/uvm_sequence_builtin.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/seq/uvm_sequence_builtin.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/seq/uvm_sequence_builtin.svh
+0 tlm2/uvm_tlm2.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/tlm2/uvm_tlm2.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/tlm2/uvm_tlm2.svh
+0 tlm2/uvm_tlm2_defines.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/tlm2/uvm_tlm2_defines.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/tlm2/uvm_tlm2_defines.svh
+0 tlm2/uvm_tlm2_time.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/tlm2/uvm_tlm2_time.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/tlm2/uvm_tlm2_time.svh
+0 tlm2/uvm_tlm2_generic_payload.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/tlm2/uvm_tlm2_generic_payload.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/tlm2/uvm_tlm2_generic_payload.svh
+0 tlm2/uvm_tlm2_ifs.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/tlm2/uvm_tlm2_ifs.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/tlm2/uvm_tlm2_ifs.svh
+0 tlm2/uvm_tlm2_imps.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/tlm2/uvm_tlm2_imps.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/tlm2/uvm_tlm2_imps.svh
+0 tlm2/uvm_tlm2_ports.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/tlm2/uvm_tlm2_ports.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/tlm2/uvm_tlm2_ports.svh
+0 tlm2/uvm_tlm2_exports.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/tlm2/uvm_tlm2_exports.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/tlm2/uvm_tlm2_exports.svh
+0 tlm2/uvm_tlm2_sockets_base.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/tlm2/uvm_tlm2_sockets_base.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/tlm2/uvm_tlm2_sockets_base.svh
+0 tlm2/uvm_tlm2_sockets.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/tlm2/uvm_tlm2_sockets.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/tlm2/uvm_tlm2_sockets.svh
+0 reg/uvm_reg_model.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/reg/uvm_reg_model.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/reg/uvm_reg_model.svh
+0 reg/uvm_reg_item.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/reg/uvm_reg_item.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/reg/uvm_reg_item.svh
+0 reg/uvm_reg_adapter.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/reg/uvm_reg_adapter.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/reg/uvm_reg_adapter.svh
+0 reg/uvm_reg_predictor.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/reg/uvm_reg_predictor.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/reg/uvm_reg_predictor.svh
+0 reg/uvm_reg_sequence.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/reg/uvm_reg_sequence.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/reg/uvm_reg_sequence.svh
+0 reg/uvm_reg_cbs.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/reg/uvm_reg_cbs.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/reg/uvm_reg_cbs.svh
+0 reg/uvm_reg_backdoor.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/reg/uvm_reg_backdoor.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/reg/uvm_reg_backdoor.svh
+0 reg/uvm_reg_field.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/reg/uvm_reg_field.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/reg/uvm_reg_field.svh
+0 reg/uvm_vreg_field.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/reg/uvm_vreg_field.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/reg/uvm_vreg_field.svh
+0 reg/uvm_reg.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/reg/uvm_reg.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/reg/uvm_reg.svh
+0 reg/uvm_reg_indirect.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/reg/uvm_reg_indirect.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/reg/uvm_reg_indirect.svh
+0 reg/uvm_reg_fifo.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/reg/uvm_reg_fifo.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/reg/uvm_reg_fifo.svh
+0 reg/uvm_reg_file.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/reg/uvm_reg_file.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/reg/uvm_reg_file.svh
+0 reg/uvm_mem_mam.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/reg/uvm_mem_mam.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/reg/uvm_mem_mam.svh
+0 reg/uvm_vreg.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/reg/uvm_vreg.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/reg/uvm_vreg.svh
+0 reg/uvm_mem.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/reg/uvm_mem.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/reg/uvm_mem.svh
+0 reg/uvm_reg_map.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/reg/uvm_reg_map.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/reg/uvm_reg_map.svh
+0 reg/uvm_reg_block.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/reg/uvm_reg_block.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/reg/uvm_reg_block.svh
+0 reg/sequences/uvm_reg_hw_reset_seq.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/reg/sequences/uvm_reg_hw_reset_seq.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/reg/sequences/uvm_reg_hw_reset_seq.svh
+0 reg/sequences/uvm_reg_bit_bash_seq.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/reg/sequences/uvm_reg_bit_bash_seq.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/reg/sequences/uvm_reg_bit_bash_seq.svh
+0 reg/sequences/uvm_mem_walk_seq.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/reg/sequences/uvm_mem_walk_seq.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/reg/sequences/uvm_mem_walk_seq.svh
+0 reg/sequences/uvm_mem_access_seq.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/reg/sequences/uvm_mem_access_seq.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/reg/sequences/uvm_mem_access_seq.svh
+0 reg/sequences/uvm_reg_access_seq.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/reg/sequences/uvm_reg_access_seq.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/reg/sequences/uvm_reg_access_seq.svh
+0 reg/sequences/uvm_reg_mem_shared_access_seq.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/reg/sequences/uvm_reg_mem_shared_access_seq.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/reg/sequences/uvm_reg_mem_shared_access_seq.svh
+0 reg/sequences/uvm_reg_mem_built_in_seq.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/reg/sequences/uvm_reg_mem_built_in_seq.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/reg/sequences/uvm_reg_mem_built_in_seq.svh
+0 reg/sequences/uvm_reg_mem_hdl_paths_seq.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/reg/sequences/uvm_reg_mem_hdl_paths_seq.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/reg/sequences/uvm_reg_mem_hdl_paths_seq.svh
+0 reg/snps_uvm_reg_bank.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/reg/snps_uvm_reg_bank.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/reg/snps_uvm_reg_bank.svh
+0 vcs/vcs_uvm_alt.sv
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/vcs/vcs_uvm_alt.sv
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/vcs/vcs_uvm_alt.sv
+0 msglog.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/msglog.svh
+0 uvm_msglog_report_server.sv
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/uvm_msglog_report_server.sv
+0 uvm_vcs_recorder.svh
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/uvm_vcs_recorder.svh
+0 uvm_vcs_record_interface.sv
+0 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/systemverilog/uvm_vcs_record_interface.sv
+58
++define+UVM_DIRECTC_OPTS
++define+UVM_VCS_RECORD
++incdir+/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745935/validation_runs/run_56b560c50ef3400988dd04bf04137479/input/rtl
++incdir+/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745935/validation_runs/run_56b560c50ef3400988dd04bf04137479/input/rtl/verification_reports/2026-11-11_01-01-11/agent2/work/tb_auto
++incdir+/opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/
++incdir+/opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs
++itf+/opt/coe/synopsys/vcs/W-2024.09-SP2-4/linux64/lib/vcsdp_lite.tab
++vcsd1
++vpi
+-Mamsrun=
+-Masflags=
+-Mcc=gcc
+-Mcfl= -pipe -DVCS -DUVM_DPI_DO_TYPE_CHECK -fPIC -O -I/opt/coe/synopsys/vcs/W-2024.09-SP2-4/include
+-Mcplusplus=g++
+-Mcrt0=
+-Mcrtn=
+-Mcsrc=/opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/dpi/uvm_dpi.cc
+-Mexternalobj=
+-Mldflags= -rdynamic
+-Mobjects= /opt/coe/synopsys/vcs/W-2024.09-SP2-4/linux64/lib/libvirsim.so /opt/coe/synopsys/vcs/W-2024.09-SP2-4/linux64/lib/liberrorinf.so /opt/coe/synopsys/vcs/W-2024.09-SP2-4/linux64/lib/libsnpsmalloc.so /opt/coe/synopsys/vcs/W-2024.09-SP2-4/linux64/lib/libvfs.so
+-Mout=/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745935/validation_runs/run_56b560c50ef3400988dd04bf04137479/input/rtl/verification_reports/2026-11-11_01-01-11/agent2/work/build_auto/simv_auto
+-Msaverestoreobj=/opt/coe/synopsys/vcs/W-2024.09-SP2-4/linux64/lib/vcs_save_restore_new.o
+-Msyslibs=-ldl
+-Mvcsaceobjs=
+-Mxcflags= -pipe -DVCS -DUVM_DPI_DO_TYPE_CHECK -fPIC -I/opt/coe/synopsys/vcs/W-2024.09-SP2-4/include
+-Mxllcflags=
+-Xfile_begin_f=/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745935/validation_runs/run_56b560c50ef3400988dd04bf04137479/input/rtl/verification_reports/2026-11-11_01-01-11/agent2/work/build_auto/tb_filelist.f
+-Xfile_end
+-debug_access+r+w-memcbk
+-debug_region+cell
+-full64
+-gen_obj
+-ntb_opts
+-o /mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745935/validation_runs/run_56b560c50ef3400988dd04bf04137479/input/rtl/verification_reports/2026-11-11_01-01-11/agent2/work/build_auto/simv_auto
+-picarchive
+-sverilog
+-timescale=1ns/1ps
+-top
+/opt/coe/synopsys/vcs/W-2024.09-SP2-4/linux64/bin/vcs1
+/opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/uvm_pkg.sv
+/opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/uvm_custom_install_vcs_recorder.sv
+uvm
+dut_tb_top
+/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745935/validation_runs/run_56b560c50ef3400988dd04bf04137479/input/rtl/verification_reports/2026-11-11_01-01-11/agent2/work/build_auto/simv_auto
+/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745935/validation_runs/run_56b560c50ef3400988dd04bf04137479/input/rtl/ddr4_bank_activate_fsm.sv
+/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745935/validation_runs/run_56b560c50ef3400988dd04bf04137479/input/rtl/ddr4_bank_bank_sequencer.sv
+/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745935/validation_runs/run_56b560c50ef3400988dd04bf04137479/input/rtl/ddr4_bank_precharge_fsm.sv
+/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745935/validation_runs/run_56b560c50ef3400988dd04bf04137479/input/rtl/ddr4_bank_tRAS_fsm.sv
+/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745935/validation_runs/run_56b560c50ef3400988dd04bf04137479/input/rtl/ddr4_bank_top.sv
+/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745935/validation_runs/run_56b560c50ef3400988dd04bf04137479/input/rtl/ddr4_controller_top.sv
+/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745935/validation_runs/run_56b560c50ef3400988dd04bf04137479/input/rtl/ddr4_refresh_refresh_controller.sv
+/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745935/validation_runs/run_56b560c50ef3400988dd04bf04137479/input/rtl/ddr4_request_queue.sv
+/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745935/validation_runs/run_56b560c50ef3400988dd04bf04137479/input/rtl/ddr4_scheduler_scheduler.sv
+/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745935/validation_runs/run_56b560c50ef3400988dd04bf04137479/input/rtl/ddr4_tFAW_tFAW_tracker.sv
+/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745935/validation_runs/run_56b560c50ef3400988dd04bf04137479/input/rtl/ddr4_tRRD_simple_tRRD.sv
+/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745935/validation_runs/run_56b560c50ef3400988dd04bf04137479/input/rtl/verification_reports/2026-11-11_01-01-11/agent2/work/tb_auto/dut_if.sv
+/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745935/validation_runs/run_56b560c50ef3400988dd04bf04137479/input/rtl/verification_reports/2026-11-11_01-01-11/agent2/work/tb_auto/dut_pkg.sv
+/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745935/validation_runs/run_56b560c50ef3400988dd04bf04137479/input/rtl/verification_reports/2026-11-11_01-01-11/agent2/work/tb_auto/dut_tb_top.sv
+115
+which_declare=declare -f
+XDG_SESSION_ID=149478
+XDG_RUNTIME_DIR=/run/user/632002469
+VSCODE_AGENT_FOLDER=/tmp/antgamez1203/.vscode-server
+VMR_MODE_FLAG=64
+VCS_UVM_HOME=/opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm
+VCS_PYTHON3=/opt/coe/synopsys/vcs/W-2024.09-SP2-4/linux64/bin/Python3/bin/python3
+VCS_PATHMAP_PRELOAD_DONE=1
+VCS_MX_HOME_INTERNAL=1
+VCS_MODE_FLAG=64
+VCS_INTERNAL_CONVERTEDLIBS=
+VCS_HOME=/opt/coe/synopsys/vcs/W-2024.09-SP2-4
+VCS_EXEC_DONE=1
+VCS_DEPTH=0
+VCS_ARG_ADDED_FOR_TMP=1
+VCS_ARCH_OVERRIDE=linux
+VCS_ARCH=linux64
+USER_PRINCIPAL_NAME=antgamez1203@AUTH.TAMU.EDU
+UNAME=/bin/uname
+TOOL_HOME=/opt/coe/synopsys/vcs/W-2024.09-SP2-4/linux64
+TAMU_MODEL=protected.Claude Sonnet 4.5
+TAMU_BASE_URL=https://chat-api.tamu.ai/openai/chat/completions
+TAMU_API_KEY=sk-4b6862ada8ff4e82af57e11644c94dce
+S_COLORS=auto
+SSH_CONNECTION=172.31.38.114 53530 128.194.17.178 22
+SSH_CLIENT=172.31.38.114 53530 22
+SRUN_DEBUG=3
+SNPS_VCS_PYTHON3=/opt/coe/synopsys/vcs/W-2024.09-SP2-4/linux64/bin/Python3/bin/python3
+SNPS_VCS_CLANG_PATH=/opt/coe/synopsys/vcs/W-2024.09-SP2-4/linux64/clang
+SNPS_INTERNAL_VCS_LINUX_OS=linux
+SLURM_WORKING_CLUSTER=olympus:olympus-head:6817:9984:109
+SLURM_UMASK=0002
+SLURM_TOPOLOGY_ADDR_PATTERN=node
+SLURM_TOPOLOGY_ADDR=n01-zeus
+SLURM_TASK_PID=790312
+SLURM_TASKS_PER_NODE=1
+SLURM_STEP_TASKS_PER_NODE=1
+SLURM_STEP_NUM_TASKS=1
+SLURM_STEP_NUM_NODES=1
+SLURM_STEP_NODELIST=n01-zeus
+SLURM_STEP_LAUNCHER_PORT=45969
+SLURM_STEP_ID=1
+SLURM_STEPID=1
+SLURM_SRUN_COMM_PORT=45969
+SLURM_SRUN_COMM_HOST=192.168.2.6
+SLURM_PROCID=0
+SLURM_PRIO_PROCESS=0
+SLURM_NTASKS=1
+SLURM_NPROCS=1
+SLURM_NODELIST=n01-zeus
+SLURM_NODEID=0
+SLURM_NNODES=1
+SLURM_LOCALID=0
+SLURM_LAUNCH_NODE_IPADDR=192.168.2.6
+SLURM_JOB_USER=antgamez1203
+SLURM_JOB_UID=632002469
+SLURM_JOB_START_TIME=1794380457
+SLURM_JOB_PARTITION=adademic
+SLURM_JOB_NODELIST=n01-zeus
+SLURM_JOB_NAME=capstone-verif-56b560c50ef3400988dd04bf04137479
+SLURM_JOB_ID=745935
+SLURM_JOB_GID=632002469
+SLURM_JOB_END_TIME=1794394857
+SLURM_JOB_CPUS_PER_NODE_PACK_GROUP_0=6
+SLURM_JOBID=745935
+SLURM_GTIDS=0
+SLURM_DISTRIBUTION=cyclic
+SLURM_CPU_BIND_VERBOSE=quiet
+SLURM_CPU_BIND_TYPE=mask_cpu:
+SLURM_CPU_BIND_LIST=0x0002EA000000
+SLURM_CPU_BIND=quiet,mask_cpu:0x0002EA000000
+SLURM_CPUS_PER_TASK=6
+SLURM_CPUS_ON_NODE=6
+SLURM_CONF=/etc/slurm/slurm.conf
+SLURMD_NODENAME=n01-zeus
+SLURMD_DEBUG=2
+SELINUX_USE_CURRENT_RANGE=
+SELINUX_ROLE_REQUESTED=
+SELINUX_LEVEL_REQUESTED=
+SCRNAME=vcs
+SCRIPT_NAME=vcs
+RTL_VERIFICATION_REPORT_RUN=/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745935/validation_runs/run_56b560c50ef3400988dd04bf04137479/input/rtl/verification_reports/2026-11-11_01-01-11
+RTL_VALIDATION_RESULT_FILE=/mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745935/validation_runs/run_56b560c50ef3400988dd04bf04137479/input/rtl/verification_reports/2026-11-11_01-01-11/agent1/validation_result.json
+PYTHONDONTWRITEBYTECODE=1
+OVA_UUM=0
+OMP_NUM_THREADS=6
+MODULES_RUN_QUARANTINE=LD_LIBRARY_PATH LD_PRELOAD
+MODULES_CMD=/usr/share/Modules/libexec/modulecmd.tcl
+MODULESHOME=/usr/share/Modules
+MODULEPATH=/etc/scl/modulefiles:/etc/scl/modulefiles:/etc/modulefiles/:/usr/local/modules:/mnt/nfs-scratch/modules/:/etc/modulefiles/:/usr/local/modules:/mnt/nfs-scratch/modules/
+MAKEFLAGS=-j6
+LOADEDMODULES=
+LESSOPEN=||/usr/bin/lesspipe.sh %s
+LC_ALL=C
+HISTTIMEFORMAT=%F %T:%F %T
+HISTCONTROL=ignoredups
+GUESTFISH_RESTORE=\e[0m
+GUESTFISH_PS1=\[\e[1;32m\]><fs>\[\e[0;31m\] 
+GUESTFISH_OUTPUT=\e[0m
+GUESTFISH_INIT=\e[1;34m
+DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/632002469/bus
+DA_SESSION_ID_AUTH=d3af06be-0067-1e46-8acc-2ad82a34b58d
+C_INCLUDE_PATH=/opt/coe/cadence/JASPERGOLD240/include/:/opt/coe/cadence/VIPCAT/include/:/opt/coe/synopsys/vcs/include/
+CURSOR_AGENT_FOLDER=/tmp/antgamez1203/.cursor-server
+CDC_PREW2KHOST=olympus-login
+CDC_LOCALHOST=olympus-login.engr.tamu.edu
+CDC_JOINED_ZONE=CN=Login_Nodes,CN=HPC,CN=Global,CN=Zones,OU=Centrify,OU=Services,DC=engr,DC=tamu,DC=edu
+CDC_JOINED_SITE=TAMU
+CDC_JOINED_DOMAIN=engr.tamu.edu
+CDC_JOINED_DC=ops4.engr.tamu.edu
+BASH_FUNC_which%%=() {  ( alias;_ eval ${which_declare} ) | /usr/bin/which --tty-only --read-alias --read-functions --show-tilde --show-dot $@_}
+BASH_FUNC_switchml%%=() {  typeset swfound=1;_ if [ "${MODULES_USE_COMPAT_VERSION:-0}" = '1' ]; then_ typeset swname='main';_ if [ -e /usr/share/Modules/libexec/modulecmd.tcl ]; then_ typeset swfound=0;_ unset MODULES_USE_COMPAT_VERSION;_ fi;_ else_ typeset swname='compatibility';_ if [ -e /usr/share/Modules/libexec/modulecmd-compat ]; then_ typeset swfound=0;_ MODULES_USE_COMPAT_VERSION=1;_ export MODULES_USE_COMPAT_VERSION;_ fi;_ fi;_ if [ $swfound -eq 0 ]; then_ echo "Switching to Modules $swname version";_ source /usr/share/Modules/init/bash;_ else_ echo "Cannot switch to Modules $swname version, command not found";_ return 1;_ fi_}
+BASH_FUNC_scl%%=() {  if [ "$1" = "load" -o "$1" = "unload" ]; then_ eval "module $@";_ else_ /usr/bin/scl "$@";_ fi_}
+BASH_FUNC_module%%=() {  unset _mlshdbg;_ if [ "${MODULES_SILENT_SHELL_DEBUG:-0}" = '1' ]; then_ case "$-" in _ *v*x*)_ set +vx;_ _mlshdbg='vx'_ ;;_ *v*)_ set +v;_ _mlshdbg='v'_ ;;_ *x*)_ set +x;_ _mlshdbg='x'_ ;;_ *)_ _mlshdbg=''_ ;;_ esac;_ fi;_ unset _mlre _mlIFS;_ if [ -n "${IFS+x}" ]; then_ _mlIFS=$IFS;_ fi;_ IFS=' ';_ for _mlv in ${MODULES_RUN_QUARANTINE:-};_ do_ if [ "${_mlv}" = "${_mlv##*[!A-Za-z0-9_]}" -a "${_mlv}" = "${_mlv#[0-9]}" ]; then_ if [ -n "`eval 'echo ${'$_mlv'+x}'`" ]; then_ _mlre="${_mlre:-}${_mlv}_modquar='`eval 'echo ${'$_mlv'}'`' ";_ fi;_ _mlrv="MODULES_RUNENV_${_mlv}";_ _mlre="${_mlre:-}${_mlv}='`eval 'echo ${'$_mlrv':-}'`' ";_ fi;_ done;_ if [ -n "${_mlre:-}" ]; then_ eval `eval ${_mlre} /usr/bin/tclsh /usr/share/Modules/libexec/modulecmd.tcl bash '"$@"'`;_ else_ eval `/usr/bin/tclsh /usr/share/Modules/libexec/modulecmd.tcl bash "$@"`;_ fi;_ _mlstatus=$?;_ if [ -n "${_mlIFS+x}" ]; then_ IFS=$_mlIFS;_ else_ unset IFS;_ fi;_ unset _mlre _mlv _mlrv _mlIFS;_ if [ -n "${_mlshdbg:-}" ]; then_ set -$_mlshdbg;_ fi;_ unset _mlshdbg;_ return $_mlstatus_}
+BASH_FUNC_ml%%=() {  module ml "$@"_}
+0
+0
+157
+1754651034 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/uvm_vcs_record_interface.sv
+1754651034 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/uvm_vcs_recorder.svh
+1754651034 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/uvm_msglog_report_server.sv
+1754651034 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/msglog.svh
+1754651034 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/vcs_uvm_alt.sv
+1754651033 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/reg/snps_uvm_reg_bank.svh
+1754651033 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/reg/sequences/uvm_reg_mem_hdl_paths_seq.svh
+1754651033 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/reg/sequences/uvm_reg_mem_built_in_seq.svh
+1754651033 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/reg/sequences/uvm_reg_mem_shared_access_seq.svh
+1754651033 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/reg/sequences/uvm_reg_access_seq.svh
+1754651033 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/reg/sequences/uvm_mem_access_seq.svh
+1754651033 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/reg/sequences/uvm_mem_walk_seq.svh
+1754651033 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/reg/sequences/uvm_reg_bit_bash_seq.svh
+1754651033 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/reg/sequences/uvm_reg_hw_reset_seq.svh
+1754651034 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/reg/uvm_reg_block.svh
+1754651034 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/reg/uvm_reg_map.svh
+1754651033 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/reg/uvm_mem.svh
+1754651034 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/reg/uvm_vreg.svh
+1754651033 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/reg/uvm_mem_mam.svh
+1754651034 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/reg/uvm_reg_file.svh
+1754651034 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/reg/uvm_reg_fifo.svh
+1754651034 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/reg/uvm_reg_indirect.svh
+1754651033 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/reg/uvm_reg.svh
+1754651034 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/reg/uvm_vreg_field.svh
+1754651034 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/reg/uvm_reg_field.svh
+1754651034 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/reg/uvm_reg_backdoor.svh
+1754651034 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/reg/uvm_reg_cbs.svh
+1754651034 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/reg/uvm_reg_sequence.svh
+1754651034 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/reg/uvm_reg_predictor.svh
+1754651033 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/reg/uvm_reg_adapter.svh
+1754651034 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/reg/uvm_reg_item.svh
+1754651034 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/reg/uvm_reg_model.svh
+1754651034 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/tlm2/uvm_tlm2_sockets.svh
+1754651034 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/tlm2/uvm_tlm2_sockets_base.svh
+1754651034 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/tlm2/uvm_tlm2_exports.svh
+1754651034 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/tlm2/uvm_tlm2_ports.svh
+1754651034 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/tlm2/uvm_tlm2_imps.svh
+1754651034 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/tlm2/uvm_tlm2_ifs.svh
+1754651034 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/tlm2/uvm_tlm2_generic_payload.svh
+1754651034 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/tlm2/uvm_tlm2_time.svh
+1754651034 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/tlm2/uvm_tlm2_defines.svh
+1754651034 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/tlm2/uvm_tlm2.svh
+1754651034 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/seq/uvm_sequence_builtin.svh
+1754651034 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/seq/uvm_sequence_library.svh
+1754651034 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/seq/uvm_sequence.svh
+1754651034 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/seq/uvm_sequence_base.svh
+1754651034 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/seq/uvm_push_sequencer.svh
+1754651034 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/seq/uvm_sequencer.svh
+1754651034 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/seq/uvm_sequencer_param_base.svh
+1754651034 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/seq/uvm_sequencer_analysis_fifo.svh
+1754651034 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/seq/uvm_sequencer_base.svh
+1754651034 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/seq/uvm_sequence_item.svh
+1754651034 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/seq/uvm_seq.svh
+1754651033 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/comps/uvm_test.svh
+1754651033 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/comps/uvm_env.svh
+1754651033 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/comps/uvm_agent.svh
+1754651033 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/comps/uvm_scoreboard.svh
+1754651033 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/comps/uvm_push_driver.svh
+1754651033 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/comps/uvm_driver.svh
+1754651033 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/comps/uvm_monitor.svh
+1754651033 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/comps/uvm_subscriber.svh
+1754651033 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/comps/uvm_random_stimulus.svh
+1754651033 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/comps/uvm_algorithmic_comparator.svh
+1754651033 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/comps/uvm_in_order_comparator.svh
+1754651033 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/comps/uvm_policies.svh
+1754651033 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/comps/uvm_pair.svh
+1754651033 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/comps/uvm_comps.svh
+1754651034 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/tlm1/uvm_sqr_connections.svh
+1754651034 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/tlm1/uvm_tlm_req_rsp.svh
+1754651034 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/tlm1/uvm_tlm_fifos.svh
+1754651034 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/tlm1/uvm_tlm_fifo_base.svh
+1754651034 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/tlm1/uvm_analysis_port.svh
+1754651034 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/tlm1/uvm_exports.svh
+1754651034 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/tlm1/uvm_ports.svh
+1754651034 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/tlm1/uvm_imps.svh
+1754651033 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/base/uvm_port_base.svh
+1754651034 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/tlm1/uvm_sqr_ifs.svh
+1754651034 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/tlm1/uvm_tlm_ifs.svh
+1754651034 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/tlm1/uvm_tlm.svh
+1754651033 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/base/uvm_cmdline_processor.svh
+1754651033 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/base/uvm_globals.svh
+1754651033 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/base/uvm_heartbeat.svh
+1754651033 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/base/uvm_objection.svh
+1754651033 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/base/uvm_root.svh
+1754651033 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/base/uvm_component.svh
+1754651033 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/base/uvm_runtime_phases.svh
+1754651033 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/base/uvm_common_phases.svh
+1754651033 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/base/uvm_task_phase.svh
+1754651033 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/base/uvm_topdown_phase.svh
+1754651033 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/base/uvm_bottomup_phase.svh
+1754651033 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/base/uvm_domain.svh
+1754651033 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/base/uvm_phase.svh
+1754651033 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/base/uvm_transaction.svh
+1754651033 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/base/uvm_report_object.svh
+1754651033 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/base/uvm_report_handler.svh
+1754651033 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/base/uvm_report_server.svh
+1754651033 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/base/uvm_report_catcher.svh
+1754651033 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/base/uvm_callback.svh
+1754651033 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/base/uvm_barrier.svh
+1754651033 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/base/uvm_event.svh
+1754651033 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/base/uvm_event_callback.svh
+1754651033 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/base/uvm_recorder.svh
+1754651033 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/base/uvm_packer.svh
+1754651033 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/base/uvm_comparer.svh
+1754651033 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/base/uvm_printer.svh
+1754651033 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/base/uvm_config_db.svh
+1754651033 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/base/uvm_resource_db.svh
+1754651033 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/base/uvm_resource_specializations.svh
+1754651034 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/deprecated/uvm_resource_converter.svh
+1754651033 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/base/uvm_resource.svh
+1754651033 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/base/uvm_spell_chkr.svh
+1754651033 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/base/uvm_registry.svh
+1754651033 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/base/uvm_factory.svh
+1754651033 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/base/uvm_queue.svh
+1754651033 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/base/uvm_pool.svh
+1754651033 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/base/uvm_object.svh
+1754651033 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/base/uvm_misc.svh
+1754651033 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/base/uvm_object_globals.svh
+1754651033 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/base/uvm_version.svh
+1754651033 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/base/uvm_base.svh
+1754651033 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/dpi/uvm_regex.svh
+1754651033 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/dpi/uvm_svcmd_dpi.svh
+1754651033 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/dpi/uvm_hdl.svh
+1754651033 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/dpi/uvm_dpi.svh
+1754651033 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/directc/uvm_seed.vh
+1754651033 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/directc/uvm_directc.svh
+1754651033 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/macros/uvm_deprecated_defines.svh
+1754651033 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/macros/uvm_reg_defines.svh
+1754651033 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/macros/uvm_callback_defines.svh
+1754651033 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/macros/uvm_sequence_defines.svh
+1754651034 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/tlm1/uvm_tlm_imps.svh
+1754651033 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/macros/uvm_tlm_defines.svh
+1754651033 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/macros/uvm_printer_defines.svh
+1754651033 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/macros/uvm_object_defines.svh
+1754651033 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/macros/uvm_phase_defines.svh
+1754651033 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/macros/uvm_message_defines.svh
+1754651033 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/macros/snps_macros.svp
+1754651033 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/macros/uvm_version_defines.svh
+1754651034 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/uvm_macros.svh
+1794380525 /mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745935/validation_runs/run_56b560c50ef3400988dd04bf04137479/input/rtl/verification_reports/2026-11-11_01-01-11/agent2/work/tb_auto/dut_tb_top.sv
+1794380525 /mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745935/validation_runs/run_56b560c50ef3400988dd04bf04137479/input/rtl/verification_reports/2026-11-11_01-01-11/agent2/work/tb_auto/dut_pkg.sv
+1794380524 /mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745935/validation_runs/run_56b560c50ef3400988dd04bf04137479/input/rtl/verification_reports/2026-11-11_01-01-11/agent2/work/tb_auto/dut_if.sv
+1794380468 /mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745935/validation_runs/run_56b560c50ef3400988dd04bf04137479/input/rtl/ddr4_tRRD_simple_tRRD.sv
+1794380468 /mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745935/validation_runs/run_56b560c50ef3400988dd04bf04137479/input/rtl/ddr4_tFAW_tFAW_tracker.sv
+1794380468 /mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745935/validation_runs/run_56b560c50ef3400988dd04bf04137479/input/rtl/ddr4_scheduler_scheduler.sv
+1794380468 /mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745935/validation_runs/run_56b560c50ef3400988dd04bf04137479/input/rtl/ddr4_request_queue.sv
+1794380468 /mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745935/validation_runs/run_56b560c50ef3400988dd04bf04137479/input/rtl/ddr4_refresh_refresh_controller.sv
+1794380468 /mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745935/validation_runs/run_56b560c50ef3400988dd04bf04137479/input/rtl/ddr4_controller_top.sv
+1794380468 /mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745935/validation_runs/run_56b560c50ef3400988dd04bf04137479/input/rtl/ddr4_bank_top.sv
+1794380468 /mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745935/validation_runs/run_56b560c50ef3400988dd04bf04137479/input/rtl/ddr4_bank_tRAS_fsm.sv
+1794380468 /mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745935/validation_runs/run_56b560c50ef3400988dd04bf04137479/input/rtl/ddr4_bank_precharge_fsm.sv
+1794380468 /mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745935/validation_runs/run_56b560c50ef3400988dd04bf04137479/input/rtl/ddr4_bank_bank_sequencer.sv
+1794380468 /mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745935/validation_runs/run_56b560c50ef3400988dd04bf04137479/input/rtl/ddr4_bank_activate_fsm.sv
+1754651034 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/vcs/uvm_custom_install_vcs_recorder.sv
+1754651034 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/uvm_pkg.sv
+1794380525 /mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745935/validation_runs/run_56b560c50ef3400988dd04bf04137479/input/rtl/verification_reports/2026-11-11_01-01-11/agent2/work/build_auto/tb_filelist.f
+1754648130 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/linux64/lib/vcsdp_lite.tab
+5
+1754651033 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/etc/uvm/dpi/uvm_dpi.cc
+1754650608 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/linux64/lib/libvirsim.so
+1754649147 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/linux64/lib/liberrorinf.so
+1754649143 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/linux64/lib/libsnpsmalloc.so
+1754649136 /opt/coe/synopsys/vcs/W-2024.09-SP2-4/linux64/lib/libvfs.so
+1794380540 /mnt/nfs-scratch/ECEN_403-404/ddr4_capstone/CAPSTONE/shared/allocations/745935/validation_runs/run_56b560c50ef3400988dd04bf04137479/input/rtl/verification_reports/2026-11-11_01-01-11/agent2/work/build_auto/simv_auto.daidir
+-1 partitionlib

@@ -1,0 +1,4 @@
+{
+  "summary": "All three eligible presets have zero DRC/antenna violations, but none achieve hold at the requested period (negative hold WNS: attempt1 -0.053ns, attempt2 -0.035ns, attempt3 -0.041ns). Setup also fails for attempt2 and attempt3 (negative setup WNS: attempt2 -0.028ns, attempt3 -0.043ns), while attempt1 has positive setup WNS (+0.054ns). Therefore, attempt 1 is the most recoverable: it is the only one with passing (positive) setup slack and has the smallest magnitude hold violation among the failing setups (though attempt2 has slightly better hold WNS, attempt2\u2019s setup is worse). Area/power are within limits for all, with attempt1 also offering the best setup headroom and comparable die-area/power headroom.",
+  "selected_attempt": 1
+}
